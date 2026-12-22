@@ -912,6 +912,7 @@ body, button, input { font-weight: 400 !important; }
 .stbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 12px; font: 18px/1 var(--mono); color: var(--k6); } .stbar > span:first-child { margin-right: auto; } #game .stbar .ghost, #game .stbtn .ghost { font-size: 16px; padding: 8px 12px; } #game .stbar .ghost { display: inline-flex; gap: 8px; }
 .stbar.pick { position: sticky; top: 0; z-index: 3; background: var(--k2); box-shadow: var(--frame); padding: 10px 12px; } .qk { display: flex; gap: 6px; flex-wrap: wrap; } #game .qk .ghost { padding: 6px 9px; opacity: .75; } #game .qk .ghost.on { opacity: 1; box-shadow: inset 0 0 0 2px currentColor; } .stbar button:disabled { opacity: .4; pointer-events: none; }
 @media (max-width: 860px) { .stmain.picking .stside { display: none; } .stbar.pick { gap: 7px; } }
+.gt .fvs { position: absolute; right: 9px; top: 8px; font: 700 17px/1 sans-serif; font-style: normal; color: var(--amber); text-shadow: 2px 2px 0 #0b0a12, -1px -1px 0 #0b0a12; } #game .stbtn .fav { color: var(--amber); } .stbtn i { font: 700 16px/1 sans-serif; } .fvn { margin: 2px 0 0; font: 16px/1.25 var(--mono); color: var(--k6); }
 .gt.tick { outline: 3px solid var(--amber); outline-offset: 1px; } .gt.tick::after { content: '✓'; position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; display: grid; place-items: center; background: var(--amber); color: #14101c; font: 700 14px/1 sans-serif; } .gt.na { opacity: .4; }
 .stmain { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; } .stgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 11px; padding: 4px; } .stnone { font: 18px/1.3 var(--mono); color: var(--k6); margin: 0; grid-column: 1 / -1; } .stbtn { display: grid; gap: 9px; margin-top: 12px; } #game .stbtn button { width: 100%; display: flex; justify-content: center; gap: 8px; }
 .crates { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; } .crc { background: var(--k2); box-shadow: var(--frame); padding: 18px 16px; display: grid; justify-items: center; gap: 8px; text-align: center; align-content: start; } .crc img { width: 102px; height: 78px; image-rendering: pixelated; } .crc b { font: 25px/1 var(--display); color: var(--bone); } .crc p { margin: 0; font: 16px/1.25 var(--mono); color: var(--k6); min-height: 60px; } .crc .go { width: 100%; } .crc .go[aria-disabled] { filter: grayscale(.8) brightness(.7); } .crc.free { background: #321a1b; } 
@@ -1035,7 +1036,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.6.1 · Earth orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.6.2 · Earth orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Holdout · Solo or squad</small></button><button class="mli" id="loadoutBtn" type="button">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -5409,7 +5410,7 @@ function tally(m, n, top) {
 }
 const conRow = c => `<div class="con${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? CR(CON_CR[c.k]) : c.v.toLocaleString('en-GB') + ' / ' + c.n.toLocaleString('en-GB')}</em><u><s style="transform:scaleX(${(c.v / c.n).toFixed(3)})"></s></u></div>`;
 function conHud(dt) {
-  S.conShow = Math.max(0, (S.conShow || 0) - dt); const on = S.running && !S.missile && !(isTouch && S.nearGear) && $('evBox').hidden && S.conShow > 0, el = $('conHud');
+  S.conShow = Math.max(0, (S.conShow || 0) - dt); const on = S.running && !S.missile && !(isTouch && S.nearGear) && $('evBox').hidden && S.conShow > 0, el = $('conHud'); el.style.translate = !isTouch && NET.on ? `0 ${liveN() * 66}px` : '';
   if (el.hidden === on) { el.hidden = !on; S.conDirty = 1; } if (on && S.conDirty) { S.conDirty = 0; el.innerHTML = '<b>Contracts</b>' + S.con.map(conRow).join(''); }
 }
 // ================= gear =================
@@ -5606,33 +5607,36 @@ function itemCard(it, o = {}) {
   else { const c = cur && cur.i !== it.i ? gearOf(cur) : null; line(AFF[g.main][0].replace(/^./, m => m.toUpperCase()), affTxt(g.main, g.st[g.main]).split(' ')[0], o.cmp && (!c || c.st[g.main] !== g.st[g.main]) ? (c ? g.st[g.main] - c.st[g.main] : 1) : 0, c ? g.st[g.main] > c.st[g.main] : true); }
   return `<div class="icard r${it.r}"><div class="ih"><b>${g.name}</b><span>${RAR[it.r]} ${g.type.toLowerCase()} · Lv ${it.l}${it.u ? ' · +' + it.u : ''}</span></div><div class="ib">${gIcon(it)}</div><div class="is">${rows.join('')}</div>${g.picks.map(a => `<p>${affTxt(a, g.st[a])}</p>`).join('')}${g.el ? `<p style="color:${ELEM[g.el][2]}">${ELEM[g.el][0]} · ${ELEM[g.el][1]}</p>` : ''}${g.gun && attNames(g.gun, g.att).length ? `<p class="at">${attNames(g.gun, g.att).join(' · ')}</p>` : ''}${g.fin ? `<p class="at"><i class="sw" style="background:linear-gradient(90deg,${css(g.fin.c[0])} 0 34%,${css(g.fin.c[3])} 34% 60%,${css(g.fin.c[1])} 60% 80%,${css(g.fin.c[2])} 80%)"></i>${g.fin.n}</p>` : ''}${g.leg ? `<p class="lg">${g.legT}</p>` : ''}${o.foot || ''}</div>`;
 }
-const tile = (it, cls = '', extra = '') => `<button type="button" class="gt r${it.r} ${cls}" data-i="${it.i || ''}" aria-label="${gearOf(it).name}, ${RAR[it.r]}">${gIcon(it)}<span>${gearOf(it).name}</span>${extra}</button>`;
+const tile = (it, cls = '', extra = '') => `<button type="button" class="gt r${it.r} ${cls}" data-i="${it.i || ''}" aria-label="${gearOf(it).name}, ${RAR[it.r]}${it.fv ? ', favourite' : ''}">${gIcon(it)}<span>${gearOf(it).name}</span>${extra}${it.fv ? '<i class="fvs">★</i>' : ''}</button>`;
 let stSel = null, stMul = null, stArm = 0;   // stMul: the set of ticked items while picking several, null otherwise
 // sell or break down a pile at once; anything equipped is never in it
 function stashBulk(ids, how) {
-  const G = prog.gear, list = G.it.filter(i => ids.has(i.i) && !isEq(i)); if (!list.length) return;
+  const G = prog.gear, list = G.it.filter(i => ids.has(i.i) && !isEq(i) && !i.fv); if (!list.length) return;
   if (how === 'sell') bankAdd(list.reduce((a, i) => a + gVal(i), 0)); else { const m = [0, 0, 0]; for (const i of list) gScrap(i).forEach((n, k) => m[k] += n); m.forEach((n, k) => n && addMat(k, n)); }
   const gone = new Set(list); G.it = G.it.filter(i => !gone.has(i)); if (gone.has(itemById(stSel)) || !itemById(stSel)) stSel = null; saveProg(); play(how === 'sell' ? 'cash.big' : 'scrap', { bus: 'ui', g: 0.75 });
 }
 const wallet = () => { for (const e of document.querySelectorAll('.wallet')) e.textContent = CR(prog.cr); for (const e of document.querySelectorAll('.mats')) e.innerHTML = [0, 1, 2].map(i => matTxt(i, prog.mat[i] || 0)).join(''); };
 function pay(n) { if (prog.cr < n) { SFX.deny(); for (const e of document.querySelectorAll('.wallet')) { e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); } return false; } bankAdd(-n); wallet(); play('coin', { bus: 'ui', g: 0.5, rate: 0.8 }); return true; }
 function renderStash() {
-  wallet(); const G = prog.gear, box = $('gPanel'), order = G.it.slice().sort((a, b) => isEq(b) - isEq(a) || b.r - a.r || a.k - b.k || b.i - a.i), sel = itemById(stSel) || order[0]; if (sel) stSel = sel.i;
-  const free = G.it.filter(i => !isEq(i)), junk = free.filter(i => i.r <= 1), sums = l => [CR(l.reduce((a, i) => a + gVal(i), 0)), matList(l.map(gScrap).reduce((a, q) => a.map((v, i) => v + q[i]), [0, 0, 0]))];
+  wallet(); const G = prog.gear, box = $('gPanel'), order = G.it.slice().sort((a, b) => isEq(b) - isEq(a) || (b.fv | 0) - (a.fv | 0) || b.r - a.r || a.k - b.k || b.i - a.i), sel = itemById(stSel) || order[0]; if (sel) stSel = sel.i;
+  const free = G.it.filter(i => !isEq(i) && !i.fv), junk = free.filter(i => i.r <= 1), sums = l => [CR(l.reduce((a, i) => a + gVal(i), 0)), matList(l.map(gScrap).reduce((a, q) => a.map((v, i) => v + q[i]), [0, 0, 0]))];
   if (stMul) for (const i of [...stMul]) if (!free.some(q => q.i === i)) stMul.delete(i);
   const pk = stMul ? free.filter(i => stMul.has(i.i)) : [], pr = pk.filter(i => i.r >= 3).length, ps = sums(pk), js = sums(junk), has = r => free.some(i => i.r === r);
   const bar = stMul ? `<span>${pk.length ? `${pk.length} selected` : 'Pick items'}</span><span class="qk">${RAR.map((n, r) => has(r) ? `<button class="ghost r${r}${free.every(i => i.r !== r || stMul.has(i.i)) ? ' on' : ''}" data-q="${r}" type="button">${n}</button>` : '').join('')}</span><button class="ghost" id="stPSell" type="button"${pk.length ? '' : ' disabled'}>${stArm === 1 ? `Sure? ${pr} epic or better` : `Sell · ${ps[0]}`}</button><button class="ghost" id="stPBrk" type="button"${pk.length ? '' : ' disabled'}>${stArm === 2 ? `Sure? ${pr} epic or better` : `Break down · ${ps[1] || 0}`}</button><button class="go" id="stPick" type="button">Done</button>`
     : `<span>Stash ${G.it.length} / ${STASH_MAX}</span>${junk.length ? `<span class="jk">${junk.length} common and uncommon:</span><button class="ghost" id="stJunk" type="button">Sell · ${js[0]}</button><button class="ghost" id="stJBrk" type="button">Break down · ${js[1]}</button>` : ''}${free.length ? '<button class="ghost" id="stPick" type="button">Select several</button>' : ''}`;
   box.innerHTML = `<div class="eqrow">${GSLOTS.map(s => { const it = eqItem(s); return `<div class="eqs"><small>${SLOTN[s]}</small>${it ? tile(it, it.i === stSel ? 'sel' : '') : `<div class="gt none"><span>${s === 'sidearm' ? 'Issue pistol' : 'Empty'}</span></div>`}</div>`; }).join('')}</div>
     <div class="stbar${stMul ? ' pick' : ''}">${bar}</div>
-    <div class="stmain${stMul ? ' picking' : ''}"><div class="stgrid">${order.map(i => tile(i, (stMul ? (stMul.has(i.i) ? 'tick ' : isEq(i) ? 'na ' : '') : i.i === stSel ? 'sel ' : '') + (i.nw ? 'nw' : ''), isEq(i) ? '<em>Equipped</em>' : '')).join('') || '<p class="stnone">Nothing here yet. Crates and the dead are the only ways to get more.</p>'}</div><div class="stside">${sel ? itemCard(sel, { cmp: !isEq(sel) }) + `<div class="stbtn">${isEq(sel) ? `<button class="ghost" id="stOff" type="button">Unequip</button>` : `<button class="go" id="stEq" type="button">Equip</button>`}<button class="ghost" id="stUp" type="button">Workbench</button>${isEq(sel) ? '' : `<button class="ghost" id="stSell" type="button">Sell · ${CR(gVal(sel))}</button><button class="ghost" id="stBrk" type="button">Break down · ${matList(gScrap(sel))}</button>`}</div>` : ''}</div></div>`;
+    <div class="stmain${stMul ? ' picking' : ''}"><div class="stgrid">${order.map(i => tile(i, (stMul ? (stMul.has(i.i) ? 'tick ' : isEq(i) || i.fv ? 'na ' : '') : i.i === stSel ? 'sel ' : '') + (i.nw ? 'nw' : ''), isEq(i) ? '<em>Equipped</em>' : '')).join('') || '<p class="stnone">Nothing here yet. Crates and the dead are the only ways to get more.</p>'}</div><div class="stside">${sel ? itemCard(sel, { cmp: !isEq(sel) }) + `<div class="stbtn">${isEq(sel) ? `<button class="ghost" id="stOff" type="button">Unequip</button>` : `<button class="go" id="stEq" type="button">Equip</button>`}<button class="ghost${sel.fv ? ' fav' : ''}" id="stFav" type="button" aria-pressed="${!!sel.fv}"><i>${sel.fv ? '★' : '☆'}</i> ${sel.fv ? 'Favourite' : 'Add to favourites'}</button><button class="ghost" id="stUp" type="button">Workbench</button>${isEq(sel) ? '' : sel.fv ? '<p class="fvn">Favourites can\'t be sold or broken down.</p>' : `<button class="ghost" id="stSell" type="button">Sell · ${CR(gVal(sel))}</button><button class="ghost" id="stBrk" type="button">Break down · ${matList(gScrap(sel))}</button>`}</div>` : ''}</div></div>`;
   const redraw = () => { const g = box.querySelector('.stgrid'), y = g ? g.scrollTop : 0, Y = $('loadout').scrollTop; renderStash(); const h = box.querySelector('.stgrid'); if (h) h.scrollTop = y; $('loadout').scrollTop = Y; };
   for (const b of box.querySelectorAll('.gt[data-i]')) if (b.dataset.i) b.addEventListener('click', e => {
     const id = +b.dataset.i, it = itemById(id); if (it) it.nw = 0; stSel = id; stArm = 0;
     if (!stMul && (e.ctrlKey || e.metaKey || e.shiftKey)) stMul = new Set();
-    if (stMul) { if (it && isEq(it)) SFX.deny(); else if (!stMul.delete(id)) stMul.add(id); }
+    if (stMul) { if (it && (isEq(it) || it.fv)) { SFX.deny(); toast_(isEq(it) ? 'You have that equipped.' : 'That one is a favourite. Take the star off first.'); } else if (!stMul.delete(id)) stMul.add(id); }
     redraw();
   });
+  const fav = it => { if (!it) return; if (it.fv) delete it.fv; else it.fv = 1; stArm = 0; saveProg(); SFX.tick(); redraw(); };
+  { const b = $('stFav'); if (b) b.addEventListener('click', () => fav(sel)); }
+  for (const b of box.querySelectorAll('.gt[data-i]')) if (b.dataset.i) b.addEventListener('contextmenu', e => { e.preventDefault(); if (e.pointerType === 'touch') return; stSel = +b.dataset.i; fav(itemById(stSel)); });
   for (const b of box.querySelectorAll('[data-q]')) b.addEventListener('click', () => { const l = free.filter(i => i.r === +b.dataset.q), all = l.every(i => stMul.has(i.i)); for (const i of l) all ? stMul.delete(i.i) : stMul.add(i.i); stArm = 0; redraw(); });
   { const b = $('stPick'); if (b) b.addEventListener('click', () => { stMul = stMul ? null : new Set(); stArm = 0; redraw(); }); }
   // epics and legendaries ask twice
@@ -5959,7 +5963,7 @@ let partyCount = -1;
 function peerStatus(p) {
   if (p.ab) return ['Aboard the dropship', '#5dff96'];
   if (!p.a) return ['Down · waiting for wave end', '#ff4b3a'];
-  if (p.dn) return ['Downed · needs a revive', '#ffb547'];
+  if (p.dn) return ['Downed · needs a revive', '#ff5a48'];
   if (p.hl) return ['Healing', '#5dff96'];
   if (p.hp < 30) return ['Critical', '#ff4b3a'];
   if (p.sh <= 0) return ['Shields down', '#ffb547'];
@@ -6043,15 +6047,15 @@ function updateTags() {
     }
     const nm = p.tag.children[0], rk = p.tag.children[1];
     if (nm.textContent !== p.name) nm.textContent = p.name;
-    const rt = p.dn ? '✚ DOWNED · revive' : `Lv ${p.lvl} · ${rankOf(p.lvl).title}`; if (rk.textContent !== rt) rk.textContent = rt; rk.style.color = p.dn ? '#ffb547' : '';
-    _tv.set(p.x, p.y + 2.2, p.z).project(cam);
+    const rt = p.dn ? '✚ DOWNED · revive' : `Lv ${p.lvl} · ${rankOf(p.lvl).title}`; if (rk.textContent !== rt) rk.textContent = rt; rk.style.color = p.dn ? '#ff5a48' : '';
+    _tv.set(p.x, p.y + (p.dn ? 1.15 : 2.2), p.z).project(cam);
     const show = p.a && p.model && _tv.z < 1 && Math.abs(_tv.x) < 1.1 && Math.abs(_tv.y) < 1.1 && mode === 'game';
     p.tag.hidden = !show;
     if (!show) continue;
     const d = Math.hypot(p.x - S.p.x, p.z - S.p.z);
-    const sc = Math.max(0.7, Math.min(1, 1.15 - d / 50));
+    const sc = p.dn ? 1.35 : Math.max(0.7, Math.min(1, 1.15 - d / 50)); nm.style.color = p.dn ? '#ff5a48' : '';
     p.tag.style.transform = `translate(${((_tv.x + 1) / 2 * W).toFixed(1)}px, ${((1 - _tv.y) / 2 * H).toFixed(1)}px) translate(-50%, -100%) scale(${sc.toFixed(2)})`;
-    p.tag.style.opacity = d > 35 ? 0.65 : 1;
+    p.tag.style.opacity = d > 35 && !p.dn ? 0.65 : 1;
   }
 }
 function hud() {
@@ -7275,8 +7279,30 @@ function makeAlly() {
   // two-bone arms: shoulder → elbow (dropped and out) → hand on the weapon
   const arm = (sx, x, y, z) => { const A = new T.Group(); up.add(A); const s = new T.Vector3(sx * 0.31, 0.36, 0), h = new T.Vector3(x, y, z), d = h.clone().sub(s), L = Math.min(d.length(), 0.6), a = 0.28, c = 0.34, k = (a * a - c * c + L * L) / (2 * L), r = Math.sqrt(Math.max(0, a * a - k * k)), dir = d.normalize(), pole = new T.Vector3(sx * 0.7, -1, 0); pole.addScaledVector(dir, -pole.dot(dir)).normalize(); const e = s.clone().addScaledVector(dir, k).addScaledVector(pole, r);
     for (const [key, p, q] of [['upper', s, e], ['fore', e, h]]) { const m = new T.Mesh(G[key].s, mat); m.position.copy(p); m.quaternion.setFromUnitVectors(_Zp, q.clone().sub(p).normalize()); A.add(m); } return A; };
-  arm(1, 0.18, 0.19, 0.46); const supportArm = arm(-1, 0.16, 0.26, 0.5), hangArm = arm(-1, -0.4, -0.2, 0.12); hangArm.visible = false;
-  scene.add(g); return { g, legs, knees, up, gun: gunM, gunId: 'vk9', supportArm, hangArm };
+  const aimArm = arm(1, 0.18, 0.19, 0.46), dnArms = [arm(1, 0.22, 0.1, 0.38), arm(-1, -0.04, -0.04, 0.22)]; for (const a of dnArms) a.visible = false; g.rotation.order = 'YXZ';   // turned first, then laid down
+  const supportArm = arm(-1, 0.16, 0.26, 0.5), hangArm = arm(-1, -0.4, -0.2, 0.12); hangArm.visible = false;
+  scene.add(g); return { g, legs, knees, up, gun: gunM, gunId: 'vk9', aimArm, dnArms, supportArm, hangArm };
+}
+// Downed squadmates: flat on their back, shoulders propped up, one knee raised, pistol held out over their feet.
+// Everything on layer 3 is drawn a second time on top of the finished picture, in red, so walls don't hide them
+const DN_LAYER = 3, downMat = new T.ShaderMaterial({ vertexColors: true, uniforms: { p: { value: 1 } }, vertexShader: 'varying vec3 n; varying vec3 c; varying float far; void main(){ n = normalize(normalMatrix * normal); c = color; vec4 v = modelViewMatrix * vec4(position, 1.0); v.xyz += n * max(0.0, -v.z - 6.0) * 0.009 / max(0.4, projectionMatrix[1][1] * 0.65); far = clamp((-v.z - 8.0) / 34.0, 0.0, 1.0); gl_Position = projectionMatrix * v; }',   // further away it is drawn fatter, so it never shrinks to nothing
+  fragmentShader: 'uniform float p; varying vec3 n; varying vec3 c; varying float far; void main(){ vec3 q = normalize(n); float l = 0.34 + 0.66 * max(0.0, dot(q, normalize(vec3(-0.35, 0.75, 0.55)))), rim = pow(1.0 - abs(q.z), 2.0); gl_FragColor = vec4(vec3(1.0, 0.075, 0.05) * l * (0.55 + 0.9 * dot(c, vec3(0.33))) * p * 1.5 + vec3(1.0, 0.2, 0.12) * rim * 0.5 * p + vec3(1.6, 0.12, 0.08) * far * p, 1.0); }' });
+const anyDown = () => { if (NET.on) for (const p of NET.peers.values()) if (p.live && p.a && p.dn && p.model) return true; return false; };
+// draws only that layer, with whatever target is bound; the caller has cleared depth
+function drawDown(cm) {
+  const sh = R.shadowMap.autoUpdate, bg = scene.background, m = cm.layers.mask; downMat.uniforms.p.value = 0.95 + 0.3 * Math.sin(performance.now() / 260);
+  R.shadowMap.autoUpdate = false; scene.background = null; scene.overrideMaterial = downMat; cm.layers.set(DN_LAYER);
+  try { R.render(scene, cm); } finally { cm.layers.mask = m; scene.overrideMaterial = null; scene.background = bg; R.shadowMap.autoUpdate = sh; }
+}
+function poseDown(p, dt, sp) {
+  const M = p.model, on = !!p.dn; M.d = Math.max(0, Math.min(1, (M.d || 0) + (on ? dt * 2.6 : -dt * 2.2))); const d = M.d * M.d * (3 - 2 * M.d), low = M.d > 0.45;
+  if (M.red !== on) { M.red = on; M.g.traverse(o => on ? o.layers.enable(DN_LAYER) : o.layers.disable(DN_LAYER)); if (on) { play('land', { at: { x: p.x, y: p.y, z: p.z }, g: 1, ref: 8, max: 50 }); } }
+  M.aimArm.visible = !low; for (const a of M.dnArms) a.visible = low; if (low) M.supportArm.visible = M.hangArm.visible = false; else { const one = M.gunId === 'wasp'; M.supportArm.visible = !one; M.hangArm.visible = one; }
+  if (M.low !== low) { M.low = low; if (low) { M.gun.position.set(0.22, 0.075, 0.44); M.gun.rotation.set(Math.PI / 3, Math.PI, 0); } else { M.gun.rotation.set(0, Math.PI, 0); M.gun.position.set(0.18, M.gunId === 'wasp' ? 0.32 : 0.3, M.gunId === 'wasp' ? 0.62 : 0.56); } }
+  M.g.rotation.x = -Math.PI / 2 * d; if (!d) return;
+  const ry = M.g.rotation.y, crawl = sp > 0.25 ? Math.sin(p.phase * 1.6) * 0.3 : 0; M.g.position.x += Math.sin(ry) * 0.8 * d; M.g.position.z += Math.cos(ry) * 0.8 * d; M.g.position.y += 0.15 * d;
+  const mix = (a, b) => a + (b - a) * d; M.legs[0].rotation.x = mix(M.legs[0].rotation.x, -0.85 + crawl); M.knees[0].rotation.x = mix(M.knees[0].rotation.x, 1.5 - crawl); M.legs[1].rotation.x = mix(M.legs[1].rotation.x, -0.12 - crawl * 0.8); M.knees[1].rotation.x = mix(M.knees[1].rotation.x, 0.2 + Math.abs(crawl)); M.legs[1].rotation.z = 0.16 * d; M.legs[0].rotation.z = -0.08 * d;
+  M.up.rotation.x = mix(M.up.rotation.x, Math.PI / 6 + Math.sin(performance.now() / 700) * 0.03);
 }
 function updatePeers(dt) {
   const k = Math.min(1, dt * 12);
@@ -7293,16 +7319,17 @@ function updatePeers(dt) {
     const sp = Math.hypot(p.x - ox, p.z - oz) / Math.max(dt, 0.001);
     p.phase += dt * sp * 2.2;
     const sw = sp > 0.4 ? Math.sin(p.phase) * 0.6 : 0;
-    p.model.legs[0].rotation.x = sw - 0.05; p.model.legs[1].rotation.x = -sw - 0.05; { const c = sp > 0.4 ? Math.cos(p.phase) : 0; p.model.knees[0].rotation.x = 0.08 + Math.max(0, -c) * 1.05; p.model.knees[1].rotation.x = 0.08 + Math.max(0, c) * 1.05; const n = Math.floor(p.phase / Math.PI); if (sp > 0.4 && n !== p.stepN && p.a) play('step.' + surfaceAt(p), { at: { x: p.x, y: p.y, z: p.z }, g: 0.5, ref: 5, max: 25, bus: 'world', cap: 4 }); p.stepN = n; }
-    if (p.w && p.model.gunId !== p.w && WSTATS[p.w]) {
-      p.model.up.remove(p.model.gun); const gm_ = makeGun(p.w, {}); gm_.rotation.y = Math.PI;
-      if (p.w === 'wasp') gm_.position.set(0.18, 0.32, 0.62); else gm_.position.set(0.18, 0.3, 0.56);
-      p.model.up.add(gm_); p.model.gun = gm_; p.model.gunId = p.w;
-      const one = p.w === 'wasp'; p.model.supportArm.visible = !one; p.model.hangArm.visible = one;
+    p.model.legs[0].rotation.x = sw - 0.05; p.model.legs[1].rotation.x = -sw - 0.05; { const c = sp > 0.4 ? Math.cos(p.phase) : 0; p.model.knees[0].rotation.x = 0.08 + Math.max(0, -c) * 1.05; p.model.knees[1].rotation.x = 0.08 + Math.max(0, c) * 1.05; const n = Math.floor(p.phase / Math.PI); if (sp > 0.4 && n !== p.stepN && p.a && !p.dn) play('step.' + surfaceAt(p), { at: { x: p.x, y: p.y, z: p.z }, g: 0.5, ref: 5, max: 25, bus: 'world', cap: 4 }); p.stepN = n; }
+    const pw = p.dn ? 'wasp' : p.w;
+    if (pw && p.model.gunId !== pw && WSTATS[pw]) {
+      p.model.up.remove(p.model.gun); const gm_ = makeGun(pw, {}); gm_.rotation.y = Math.PI;
+      if (pw === 'wasp') gm_.position.set(0.18, 0.32, 0.62); else gm_.position.set(0.18, 0.3, 0.56);
+      p.model.up.add(gm_); p.model.gun = gm_; p.model.gunId = pw; p.model.low = undefined; p.model.red = undefined;
+      const one = pw === 'wasp'; p.model.supportArm.visible = !one; p.model.hangArm.visible = one;
     }
     p.model.up.rotation.x += (-p.pt * 0.85 - p.model.up.rotation.x) * k;
-    p.model.g.scale.y += ((1 - 0.32 * (p.c || 0)) - p.model.g.scale.y) * k;
-    if (p.f && p.a) {
+    p.model.g.scale.y += ((1 - 0.32 * (p.dn ? 0 : p.c || 0)) - p.model.g.scale.y) * k; poseDown(p, dt, sp);
+    if (p.f && p.a && !p.dn) {
       p.fireT -= dt;
       if (p.fireT <= 0) {
         p.fireT = p.w === 'breaker' ? 0.85 : p.w === 'hail' ? 0.07 : p.w === 'wasp' ? 0.22 : p.w === 'lancer' ? 0.3 : p.w === 'longshot' ? 1.2 : 0.1;
@@ -8709,6 +8736,7 @@ function makePost() {
     resize() { const h = PX_H[CFG.res] || 270, k = Math.max(1, Math.round(H * (window.devicePixelRatio || 1) / h)), lh = Math.max(120, Math.round(H * (window.devicePixelRatio || 1) / k)), lw = Math.max(160, Math.round(lh * W / H)); sizeV.set(lw, lh); big.setSize(lw * SS, lh * SS); low.setSize(lw, lh); levels.forEach((l, i) => { const d = 1 << (i + (SS > 1 ? 1 : 1)); for (const q of l) q.setSize(Math.max(1, lw / d | 0), Math.max(1, lh / d | 0)); }); comp.uniforms.res.value.copy(sizeV); ink.uniforms.px.value.set(1 / lw, 1 / lh); },
     render(withGun, sc = scene, cm = cam) {
       const ac = R.getClearAlpha(); R.setClearAlpha(1); R.setRenderTarget(big); R.clear(); R.render(sc, cm); ink.uniforms.t.value = big.texture; ink.uniforms.z.value = big.depthTexture; ink.uniforms.nf.value.set(cm.near, cm.far); ink.uniforms.key.value = 0; pass(ink, low);
+      if (sc === scene && anyDown()) { R.setClearAlpha(0); R.setRenderTarget(big); R.clear(); drawDown(cm); ink.uniforms.key.value = 1; const a = R.autoClear; R.autoClear = false; pass(ink, low); R.autoClear = a; }
       if (withGun) { R.setClearAlpha(0); R.setRenderTarget(big); R.clear(); R.render(gunScene, gunCam); ink.uniforms.nf.value.set(gunCam.near, gunCam.far); ink.uniforms.key.value = 1; const a = R.autoClear; R.autoClear = false; pass(ink, low); R.autoClear = a; }
       R.setClearAlpha(ac); bright.uniforms.t.value = low.texture; pass(bright, levels[0][0]); let src = levels[0][0];
       levels.forEach((l, i) => { if (i > 0) { blur.uniforms.t.value = src.texture; blur.uniforms.dir.value.set(0, 0); pass(blur, l[0]); } blur.uniforms.t.value = l[0].texture; blur.uniforms.dir.value.set(1 / l[0].width, 0); pass(blur, l[1]); blur.uniforms.t.value = l[1].texture; blur.uniforms.dir.value.set(0, 1 / l[1].height); pass(blur, l[0]); src = l[0]; });
@@ -8739,7 +8767,7 @@ function frame_(now) {
     const scoped = isScoped(), showGun = !scoped && S.running && !S.p.dead && !S.p.downed && !S.missile;
     if (GFX && POST) { gfxFrame(dt); const F_ = scene.fog, f0 = F_.near, f1 = F_.far; if (scoped && GS.thermal) { F_.near *= 3; F_.far *= 3; } POST.render(showGun); F_.near = f0; F_.far = f1; }
     else {
-      R.clear(); R.render(scene, cam);
+      R.clear(); R.render(scene, cam); if (anyDown()) { R.clearDepth(); drawDown(cam); }
       if (showGun) { R.clearDepth(); R.render(gunScene, gunCam); }
     }
     hud();
