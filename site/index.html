@@ -908,11 +908,17 @@ body, button, input { font-weight: 400 !important; }
 .gt { position: relative; pointer-events: auto; cursor: pointer; border: 0; background: linear-gradient(var(--rb), var(--k1, #15151f)); box-shadow: inset 0 0 0 3px var(--k0), inset 0 0 0 5px var(--rc), 0 0 0 3px var(--k0); padding: 10px 8px 9px; display: grid; justify-items: center; align-content: space-between; gap: 5px; min-width: 0; height: 118px; font: 15px/1 var(--mono); color: var(--rc); text-align: center; } .gt .gi { width: 100%; max-width: 124px; height: 50px; } .gt .gi.px { width: auto; height: 42px; } .gt span { display: block; } .gt em { position: absolute; left: 5px; top: 5px; font: 14px/1 var(--mono); font-style: normal; background: var(--k0); color: var(--gold); padding: 3px 5px; } .gt.nw::after { content: 'New'; position: absolute; right: 5px; top: 5px; background: var(--ember); color: var(--k0); font: 14px/1 var(--mono); padding: 3px 5px; } .gt.sel, .gt:hover { filter: brightness(1.3); } .gt.sel { box-shadow: inset 0 0 0 3px var(--k0), inset 0 0 0 6px var(--gold), 0 0 0 3px var(--k0); } .gt.none { background: var(--k1, #15151f); box-shadow: inset 0 0 0 3px var(--k0), 0 0 0 3px var(--k0); color: var(--k5); align-content: center; cursor: default; }
 .gt:focus-visible, .fg:focus-visible, .sty:focus-visible { outline: 3px solid var(--ice); outline-offset: 4px; }
 .purse { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font: 20px/1 var(--mono); color: var(--bone); } .wallet { font: 32px/1 var(--display); color: var(--gold); text-shadow: 0 3px 0 var(--k0); } .wallet.nope { animation: nope .3s steps(6); } @keyframes nope { 25% { transform: translateX(-6px); color: #f0693f; } 75% { transform: translateX(6px); color: #f0693f; } } .mats { display: inline-flex; gap: 14px; } .mt { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; } .mt img { width: 18px; height: 18px; image-rendering: pixelated; } .cmats { display: flex; gap: 18px; flex-wrap: wrap; font: 19px/1 var(--mono); color: var(--bone); justify-content: center; }
-.eqrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } .eqs small { display: block; font: 16px/1 var(--mono); color: var(--k6); margin-bottom: 7px; } .eqs .gt { width: 100%; }
+.eqrow { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; } .eqs small { display: block; font: 16px/1 var(--mono); color: var(--k6); margin-bottom: 7px; } .eqs .gt { width: 100%; }
 .stbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 12px; font: 18px/1 var(--mono); color: var(--k6); } .stbar > span:first-child { margin-right: auto; } #game .stbar .ghost, #game .stbtn .ghost { font-size: 16px; padding: 8px 12px; } #game .stbar .ghost { display: inline-flex; gap: 8px; }
 .stbar.pick { position: sticky; top: 0; z-index: 3; background: var(--k2); box-shadow: var(--frame); padding: 10px 12px; } .qk { display: flex; gap: 6px; flex-wrap: wrap; } #game .qk .ghost { padding: 6px 9px; opacity: .75; } #game .qk .ghost.on { opacity: 1; box-shadow: inset 0 0 0 2px currentColor; } .stbar button:disabled { opacity: .4; pointer-events: none; }
 @media (max-width: 860px) { .stmain.picking .stside { display: none; } .stbar.pick { gap: 7px; } }
-.gt .fvs { position: absolute; right: 9px; top: 8px; font: 700 17px/1 sans-serif; font-style: normal; color: var(--amber); text-shadow: 2px 2px 0 #0b0a12, -1px -1px 0 #0b0a12; } #game .stbtn .fav { color: var(--amber); } .stbtn i { font: 700 16px/1 sans-serif; } .fvn { margin: 2px 0 0; font: 16px/1.25 var(--mono); color: var(--k6); }
+.gt .tl { position: absolute; right: 8px; top: 8px; font: 18px/1 var(--mono); font-style: normal; color: var(--bone); text-shadow: 2px 2px 0 #0b0a12, -1px -1px 0 #0b0a12, 1px -1px 0 #0b0a12, -1px 1px 0 #0b0a12; } .gt .tl.f { color: var(--amber); } .gt.tick .tl { opacity: 0; }
+.icard .ih { position: relative; padding-right: 76px; } .il { position: absolute; right: 12px; top: 9px; text-decoration: none; font: 30px/.9 var(--display); color: var(--bone); text-align: right; } .il small { display: block; font: 14px/1 var(--mono); color: var(--k6); } .il em { display: block; font: 16px/1 var(--mono); font-style: normal; } .il em.up { color: #8be07a; } .il em.dn { color: #ff7a6a; }
+#game .icard .st2 { color: var(--c); } #game .icard .st3 { color: var(--k6); }
+.glbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin: 14px 0 16px; font: 18px/1.1 var(--mono); color: var(--k6); } .glbar .big { display: flex; align-items: baseline; gap: 10px; color: var(--bone); } .glbar .big b { font: 44px/.8 var(--display); color: var(--gold); } .glbar b { color: var(--bone); font-weight: 400; } .glbar .go, .glbar .ghost { margin-left: auto; } .glsets { flex-basis: 100%; display: grid; gap: 5px; } .glsets i { font-style: normal; color: var(--c); }
+.ogl > div { display: flex; align-items: baseline; gap: 12px; font: 18px/1 var(--mono); color: var(--k6); margin-top: 6px; } .ogl b { font: 34px/.9 var(--display); color: var(--gold); } .ogl em { font-style: normal; color: #8be07a; } .ogl button { margin-left: auto; }
+.ob-g { font: 16px/1 var(--mono); color: var(--k6); margin: 5px 0 1px; } .ob-g.ok { color: #8be07a; } .ob-g.mid { color: var(--gold); } .ob-g.low { color: #ff6a58; }
+.thr { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; } .thr b { font: 22px/1 var(--display); color: var(--bone); min-width: 104px; text-align: center; } .thr small { flex-basis: 100%; font: 16px/1.25 var(--mono); color: var(--k6); } #game .thr .ghost { padding: 8px 14px; } .thr button:disabled { opacity: .35; pointer-events: none; } #game .stbtn .fav { color: var(--amber); } .stbtn i { font: 700 16px/1 sans-serif; } .fvn { margin: 2px 0 0; font: 16px/1.25 var(--mono); color: var(--k6); }
 .gt.tick { outline: 3px solid var(--amber); outline-offset: 1px; } .gt.tick::after { content: '✓'; position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; display: grid; place-items: center; background: var(--amber); color: #14101c; font: 700 14px/1 sans-serif; } .gt.na { opacity: .4; }
 .stmain { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; } .stgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 11px; padding: 4px; } .stnone { font: 18px/1.3 var(--mono); color: var(--k6); margin: 0; grid-column: 1 / -1; } .stbtn { display: grid; gap: 9px; margin-top: 12px; } #game .stbtn button { width: 100%; display: flex; justify-content: center; gap: 8px; }
 .crates { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; } .crc { background: var(--k2); box-shadow: var(--frame); padding: 18px 16px; display: grid; justify-items: center; gap: 8px; text-align: center; align-content: start; } .crc img { width: 102px; height: 78px; image-rendering: pixelated; } .crc b { font: 25px/1 var(--display); color: var(--bone); } .crc p { margin: 0; font: 16px/1.25 var(--mono); color: var(--k6); min-height: 60px; } .crc .go { width: 100%; } .crc .go[aria-disabled] { filter: grayscale(.8) brightness(.7); } .crc.free { background: #321a1b; } 
@@ -927,7 +933,8 @@ body, button, input { font-weight: 400 !important; }
 #over .panel { width: min(1080px, 94vw); max-width: none; max-height: 94vh; overflow: auto; padding: 26px 30px; } #overBody { display: grid; grid-template-columns: minmax(270px, 5fr) 7fr; gap: 30px; margin: 12px 0 16px; } #overBody small { font: 18px/1 var(--mono); color: var(--k6); } .ocash > b { transform-origin: 0 50%; display: block; font: clamp(50px, 6.4vw, 88px)/.9 var(--display); color: var(--gold); text-shadow: 0 5px 0 var(--rust), 0 9px 0 var(--k0); margin: 8px 0 24px; white-space: nowrap; } .ocash > b.done { animation: gain .3s steps(5); } .oled { display: grid; gap: 7px; font: 19px/1 var(--mono); color: var(--bone); } .oled div, .owal { display: flex; justify-content: space-between; gap: 12px; } .oled b { font: inherit; color: var(--gold); } .oled .neg b { color: #f0693f; } .owal { margin-top: 16px; padding-top: 14px; border-top: 3px solid var(--k3); font: 20px/1 var(--mono); color: var(--k6); } .owal b { font: 25px/1 var(--display); color: var(--gold); }
 .oright { display: grid; gap: 14px; align-content: start; min-width: 0; } .oxp > div:first-child { display: flex; align-items: baseline; gap: 12px; margin-bottom: 9px; font: 19px/1 var(--mono); color: var(--bone); } .oxp b { font: 30px/1 var(--display); color: var(--bone); } .oxp span { margin-left: auto; } .oxp em { font-style: normal; color: var(--gold); } #overBody .oxp .track { height: 14px; } #oXpF { display: block; height: 100%; width: 100%; background: var(--gold); transition: transform 1.3s steps(26); transform-origin: 0 0; } .osec { display: grid; gap: 9px; } .oloot { max-height: 212px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 11px; padding: 4px; } .oloot .gt { height: 100px; animation: ccell .26s steps(6) backwards; } .osec .cmats { justify-content: flex-start; } .ocard { max-width: 300px; margin-top: 20px; } .ostat { display: flex; gap: 24px; flex-wrap: wrap; } .ostat b { display: block; font: 27px/1 var(--display); color: var(--bone); } .ostat span { font: 16px/1 var(--mono); color: var(--k6); }
 #mWal { margin-top: 9px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; } #mWal .wallet { font-size: 27px; } .mli .dot { display: inline-block; margin-left: 10px; background: var(--ember); color: var(--k0); font: 15px/1 var(--mono); padding: 3px 7px; vertical-align: middle; }
-@media (max-width: 760px) { .eqrow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stmain, #overBody { grid-template-columns: minmax(0, 1fr); } .stside { order: -1; } #over .panel { padding: 18px 14px; } .crc p { min-height: 0; } #armTabs button { padding: 9px 9px; } #conHud { width: 230px; } #gcard { right: 50%; transform: translate(50%, -50%); } .cbox img { width: 170px; height: 130px; } }
+@media (max-width: 1020px) { .eqrow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .eqrow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .stmain, #overBody { grid-template-columns: minmax(0, 1fr); } .stside { order: -1; } #over .panel { padding: 18px 14px; } .crc p { min-height: 0; } #armTabs button { padding: 9px 9px; } #conHud { width: 230px; } #gcard { right: 50%; transform: translate(50%, -50%); } .cbox img { width: 170px; height: 130px; } }
 @media (pointer: coarse) { #gcard { right: auto; left: 50%; top: 46%; transform: translate(-50%, -50%) scale(.82); } #cashPops { left: calc(50% + 40px); } .cashp { font-size: 26px; } .cashp.lots { font-size: 34px; } #conHud { left: max(12px, env(safe-area-inset-left, 0px)); top: 74px; transform: scale(.82); transform-origin: 0 0; } #game #scoreN { font-size: 24px; } }
 
 #hud > .ob-pts { position: absolute; left: 50%; top: max(8px, env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: 170px; background: rgba(21,21,31,.88); box-shadow: var(--frame); padding: 8px 12px 7px; z-index: 2; } #game #hud > .ob-pts > span { font-size: 14px; }
@@ -997,6 +1004,7 @@ body, button, input { font-weight: 400 !important; }
     <div class="hb-r">
       <div class="ob-l" id="obMapName">Holdout: Vesper Point</div>
       <div class="ob-w">Wave <b id="waveN">1</b></div>
+      <div class="ob-g" id="gearN"></div>
       <div class="ob-bar"><i id="obFill"></i></div>
       <div class="ob-s"><span>Hostiles <b id="leftN">0</b></span></div>
       <div class="ob-pts"><span id="haulL">Haul</span><b id="scoreN">0Ȼ</b><i id="ptsDelta"></i></div>
@@ -1036,7 +1044,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.6.2 · Earth orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.7 · Earth orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Holdout · Solo or squad</small></button><button class="mli" id="loadoutBtn" type="button">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1064,6 +1072,7 @@ body, button, input { font-weight: 400 !important; }
           <button class="mapc" type="button" aria-pressed="false" data-map="dune"><img id="mapDune" alt="Dunebreak desert town from above"><span><b>Dunebreak</b><i>Desert town · test</i></span></button>
           <div class="mapc soon"><div class="ph">?</div><span><b>Classified</b><i>Coming soon</i></span></div>
         </div>
+        <div class="picklbl">Threat</div><div class="thr"></div>
       </div>
           <div class="lbtns"><button class="go" id="soloDeploy" type="button">Deploy</button><button class="ghost" id="soloLoadout" type="button">Loadout</button></div>
         </section>
@@ -1150,6 +1159,7 @@ body, button, input { font-weight: 400 !important; }
       <div class="eyebrow">Multiplayer · Co-op, up to 4 players</div>
       <h2 class="lh">Squad up</h2>
       <div class="lobmap"><span class="picklbl">Map</span><div class="seg" id="lobMap"><button type="button" data-map="kessa">Vesper Point</button><button type="button" data-map="dune">Dunebreak</button></div><small id="lobMapNote"></small></div>
+      <div class="thr" id="lobThr"></div>
       <label class="field"><span>Server</span><input id="srvUrl" placeholder="kessa-relay.yourname.workers.dev" autocomplete="off" spellcheck="false"></label>
       <div id="roomBox"><div class="rhead"><b>Open squads</b><button class="ghost" id="roomRef" type="button">Refresh</button><button class="go" id="createBtn" type="button">Start a squad</button></div><div id="roomList" class="rlist"></div></div>
       <div class="joinrow" id="codeBox"><label class="field"><span>Have a code?</span><input id="roomCode" maxlength="12" autocomplete="off" spellcheck="false" placeholder="e.g. K7QXD"></label><button class="ghost" id="joinBtn" type="button">Join</button></div>
@@ -3915,7 +3925,7 @@ const FOE_MARK = 0.25;   // opaque materials don't blend, so this only tells the
 // the dead go back to being scenery, and their lights go out
 const unmark = g => g.traverse(o => { const m = o.material; if (!o.isMesh || !m || m.transparent || m.opacity !== FOE_MARK) return; if (m.isMeshBasicMaterial) { o.visible = false; return; } if (!m.userData.dead) { m.userData.dead = m.clone(); m.userData.dead.opacity = 1; } o.material = m.userData.dead; });
 function makeEnemy(type, x, z, nid) {
-  const D = ENEMY[type], mult = (1 + (S.wave - 1) * 0.1) * (type === 'walker' ? 0.6 + 0.4 * (NET.on ? liveN() : 0) : 1);
+  const D = ENEMY[type], mult = waveHp() * (type === 'walker' ? 0.6 + 0.4 * (NET.on ? liveN() : 0) : 1);
   const e = { nid: nid || ++enemySeq, type, body: D.geo || type, act: 0, actT: 0, D, g: new T.Group(), hit: [], hp: D.hp * mult, max: D.hp * mult, x, z, y: 0, vy: 0, kx: 0, kz: 0, cd: rnd(1, 2.5), burst: 0, phase: Math.random() * 6,
     strafe: Math.random() < .5 ? 1 : -1, los: false, losT: 0, stuckT: 0, detour: 0, dx: 0, dz: 0, lastX: x, lastZ: z, flash: 0, mats: [], charge: 0 };
   const o_ = type === 'turret' || type === 'walker' ? buildEmplaced(e, D, x, z) : buildFoe(e, D, x, z); for (const m of e.mats) m.opacity = FOE_MARK; foeLit(D).opacity = FOE_MARK; const ek_ = eliteKind(e.nid, type); if (ek_) markElite(e, ek_); else if (isBounty(e.nid, type)) { e.hp *= 1.6; e.max *= 1.6; markBounty(e); } return o_;
@@ -4048,7 +4058,7 @@ function stagger(e, t = 0.85) {
   if (was === ACT.howl) { for (const o of enemies) if (o !== e && !o.dead && o.D.zombie && Math.hypot(o.x - e.x, o.z - e.z) < 14) { o.stCd = 0; stagger(o, 1.6); } }   // cut a howl short and it turns on them
 }
 function foeHurt(e, d, head, cause) {
-  e.lastHurt = S.t; if (!e.D.po) return; e.po = (e.po || 0) + d * (head ? 1.4 : 1) * (cause === 'nade' || cause === 'pulse' ? 2 : 1); if (cause === 'nade' || cause === 'pulse') shieldHit(e, 160);
+  e.lastHurt = S.t; if (!e.D.po) return; d /= waveHp(); e.po = (e.po || 0) + d * (head ? 1.4 : 1) * (cause === 'nade' || cause === 'pulse' ? 2 : 1); if (cause === 'nade' || cause === 'pulse') shieldHit(e, 160 * waveHp());
   if (e.act === ACT.vent || e.act === ACT.charge) return; if (e.po > e.D.po * (1 + (S.wave - 1) * 0.05)) { e.po = 0; stagger(e, big_(e) ? 1.1 : 0.85); }
 }
 const foeMul = (e, head) => e.act === ACT.vent ? (head ? 1.3 : 2.1) : e.act === ACT.stag ? 1.25 : e.act === ACT.panic ? 1.4 : e.type === 'heavy' && !head ? 0.72 : 1;
@@ -4058,7 +4068,7 @@ let shieldGeo = null;
 function addShield(e) {
   const g = new T.Group(), s = new T.Shape([[-0.56, -0.72], [0.56, -0.72], [0.66, -0.3], [0.66, 0.36], [0.4, 0.76], [-0.4, 0.76], [-0.66, 0.36], [-0.66, -0.3]].map(p => new T.Vector2(...p))), m = new T.Mesh(shieldGeo || (shieldGeo = new T.ShapeGeometry(s)), shieldMat.clone());
   m.userData.enemy = e; m.userData.shield = true; g.add(m); e.hit.push(m); const pts = s.getPoints(); for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], L = Math.hypot(b.x - a.x, b.y - a.y); if (L < 0.01) continue; const q = new T.Mesh(geoC('Box', L + 0.03, 0.045, 0.04), shieldRim); q.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, 0); q.rotation.z = Math.atan2(b.y - a.y, b.x - a.x); g.add(q); }
-  g.position.set(0, 1.12, 0.72); e.g.add(g); e.shg = g; e.shm = m; e.shp = e.shx = 170 * (1 + (S.wave - 1) * 0.08);
+  g.position.set(0, 1.12, 0.72); e.g.add(g); e.shg = g; e.shm = m; e.shp = e.shx = 170 * waveHp();
 }
 function shieldHit(e, d) {
   hunt(e);
@@ -4181,7 +4191,7 @@ function foeDeath(e) {
   if (e.sg) sight(e, null); const at = bodyAt(e);
   if (e.type === 'captain') { play('sh.break', { at, g: 0.9, rate: 0.8 }); if (isAuth()) for (const o of enemies) if (!o.dead && (o.type === 'trooper' || (o.type === 'bulwark' && !(o.shp > 0))) && Math.hypot(o.x - e.x, o.z - e.z) < 18) { o.burst = 0; o.cov = null; setAct(o, ACT.panic, rnd(2.8, 4.4)); } }
   if (e.type === 'mender' && isAuth()) for (const o of menderLinks(e)) { if (o.ward > 0) wardBreak(o); o.stCd = 0; stagger(o, 1.3); }
-  if (e.type === 'spitter') { FX.boom({ x: at.x, y: at.y, z: at.z }, 0.5); play('gib', { at, g: 1.3, rate: 0.7 }); if (isAuth()) for (const o of enemies.slice()) if (o !== e && !o.dead && Math.hypot(o.x - e.x, o.z - e.z) < 4.2) hurtEnemy(o, 110, false, 'gear'); addPool(e.x, groundAt(e.x, e.z, e.y + 0.5), e.z); }
+  if (e.type === 'spitter') { FX.boom({ x: at.x, y: at.y, z: at.z }, 0.5); play('gib', { at, g: 1.3, rate: 0.7 }); if (isAuth()) for (const o of enemies.slice()) if (o !== e && !o.dead && Math.hypot(o.x - e.x, o.z - e.z) < 4.2) hurtEnemy(o, 110 * waveHp(), false, 'gear'); addPool(e.x, groundAt(e.x, e.z, e.y + 0.5), e.z); }
 }
 // ---- things they throw: a ring marks where it lands
 const lobs = [], pools = [], rings = [];
@@ -4527,7 +4537,7 @@ function newGame() {
   enemies = []; bolts = []; debris = []; pickups = [];
   for (const st of stations) { st.cd = 0; st.active = false; }
   S = {
-    running: true, t: 0, wave: 0, score: 0, kills: 0, xp: 0, streak: 0, lastKill: -9, queue: [], spawnCd: 0, intermission: 0, sweep: 1, led: {}, tr: {}, mats: [0, 0, 0], loot: [], con: rollContracts(), conShow: 14, conDirty: 1, supNext: 2, claim: { ammo: -1, heal: -1 }, lv0: prog.level, xp0: prog.xp,
+    running: true, t: 0, wave: 0, score: 0, kills: 0, xp: 0, streak: 0, lastKill: -9, queue: [], spawnCd: 0, intermission: 0, sweep: 1, led: {}, tr: {}, mats: [0, 0, 0], loot: [], con: rollContracts(), conShow: 14, conDirty: 1, gl0: bestLvl(), supNext: 2, claim: { ammo: -1, heal: -1 }, lv0: prog.level, xp0: prog.xp,
     p: { dead: false, x: 0, y: MAP === 'dune' ? 0 : 6.1, z: MAP === 'dune' ? 44 : INS_Z - 3, vy: 0, r: 0.4, yaw: 0, pitch: 0, onGround: true, hp: 100, lagHp: 100, lagT: 0, shield: 100, recharging: false, beepT: 0, sinceHit: 9,
          mag: GS.mag, reserve: GS.reserve, pumped: false, reloadT: 0, fireCd: 0, pulseCd: 0, recoil: 0, ads: 0, bob: 0, hurt: 0, shake: 0, ch: 0, shFlash: 0, punchP: 0, punchY: 0, nadeCd: 0, glT: -1, glFired: false }
   };
@@ -4559,13 +4569,13 @@ function damagePlayer(d, fromX, fromZ) {
   const P = S.p; if (!S.running || P.dead || P.downed || P.aboard || mode !== 'game') return;
   P.sinceHit = 0;
   if (hasT('s3')) d *= 0.8;
-  d *= (1 - Math.min(0.5, PK.dr || 0)) * (PK.leg.guard && P.hp < 40 ? 0.5 : 1) * dealV('hurt');
+  d *= (1 - Math.min(0.5, PK.dr || 0)) * (PK.leg.guard && P.hp < 40 ? 0.5 : 1) * (PK.leg.light && P.sprinting ? 0.67 : 1) * dealV('hurt') * waveDm() / (PK.tou || 1);   // the wave's strength against what you are wearing
   if (P.swT > 0) d *= 0.5;
   const s = Math.min(P.shield, d); P.shield -= s; d -= s;
   if (s > 0 && P.shield <= 0 && hasT('s4') && !(P.swCd > 0)) { P.swT = 2; P.swCd = 20; d *= 0.5; }
   hitReaction(P, s, d, fromX, fromZ);
   if (s > 0) SFX.shieldHit();
-  if (d > 0) S.hullHit = 1; if (s > 0 && P.shield <= 0 && PK.leg.nova) burst(P.x, P.y + 0.9, P.z, 7, 140);
+  if (d > 0) S.hullHit = 1; if (s > 0 && P.shield <= 0 && PK.leg.nova) burst(P.x, P.y + 0.9, P.z, 7, 140 * abil());
   if (s > 0 && P.shield <= 0) { SFX.shieldBreak(); P.beepT = 0.5; const v = $('vitals'); v.classList.remove('broken'); void v.offsetWidth; v.classList.add('broken'); }
   addShake(Math.min(1, 0.25 + d / 25));
   if (d > 0) { P.lagT = 0.45; P.hp -= d; P.hurt = Math.min(1, P.hurt + d / 25); SFX.hurt(); }
@@ -4620,6 +4630,8 @@ function respawn() {
 function waveCleared() {
   const P = S.p;
   const clean = !S.hullHit; S.hullHit = 0; S.net0 = S.score; earn(400 * S.wave * (clean ? 1.5 : 1), 'wave', { tag: clean ? 'Wave held · untouched' : 'Wave held' }); tally('wave', 1); if (clean) tally('clean', 1); sweepGear(); evWaveClear();
+  if (S.wave % 5 === 0) dropGear(mkItem(rollR(PK.luck || 0, 1, ODDS.boss), { run: 1, weak: 1 }), P.x + 1.2, P.y, P.z);   // a sure find for your weakest slot
+  if (S.wave >= 10 && runThr >= prog.tmax && prog.tmax < 9) { prog.tmax++; saveProg(); setTimeout(() => omen(`Threat ${ROMAN_[prog.tmax]} unlocked. Pick it before your next run..`), 5200); }
   P.reserve = Math.min(GS.maxRes, P.reserve + GS.wave);
   banner('Wave cleared', S.wave % 2 === 0 ? 'Ammo, health and support are ready' : 'Ammo and health are ready', 2.6);
   gainXP(200 + 50 * S.wave, 'Wave cleared', true);
@@ -4634,7 +4646,7 @@ function tryFire() {
   if (P.dead || P.downed || P.reloadT > 0 || P.fireCd > 0) return;
   if (P.mag <= 0) { P.fireCd = 0.25; SFX.empty(); if (P.reserve > 0) startReload(); return; }
   S.noise = { x: P.x, z: P.z, t: S.t };
-  P.fireCd = GS.rate * (P.odT > 0 ? 0.7 : 1); if (!(P.odT > 0) && !(P.visT > 0)) P.mag--; P.pumped = false; P.trigT = 0.08;
+  P.fireCd = GS.rate * (P.odT > 0 ? 0.7 : 1) * (PK.leg.hot ? 1 - 0.04 * (P.hot || 0) : 1); if (!(P.odT > 0) && !(P.visT > 0)) P.mag--; P.pumped = false; P.trigT = 0.08;
   // recoil moves your aim: part of the climb stays (pull down to compensate), part springs back
   let climb = GS.recoil * (1 - 0.35 * P.ads) * (1 - 0.25 * P.ch);
   // the view kicks as hard as the gun does, so the crosshair jumps with the muzzle
@@ -4913,7 +4925,7 @@ function applyBlast(x, y, z, by) {
     if (d < R) {
       const f = 1 - d / R, k = e.type === 'heavy' ? 6 : 16;
       e.kx += dx / (d || 1) * k * f; e.kz += dz / (d || 1) * k * f; e.vy = (e.type === 'heavy' ? 2 : 6) * f;
-      hurtEnemy(e, 25 + 115 * f, false, 'nade', by);
+      hurtEnemy(e, (25 + 115 * f) * abilOf(by), false, 'nade', by);
     }
   }
 }
@@ -4923,7 +4935,7 @@ function applyPulse(x, z, by) {
     if (d < 9) {
       const f = 1 - d / 9, k = e.type === 'heavy' ? 7 : 20;
       e.kx += dx / (d || 1) * k * (0.5 + f); e.kz += dz / (d || 1) * k * (0.5 + f); e.vy = e.type === 'heavy' ? 2 : 5;
-      hurtEnemy(e, 25 + 45 * f, false, 'pulse', by);
+      hurtEnemy(e, (25 + 45 * f) * abilOf(by), false, 'pulse', by);
     }
   }
 }
@@ -4981,7 +4993,7 @@ function update(dt) {
     P.assistAds = CFG.autoFire !== false && P.adsHold > 0 && !(P.visT > 0);
   }
   const adsOn = input.ads || input.adsToggle || !!P.assistAds;
-  const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (GS.move || 1) * (P.carry ? 0.76 : 1);
+  const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (P.runT > 0 ? 1.3 : 1) * (P.slipT > 0 ? 1.3 : 1) * (GS.move || 1) * (P.carry ? 0.76 : 1);
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   const air = P.launch ? 0.25 : 1;
   P.x += (fx * iy + rx * ix) * speed * dt * air; P.z += (fz * iy + rz * ix) * speed * dt * air;
@@ -5012,7 +5024,7 @@ function update(dt) {
   // weapon
   P.fireCd -= dt;
   if (P.reloadT > 0) {
-    P.reloadT -= dt;
+    P.reloadT -= dt * (P.runT > 0 ? 1.3 : 1); P.hot = 0;
     if (P.reloadT <= 0) {
       if (GS.shell) {
         P.mag++; P.reserve--;
@@ -5063,6 +5075,7 @@ function update(dt) {
   for (const k of ['bubCd', 'odCd', 'odT', 'swT', 'swCd', 'momT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt);
   updateDomes(dt);
   P.bloom = Math.max(0, (P.bloom || 0) - dt * 2.6);
+  P.runT = Math.max(0, (P.runT || 0) - dt); P.slipT = Math.max(0, (P.slipT || 0) - dt); P.sprinting = sprint > 1 && moving;
   P.shake = Math.max(0, P.shake - dt * 4); P.gk = Math.max(0, (P.gk || 0) * Math.pow(0.0004, dt) - dt * 0.05);
   P.shFlash = Math.max(0, (P.shFlash || 0) - dt * 3.2);
   P.punchP *= Math.pow(0.002, dt); P.punchY *= Math.pow(0.002, dt);
@@ -5086,7 +5099,7 @@ function update(dt) {
     else if (!(S.pods && S.pods.length) && !enemies.some(e => !e.dead && !e.route)) { S.sweep = 0; S.intermission = 10; despawnRoute(); sweepCleared(); }
   } else if (S.intermission > 0) {
     S.intermission -= dt;
-    if (S.intermission <= 0) { S.wave++; S.queue = evWaveStart(makeWave(S.wave)); if (isObjWave(S.wave)) startObjective(); else { banner(`Wave ${S.wave}`, `${S.queue.length} hostiles inbound`, 2); SFX.wave(); } waveOmen(S.wave, S.queue); }
+    if (S.intermission <= 0) { S.wave++; S.queue = evWaveStart(makeWave(S.wave)); if (isObjWave(S.wave)) startObjective(); else { banner(`Wave ${S.wave}`, `${S.queue.length} hostiles inbound · level ${recLvl()}`, 2); SFX.wave(); } waveOmen(S.wave, S.queue); }
   } else {
     S.spawnCd -= dt;
     if (S.exfil) { hostExfilTick(dt); if (S.queue.length < 4) S.queue.push(...makeWave(S.wave + 1).slice(0, 8)); }
@@ -5332,6 +5345,8 @@ const esc_ = s => String(s).replace(/[<>&"]/g, '');
 function profInit() {
   if (!(prog.cr >= 0)) prog.cr = 0;
   if (!prog.gear || !Array.isArray(prog.gear.it)) prog.gear = { n: 1, it: [], eq: {}, shop: (Math.random() * 1e9) | 0, sold: [] };
+  if (!prog.gear.gl) { prog.gear.gl = 1; for (const it of prog.gear.it) it.l = 8 + Math.min(12, Math.round((it.l || 1) / 2)) + [0, 1, 3, 6, 10][it.r | 0]; prog.gear.slv = 0; }   // from the days when items carried your rank
+  if (!prog.mas) prog.mas = {}; if (!(prog.tmax >= 0)) prog.tmax = 0;
   if (!prog.own) prog.own = [];
   if (!prog.mat) prog.mat = [0, 0, 0];
 }
@@ -5351,7 +5366,7 @@ const cash = { shown: 0, pend: 0, last: null };
 function bankAdd(n) { prog.cr = Math.max(0, Math.round(prog.cr + n)); }
 function earn(n, src, o = {}) {
   if (!S || !S.running || !(n > 0)) return 0;
-  n = Math.round(n * (1 + (PK.cr || 0)));
+  n = Math.round(n * (1 + (PK.cr || 0)) * (src === 'sold' ? 1 : 1 + 0.35 * runThr));
   S.score += n; S.earned = (S.earned || 0) + n; S.led[src] = (S.led[src] || 0) + n;
   if (!o.quiet) cashPop(n, o);
   tally('cash', n); return n;
@@ -5416,9 +5431,36 @@ function conHud(dt) {
 // ================= gear =================
 // An item is stored as a few numbers (kind, base, rarity, level, seed, upgrades); everything else is worked out from the seed.
 const RAR = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'], RCOL = ['#d3d6d0', '#6cc05a', '#4f9be0', '#b06ae0', '#f59a2c'], RHEX = [0xd3d6d0, 0x58c048, 0x3f8cff, 0xa850ff, 0xff8a1c];
-const KINDS = ['gun', 'shield', 'armour', 'module'], GGUN = ['vk9', 'hail', 'breaker', 'lancer', 'longshot', 'wasp'], GSLOTS = ['primary', 'sidearm', 'shield', 'armour', 'module'], SLOTN = { primary: 'Primary', sidearm: 'Sidearm', shield: 'Shield', armour: 'Armour', module: 'Module' };
-const GBASE = [null, ['Lattice Cell', 'Mirror Cell', 'Bulwark Cell'], ['Weave Vest', 'Plate Rig', 'Carapace'], ['Broker Chip', 'Relay Chip', 'Scout Chip']];
-const STASH_MAX = 40;
+// ---- gear level: the one number that decides how far you get.
+// Every wave is worth ten levels. Enemies grow 18% tougher and hit 10% harder per wave, compounding; ten gear levels buy exactly that much back.
+const ROMAN_ = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+let runThr = 0;                                                             // threat tier of this run: each one starts the enemies five waves further on
+const LV0 = 10, LV_NONE = 5, EW = () => Math.max(1, S ? S.wave : 1) + runThr * 5, recLvl = () => EW() * 10;
+const lvDmg = l => 1.18 ** ((l - LV0) / 10), lvTou = l => 1.1 ** ((l - LV0) / 10), waveHp = () => 1.18 ** (EW() - 1), waveDm = () => 1.1 ** (EW() - 1);
+const glv = it => it.l + (it.u || 0) * 3;
+const slotLvls = best => GSLOTS.map(sl => { if (!best) { const it = eqItem(sl); return it ? glv(it) : LV_NONE; } let m = LV_NONE; for (const it of prog.gear.it) if (gearOf(it).slot === sl) m = Math.max(m, glv(it)); return m; });
+const avg_ = a => a.reduce((x, y) => x + y, 0) / a.length, gearLvl = () => avg_(slotLvls()), bestLvl = () => avg_(slotLvls(true));
+// how strong your launcher, shockwave and missile are, and how much of a hit gets through
+const abil = () => lvDmg(PK.gl || LV_NONE) * (PK.m4 ? 1.75 : 1), abilOf = by => !by || by === NET.id ? abil() : ((NET.peers.get(by) || {}).ap || 1);
+// what a find is worth: around the best you own, a little more when you are fighting above your level, never far past the wave it fell on
+const LV_ROLL = [[-10, 0.9], [-7, 1.4], [-3, 2.6], [0, 4], [2, 7]];   // a slow climb on purpose: roughly a hundred runs to level 85
+function rollLvl(r, o) { if (o.l) return o.l; const b = Math.max(LV0, bestLvl()), [a, c] = LV_ROLL[r]; let l = b + a + Math.random() * (c - a) + (o.add || 0); if (o.run) l = Math.min(recLvl() + 10 + (o.add || 0) * 2, l + Math.max(0, Math.min(1.5, (recLvl() - b) * 0.015))); return Math.max(1, Math.round(l)); }
+function weakSlot() { const v = slotLvls(true); let k = 0; v.forEach((x, i) => { if (x < v[k] || (x === v[k] && Math.random() < 0.5)) k = i; }); return GSLOTS[k]; }
+// ---- makers: rare enough to notice, common enough to collect. Two pieces help, four change how you play
+const SETS = [
+  { n: 'Halcyon', c: '#8fd6ff', a: '15% more headshot damage', b: 'Headshots don\'t use ammo' },
+  { n: 'Morrow', c: '#ff9a5c', a: 'Launcher recharges 20% faster', b: 'Launcher, shockwave and missile hit 75% harder' },
+  { n: 'Kessler', c: '#7fe0b0', a: '25 more shield', b: 'Shield recharges a second sooner and 50% faster' },
+  { n: 'Tallow Run', c: '#e6d27a', a: 'Move 6% faster', b: 'Kills make you move and reload 30% faster for 3 seconds' },
+  { n: 'Ninepin', c: '#e08ad0', a: '10% more credits', b: 'Twice the chance of finding gear' }
+];
+const setOf = it => it.k && it.r ? SETS[Math.floor(mulb(it.s ^ 0x7a11)() * SETS.length)] : null;
+const setCount = () => { const m = new Map(); for (const sl of GSLOTS) { const it = eqItem(sl), q = it && setOf(it); if (q) m.set(q, (m.get(q) || 0) + 1); } return m; };
+// ---- mastery: kills with a kind of gun, kept for good
+const MAS = [40, 150, 400, 1000, 2500], masLvl = id => { const k = (prog.mas || {})[id] || 0; let n = 0; while (n < 5 && k >= MAS[n]) n++; return n; };
+const KINDS = ['gun', 'shield', 'armour', 'module', 'helmet', 'gloves', 'boots'], GGUN = ['vk9', 'hail', 'breaker', 'lancer', 'longshot', 'wasp'], GSLOTS = ['primary', 'sidearm', 'helmet', 'armour', 'gloves', 'boots', 'shield', 'module'], SLOTN = { primary: 'Primary', sidearm: 'Sidearm', shield: 'Shield', armour: 'Armour', module: 'Module', helmet: 'Helmet', gloves: 'Gloves', boots: 'Boots' };
+const GBASE = [null, ['Lattice Cell', 'Mirror Cell', 'Bulwark Cell'], ['Weave Vest', 'Plate Rig', 'Carapace'], ['Broker Chip', 'Relay Chip', 'Scout Chip'], ['Visor Cap', 'Sallet', 'Pilot Helm'], ['Grip Gloves', 'Rig Mitts', 'Servo Gauntlets'], ['Deck Boots', 'Striders', 'Mag Boots']];
+const STASH_MAX = 60;
 const AFF = {   // label, prefix, size of a common roll, how it reads
   dmg: ['damage', 'Savage', 0.04], rate: ['fire rate', 'Restless', 0.055], mag: ['magazine', 'Deep', 0.13], reload: ['reload speed', 'Slick', 0.08], recoil: ['recoil', 'Level', 0.11, -1], crit: ['headshot damage', 'Cold-eyed', 0.09],
   sh: ['shield', 'Thick', 0], shRate: ['shield recharge', 'Eager', 0.14], shDelay: ['recharge delay', 'Ready', 0.35, 's'], hp: ['hull', 'Stout', 0], dr: ['damage taken', 'Stubborn', 0.03, -1], mv: ['move speed', 'Fleet', 0.028],
@@ -5430,6 +5472,9 @@ const LEG = {
   lancer: ['ramp', 'Ninth Verdict', 'Each headshot in a row adds 15% damage, up to 90%. A miss resets it.'], longshot: ['chain', 'Quiet Comet', 'Hits arc to the three nearest enemies for half damage.'], wasp: ['sun', 'Pocket Sun', 'Every sixth hit bursts like a small star.'],
   shield: [['nova', 'Slack Tide', 'When your shield breaks, a shockwave hits everything within 7 metres.'], ['full', 'High Water', '25% more damage while your shield is full.']],
   armour: [['guard', 'Last Argument', 'Below 40 hull you take half damage.'], ['mend', 'Second Skin', 'Your hull slowly mends itself up to half.']],
+  helmet: [['cold', 'Cold Open', 'The first shot of every magazine does three times the damage.'], ['echo', 'Second Opinion', 'A headshot kill puts a quarter of the magazine back.']],
+  gloves: [['thief', 'Thief\'s Hands', 'Every kill moves 5 rounds from your spare ammo into the magazine.'], ['hot', 'Hot Hands', 'Each kill makes you fire 4% faster, up to 40%. Reloading resets it.']],
+  boots: [['slip', 'Slipstream', 'After a kill you move 30% faster for 3 seconds.'], ['light', 'Light Step', 'Take a third less damage while sprinting.']],
   module: [['tab', 'Open Tab', 'Every tenth kill pays five times over.'], ['midas', 'Midas Loop', 'Fallen enemies always drop credit chits.']]
 };
 const mulb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -5446,7 +5491,7 @@ function rollSkin(seed, r) {
 }
 function gearOf(it) {
   const key = [it.k, it.b, it.r, it.l, it.s, it.u || 0, it.a || 0, it.f || 0].join(); if (gMemo.has(key)) return gMemo.get(key);
-  const R = mulb(it.s), q = 0.85 + R() * 0.3, r = it.r, up = it.u || 0, lv = Math.min(60, it.l), rf = [1, 1, 1.25, 1.55, 1.9][r], st = {}, g = { st, r, k: it.k, el: null, leg: null };
+  const R = mulb(it.s), q = 0.85 + R() * 0.3, r = it.r, up = it.u || 0, lv = 0, rf = [1, 1, 1.25, 1.55, 1.9][r], st = {}, g = { st, r, k: it.k, el: null, leg: null };
   let pool, main;
   if (it.k === 0) { g.gun = GGUN[it.b]; const w = wById(g.gun); g.type = w.cls; g.slot = g.gun === 'wasp' ? 'sidearm' : 'primary'; g.base = w.name; main = 'dmg'; st.dmg = [0, 0.06, 0.13, 0.21, 0.3][r] * q + lv * 0.003 + up * 0.04; pool = ['rate', 'mag', 'reload', 'recoil', 'crit']; g.att = rollAtt(g.gun, r, it.a | 0); g.fin = rollSkin(it.f | 0, r); if (R() < ODDS.element[r]) g.el = ['burn', 'shock', 'chill'][R() * 3 | 0]; }
   else {
@@ -5454,30 +5499,40 @@ function gearOf(it) {
     if (it.k === 1) { main = 'sh'; st.sh = Math.round([6, 15, 27, 42, 60][r] * q + lv * 0.4 + up * 6); pool = ['shRate', 'shDelay', 'dr', 'nade']; }
     if (it.k === 2) { main = 'hp'; st.hp = Math.round([5, 12, 22, 34, 50][r] * q + lv * 0.35 + up * 5); pool = ['dr', 'mv', 'shRate', 'nade', 'res']; }
     if (it.k === 3) { main = 'cr'; st.cr = [0.04, 0.08, 0.13, 0.19, 0.27][r] * q + lv * 0.001 + up * 0.02; pool = ['crit', 'xp', 'luck', 'nade', 'res', 'dmg']; }
+    if (it.k === 4) { main = 'crit'; st.crit = [0.05, 0.09, 0.15, 0.22, 0.3][r] * q + up * 0.015; pool = ['dr', 'shRate', 'nade', 'xp', 'luck']; }
+    if (it.k === 5) { main = 'reload'; st.reload = [0.04, 0.07, 0.11, 0.16, 0.22][r] * q + up * 0.01; pool = ['mag', 'recoil', 'rate', 'dmg', 'nade']; }
+    if (it.k === 6) { main = 'mv'; st.mv = [0.02, 0.035, 0.05, 0.07, 0.09][r] * q + up * 0.005; pool = ['dr', 'res', 'shDelay', 'shRate']; }
   }
   const picks = []; for (let n = [0, 1, 2, 3, 3][r]; n > 0; n--) { const a = pool.splice(R() * pool.length | 0, 1)[0]; st[a] = AFF[a][2] * rf * (0.8 + R() * 0.45); picks.push(a); }
   if (r === 4) { const L = it.k ? LEG[g.slot][R() * 2 | 0] : LEG[g.gun]; g.leg = L[0]; g.name = L[1]; g.legT = L[2]; }
   else g.name = r === 0 ? 'Worn ' + g.base : (g.el ? ELEM[g.el][0] : AFF[picks[0]][1]) + ' ' + g.base;
-  g.main = main; g.picks = picks; g.col = RCOL[r]; gMemo.set(key, g); return g;
+  g.lv = glv(it); g.set = setOf(it); g.main = main; g.picks = picks; g.col = RCOL[r]; gMemo.set(key, g); return g;
 }
 const affTxt = (k, v) => { const [l, , , f] = AFF[k]; return k === 'sh' || k === 'hp' ? `+${Math.round(v)} ${l}` : f === 's' ? `−${v.toFixed(1)}s ${l}` : `${f === -1 ? '−' : '+'}${Math.max(1, Math.round(v * 100))}% ${l}`; };
-const gVal = it => Math.round([900, 2600, 7500, 22000, 80000][it.r] * (1 + it.l * 0.02 + (it.u || 0) * 0.25) / 50) * 50, gUpCost = it => Math.round([2500, 6000, 15000, 40000, 110000][it.r] * (1 + (it.u || 0) * 0.7) / 100) * 100;
+const gVal = it => Math.round([900, 2600, 7500, 22000, 80000][it.r] * (0.8 + it.l * 0.012 + (it.u || 0) * 0.25) / 50) * 50, gUpCost = it => Math.round([2500, 6000, 15000, 40000, 110000][it.r] * (1 + (it.u || 0) * 0.7) / 100) * 100;
 function rollR(luck = 0, min = 0, W = ODDS.kill) { const w = W.map((v, i) => i < min ? 0 : i >= 2 ? v * (1 + luck) : v); let x = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < 5; i++) { x -= w[i]; if (x < 0) return i; } return Math.max(min, 0); }
-function mkItem(r, o = {}) { const k = o.k ?? (Math.random() < (o.g || 0.52) ? 0 : 1 + (Math.random() * 3 | 0)); return { k, b: k ? Math.random() * 3 | 0 : o.b ?? (Math.random() * 6 | 0), r, l: Math.max(1, prog.level + (o.lv || 0)), s: rs(), a: rs(), f: rs(), u: 0 }; }
+function mkItem(r, o = {}) {
+  let k = o.k, gb = o.b; if (k === undefined && (o.weak || Math.random() < 0.35)) { const w = weakSlot(); if (w === 'primary') { k = 0; gb = Math.random() * 5 | 0; } else if (w === 'sidearm') { k = 0; gb = 5; } else k = KINDS.indexOf(w); }   // a third of what you find is for the slot that is holding you back
+  k = k ?? (Math.random() < (o.g || 0.34) ? 0 : 1 + (Math.random() * 6 | 0)); return { k, b: k ? Math.random() * 3 | 0 : gb ?? (Math.random() * 6 | 0), r, l: rollLvl(r, o), s: rs(), a: rs(), f: rs(), u: 0 }; }
 const itemById = id => prog.gear.it.find(i => i.i === id), eqItem = slot => itemById(prog.gear.eq[slot]), isEq = it => Object.values(prog.gear.eq).includes(it.i);
 // the gun you are holding is a gear item if one is equipped in that slot
 function gunItem(id) { for (const s of ['primary', 'sidearm']) { const it = eqItem(s); if (it && gearOf(it).gun === id) return it; } return null; }
 function calcGear() {
-  PK = { leg: {} }; for (const s of ['shield', 'armour', 'module']) { const it = eqItem(s); if (!it) continue; const g = gearOf(it); for (const k in g.st) PK[k] = (PK[k] || 0) + g.st[k]; if (g.leg) PK.leg[g.leg] = 1; }
+  PK = { leg: {} }; for (const s of GSLOTS) { if (s === 'primary' || s === 'sidearm') continue; const it = eqItem(s); if (!it) continue; const g = gearOf(it); for (const k in g.st) PK[k] = (PK[k] || 0) + g.st[k]; if (g.leg) PK.leg[g.leg] = 1; }
+  const add = (k, v) => PK[k] = (PK[k] || 0) + v; for (const [q, n] of setCount()) { const i = SETS.indexOf(q); if (n >= 2) [() => add('crit', 0.15), () => add('nade', 0.2), () => add('sh', 25), () => add('mv', 0.06), () => add('cr', 0.1)][i](); if (n >= 4) { PK['hmktn'[i] + '4'] = 1; if (i === 2) { add('shDelay', 1); add('shRate', 0.5); } } }
+  const L = slotLvls(); PK.gl = avg_(L); PK.tl = avg_(L.slice(2)); PK.tou = lvTou(PK.tl); PK.nade = Math.min(0.75, PK.nade || 0);
   if (S && S.p) { const P = S.p; P.hpMax = 100 + (PK.hp || 0); P.shMax = 100 + (PK.sh || 0); P.hp = Math.min(P.hp, P.hpMax); P.shield = Math.min(P.shield, P.shMax); }
 }
 function gearGun() {
   calcGear(); const it = gunItem(curW), g = it && gearOf(it); GS.gear = g; GS.crit = PK.crit || 0; GS.el = GS.leg = null;
-  if (g) { const s = g.st; GS.dmg *= 1 + s.dmg; GS.rate *= 1 - (s.rate || 0); if (s.mag) GS.mag = Math.max(GS.mag + 1, Math.round(GS.mag * (1 + s.mag))); GS.reload *= 1 - (s.reload || 0); if (GS.shell) GS.shell *= 1 - (s.reload || 0); GS.recoil *= 1 - (s.recoil || 0); GS.crit += s.crit || 0; GS.el = g.el; GS.leg = g.leg; }
+  if (g) { const s = g.st; GS.dmg *= (1 + s.dmg) * lvDmg(g.lv); GS.rate *= 1 - (s.rate || 0); if (s.mag) GS.mag = Math.max(GS.mag + 1, Math.round(GS.mag * (1 + s.mag))); GS.reload *= 1 - (s.reload || 0); if (GS.shell) GS.shell *= 1 - (s.reload || 0); GS.recoil *= 1 - (s.recoil || 0); GS.crit += s.crit || 0; GS.el = g.el; GS.leg = g.leg; }
+  else GS.dmg *= lvDmg(LV_NONE);
+  { const n = masLvl(curW); GS.dmg *= 1 + n * 0.03; GS.reload *= 1 - n * 0.02; if (GS.shell) GS.shell *= 1 - n * 0.02; }
+  if (PK.mag) GS.mag = Math.round(GS.mag * (1 + PK.mag)); if (PK.reload) { GS.reload *= 1 - PK.reload; if (GS.shell) GS.shell *= 1 - PK.reload; } if (PK.rate) GS.rate *= 1 - PK.rate; if (PK.recoil) GS.recoil *= 1 - Math.min(0.6, PK.recoil);
   if (PK.res) { GS.maxRes = Math.round(GS.maxRes * (1 + PK.res)); GS.reserve = Math.round(GS.reserve * (1 + PK.res)); }
   if (PK.mv) GS.move = (GS.move || 1) * (1 + PK.mv);
 }
-const gearHitMul = head => { const P = S.p; return dealV('dmg') * (1 + (PK.dmg || 0)) * (head ? 1 + (GS.crit || 0) : 1) * (PK.leg.full && P.shield >= P.shMax - 0.5 ? 1.25 : 1) * (GS.leg === 'ramp' ? 1 + 0.15 * Math.min(6, P.ramp || 0) : 1); };
+const gearHitMul = head => { const P = S.p; return dealV('dmg') * (1 + (PK.dmg || 0)) * (head ? 1 + (GS.crit || 0) : 1) * (PK.leg.full && P.shield >= P.shMax - 0.5 ? 1.25 : 1) * (GS.leg === 'ramp' ? 1 + 0.15 * Math.min(6, P.ramp || 0) : 1) * (PK.leg.cold && P.mag === GS.mag - 1 ? 3 : 1); };
 // damage that isn't a bullet: the host applies it, everyone else asks the host to
 function strike(e, d, chill) {
   if (!e || e.dead) return; if (isAuth()) { if (chill) e.chill = 2; if (d > 0) hurtEnemy(e, d, false, 'gear'); }
@@ -5487,7 +5542,7 @@ function burst(x, y, z, r, d, skip) { FX.boom({ x, y, z }, Math.min(1, r / 6)); 
 const nearFoes = (e, r, n) => enemies.filter(o => o !== e && !o.dead && Math.hypot(o.x - e.x, o.z - e.z) < r).sort((a, b) => Math.hypot(a.x - e.x, a.z - e.z) - Math.hypot(b.x - e.x, b.z - e.z)).slice(0, n);
 const arc = (e, o) => { const a = new T.Vector3(e.x, e.y + 1.2 * e.D.scale, e.z), b = new T.Vector3(o.x, o.y + 1.2 * o.D.scale, o.z); tracer(a, b); spark(b.x, b.y, b.z, 0x9be4e6, 6, 3, 2); };
 function gearHits(hits) {
-  const P = S.p; let head = false; for (const r of hits.values()) head = head || r.head; if (GS.leg === 'ramp') P.ramp = head ? (P.ramp || 0) + 1 : 0;
+  const P = S.p; let head = false; for (const r of hits.values()) head = head || r.head; if (GS.leg === 'ramp') P.ramp = head ? (P.ramp || 0) + 1 : 0; if (head && PK.h4) P.mag = Math.min(GS.mag, P.mag + 1);
   for (const [e, r] of hits) {
     if (GS.leg === 'leech') P.shield = Math.min(P.shMax, P.shield + 10);
     if (GS.leg === 'chain') for (const o of nearFoes(e, 9, 3)) { arc(e, o); strike(o, r.d * 0.5); }
@@ -5498,19 +5553,28 @@ function gearHits(hits) {
   }
 }
 function gearKill(e, head, cause) {
-  const P = S.p; if (GS.leg === 'feed' && !cause) P.mag = Math.min(GS.mag, P.mag + 10);
+  const P = S.p; if (PK.t4) P.runT = 3; if (PK.leg.slip) P.slipT = 3;
+  if (!cause) {
+    if (PK.leg.echo && head) P.mag = Math.min(GS.mag, P.mag + Math.ceil(GS.mag / 4)); if (PK.leg.hot) P.hot = Math.min(10, (P.hot || 0) + 1);
+    if (PK.leg.thief) { const n = Math.min(5, GS.mag - P.mag, P.reserve); if (n > 0) { P.mag += n; P.reserve -= n; } }
+    const m0 = masLvl(curW); prog.mas = prog.mas || {}; prog.mas[curW] = (prog.mas[curW] || 0) + 1; if (masLvl(curW) > m0) { const mg = P.mag; banner(`${wById(curW).name} mastery ${m0 + 1}`, '3% more damage and 2% faster reloads, for good', 2.4); SFX.level(); applyLoadout(); P.mag = mg; }
+  }
+  if (GS.leg === 'feed' && !cause) P.mag = Math.min(GS.mag, P.mag + 10);
   if (e && GS.leg === 'boom' && cause !== 'nade') { const x = e.x, y = e.y + 1, z = e.z, d = GS.dmg * 3.2; setTimeout(() => S && S.running && burst(x, y, z, 4, d, e), 110); }
 }
 // ---- drops: a tiny chance per kill, a little better the longer you have gone without one
 const gDrops = [], gTex = {};
-const GSPR = { gun: ['..............', '...........22.', '.#############', '.#22########3#', '.############.', '..###.##......', '.###..##......', '.##...#.......', '..............'], shield: ['..#######..', '.#22222###.', '.#2#######.', '.#2#######.', '.#2######3.', '..#2####3..', '..#######..', '...####3...', '.....#.....'], armour: ['.##.....##.', '###2...2###', '##22###22##', '.#2######..', '.#2#####3..', '..#2####3..', '..######3..', '..#####3...', '..#####....'], module: ['..#.#.#.#..', '.#########.', '##2222223##', '.#2####23#.', '##2#22#23##', '.#2####23#.', '##3333333##', '.#########.', '..#.#.#.#..'] };
+const GSPR = { gun: ['..............', '...........22.', '.#############', '.#22########3#', '.############.', '..###.##......', '.###..##......', '.##...#.......', '..............'], shield: ['..#######..', '.#22222###.', '.#2#######.', '.#2#######.', '.#2######3.', '..#2####3..', '..#######..', '...####3...', '.....#.....'], armour: ['.##.....##.', '###2...2###', '##22###22##', '.#2######..', '.#2#####3..', '..#2####3..', '..######3..', '..#####3...', '..#####....'], module: ['..#.#.#.#..', '.#########.', '##2222223##', '.#2####23#.', '##2#22#23##', '.#2####23#.', '##3333333##', '.#########.', '..#.#.#.#..'],
+  helmet: ['...#####...', '..#22####..', '.#22######.', '.#2#######.', '.#########.', '.#3333333#.', '.#32333333.', '.##33333##.', '..###.###..', '...##.##...'],
+  gloves: ['.....#.#....', '...#.#.#.#..', '...#2#2#2#..', '...#2#2#2#..', '.#.#######..', '.##2######..', '..#2#####3..', '...######3..', '....####3...', '....#33#....', '....####....'],
+  boots: ['.####.......', '.#22#.......', '.#2##.......', '.#2##.......', '.#3##..##...', '.#2######2#.', '.#2########.', '.##########.', '.3333333333.', '.##..###.##.'] };
 function gSprite(kind, r) { const key = kind + r; if (gTex[key]) return gTex[key]; const s = GSPR[kind], w = s[0].length + 2, h = s.length + 2, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), C = new T.Color(RCOL[r]), sh = '#' + C.clone().multiplyScalar(0.55).getHexString(), hi = '#' + C.clone().lerp(new T.Color('#fffbe8'), 0.6).getHexString(), at = (i, j) => (s[j] || '')[i] || '.';
   for (let j = -1; j <= s.length; j++) for (let i = -1; i <= s[0].length; i++) { const v = at(i, j); if (v !== '.') g.fillStyle = v === '2' ? hi : v === '3' ? sh : RCOL[r]; else if ([at(i - 1, j), at(i + 1, j), at(i, j - 1), at(i, j + 1)].some(q => q !== '.')) g.fillStyle = '#0b0a12'; else continue; g.fillRect(i + 1, j + 1, 1, 1); }
   const t = new T.CanvasTexture(c); t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; if (GFX) t.encoding = T.sRGBEncoding; return gTex[key] = { t, url: c.toDataURL(), w, h }; }
 function rollGear(e) {
   const c = ODDS.drop[e.type] ?? ODDS.drop.any; S.dry = (S.dry || 0) + 1;
-  if (e.type !== 'walker' && Math.random() > (c + Math.min(0.04, S.dry * ODDS.dry)) * (e.bty ? 7 : e.elk ? 5 : 1) * dealV('gear') * (S.obj ? 0.4 : 1)) return;
-  S.dry = 0; const luck = (PK.luck || 0) + S.wave * 0.02; for (let i = e.type === 'walker' ? 2 : 1; i > 0; i--) dropGear(mkItem(rollR(luck, 0, e.type === 'walker' ? ODDS.boss : ODDS.kill), { lv: S.wave >> 1 }), e.x + rnd(-0.6, 0.6), e.y, e.z + rnd(-0.6, 0.6));
+  if (e.type !== 'walker' && Math.random() > (c + Math.min(0.04, S.dry * ODDS.dry)) * (e.bty ? 7 : e.elk ? 5 : 1) * dealV('gear') * (PK.n4 ? 2 : 1) * (S.obj ? 0.4 : 1)) return;
+  S.dry = 0; const luck = (PK.luck || 0) + S.wave * 0.02 + runThr * 0.15; for (let i = e.type === 'walker' ? 2 : 1; i > 0; i--) dropGear(mkItem(rollR(luck, 0, e.type === 'walker' ? ODDS.boss : ODDS.kill), { run: 1, add: e.type === 'walker' ? 1 : 0 }), e.x + rnd(-0.6, 0.6), e.y, e.z + rnd(-0.6, 0.6));
 }
 // ---- crafting materials
 const MATN = ['Salvage', 'Flux', 'Prism core'], MATC = ['#c9a878', '#55b8d0', '#f06ad0'];
@@ -5536,17 +5600,21 @@ function dropGear(it, x, y, z) {
   if (it.r === 4) { freeze(0.12); banner('Legendary', sealName(it) + ' · unidentified', 2.4); play('level', { bus: 'ui', g: 0.7, rate: 0.84 }); addShake(0.25); }
 }
 function clearGear() { if (S) S.offer = null; for (const d of gDrops) scene.remove(d.g); gDrops.length = 0; $('gcard').hidden = true; if (S) S.nearGear = null; }
-// into the stash; when it is full the find is sold on the spot
+function makeRoom(it) {
+  const G = prog.gear; if (G.it.length < STASH_MAX) return; const v = G.it.filter(i => i.r <= 1 && !i.fv && !isEq(i) && glv(i) < glv(it)).sort((a, b) => glv(a) - glv(b))[0]; if (!v) return;
+  G.it.splice(G.it.indexOf(v), 1); const n = gVal(v); if (S && S.running) earn(n, 'sold', { quiet: 1 }); else if (S) { S.score += n; S.led.sold = (S.led.sold || 0) + n; }
+}
+// into the stash; when it is full the weakest common or uncommon thing makes way, and failing that the find is sold on the spot
 function keepItem(it) {
   if (it.i) return it; it.i = prog.gear.n++; S.loot.push(it); tally('gear', 1);
-  if (prog.gear.it.length >= STASH_MAX) { it.sold = 1; const v = gVal(it); earn(v, 'sold', { tag: 'Stash full · sold' }); return it; }
+  makeRoom(it); if (prog.gear.it.length >= STASH_MAX) { it.sold = 1; const v = gVal(it); earn(v, 'sold', { tag: 'Stash full · sold' }); return it; }
   it.nw = 1; prog.gear.it.push(it); saveProg(); return it;
 }
-function gearToast(it, t) { const g = gearOf(it), h = $('lootLog'), d = document.createElement('div'); d.textContent = (t || '') + (sealed(it) ? 'Unidentified · ' + sealName(it) : g.name); d.style.color = g.col; h.prepend(d); while (h.children.length > 4) h.lastChild.remove(); setTimeout(() => d.remove(), 2200); }
+function gearToast(it, t) { const g = gearOf(it), h = $('lootLog'), d = document.createElement('div'); d.textContent = (t || '') + (sealed(it) ? 'Unidentified · ' + sealName(it) : `${g.name} · ${glv(it)}`); d.style.color = g.col; h.prepend(d); while (h.children.length > 4) h.lastChild.remove(); setTimeout(() => d.remove(), 2200); }
 function takeGear(d, wear) {
   if (sealed(d.it)) wear = false;
   const k = gDrops.indexOf(d); if (k < 0) return; gDrops.splice(k, 1); scene.remove(d.g); const it = keepItem(d.it); gearToast(it, wear ? 'Equipped: ' : '');
-  play('pickup', { bus: 'ui', g: 0.7, rate: 0.9 }); if (wear) fieldEquip(it); else if (!sealed(it) && !it.sold) S.offer = { it, t: 7 };
+  play('pickup', { bus: 'ui', g: 0.7, rate: 0.9 }); if (wear) fieldEquip(it); else if (!sealed(it) && !it.sold) { const c = eqItem(gearOf(it).slot); if (glv(it) > (c ? glv(c) : 0)) S.offer = { it, t: 7 }; }
 }
 function sweepGear() { for (const d of gDrops.slice()) takeGear(d); }
 // what you carry follows from what is equipped; without a sidearm of your own you get the plain issue pistol
@@ -5599,15 +5667,17 @@ const gIcon = it => { const g = gearOf(it); if (!g.gun) return `<img class="gi p
 const sealed = it => it.r >= 2, SHORTN = { vk9: 'rifle', hail: 'SMG', breaker: 'shotgun', lancer: 'DMR', longshot: 'sniper', wasp: 'pistol' }, sealName = it => { const g = gearOf(it); return `${RAR[it.r]} ${g.gun ? SHORTN[g.gun] : g.type.toLowerCase()}`; };
 const sealIcon = it => { const g = gearOf(it); let u = null; if (g.gun) try { u = thumbOf(g.gun, {}, null); } catch (e) {} return `<img class="gi seal${g.gun ? '' : ' px'}" alt="" src="${u || gSprite(KINDS[it.k], it.r).url}">`; };
 const sealCard = (it, foot) => `<div class="icard r${it.r}"><div class="ih"><b>${sealName(it)}</b><span>Unidentified</span></div><div class="ib">${sealIcon(it)}</div><p>Identified when you get home.</p>${foot || ''}</div>`;
-function gunNums(id, g) { const w = WSTATS[id], s = g ? g.st : {}, M_ = attMods(id, g ? g.att : {}), mg = w.mag + M_.mag, m = s.mag ? Math.max(mg + 1, Math.round(mg * (1 + s.mag))) : mg; return { Damage: w.dmg * w.pellets * M_.dmg * (1 + (s.dmg || 0)), 'Rounds a minute': 60 / (w.rate * M_.rate * (1 - (s.rate || 0))), Magazine: m, 'Reload time': (w.reload || w.shell * m) * M_.reload * (1 - (s.reload || 0)) }; }
+function gunNums(id, g) { const w = WSTATS[id], s = g ? g.st : {}, M_ = attMods(id, g ? g.att : {}), mg = w.mag + M_.mag, m = s.mag ? Math.max(mg + 1, Math.round(mg * (1 + s.mag))) : mg; return { Damage: w.dmg * w.pellets * M_.dmg * (1 + (s.dmg || 0)) * lvDmg(g ? g.lv : LV_NONE), 'Rounds a minute': 60 / (w.rate * M_.rate * (1 - (s.rate || 0))), Magazine: m, 'Reload time': (w.reload || w.shell * m) * M_.reload * (1 - (s.reload || 0)) }; }
+const S_live = () => mode === 'game' && S && S.running;
+function lvBadge(it, o = {}) { const c = eqItem(gearOf(it).slot), d = o.cmp && !(c && c.i === it.i) ? glv(it) - (c ? glv(c) : LV_NONE) : 0; return `<u class="il"><small>Level</small>${glv(it)}${d ? `<em class="${d > 0 ? 'up' : 'dn'}">${d > 0 ? '+' : '−'}${Math.abs(d)}</em>` : ''}</u>`; }
 function itemCard(it, o = {}) {
   const g = gearOf(it), cur = o.cmp ? eqItem(g.slot) : null, rows = [];
   const line = (l, v, d, good) => rows.push(`<div><span>${l}</span><b>${v}</b><em class="${!d ? '' : good ? 'up' : 'dn'}">${d ? (good ? '▲' : '▼') : ''}</em></div>`);
   if (g.gun) { const a = gunNums(g.gun, g), cid = cur ? gearOf(cur).gun : g.slot === 'sidearm' ? 'wasp' : loadout.primary, b = o.cmp && cid && cid !== 'none' && WSTATS[cid] && !(cur && cur.i && cur.i === it.i) ? gunNums(cid, cur && gearOf(cur)) : null; for (const k in a) { const r = k === 'Reload time', f = v => r ? v.toFixed(1) + 's' : String(Math.round(v)), d = b ? a[k] - b[k] : 0; line(k, f(a[k]), b && f(a[k]) !== f(b[k]) ? d : 0, r ? d < 0 : d > 0); } }
   else { const c = cur && cur.i !== it.i ? gearOf(cur) : null; line(AFF[g.main][0].replace(/^./, m => m.toUpperCase()), affTxt(g.main, g.st[g.main]).split(' ')[0], o.cmp && (!c || c.st[g.main] !== g.st[g.main]) ? (c ? g.st[g.main] - c.st[g.main] : 1) : 0, c ? g.st[g.main] > c.st[g.main] : true); }
-  return `<div class="icard r${it.r}"><div class="ih"><b>${g.name}</b><span>${RAR[it.r]} ${g.type.toLowerCase()} · Lv ${it.l}${it.u ? ' · +' + it.u : ''}</span></div><div class="ib">${gIcon(it)}</div><div class="is">${rows.join('')}</div>${g.picks.map(a => `<p>${affTxt(a, g.st[a])}</p>`).join('')}${g.el ? `<p style="color:${ELEM[g.el][2]}">${ELEM[g.el][0]} · ${ELEM[g.el][1]}</p>` : ''}${g.gun && attNames(g.gun, g.att).length ? `<p class="at">${attNames(g.gun, g.att).join(' · ')}</p>` : ''}${g.fin ? `<p class="at"><i class="sw" style="background:linear-gradient(90deg,${css(g.fin.c[0])} 0 34%,${css(g.fin.c[3])} 34% 60%,${css(g.fin.c[1])} 60% 80%,${css(g.fin.c[2])} 80%)"></i>${g.fin.n}</p>` : ''}${g.leg ? `<p class="lg">${g.legT}</p>` : ''}${o.foot || ''}</div>`;
+  return `<div class="icard r${it.r}"><div class="ih"><b>${g.name}</b><span>${RAR[it.r]} ${g.type.toLowerCase()} ${it.u ? ' · +' + it.u : ''}</span>${lvBadge(it, o)}</div><div class="ib">${gIcon(it)}</div><div class="is">${rows.join('')}</div>${g.picks.map(a => `<p>${affTxt(a, g.st[a])}</p>`).join('')}${g.el ? `<p style="color:${ELEM[g.el][2]}">${ELEM[g.el][0]} · ${ELEM[g.el][1]}</p>` : ''}${g.gun && attNames(g.gun, g.att).length ? `<p class="at">${attNames(g.gun, g.att).join(' · ')}</p>` : ''}${g.fin ? `<p class="at"><i class="sw" style="background:linear-gradient(90deg,${css(g.fin.c[0])} 0 34%,${css(g.fin.c[3])} 34% 60%,${css(g.fin.c[1])} 60% 80%,${css(g.fin.c[2])} 80%)"></i>${g.fin.n}</p>` : ''}${g.leg ? `<p class="lg">${g.legT}</p>` : ''}${g.set ? `<p class="st2" style="--c:${g.set.c}">${g.set.n} set · ${setCount().get(g.set) || 0} worn</p>${o.cmp ? '' : `<p class="st3">2: ${g.set.a}<br>4: ${g.set.b}</p>`}` : ''}${g.gun && !S_live() ? `<p class="at">Mastery ${masLvl(g.gun)} of 5${masLvl(g.gun) < 5 ? ` · ${(prog.mas[g.gun] || 0).toLocaleString('en-GB')} of ${MAS[masLvl(g.gun)].toLocaleString('en-GB')} kills` : ''}</p>` : ''}${o.foot || ''}</div>`;
 }
-const tile = (it, cls = '', extra = '') => `<button type="button" class="gt r${it.r} ${cls}" data-i="${it.i || ''}" aria-label="${gearOf(it).name}, ${RAR[it.r]}${it.fv ? ', favourite' : ''}">${gIcon(it)}<span>${gearOf(it).name}</span>${extra}${it.fv ? '<i class="fvs">★</i>' : ''}</button>`;
+const tile = (it, cls = '', extra = '') => `<button type="button" class="gt r${it.r} ${cls}" data-i="${it.i || ''}" aria-label="${gearOf(it).name}, ${RAR[it.r]}${it.fv ? ', favourite' : ''}">${gIcon(it)}<span>${gearOf(it).name}</span>${extra}<i class="tl${it.fv ? ' f' : ''}">${it.fv ? '★ ' : ''}${glv(it)}</i></button>`;
 let stSel = null, stMul = null, stArm = 0;   // stMul: the set of ticked items while picking several, null otherwise
 // sell or break down a pile at once; anything equipped is never in it
 function stashBulk(ids, how) {
@@ -5617,14 +5687,19 @@ function stashBulk(ids, how) {
 }
 const wallet = () => { for (const e of document.querySelectorAll('.wallet')) e.textContent = CR(prog.cr); for (const e of document.querySelectorAll('.mats')) e.innerHTML = [0, 1, 2].map(i => matTxt(i, prog.mat[i] || 0)).join(''); };
 function pay(n) { if (prog.cr < n) { SFX.deny(); for (const e of document.querySelectorAll('.wallet')) { e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); } return false; } bankAdd(-n); wallet(); play('coin', { bus: 'ui', g: 0.5, rate: 0.8 }); return true; }
+const fx1 = v => v >= 10 ? Math.round(v) : v.toFixed(1);
+// the highest item for every slot that would raise it
+const bestItems = () => GSLOTS.map(sl => { const c = eqItem(sl), b = prog.gear.it.filter(i => gearOf(i).slot === sl).sort((x, y) => glv(y) - glv(x) || y.r - x.r)[0]; return b && b !== c && glv(b) > (c ? glv(c) : 0) ? b : null; }).filter(Boolean);
 function renderStash() {
-  wallet(); const G = prog.gear, box = $('gPanel'), order = G.it.slice().sort((a, b) => isEq(b) - isEq(a) || (b.fv | 0) - (a.fv | 0) || b.r - a.r || a.k - b.k || b.i - a.i), sel = itemById(stSel) || order[0]; if (sel) stSel = sel.i;
-  const free = G.it.filter(i => !isEq(i) && !i.fv), junk = free.filter(i => i.r <= 1), sums = l => [CR(l.reduce((a, i) => a + gVal(i), 0)), matList(l.map(gScrap).reduce((a, q) => a.map((v, i) => v + q[i]), [0, 0, 0]))];
+  wallet(); const G = prog.gear, box = $('gPanel'), order = G.it.slice().sort((a, b) => isEq(b) - isEq(a) || (b.fv | 0) - (a.fv | 0) || glv(b) - glv(a) || b.r - a.r || a.k - b.k || b.i - a.i), sel = itemById(stSel) || order[0]; if (sel) stSel = sel.i;
+  const free = G.it.filter(i => !isEq(i) && !i.fv), junk = free.filter(i => i.r <= 1 && glv(i) <= (eqItem(gearOf(i).slot) ? glv(eqItem(gearOf(i).slot)) : 0)), sums = l => [CR(l.reduce((a, i) => a + gVal(i), 0)), matList(l.map(gScrap).reduce((a, q) => a.map((v, i) => v + q[i]), [0, 0, 0]))];
   if (stMul) for (const i of [...stMul]) if (!free.some(q => q.i === i)) stMul.delete(i);
   const pk = stMul ? free.filter(i => stMul.has(i.i)) : [], pr = pk.filter(i => i.r >= 3).length, ps = sums(pk), js = sums(junk), has = r => free.some(i => i.r === r);
   const bar = stMul ? `<span>${pk.length ? `${pk.length} selected` : 'Pick items'}</span><span class="qk">${RAR.map((n, r) => has(r) ? `<button class="ghost r${r}${free.every(i => i.r !== r || stMul.has(i.i)) ? ' on' : ''}" data-q="${r}" type="button">${n}</button>` : '').join('')}</span><button class="ghost" id="stPSell" type="button"${pk.length ? '' : ' disabled'}>${stArm === 1 ? `Sure? ${pr} epic or better` : `Sell · ${ps[0]}`}</button><button class="ghost" id="stPBrk" type="button"${pk.length ? '' : ' disabled'}>${stArm === 2 ? `Sure? ${pr} epic or better` : `Break down · ${ps[1] || 0}`}</button><button class="go" id="stPick" type="button">Done</button>`
-    : `<span>Stash ${G.it.length} / ${STASH_MAX}</span>${junk.length ? `<span class="jk">${junk.length} common and uncommon:</span><button class="ghost" id="stJunk" type="button">Sell · ${js[0]}</button><button class="ghost" id="stJBrk" type="button">Break down · ${js[1]}</button>` : ''}${free.length ? '<button class="ghost" id="stPick" type="button">Select several</button>' : ''}`;
-  box.innerHTML = `<div class="eqrow">${GSLOTS.map(s => { const it = eqItem(s); return `<div class="eqs"><small>${SLOTN[s]}</small>${it ? tile(it, it.i === stSel ? 'sel' : '') : `<div class="gt none"><span>${s === 'sidearm' ? 'Issue pistol' : 'Empty'}</span></div>`}</div>`; }).join('')}</div>
+    : `<span>Stash ${G.it.length} / ${STASH_MAX}</span>${junk.length ? `<span class="jk">${junk.length} common and uncommon, no better than what you wear:</span><button class="ghost" id="stJunk" type="button">Sell · ${js[0]}</button><button class="ghost" id="stJBrk" type="button">Break down · ${js[1]}</button>` : ''}${free.length ? '<button class="ghost" id="stPick" type="button">Select several</button>' : ''}`;
+  calcGear(); const upg = bestItems().length, sets = [...setCount()].filter(([, n]) => n >= 2);
+  const glb = `<div class="glbar"><span class="big">Gear level <b>${Math.floor(PK.gl)}</b></span><span>Damage <b>×${fx1(lvDmg(eqItem('primary') ? glv(eqItem('primary')) : LV_NONE))}</b></span><span>Toughness <b>×${fx1(PK.tou)}</b></span><span>On par with wave <b>${Math.max(1, Math.round(PK.gl / 10))}</b></span>${upg ? `<button class="go" id="stBest" type="button">Equip highest · ${upg}</button>` : ''}${sets.length ? `<span class="glsets">${sets.map(([q, n]) => `<span><i style="--c:${q.c}">${q.n} ${Math.min(n, 4)}</i> · ${q.a}${n >= 4 ? ' · ' + q.b : ''}</span>`).join('')}</span>` : ''}</div>`;
+  box.innerHTML = glb + `<div class="eqrow">${GSLOTS.map(s => { const it = eqItem(s); return `<div class="eqs"><small>${SLOTN[s]}</small>${it ? tile(it, it.i === stSel ? 'sel' : '') : `<div class="gt none"><span>${s === 'sidearm' ? 'Issue pistol' : 'Empty'}</span></div>`}</div>`; }).join('')}</div>
     <div class="stbar${stMul ? ' pick' : ''}">${bar}</div>
     <div class="stmain${stMul ? ' picking' : ''}"><div class="stgrid">${order.map(i => tile(i, (stMul ? (stMul.has(i.i) ? 'tick ' : isEq(i) || i.fv ? 'na ' : '') : i.i === stSel ? 'sel ' : '') + (i.nw ? 'nw' : ''), isEq(i) ? '<em>Equipped</em>' : '')).join('') || '<p class="stnone">Nothing here yet. Crates and the dead are the only ways to get more.</p>'}</div><div class="stside">${sel ? itemCard(sel, { cmp: !isEq(sel) }) + `<div class="stbtn">${isEq(sel) ? `<button class="ghost" id="stOff" type="button">Unequip</button>` : `<button class="go" id="stEq" type="button">Equip</button>`}<button class="ghost${sel.fv ? ' fav' : ''}" id="stFav" type="button" aria-pressed="${!!sel.fv}"><i>${sel.fv ? '★' : '☆'}</i> ${sel.fv ? 'Favourite' : 'Add to favourites'}</button><button class="ghost" id="stUp" type="button">Workbench</button>${isEq(sel) ? '' : sel.fv ? '<p class="fvn">Favourites can\'t be sold or broken down.</p>' : `<button class="ghost" id="stSell" type="button">Sell · ${CR(gVal(sel))}</button><button class="ghost" id="stBrk" type="button">Break down · ${matList(gScrap(sel))}</button>`}</div>` : ''}</div></div>`;
   const redraw = () => { const g = box.querySelector('.stgrid'), y = g ? g.scrollTop : 0, Y = $('loadout').scrollTop; renderStash(); const h = box.querySelector('.stgrid'); if (h) h.scrollTop = y; $('loadout').scrollTop = Y; };
@@ -5642,6 +5717,7 @@ function renderStash() {
   // epics and legendaries ask twice
   for (const [id, n, how] of [['stPSell', 1, 'sell'], ['stPBrk', 2, 'brk']]) { const b = $(id); if (b) b.addEventListener('click', () => { if (pr && stArm !== n) { stArm = n; redraw(); return; } stArm = 0; stashBulk(stMul, how); if (!prog.gear.it.some(i => !isEq(i))) stMul = null; redraw(); applyLoadout(); renderLoadout(); }); }
   const on = (id, f) => { const b = $(id); if (b) b.addEventListener('click', () => { f(); renderStash(); applyLoadout(); renderLoadout(); }); };
+  on('stBest', () => { for (const it of bestItems()) equipItem(it); SFX.level(); });
   on('stEq', () => { equipItem(sel); SFX.level(); }); on('stOff', () => { delete G.eq[gearOf(sel).slot]; syncLoadout(); saveProg(); });
   { const b = $('stUp'); if (b) b.addEventListener('click', () => openBench(sel)); }
   on('stBrk', () => { gScrap(sel).forEach((n, i) => n && addMat(i, n)); G.it.splice(G.it.indexOf(sel), 1); stSel = null; saveProg(); play('scrap', { bus: 'ui', g: 0.7 }); });
@@ -5650,8 +5726,10 @@ function renderStash() {
 }
 // ---- workbench: rare materials turn a gun into something else
 const gScrap = it => [[2, 5, 12, 22, 45][it.r] + (it.u || 0) * 3, [0, 0, 1, 3, 9][it.r], it.r === 4 ? 1 : 0], matList = a => a.map((n, i) => n ? matTxt(i, n) : '').join('');
+const fuel = it => prog.gear.it.filter(o => o !== it && !o.fv && !isEq(o) && gearOf(o).slot === gearOf(it).slot && glv(o) > glv(it)).sort((a, b) => glv(b) - glv(a) || a.r - b.r)[0];
 const FORGE = [
-  { id: 'temper', n: 'Temper', d: it => `Raise its main stat for good. ${it.u || 0} of 5 done.`, ok: it => (it.u || 0) < 5, cr: it => Math.round(gUpCost(it) * 0.4 / 100) * 100, m: it => [Math.round([4, 7, 12, 20, 34][it.r] * (1 + (it.u || 0) * 0.6)), it.r > 1 ? (it.u || 0) + 1 : 0, 0], go: it => { it.u = (it.u || 0) + 1; } },
+  { id: 'temper', n: 'Temper', d: it => `Three levels and a better main stat, for good. ${it.u || 0} of 5 done.`, ok: it => (it.u || 0) < 5, cr: it => Math.round(gUpCost(it) * 0.4 / 100) * 100, m: it => [Math.round([4, 7, 12, 20, 34][it.r] * (1 + (it.u || 0) * 0.6)), it.r > 1 ? (it.u || 0) + 1 : 0, 0], go: it => { it.u = (it.u || 0) + 1; } },
+  { id: 'infuse', n: 'Infuse', d: it => { const f = fuel(it); return f ? `Feed it ${gearOf(f).name} (level ${glv(f)}). It takes that level; the other one is gone.` : 'Takes the level of something higher for the same slot. You have nothing higher to feed it.'; }, ok: it => !!fuel(it), cr: it => 2000 * (it.r + 1), m: it => [4 + it.r * 2, 0, 0], go: it => { const f = fuel(it); it.l = glv(f) - (it.u || 0) * 3; prog.gear.it.splice(prog.gear.it.indexOf(f), 1); } },
   { id: 'reroll', n: 'Re-roll stats', d: () => 'Throw its stats back in the pot, element included.', ok: it => it.r > 0, cr: it => 3000 * (it.r + 1), m: it => [6 + it.r * 4, 1 + it.r, 0], go: it => { const L = gearOf(it).leg; for (let i = 0; i < 40; i++) { it.s = rs(); if (it.r < 4 || !L || gearOf(it).leg === L) break; } } },
   { id: 'refit', n: 'Refit attachments', d: () => 'Strip it and bolt on whatever comes to hand.', ok: it => !it.k, cr: it => 2000 * (it.r + 1), m: it => [8 + it.r * 3, 1, 0], go: it => { const o = JSON.stringify(gearOf(it).att); for (let i = 0; i < 30; i++) { it.a = rs(); if (JSON.stringify(gearOf(it).att) !== o) break; } } },
   { id: 'paint', n: 'Repaint', d: () => 'A new random skin.', ok: it => !it.k, cr: () => 2500, m: () => [6, 0, 0], go: it => { for (let i = 0; i < 60; i++) { it.f = rs(); if (gearOf(it).fin) break; } } },
@@ -5663,7 +5741,7 @@ function renderBench(done) {
   const it = bench, g = gearOf(it); pvSel = g.gun ? { slot: g.slot, id: g.gun, att: g.att, fin: g.fin } : { slot: g.slot, id: 'none', att: {}, fin: null }; wallet();
   $('pvCls').textContent = `${RAR[it.r]} ${g.type.toLowerCase()}`; $('pvName').textContent = g.name; $('pvName').style.color = g.col;
   const ic = $('benchIc'); ic.hidden = !!g.gun; if (!g.gun) ic.src = gSprite(KINDS[it.k], it.r).url; const st = document.querySelector('.gsstage'); st.style.setProperty('--rc', g.col); if (done) { st.classList.remove('forged'); void st.offsetWidth; st.classList.add('forged'); }
-  $('gsOpts').innerHTML = itemCard(it, {}) ; const b = $('benchAct'); b.innerHTML = FORGE.filter(f => f.id === 'temper' || f.id === 'ascend' || f.ok(it)).map(f => { const ok = f.ok(it), m = f.m(it), can = ok && prog.cr >= f.cr(it) && m.every((n, i) => (prog.mat[i] || 0) >= n); return `<button type="button" class="fg${can ? ' can' : ''}" data-f="${f.id}"${ok ? '' : ' disabled'}><b>${f.n}</b><span>${f.d(it)}</span><em>${ok ? CR(f.cr(it)) + m.map((n, i) => n ? `<u class="${(prog.mat[i] || 0) < n ? 'no' : ''}">${matTxt(i, n)}</u>` : '').join('') : 'Done'}</em></button>`; }).join('');
+  $('gsOpts').innerHTML = itemCard(it, {}) ; const b = $('benchAct'); b.innerHTML = FORGE.filter(f => f.id === 'temper' || f.id === 'infuse' || f.id === 'ascend' || f.ok(it)).map(f => { const ok = f.ok(it), m = f.m(it), can = ok && prog.cr >= f.cr(it) && m.every((n, i) => (prog.mat[i] || 0) >= n); return `<button type="button" class="fg${can ? ' can' : ''}" data-f="${f.id}"${ok ? '' : ' disabled'}><b>${f.n}</b><span>${f.d(it)}</span><em>${ok ? CR(f.cr(it)) + m.map((n, i) => n ? `<u class="${(prog.mat[i] || 0) < n ? 'no' : ''}">${matTxt(i, n)}</u>` : '').join('') : f.id === 'infuse' ? '' : 'Done'}</em></button>`; }).join('');
   for (const e of b.querySelectorAll('.fg')) e.addEventListener('click', () => {
     const f = FORGE.find(q => q.id === e.dataset.f), m = f.m(it); if (!f.ok(it)) return; if (m.some((n, i) => (prog.mat[i] || 0) < n)) { SFX.deny(); toast_('Not enough materials. Break down gear you don\'t need, or bring more home.'); return; } if (!pay(f.cr(it))) { toast_('Not enough credits.'); return; }
     m.forEach((n, i) => prog.mat[i] -= n); f.go(it); saveProg(); play(f.id === 'ascend' ? 'loot.rare' : 'objective', { bus: 'ui', g: 0.8 }); play('vk9.seat', { bus: 'ui', g: 0.6 }); if (isEq(it)) applyLoadout(); renderBench(true);
@@ -5672,13 +5750,13 @@ function renderBench(done) {
 // ---- crates: paid for with credits earned in the game. They hint; they don't tell
 const CRATES = [
   { id: 'start', n: 'Enlistment crate', free: 1, p: 0, c: '#d3d6d0', d: 'Standard issue. Everyone gets one, nobody gets two.', w: [[100, 0, 0, 0, 0], [70, 30, 0, 0, 0]], first: 1, m: [8, 0, 0] },
-  { id: 'field', n: 'Field crate', p: 25000, c: '#6cc05a', d: 'Dented, taped shut twice. Mostly what you would expect. Mostly.', w: [[81, 17, 1.9, 0.09, 0.01], [81, 17, 1.9, 0.09, 0.01]], m: [6, 0.25, 0] },
+  { id: 'field', n: 'Field crate', p: 25000, c: '#6cc05a', d: 'Dented, taped shut twice. Mostly what you would expect. Mostly.', w: [[81, 17, 1.9, 0.09, 0.01], [81, 17, 1.9, 0.09, 0.01]], m: [6, 0.25, 0], add: -1 },
   { id: 'vault', n: 'Vault crate', p: 100000, c: '#4f9be0', d: 'Heavier than it looks. Somebody thought one of these was worth locking up.', w: [[64, 31, 4.67, 0.3, 0.03], [64, 31, 4.67, 0.3, 0.03], [0, 86, 13.2, 0.7, 0.1]], m: [16, 2, 0.02] },
-  { id: 'black', n: 'Black crate', p: 400000, c: '#f59a2c', d: 'No markings. It hums when nobody is looking at it.', w: [[22, 60, 16.9, 1, 0.1], [22, 60, 16.9, 1, 0.1], [0, 0, 96, 3.6, 0.4]], m: [40, 7, 0.2] }
+  { id: 'black', n: 'Black crate', p: 400000, c: '#f59a2c', d: 'No markings. It hums when nobody is looking at it.', w: [[22, 60, 16.9, 1, 0.1], [22, 60, 16.9, 1, 0.1], [0, 0, 96, 3.6, 0.4]], m: [40, 7, 0.2], add: 1.5 }
 ];
 const crateSpr = c => { const k = 'crate' + c; if (gTex[k]) return gTex[k]; const cv = document.createElement('canvas'); cv.width = 34; cv.height = 26; const g = cv.getContext('2d'), R = (q, x, y, w, h) => { g.fillStyle = q; g.fillRect(x, y, w, h); }; R('#0b0a12', 1, 3, 32, 22); R('#0b0a12', 3, 1, 28, 3); R('#3c4456', 2, 4, 30, 20); R('#6d7a8c', 4, 2, 26, 2); R('#525d70', 2, 4, 30, 6); R('#2c3140', 2, 11, 30, 13); R('#0b0a12', 2, 10, 30, 1); R(c, 5, 5, 3, 18); R(c, 26, 5, 3, 18); R('#0b0a12', 13, 7, 8, 9); R(c, 14, 8, 6, 7); R('#f4f0e2', 16, 10, 2, 3); R('#1f222e', 2, 23, 30, 1); return gTex[k] = cv.toDataURL(); };
-const shopItems = () => { const R = mulb(prog.gear.shop | 0), W = ODDS.shop; return [0, 1, 2, 3].map(j => { let x = R() * 100, r = 1; for (; r < 4; r++) { x -= W[r]; if (x < 0) break; } const k = R() < 0.5 ? 0 : 1 + (R() * 3 | 0), it = { k, b: R() * (k ? 3 : 6) | 0, r, l: Math.max(1, prog.gear.slv || prog.level), s: 1 + (R() * 2e9 | 0), a: 1 + (R() * 2e9 | 0), f: 1 + (R() * 2e9 | 0), u: 0 }; return { it, p: gVal(it) * 5, gone: (prog.gear.sold || []).includes(j), j }; }); };
-function newShop() { prog.gear.shop = Math.random() * 1e9 | 0; prog.gear.sold = []; prog.gear.slv = prog.level; }
+const shopItems = () => { const R = mulb(prog.gear.shop | 0), W = ODDS.shop; return [0, 1, 2, 3].map(j => { let x = R() * 100, r = 1; for (; r < 4; r++) { x -= W[r]; if (x < 0) break; } const k = R() < 0.5 ? 0 : 1 + (R() * 6 | 0), it = { k, b: R() * (k ? 3 : 6) | 0, r, l: Math.max(LV0, (prog.gear.slv || LV0) - 2 + r * 2), s: 1 + (R() * 2e9 | 0), a: 1 + (R() * 2e9 | 0), f: 1 + (R() * 2e9 | 0), u: 0 }; return { it, p: gVal(it) * 5, gone: (prog.gear.sold || []).includes(j), j }; }); };
+function newShop() { prog.gear.shop = Math.random() * 1e9 | 0; prog.gear.sold = []; prog.gear.slv = Math.round(bestLvl()); }
 let mkSel = null;
 function renderMarket() {
   wallet(); const box = $('mPanel'), off = shopItems(), sel = off.find(o => o.j === mkSel && !o.gone);
@@ -5697,7 +5775,7 @@ let crateT = [];
 function openCrate(c) {
   if (!stashRoom(c.w.length) || (c.free ? prog.freed : !pay(c.p))) return; if (c.free) prog.freed = 1;
   const mats = c.m.map((v, i) => { const q = v * rnd(0.7, 1.3); return Math.floor(q) + (Math.random() < q % 1 ? 1 : 0); }); mats.forEach((n, i) => { prog.mat[i] = (prog.mat[i] || 0) + n; });
-  const its = c.w.map((w, i) => mkItem(rollR(0, 0, w), c.first ? (i ? { k: 1 + (Math.random() * 3 | 0) } : { k: 0, b: Math.random() * 3 | 0 }) : { lv: 1, g: 0.72 })).sort((a, b) => a.r - b.r); for (const it of its) { it.i = prog.gear.n++; it.nw = 1; prog.gear.it.push(it); } if (c.first) equipItem(its.find(i => i.k === 0)); saveProg();   // yours before the show starts
+  const its = c.w.map((w, i) => mkItem(rollR(0, 0, w), c.first ? (i ? { k: 2, l: LV0 } : { k: 0, b: Math.random() * 3 | 0, l: LV0 }) : { g: 0.45, add: c.add || 0 })).sort((a, b) => a.r - b.r); for (const it of its) { it.i = prog.gear.n++; it.nw = 1; prog.gear.it.push(it); } if (c.first) equipItem(its.find(i => i.k === 0)); saveProg();   // yours before the show starts
   const o = $('crate'), top = its[its.length - 1].r, at = (ms, f) => crateT.push(setTimeout(f, ms)); crateT.forEach(clearTimeout); crateT = [];
   o.hidden = false; o.className = 'crate'; o.style.setProperty('--rc', RCOL[0]); o.innerHTML = `<div class="crays"></div><div class="cbox"><img alt="" src="${crateSpr(c.c)}"></div><div class="cout"></div><button class="go" type="button" id="crDone" hidden>Done</button><small class="cskip">${isTouch ? 'Tap' : 'Click'} to skip</small>`;
   const show = i => { const h = o.querySelector('.cout'); if (h.children.length > i) return; const d = document.createElement('div'); d.className = 'ccell'; d.innerHTML = itemCard(its[i], {}); h.append(d); play(its[i].r >= 3 ? 'loot.rare' : 'loot', { bus: 'ui', g: 0.55 + its[i].r * 0.12, rate: 1 - (4 - its[i].r) * -0.03 }); o.style.setProperty('--rc', RCOL[its[i].r]); };
@@ -5755,7 +5833,7 @@ function markElite(e, k) {
 function wardBreak(e, remote) { e.ward = 0; if (e.halo && e.elk === 'ward') e.halo.visible = false; spark(e.x, e.y + 1.2, e.z, 0x9bdcff, 26, 6, 4); play('sh.break', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.9, ref: 8, max: 60 }); if (!remote && NET.on && NET.host) netSend({ t: 'evb', n: e.nid }); }
 function eliteDeath(e) {
   if (e.elk !== 'volatile') return; const x = e.x, y = e.y + 0.8, z = e.z; play('beep', { at: { x, y, z }, g: 1, ref: 8, max: 50, rate: 1.4 }); fxPuff('fire', x, y, z, { s: 0.6, s1: 2, life: 0.6, vy: 0.4 });
-  setTimeout(() => { if (S && S.running) { burst(x, y, z, 4.5, 60, e); splash({ x, y, z }, 4.8, 55); addShake(0.35); } }, 650);
+  setTimeout(() => { if (S && S.running) { burst(x, y, z, 4.5, 60 * waveHp(), e); splash({ x, y, z }, 4.8, 55); addShake(0.35); } }, 650);
 }
 function updateElites(dt) {
   for (const e of enemies) {
@@ -5848,7 +5926,7 @@ function evEnd(ok) { if (NET.on && NET.host) netSend({ t: 'eve', ok }); evDone(o
 function evDone(ok) {
   const E = S && S.ev; if (!E) return; const { k, x, y, z } = E; clearEv(); if (!ok) { omen(k === 'heist' ? 'The vault crew packed up. Too slow..' : 'The case is gone. Somebody else has it now..'); return; }
   if (k === 'smug') { earn(5000 * wavePay(), 'event', { tag: 'Contraband delivered', gold: 1 }); addMat(1, 1); gainXP(1000, 'Contraband delivered', true, true); }
-  if (k === 'heist') { earn(11000 * wavePay(), 'event', { tag: 'Vault cracked', gold: 1 }); addMat(0, 8); addMat(1, 2); gainXP(2500, 'Vault cracked', true, true); burst(x, y + 1, z, 3, 40); dropGear(mkItem(rollR(PK.luck || 0, 0, ODDS.boss), { lv: S.wave >> 1 }), x, y, z + 1.6); addShake(0.4); }
+  if (k === 'heist') { earn(11000 * wavePay(), 'event', { tag: 'Vault cracked', gold: 1 }); addMat(0, 8); addMat(1, 2); gainXP(2500, 'Vault cracked', true, true); burst(x, y + 1, z, 3, 40 * abil()); dropGear(mkItem(rollR(PK.luck || 0, 0, ODDS.boss), { run: 1, add: 1 }), x, y, z + 1.6); addShake(0.4); }
   play('cash.big', { bus: 'ui', g: 0.9 });
 }
 function updateEvents(dt) {
@@ -5884,16 +5962,18 @@ function evWaveStart(q) {   // the wave the host is about to send, bent by a dea
 function evWaveClear() { if (S.mod && S.mod.w <= S.wave) S.mod = null; if (S.elite && S.elite <= S.wave) S.elite = 0; if (isAuth()) { if (S.ev && !S.ev.opts && S.wave >= S.ev.until) evEnd(0); setTimeout(() => S && S.running && S.intermission > 0 && rollEvent(), 3200); } }
 // ================= end of a run =================
 function bankRun() { if (!S || S.banked) return; S.banked = 1; for (const l of loot) if (l.v) { if (l.id === 'chit') { S.score += l.v; S.led.chit = (S.led.chit || 0) + l.v; } else { const i = +l.id[1]; prog.mat[i] = (prog.mat[i] || 0) + l.v; if (S.mats) S.mats[i] += l.v; } } for (const l of loot) scene.remove(l.g); loot.length = 0; sweepGear0(); clearEv(); if (S.risk && S.exResult !== 'out') { const l = Math.round(S.score * S.risk); S.score -= l; S.led.lost = l; } S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.contracts = (stats.contracts || 0) + S.con.filter(c => c.done).length; stats.gear = (stats.gear || 0) + S.loot.length; saveProg(); }
-function sweepGear0() { for (const d of gDrops.slice()) { const it = d.it; it.i = prog.gear.n++; S.loot.push(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); } else { it.sold = 1; S.score += gVal(it); S.led.sold = (S.led.sold || 0) + gVal(it); } } clearGear(); }
+function sweepGear0() { for (const d of gDrops.slice()) { const it = d.it; it.i = prog.gear.n++; S.loot.push(it); makeRoom(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); } else { it.sold = 1; S.score += gVal(it); S.led.sold = (S.led.sold || 0) + gVal(it); } } clearGear(); }
 const LEDN = [['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['sold', 'Gear sold'], ['event', 'Side jobs'], ['exfil', 'Got out alive'], ['lost', 'Lost when you fell'], ['spent', 'Spent in the field']];
 function renderOver() {
   const m = Math.floor(S.t / 60), sec = String(Math.floor(S.t % 60)).padStart(2, '0'), waves = S.exResult ? S.wave : Math.max(0, S.wave - 1), rec = S.net > 0 && S.net >= (stats.bestHaul || 0), L = S.loot.slice().sort((a, b) => b.r - a.r), max = prog.level >= MAX_LEVEL;
   const hid = new Set(reduceMotion ? [] : L.filter(sealed));
   $('overBody').innerHTML = `<div class="ocash"><small>${rec ? 'Best haul yet' : 'Banked'}</small><b id="oCash">0Ȼ</b><div class="oled">${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${k === 'spent' || k === 'lost' ? ' class="neg"' : ''}><span>${n}</span><b>${k === 'spent' || k === 'lost' ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || '<div><span>Nothing earned this time</span></div>'}</div><div class="owal"><span>Your credits</span><b>${CR(prog.cr)}</b></div><div class="ocard" id="oCard"></div></div>
     <div class="oright"><div class="oxp"><div><small>XP earned</small><b>+${S.xp.toLocaleString('en-GB')}</b><span>Level ${prog.level}${prog.level > S.lv0 ? ` <em>up ${prog.level - S.lv0}</em>` : ''}</span></div><div class="track"><i id="oXpF" style="transform:scaleX(${prog.level > S.lv0 || max ? 0 : (S.xp0 / xpNeed(S.lv0)).toFixed(3)})"></i></div></div>
+    <div class="osec ogl"><small>Best gear level</small><div><b>${Math.floor(bestLvl())}</b>${Math.floor(bestLvl()) > Math.floor(S.gl0 || 0) ? `<em>up ${Math.floor(bestLvl()) - Math.floor(S.gl0 || 0)}</em>` : ''}<span>${bestItems().length ? `${bestItems().length} upgrade${bestItems().length > 1 ? 's' : ''} waiting` : 'Nothing better to put on yet'}</span>${bestItems().length ? '<button class="ghost" id="oBest" type="button">Equip highest</button>' : ''}</div></div>
     <div class="osec"><small>Contracts · ${S.con.filter(c => c.done).length} of 3 completed</small>${S.con.map(conRow).join('')}</div>
     <div class="osec"><small>Loot collected · ${L.length}</small><div class="oloot">${L.map(i => hid.has(i) ? `<button type="button" class="gt r${i.r}" aria-label="${sealName(i)}, unidentified">${sealIcon(i)}<span>${sealName(i)}</span></button>` : tile(i, '', i.sold ? '<em>Sold</em>' : '')).join('') || '<p class="stnone">No gear dropped this time.</p>'}</div>${S.mats.some(Boolean) ? `<div class="cmats">${S.mats.map((n, i) => n ? matTxt(i, n).replace('</span>', ' ' + MATN[i] + '</span>') : '').join('')}</div>` : ''}</div>
     <div class="ostat">${[['Waves', waves], ['Kills', S.kills], ['Headshots', S.tr.head || 0], ['Gold targets', S.tr.bounty || 0], ['Time', `${m}:${sec}`]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join('')}</div></div>`;
+  { const b = $('oBest'); if (b) b.addEventListener('click', () => { for (const it of bestItems()) equipItem(it); calcGear(); SFX.level(); b.previousElementSibling.textContent = 'All on'; b.remove(); }); }
   // the outlines are opened one after another, best last
   const cells = [...$('overBody').querySelectorAll('.oloot .gt')], pick = i => { cells.forEach((o, j) => o.classList.toggle('sel', i === j)); $('oCard').innerHTML = itemCard(L[i], {}); };
   const reveal = i => { const it = L[i], b = cells[i]; if (!hid.has(it) || !b.isConnected) return; hid.delete(it); b.innerHTML = gIcon(it) + `<span>${gearOf(it).name}</span>` + (it.sold ? '<em>Sold</em>' : ''); b.classList.add('rev'); b.setAttribute('aria-label', gearOf(it).name); play(it.r >= 3 ? 'loot.rare' : 'loot', { bus: 'ui', g: 0.5 + it.r * 0.12 }); if (it.r === 4) { play('level', { bus: 'ui', g: 0.7, rate: 0.84 }); pick(i); } };
@@ -6038,6 +6118,8 @@ function updateEnemyTags(dt) {
   for (const n of dnums) if (n.t > 0.9) n.el.remove();
   dnums = dnums.filter(n => n.t <= 0.9);
 }
+let gearNk = '';
+function gearHud() { const you = Math.floor(PK.gl || LV_NONE), rec = recLvl(), k = you + '/' + rec; if (k === gearNk) return; gearNk = k; const e = $('gearN'); e.textContent = `Level ${rec} · you ${you}`; e.className = 'ob-g ' + (you >= rec - 5 ? 'ok' : you >= rec - 25 ? 'mid' : 'low'); }
 function updateTags() {
   for (const p of NET.peers.values()) {
     if (!p.tag) {
@@ -6047,7 +6129,7 @@ function updateTags() {
     }
     const nm = p.tag.children[0], rk = p.tag.children[1];
     if (nm.textContent !== p.name) nm.textContent = p.name;
-    const rt = p.dn ? '✚ DOWNED · revive' : `Lv ${p.lvl} · ${rankOf(p.lvl).title}`; if (rk.textContent !== rt) rk.textContent = rt; rk.style.color = p.dn ? '#ff5a48' : '';
+    const rt = p.dn ? '✚ DOWNED · revive' : `Lv ${p.lvl}${p.gl ? ` · Gear ${p.gl}` : ` · ${rankOf(p.lvl).title}`}`; if (rk.textContent !== rt) rk.textContent = rt; rk.style.color = p.dn ? '#ff5a48' : '';
     _tv.set(p.x, p.y + (p.dn ? 1.15 : 2.2), p.z).project(cam);
     const show = p.a && p.model && _tv.z < 1 && Math.abs(_tv.x) < 1.1 && Math.abs(_tv.y) < 1.1 && mode === 'game';
     p.tag.hidden = !show;
@@ -6059,7 +6141,7 @@ function updateTags() {
   }
 }
 function hud() {
-  const P = S.p;
+  const P = S.p; gearHud();
   if (NET.on) updateTags();
   updateEnemyTags(Math.min(0.05, (performance.now() - (hud.last || performance.now())) / 1000)); hud.last = performance.now();
   updateParty();
@@ -7120,19 +7202,19 @@ function onNet(m) {
       addPeer(m); setHost(m.host); renderLobby();
       if (NET.host) { netSend({ t: 'map', to: m.id, map: MAP }); if (MAP === 'dune' && mode === 'game') setTimeout(() => netSend({ t: 'doors', to: m.id, l: DUNE.doors.map((d, i) => d.open ? i : -1).filter(i => i >= 0) }), 1500); }
       if (mode === 'game') feedNote(`${m.name} joined`);
-      if (NET.host && mode === 'game' && S && S.running) netSend({ t: 'start', to: m.id, tod: S.tod, seed: S.seed, wx: env.w, map: MAP });
+      if (NET.host && mode === 'game' && S && S.running) netSend({ t: 'start', to: m.id, tod: S.tod, seed: S.seed, wx: env.w, map: MAP, thr: runThr });
       break;
     case 'leave': removePeer(m.id); setHost(m.host); renderLobby(); break;
     case 'map': if ((m.map === 'dune' ? 'dune' : 'kessa') !== MAP) { lobbyStatus('Switching to the host\'s map…'); goMap(m.map === 'dune' ? 'dune' : 'kessa', NET.room); } break;
     case 'door': if (MAP === 'dune' && S && S.running) { const d = DUNE.doors[m.i]; if (d && !d.open) openDoor(d, true, m.n); } break;
     case 'doors': if (MAP === 'dune' && S && S.running) for (const i of m.l || []) { const d = DUNE.doors[i]; if (d && !d.open) openDoor(d, true); } break;
     case 'start': if (m.map && m.map !== MAP) { goMap(m.map, NET.room); break; }
-      if (mode !== 'travel' && (mode !== 'game' || !S || !S.running)) start(m.tod, m.seed, m.wx); break;
+      if (mode !== 'travel' && (mode !== 'game' || !S || !S.running)) start(m.tod, m.seed, m.wx, m.thr); break;
     case 'probe': netSend({ t: 'ping', at: Date.now() }); break;
     case 'p': {
       let p = NET.peers.get(m.from); if (!p) { addPeer({ id: m.from, name: m.n || 'Operator', lvl: m.l }); p = NET.peers.get(m.from); if (!p) break; }
       p.live = true; p.seen = performance.now(); p.w = m.w || 'vk9';
-      Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, yw: m.yw, pt: m.pt, a: m.a, f: m.f, ab: m.ab, hp: m.hp ?? 100, sh: m.sh ?? 100, hl: m.hl, dn: m.dn || 0, c: m.dn ? 1 : m.c || 0, kills: m.k || 0, xpRun: m.xr || 0 });
+      p.gl = m.gl | 0; p.ap = +m.ap || 1; Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, yw: m.yw, pt: m.pt, a: m.a, f: m.f, ab: m.ab, hp: m.hp ?? 100, sh: m.sh ?? 100, hl: m.hl, dn: m.dn || 0, c: m.dn ? 1 : m.c || 0, kills: m.k || 0, xpRun: m.xr || 0 });
       if (m.n) p.name = m.n;
       if (m.l) p.lvl = m.l;
       break;
@@ -7142,7 +7224,7 @@ function onNet(m) {
     case 'rev': if (m.to === NET.id && S && S.running) reviveMe(m.n); break;
     case 'revp': if (m.to === NET.id && S && S.running && S.p.downed) { S.p.revBy = 0.5; S.p.revProg = +m.p || 0; } break;
     case 'hit':
-      if (NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) { e.kx += +m.kx || 0; e.kz += +m.kz || 0; if (m.c) e.chill = 2; if (m.s) shieldHit(e, +m.d || 0); else if (+m.d > 0) hurtEnemy(e, Math.min(900, +m.d || 0), !!m.h, m.g ? 'gear' : '', m.from); } }
+      if (NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) { e.kx += +m.kx || 0; e.kz += +m.kz || 0; if (m.c) e.chill = 2; if (m.s) shieldHit(e, +m.d || 0); else if (+m.d > 0) hurtEnemy(e, Math.min(1e9, +m.d || 0), !!m.h, m.g ? 'gear' : '', m.from); } }
       break;
     case 'kill':
       if (!NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) killEnemy(e, !!m.h, m.c, m.by); else if (m.by === NET.id) creditKill(ETYPES[m.ty] || 'trooper', !!m.h, m.c); else if (S && S.running) squadCash(ETYPES[m.ty] || 'trooper', !!m.h, isBounty(m.n, ETYPES[m.ty])); }
@@ -7180,8 +7262,8 @@ function onNet(m) {
 }
 function applySnapshot(m) {
   if (m.o && S.obj) { const o = S.obj; o.t = m.o[0]; o.prog = m.o[1]; o.k = m.o[2]; if (o.ty === 'upload') { o.dx = m.o[3]; o.dz = m.o[4]; o.dy = m.o[5]; } (m.o[6] || []).forEach((v, i) => { if (o.pts[i]) o.pts[i][3] = v; }); }
-  if (m.w !== NET.lastW && m.w > 0) { banner(`Wave ${m.w}`, 'Hostiles inbound', 2); SFX.wave(); }
-  NET.lastW = m.w; S.wave = m.w;
+  if (m.w !== NET.lastW && m.w > 0) { S.wave = m.w; banner(`Wave ${m.w}`, `Hostiles inbound · level ${recLvl()}`, 2); SFX.wave(); }
+  if (m.h !== undefined) runThr = m.h | 0; NET.lastW = m.w; S.wave = m.w;
   if (m.i && !NET.lastI && S.wave > 0) waveCleared();
   if (m.i && !NET.lastI && S.wave === 0) sweepCleared();
   S.exVoteN = m.xv || 0;
@@ -7236,14 +7318,14 @@ function netTick(dt) {
   if (NET.sendT <= 0) {
     NET.sendT = 1 / 12;
     netSend({ t: 'p', x: r2(P.x), y: r2(P.y), z: r2(P.z), yw: r2(P.yaw), pt: r2(P.pitch), a: P.dead ? 0 : 1,
-      dn: P.downed ? 1 : 0, f: (input.fire || P.autoOn) && !P.dead && !P.downed && P.reloadT <= 0 && P.mag > 0 ? 1 : 0, n: callsign, l: prog.level, w: curW,
+      dn: P.downed ? 1 : 0, f: (input.fire || P.autoOn) && !P.dead && !P.downed && P.reloadT <= 0 && P.mag > 0 ? 1 : 0, n: callsign, l: prog.level, gl: Math.floor(PK.gl || LV_NONE), ap: r2(abil()), w: curW,
       hp: Math.round(Math.max(0, P.hp) / P.hpMax * 100), sh: Math.round(P.shield / P.shMax * 100), hl: P.mend ? 1 : 0, ab: P.aboard ? 1 : 0, k: S.kills, xr: S.xp, c: r2(P.ch) });
   }
   if (NET.host) {
     NET.snapT -= dt;
     if (NET.snapT <= 0) {
       NET.snapT = 0.1;
-      netSend({ t: 's', w: S.wave, i: S.intermission > 0 ? Math.ceil(S.intermission) : 0, vv: S.votes ? S.votes.size : 0, xv: S.exVotes ? S.exVotes.size : 0, x: S.exfil ? [EX_PH.indexOf(S.exfil.ph), Math.ceil(S.exfil.t)] : 0, q: S.queue.length, o: S.obj ? [Math.round(S.obj.t), r2(S.obj.prog), S.obj.k, r2(S.obj.dx || 0), r2(S.obj.dz || 0), r2(S.obj.dy || 0), S.obj.pts.map(p => r2(p[3]))] : 0,
+      netSend({ t: 's', h: runThr, w: S.wave, i: S.intermission > 0 ? Math.ceil(S.intermission) : 0, vv: S.votes ? S.votes.size : 0, xv: S.exVotes ? S.exVotes.size : 0, x: S.exfil ? [EX_PH.indexOf(S.exfil.ph), Math.ceil(S.exfil.t)] : 0, q: S.queue.length, o: S.obj ? [Math.round(S.obj.t), r2(S.obj.prog), S.obj.k, r2(S.obj.dx || 0), r2(S.obj.dz || 0), r2(S.obj.dy || 0), S.obj.pts.map(p => r2(p[3]))] : 0,
         e: enemies.filter(e => !e.dead).map(e => [e.nid, ETYPES.indexOf(e.type), Math.round(e.x * 100), Math.round(e.y * 100), Math.round(e.z * 100), Math.round(e.g.rotation.y * 100), Math.round(e.hp), Math.round(e.max), e.act | 0]) });
     }
     if (P.dead && [...NET.peers.values()].every(p => !p.a) && !(S.exfil && S.exfil.ph === 'gone')) { netSend({ t: 'over' }); gameOver(); return; }
@@ -7352,6 +7434,7 @@ function goMap(map, rejoin) {
   location.href = location.pathname + '?map=' + map + '#lobby';
 }
 function renderLobbyMap() {
+  renderThreat();
   for (const b of document.querySelectorAll('#lobMap button')) { b.setAttribute('aria-pressed', b.dataset.map === MAP ? 'true' : 'false'); b.disabled = NET.on && !NET.host && b.dataset.map !== MAP; }
   $('lobMapNote').textContent = NET.on ? (NET.host ? 'You pick the map. Changing it reloads the squad into the room.' : 'The host picks the map.') : 'Pick the map before you create or join a room.';
 }
@@ -7390,7 +7473,7 @@ $('createBtn').addEventListener('click', () => {
 });
 $('joinBtn').addEventListener('click', () => netConnect($('roomCode').value));
 $('roomCode').addEventListener('keydown', e => { if (e.key === 'Enter') netConnect($('roomCode').value); });
-$('mpStart').addEventListener('click', () => { if (!NET.host) return; const tod = [0, 1, 2, 2, 3, 3][Math.floor(Math.random() * 6)], seed = 1 + Math.floor(Math.random() * 100000); const wx = 'clear'; netSend({ t: 'start', tod, seed, wx, map: MAP }); start(tod, seed, wx); });
+$('mpStart').addEventListener('click', () => { if (!NET.host) return; const tod = [0, 1, 2, 2, 3, 3][Math.floor(Math.random() * 6)], seed = 1 + Math.floor(Math.random() * 100000); const wx = 'clear'; netSend({ t: 'start', tod, seed, wx, map: MAP, thr: prog.tsel | 0 }); start(tod, seed, wx, prog.tsel); });
 let armoryFrom = 'solo';
 $('mpLoadout').addEventListener('click', () => { armoryFrom = 'lobby'; mode = 'loadout'; showOnly('loadout'); $('deployBtn').textContent = 'Back to lobby'; $('deployBtn').hidden = false; showArmory(); });
 $('mpLeave').addEventListener('click', () => { netLeave(); mode = 'menu'; showOnly('playMenu'); });
@@ -8264,7 +8347,7 @@ function applyMissile(x, y, z, by) {
   for (const e of enemies) {
     if (e.dead) continue;
     const dx = e.x - x, dz = e.z - z, d = Math.hypot(dx, (e.y + 1) - y, dz);
-    if (d < R) { const f = 1 - d / R; e.kx += dx / (d || 1) * 20 * f; e.kz += dz / (d || 1) * 20 * f; e.vy = 7 * f; hurtEnemy(e, 180 + 900 * f, false, 'missile', by); }
+    if (d < R) { const f = 1 - d / R; e.kx += dx / (d || 1) * 20 * f; e.kz += dz / (d || 1) * 20 * f; e.vy = 7 * f; hurtEnemy(e, (180 + 900 * f) * abilOf(by), false, 'missile', by); }
   }
 }
 // mark enemies on screen while flying the missile
@@ -8303,7 +8386,7 @@ function renderInterHud() {
   const t = Math.ceil(S.intermission);
   const need = NET.on ? 1 + liveN() : 1, have = NET.on ? (NET.host ? (S.votes ? S.votes.size : 0) : (S.voteN || (S.myVote ? 1 : 0))) : 0;
   const exTxt = exfilReady() ? `<span class="exh">Exfil open · terminal at ${EX_NAME}</span>` : '';
-  el.innerHTML = `<b>Next wave in ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</b><span>${isTouch ? 'Tap SKIP' : 'Press V'} to ${NET.on ? `vote to skip · ${have}/${need}` : 'skip'} · Support terminal open</span>${exTxt}`;
+  el.innerHTML = `<b>Next wave in ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</b><span>${isTouch ? 'Tap SKIP' : 'Press V'} to ${NET.on ? `vote to skip · ${have}/${need}` : 'skip'} · next is level ${recLvl() + 10}, you are ${Math.floor(PK.gl || LV_NONE)}</span>${exTxt}`;
 }
 
 // ---------------- outpost sweep (before wave 1) ----------------
@@ -8807,7 +8890,7 @@ function renderProfile() {
   rows.sort((a, b) => a[0] - b[0]);
   $('pRewards').innerHTML = rows.map(([l, n, d]) => `<div class="${prog.level >= l ? 'got' : ''}"><em>Lv ${l}</em><span><b>${n}</b><br><small>${d}</small></span><em>${prog.level >= l ? 'Unlocked' : 'Locked'}</em></div>`).join('');
 }
-function showOnly(id) { for (const k of ['menu', 'loadout', 'pause', 'over', 'lobby', 'playMenu', 'profile']) $(k).hidden = k !== id; $('score').hidden = true; $('settings').hidden = true; scoreSticky = false; }
+function showOnly(id) { if (arguments[0] === 'playMenu' || arguments[0] === 'lobby') setTimeout(renderThreat); for (const k of ['menu', 'loadout', 'pause', 'over', 'lobby', 'playMenu', 'profile']) $(k).hidden = k !== id; $('score').hidden = true; $('settings').hidden = true; scoreSticky = false; }
 function refreshRank() {
   const rk = rankOf(prog.level);
   $('mBadge').innerHTML = badgeSVG(prog.level, 72);
@@ -8817,7 +8900,16 @@ function refreshRank() {
   $('mFill').style.transform = `scaleX(${prog.xp / xpNeed(prog.level)})`;
   $('mXp').textContent = `${prog.xp.toLocaleString()} / ${xpNeed(prog.level).toLocaleString()} XP`;
 }
-function start(tod, seed, wx) {
+// threat: a harder place to start, once you have earned it
+function renderThreat() {
+  prog.tsel = Math.max(0, Math.min(prog.tmax, prog.tsel | 0)); const t = prog.tsel, wait = NET.on && !NET.host;
+  for (const e of document.querySelectorAll('.thr')) {
+    e.innerHTML = wait ? '<small>The host picks the threat.</small>' : `<button class="ghost" type="button" data-t="-1" aria-label="Lower threat"${t ? '' : ' disabled'}>−</button><b>${t ? 'Threat ' + ROMAN_[t] : 'Standard'}</b><button class="ghost" type="button" data-t="1" aria-label="Raise threat"${t < prog.tmax ? '' : ' disabled'}>+</button><small>Starts at level ${10 + t * 50}${t ? ` · pays ${35 * t}% more, better finds` : ''}. ${t < prog.tmax ? '' : prog.tmax < 9 ? `Hold wave 10 here to unlock Threat ${ROMAN_[prog.tmax + 1]}.` : ''}</small>`;
+    for (const b of e.querySelectorAll('button')) b.addEventListener('click', () => { prog.tsel = t + +b.dataset.t; saveProg(); SFX.tick(); renderThreat(); });
+  }
+}
+function start(tod, seed, wx, thr = 0) {
+  runThr = thr | 0;
   initAudio(); syncLoadout(); applySuit(); S.running = false;
   if (wx === undefined || MAP !== 'dune') wx = 'clear';   // missions start with clear skies; the weather can turn later
   if (tod === undefined) tod = [0, 1, 2, 2, 3, 3][Math.floor(Math.random() * 6)];
@@ -8863,15 +8955,15 @@ function toMenu() {
 }
 $('playBtn').addEventListener('click', () => { initAudio(); netLeave(); mode = 'menu'; showOnly('playMenu'); });
 $('playBack').addEventListener('click', () => { mode = 'menu'; showOnly('menu'); });
-$('soloDeploy').addEventListener('click', () => { initAudio(); netLeave(); start(); });
+$('soloDeploy').addEventListener('click', () => { initAudio(); netLeave(); start(undefined, undefined, undefined, prog.tsel); });
 $('soloLoadout').addEventListener('click', () => { armoryFrom = 'solo'; mode = 'loadout'; showOnly('loadout'); $('deployBtn').textContent = 'Deploy'; $('deployBtn').hidden = false; showArmory(); });
 $('loadoutBtn').addEventListener('click', () => { initAudio(); armoryFrom = 'menu'; mode = 'loadout'; showOnly('loadout'); $('deployBtn').hidden = true; showArmory(); });
 $('profileBtn').addEventListener('click', () => { mode = 'menu'; showOnly('profile'); renderProfile(); });
 $('profileBack').addEventListener('click', () => { mode = 'menu'; showOnly('menu'); });
 $('mpBtn').addEventListener('click', () => { initAudio(); mode = 'menu'; showOnly('lobby'); renderLobby(); if (!NET.on) lobbyStatus(serverUrl ? 'Create a room and send the code to your squad, or type a code and join.' : 'Enter the server address you set up, then create or join a room.'); });
 $('backBtn').addEventListener('click', () => { mode = 'menu'; if (armoryFrom === 'lobby') { showOnly('lobby'); renderLobby(); } else if (armoryFrom === 'solo') showOnly('playMenu'); else showOnly('menu'); });
-$('deployBtn').addEventListener('click', () => { if (armoryFrom === 'lobby') { mode = 'menu'; showOnly('lobby'); renderLobby(); } else start(); });
-$('againBtn').addEventListener('click', () => { if (NET.on) toLobby(); else if (S && S.wasNet) { const c = S.wasNet; toLobby(); $('roomCode').value = c; lobbyStatus('You left room ' + c + '. Join again below if they are still playing.'); } else start(); });
+$('deployBtn').addEventListener('click', () => { if (armoryFrom === 'lobby') { mode = 'menu'; showOnly('lobby'); renderLobby(); } else start(undefined, undefined, undefined, prog.tsel); });
+$('againBtn').addEventListener('click', () => { if (NET.on) toLobby(); else if (S && S.wasNet) { const c = S.wasNet; toLobby(); $('roomCode').value = c; lobbyStatus('You left room ' + c + '. Join again below if they are still playing.'); } else start(undefined, undefined, undefined, runThr); });
 $('overMenuBtn').addEventListener('click', toMenu);
 // leaving early still gets you the report; in a squad the others play on
 $('quitBtn').addEventListener('click', () => { if (mode !== 'game' || !S || !S.running || S.intro) { toMenu(); return; } const code = NET.on ? NET.room : ''; S.quit = 1; if (NET.on) netLeave(); S.wasNet = code; gameOver(); });
