@@ -5,34 +5,50 @@
 // Clients connect to wss://<your-worker>/room/<CODE>?name=<callsign>.
 // The first player in a room is the host; if the host leaves, the next oldest player takes over.
 // The server only relays messages; the host's game runs the enemies.
+// Lobby list: one more instance (named __LOBBY__) keeps what each room reports about itself; GET /api/rooms reads it.
+// Dead connections: every client says something at least once a minute. Anyone silent for longer is dropped, and a player
+// who comes back replaces their own old connection, so nobody appears twice.
 
-const MAX_PLAYERS = 4;
+const MAX_PLAYERS = 4, SILENT = 100000, CHECK = 30000, PROBE = 4000, ROOM_TTL = 100000;
 
 export class Room {
   constructor(ctx, env) {
-    this.ctx = ctx;
+    this.ctx = ctx; this.env = env; this.seen = new Map(); this.meta = null; this.rooms = new Map();
   }
 
   async fetch(request) {
-    if (new URL(request.url).pathname.startsWith('/api/')) return this.api(request);
+    const path0 = new URL(request.url).pathname;
+    if (path0 === '/api/rooms' || path0 === '/lobby/report') return this.lobby(request, path0);
+    if (path0.startsWith('/api/')) return this.api(request);
     if (request.headers.get('Upgrade') !== 'websocket') {
       return new Response('Expected a WebSocket upgrade', { status: 426 });
     }
+    const url = new URL(request.url), cid = (url.searchParams.get('cid') || '').replace(/[^\w\-]/g, '').slice(0, 40);
+    const k = +url.searchParams.get('k') || 0;   // when the client opened it: an abandoned attempt can arrive after the real one
+    if (cid && this.players().some(p => p.a.cid === cid && (p.a.k || 0) > k)) return new Response('Superseded by a newer connection', { status: 409 });
+    for (const p of this.players()) if ((cid && p.a.cid === cid) || this.isDead(p.a)) this.drop(p.ws, 4001);
     const live = this.players();
     if (live.length >= MAX_PLAYERS) return new Response('Room is full', { status: 403 });
 
-    const url = new URL(request.url);
     const name = (url.searchParams.get('name') || 'Operator').replace(/[^\w .\-]/g, '').slice(0, 16) || 'Operator';
     const lvl = Math.max(1, Math.min(100, parseInt(url.searchParams.get('lvl') || '1', 10) || 1));
 
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
     this.ctx.acceptWebSocket(server);
-    const me = { id: crypto.randomUUID().slice(0, 8), name, lvl, joined: Date.now() };
-    server.serializeAttachment(me);
+    const me = { id: crypto.randomUUID().slice(0, 8), name, lvl, cid, k, joined: Date.now() };
+    server.serializeAttachment(me); this.seen.set(me.id, Date.now());
+    const code = path0.split('/').pop().toUpperCase(); if ((await this.ctx.storage.get('code')) !== code) await this.ctx.storage.put('code', code);
 
     server.send(JSON.stringify({ t: 'welcome', id: me.id, host: this.hostId(), players: this.roster() }));
     this.broadcast(JSON.stringify({ t: 'join', id: me.id, name, lvl, host: this.hostId() }), server);
+    // someone with this name is already here: probably the same player coming back. Ask the old connection; no answer, no seat
+    const twins = this.players().filter(p => p.a.id !== me.id && p.a.name === name);
+    if (twins.length) {
+      const at = Date.now(); for (const p of twins) try { p.ws.send('{"t":"probe"}'); } catch (e) {}
+      this.ctx.waitUntil(new Promise(r => setTimeout(r, PROBE)).then(async () => { let n = 0; for (const p of this.players()) if (twins.some(q => q.a.id === p.a.id) && (this.seen.get(p.a.id) || 0) < at) { this.drop(p.ws, 4000); n++; } if (n) await this.report(); }));
+    }
+    await this.ctx.storage.setAlarm(Date.now() + CHECK); await this.report();
     return new Response(null, { status: 101, webSocket: client });
   }
 
@@ -99,10 +115,17 @@ export class Room {
     if (typeof data !== 'string' || data.length > 65536) return;
     const a = ws.deserializeAttachment();
     if (!a) return;
+    this.seen.set(a.id, Date.now());
     let m;
     try { m = JSON.parse(data); } catch (e) { return; }
     if (!m || typeof m !== 'object') return;
     m.from = a.id;
+    if (m.t === 'meta') {   // the host describes the room for the lobby list
+      if (a.id !== this.hostId()) return;
+      const meta = { map: m.map === 'dune' ? 'dune' : 'kessa', st: m.st === 'game' ? 'game' : 'lobby', w: Math.max(0, Math.min(999, m.w | 0)), pub: !!m.pub };
+      if (JSON.stringify(meta) !== JSON.stringify(this.meta)) { this.meta = meta; await this.ctx.storage.put('meta', meta); await this.report(); }
+      return;
+    }
     if (m.t === 'ping') { ws.send(JSON.stringify({ t: 'pong', at: m.at })); return; }
     const text = JSON.stringify(m);
     if (m.to) {
@@ -112,12 +135,38 @@ export class Room {
     }
   }
 
-  async webSocketClose(ws, code) { this.drop(ws, code); }
-  async webSocketError(ws) { this.drop(ws, 1011); }
+  async webSocketClose(ws, code) { this.drop(ws, code); await this.report(); }
+  async webSocketError(ws) { this.drop(ws, 1011); await this.report(); }
+
+  // seen lives in memory; after a restart everyone gets a fresh allowance
+  isDead(a) { const t = this.seen.get(a.id); if (t === undefined) { this.seen.set(a.id, Date.now()); return false; } return Date.now() - t > SILENT; }
+  async alarm() {
+    for (const p of this.players()) if (this.isDead(p.a)) this.drop(p.ws, 4000);
+    await this.report();
+    if (this.players().length) await this.ctx.storage.setAlarm(Date.now() + CHECK);
+  }
+  async report() {
+    const code = await this.ctx.storage.get('code'); if (!code || !this.env || !this.env.ROOMS) return;
+    if (!this.meta) this.meta = (await this.ctx.storage.get('meta')) || null;
+    const ps = this.players(), host = ps.find(p => p.a.id === this.hostId()), m = this.meta || {};
+    const body = JSON.stringify({ code, n: ps.length, names: ps.map(p => p.a.name), host: host ? host.a.name : '', lvl: host ? host.a.lvl : 1, map: m.map || 'kessa', st: m.st || 'lobby', w: m.w || 0, pub: m.pub !== false && !!this.meta });
+    try { await this.env.ROOMS.get(this.env.ROOMS.idFromName('__LOBBY__')).fetch('https://lobby/lobby/report', { method: 'POST', body }); } catch (e) {}
+    if (!ps.length) { this.meta = null; await this.ctx.storage.delete('meta'); }
+  }
+  // the instance that keeps the list
+  async lobby(request, path) {
+    if (path === '/lobby/report') {
+      const r = await request.json().catch(() => null); if (!r || !r.code) return json({ ok: false }, 400);
+      if (r.n && r.pub) this.rooms.set(r.code, { ...r, at: Date.now() }); else this.rooms.delete(r.code);
+      return json({ ok: true });
+    }
+    const out = []; for (const [k, r] of this.rooms) { if (Date.now() - r.at > ROOM_TTL) { this.rooms.delete(k); continue; } out.push({ code: r.code, n: r.n, max: MAX_PLAYERS, names: r.names, host: r.host, lvl: r.lvl, map: r.map, st: r.st, w: r.w }); }
+    return json({ rooms: out.sort((a, b) => (a.n >= MAX_PLAYERS) - (b.n >= MAX_PLAYERS) || b.n - a.n).slice(0, 40) });
+  }
 
   drop(ws, code) {
     const a = ws.deserializeAttachment();
-    ws.serializeAttachment(null);
+    ws.serializeAttachment(null); if (a) this.seen.delete(a.id);
     try { ws.close(code === 1005 ? 1000 : (code || 1000), 'bye'); } catch (e) {}
     if (a) this.broadcast(JSON.stringify({ t: 'leave', id: a.id, host: this.hostId() }), ws);
   }
@@ -136,6 +185,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    if (url.pathname === '/api/rooms') return env.ROOMS.get(env.ROOMS.idFromName('__LOBBY__')).fetch(request);
     if (url.pathname.startsWith('/api/')) return env.ROOMS.get(env.ROOMS.idFromName('__ACCOUNTS__')).fetch(request);
     const m = url.pathname.match(/^\/room\/([A-Za-z0-9]{3,12})$/);
     if (!m) {
