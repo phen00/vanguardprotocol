@@ -347,6 +347,7 @@ h1 em { font-style: normal; color: var(--hull); }
 .maps { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
 .mapc { flex: none; width: 132px; display: grid; padding: 0; background: rgba(8,12,20,.65); border: 1px solid var(--line); color: var(--ink); text-align: left; cursor: pointer; pointer-events: auto; font-family: var(--mono); }
 .mapc img, .mapc .ph { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: pixelated; background: #10141f; }
+#skins { margin-top: 10px; }
 #mapDune:not([src]) { font-size: 0; background: linear-gradient(180deg, #9fd0f0 0 38%, #e8c890 38% 62%, #c89a5e 62%); }
 #mapKessa:not([src]) { font-size: 0; background: linear-gradient(180deg, #b8d0d8 0 40%, #4f7a34 40%); }
 .mapc .ph { display: grid; place-items: center; font: 800 24px var(--display); color: #39415f; background: repeating-linear-gradient(45deg, #0f1320 0 8px, #131829 8px 16px); }
@@ -756,6 +757,50 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
 #game.predator .omen { visibility: hidden; }
 @media (pointer: coarse) { .omen { bottom: calc(100% + 8px); } .omen div { font-size: 13px; } }
 .hb-l.swap { animation: hbswap .32s ease-out; } .hb-alt.swap { animation: hbswap2 .32s ease-out; }
+/* ---------------- front end: quiet, wide-set and cinematic; the ship does the talking ---------------- */
+.menu { display: grid; grid-template: 1fr auto / minmax(0, 1fr) auto; gap: 24px; padding: clamp(24px, 6vh, 64px) clamp(24px, 5vw, 84px); overflow: hidden auto; background: linear-gradient(90deg, rgba(3,6,12,.72), rgba(3,6,12,.18) 40%, transparent 60%), linear-gradient(0deg, rgba(3,6,12,.7), transparent 34%); }
+.menu[hidden] { display: none; }
+.menu > * { margin: 0; }
+.mpanel { grid-area: 1 / 1; align-self: center; justify-self: start; width: auto; max-width: none; display: grid; gap: clamp(22px, 5vh, 46px); padding: 0; }
+.mkick { font: 600 11px var(--display); letter-spacing: .34em; text-transform: uppercase; color: #b9cbe0; }
+.mpanel h1 { margin: 10px 0 0 -3px; font: 300 clamp(38px, 6.4vw, 88px)/.92 var(--display); letter-spacing: .1em; text-transform: uppercase; color: #f5f8fb; text-shadow: 0 2px 30px rgba(0,10,30,.6); }
+.mpanel h1 em { display: flex; align-items: center; gap: 18px; margin: 12px 0 0 4px; font: 600 clamp(13px, 1.55vw, 21px)/1 var(--display); letter-spacing: .72em; color: var(--hull); }
+.mpanel h1 em::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(240,138,36,.8), transparent); }
+.mnav { display: grid; gap: 2px; width: min(340px, 80vw); max-width: none; }
+.mnav button { pointer-events: auto; cursor: pointer; font-family: var(--display); color: #eef4fa; text-align: left; border: 0; width: 100%; }
+.mgo { display: grid; gap: 3px; margin-bottom: 12px; padding: 16px 22px 15px; background: linear-gradient(90deg, #f3f7fb, rgba(243,247,251,.86)); color: #0a121c !important; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); transition: background .18s, padding .18s; }
+.mgo[hidden] { display: none; }
+.mgo b { font: 700 24px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; } .mgo small { font: 600 10px var(--display); letter-spacing: .2em; text-transform: uppercase; opacity: .62; }
+.mgo:hover, .mgo:focus-visible { background: var(--hull); padding-left: 32px; }
+.mli { position: relative; padding: 12px 22px; background: none; font-size: 15px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; opacity: .8; transition: opacity .15s, padding .18s; border-bottom: 1px solid rgba(200,222,245,.14) !important; }
+.mli::before { content: ''; position: absolute; left: 0; top: 50%; width: 0; height: 2px; background: var(--hull); transition: width .18s; }
+.mli:hover, .mli:focus-visible { opacity: 1; padding-left: 40px; } .mli:hover::before, .mli:focus-visible::before { width: 26px; }
+.mnav button:focus-visible { outline: 2px solid #8fd0ff; outline-offset: 2px; }
+.mcard.mrank { grid-area: 1 / 2; align-self: start; width: 290px; padding: 14px 16px; background: rgba(8,14,24,.5); border-top: 1px solid rgba(200,222,245,.3); backdrop-filter: blur(8px); }
+.mrank .cs input { background: none; border: 0; border-bottom: 1px solid rgba(200,222,245,.22); border-radius: 0; padding: 2px 0 4px; font: 600 18px var(--display); letter-spacing: .04em; }
+.mrank .cs input:focus { outline: 0; border-color: var(--hull); }
+.mbrief { grid-area: 2 / 1 / 3 / 3; display: flex; gap: 14px; align-items: stretch; max-width: 520px; } .mbrief i { width: 2px; background: var(--hull); flex: none; }
+.mbrief b { font: 600 14px var(--display); letter-spacing: .08em; } .mbrief p { margin: 5px 0 0; font: 400 13px/1.55 var(--display); color: #c0cddb; }
+@media (max-width: 760px) { .menu { grid-template: 1fr auto / 1fr; gap: 18px; } .mpanel { grid-area: 1 / 1; gap: 20px; align-self: end; } .mcard.mrank { grid-area: 2 / 1; width: min(340px, 80vw); } .mbrief { display: none; } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .menu { grid-template: 1fr / minmax(0, 1fr) auto; padding: 16px max(28px, env(safe-area-inset-left, 0px)); } .mpanel { grid-area: 1 / 1; align-self: center; gap: 14px; } .mcard.mrank { grid-area: 1 / 2; align-self: start; width: 240px; padding: 10px 12px; } .mbrief, .mkick { display: none; }
+  .mpanel h1 { font-size: 40px; margin-top: 0; } .mpanel h1 em { margin-top: 8px; font-size: 12px; } .mnav { width: 270px; } .mgo { padding: 11px 18px; margin-bottom: 4px; } .mgo b { font-size: 19px; } .mli { padding: 11px 18px; font-size: 13px; } }
+@media (max-aspect-ratio: 1/1) { .menu { background: linear-gradient(0deg, rgba(3,6,12,.86), rgba(3,6,12,.4) 45%, transparent 68%); grid-template: 1fr auto / 1fr; } .mpanel { align-self: end; } }
+/* the other screens share the same language: hairlines, cut corners, dark glass */
+.loadout { background: linear-gradient(180deg, rgba(5,9,16,.86), rgba(5,9,16,.7)); backdrop-filter: blur(10px); }
+.eyebrow { letter-spacing: .32em; font-family: var(--display); font-weight: 600; font-size: 11px; color: #b9cbe0; }
+.lpanel h2, .sbhead h2 { font-weight: 300; letter-spacing: .12em; text-transform: uppercase; }
+.go { border-radius: 0; background: #f3f7fb; color: #0a121c; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); transition: background .15s; } .go:hover, .go:focus-visible { background: var(--hull); }
+.ghost, .wcard, .ccard, .stage, .mapc, .field input, .pcard, .acct, .acct input, .pstats div, .rewards div, .bpass, .bptrack div, .ttree, .cab, .lobby .roster > div, .stats > div, .lpanel .attach button, .seg, .gopt, #cPanel .tinfo { border-radius: 0; border-color: rgba(200,222,245,.16); }
+.ghost { font-weight: 600; background: rgba(12,20,32,.5); } .ghost:hover { border-color: rgba(240,138,36,.8); }
+.seg button { font-weight: 600; } .seg button[aria-pressed=true] { background: #f3f7fb; color: #0a121c; }
+.wgrid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; }
+.wcard { background: linear-gradient(180deg, rgba(30,44,62,.62), rgba(12,18,28,.78)); transition: border-color .15s, transform .15s; } .wcard:hover { border-color: rgba(200,222,245,.5); transform: translateY(-2px); }
+.wc, .wcard .tag { font-family: var(--display); font-weight: 600; } .wcard .wn { font-size: 17px; font-weight: 600; letter-spacing: .04em; }
+.thumb { image-rendering: auto; aspect-ratio: 480 / 214; margin-bottom: 6px; background: radial-gradient(ellipse 70% 60% at 50% 58%, rgba(130,175,220,.26), transparent 75%), linear-gradient(180deg, rgba(60,84,112,.2), rgba(8,12,20,.1)); }
+.wcard.off { opacity: .92; } .wcard.off .thumb { filter: brightness(.62) saturate(.55); }
+.wcard.sel { border-color: var(--hull); box-shadow: inset 0 -3px 0 var(--hull); background: linear-gradient(180deg, rgba(58,52,50,.6), rgba(30,22,18,.8)); }
+.stage canvas, .mapc img { image-rendering: auto; }
+.tname { font-weight: 300; letter-spacing: .14em; text-transform: uppercase; } .travel .lb { height: 7vh; } .tcard { bottom: calc(7vh + 26px); left: clamp(24px, 5vw, 84px); }
 /* HUD on bright maps: solid dark backing and lighter small text, so nothing washes out against pale walls */
 .np, .hb-l, .hb-r { background: rgba(8,14,24,.74); box-shadow: inset 0 0 0 1px rgba(140,200,255,.16); }
 .hb-alt { background: rgba(8,14,24,.74); opacity: 1; } .hb-name, .hb-alt b { color: #d5e6f5; font-size: 10px; } .npr { color: #b9c8d8; font-size: 10px; }
@@ -894,18 +939,17 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
   </div>
 
   <div class="overlay menu" id="menu">
+    <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
-      <div class="eyebrow">Frigate Aster Vale · High orbit, Earth</div>
-      <h1>Vanguard <em>Protocol</em></h1>
-      <p class="brief">The colony on Kessa-4 has gone dark and synth patrols hold the only road in. Land on the ridge, cross the Span and hold Halvard Station for as long as you can.</p>
-      <div class="mnav"><button class="go" id="playBtn" hidden>Play</button><button class="ghost" id="loadoutBtn" type="button">Loadouts</button><button class="ghost" id="profileBtn" type="button">Profile</button><button class="ghost" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></div>
-      <div class="mrank"><span id="mBadge"></span><div class="mrt">
-        <label class="cs"><span>Callsign</span><input id="callsign" maxlength="16" autocomplete="off" spellcheck="false"></label>
-        <div class="mrn" id="mRankName"></div>
-        <div class="rank"><div class="mtrack"><i id="mFill"></i></div><span id="mXp"></span></div>
-      </div></div>
+      <div class="mtitle"><span class="mkick">Frigate Aster Vale · Earth orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Holdout · Solo or squad</small></button><button class="mli" id="loadoutBtn" type="button">Armoury</button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
+    <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
+      <label class="cs"><span>Callsign</span><input id="callsign" maxlength="16" autocomplete="off" spellcheck="false"></label>
+      <div class="mrn" id="mRankName"></div>
+      <div class="rank"><div class="mtrack"><i id="mFill"></i></div><span id="mXp"></span></div>
+    </div></div>
+    <div class="mbrief"><i></i><div><b>Halvard Station has gone dark</b><p>Synth patrols hold the only road in. Land on the ridge, cross the Span and hold the station for as long as you can.</p></div></div>
   </div>
 
   <div class="overlay loadout" id="playMenu" hidden>
@@ -956,8 +1000,8 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
 
   <div class="overlay loadout" id="loadout" hidden>
     <div class="lpanel" id="armoryView">
-      <div class="eyebrow">Armory</div>
-      <h2>Choose your loadout</h2>
+      <div class="eyebrow">Frigate Aster Vale</div>
+      <h2>Armoury</h2>
       <p class="summary" id="summary"></p>
       <div class="seg tabs" id="armTabs"><button type="button" data-tab="w" aria-pressed="true">Weapons</button><button type="button" data-tab="c" aria-pressed="false">Class</button></div>
       <div id="wPanel" class="tabp">
@@ -994,7 +1038,7 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
     </div>
     <div class="lpanel gsmith" id="detailView" hidden>
       <div class="gshead">
-        <button class="link" id="detailBack" type="button">← Armory</button>
+        <button class="link" id="detailBack" type="button">← Armoury</button>
         <div class="gstitle"><span class="wc" id="pvCls"></span><span class="pvname" id="pvName"></span><span class="pvstate" id="pvState"></span><span class="gswl"><b id="gsWlN">Lv 1</b><span class="gswlbar"><i id="gsWlF"></i></span><small id="gsWlX"></small></span></div>
         <button class="go" id="equipBtn" type="button">Equip</button>
       </div>
@@ -1006,7 +1050,7 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
         <div class="gsstats" id="pvStats"></div>
         <div class="gsskins"><div class="attlbl">Skins · coming in a later update</div><div class="skins" id="skins"></div></div>
       </div>
-      <div class="lbtns armbar"><button class="ghost" id="detailDone" type="button">Back to armory</button></div>
+      <div class="lbtns armbar"><button class="ghost" id="detailDone" type="button">Back to armoury</button></div>
     </div>
   </div>
 
@@ -2732,17 +2776,25 @@ const gunTex = GFX ? (() => {
     stipple: mk('#33373b', g => { for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? '90,96,102' : '18,20,22'},0.5)`; g.beginPath(); g.arc(Math.random() * 64, Math.random() * 64, 0.7, 0, 6.3); g.fill(); } })
   };
 })() : null;
-const gm = new T.MeshLambertMaterial({ map: GFX ? gunTex.grain : TX.gunmetal, color: GFX ? 0x9aa0a6 : 0xffffff });
-const gl = new T.MeshLambertMaterial({ map: GFX ? gunTex.brushed : TX.concrete, color: GFX ? 0xffffff : 0xb9bec2 });
-const gunPoly = new T.MeshLambertMaterial({ map: GFX ? gunTex.stipple : TX.gunmetal, color: GFX ? 0xb0b6bc : 0x6a7076 });     // matte polymer furniture
-const gunSteel = new T.MeshLambertMaterial({ map: GFX ? gunTex.grain : TX.gunmetal, color: GFX ? 0x6a7076 : 0x8a9096 });    // blued steel: barrels, pins, small parts
-// ceramic armour plating and a painted accent stripe for the bigger, plated sci-fi weapon shells
-const gunShell = new T.MeshLambertMaterial({ map: GFX ? gunTex.ceramic : null, color: GFX ? 0xd2cdc2 : 0xc8c2b4 });
-const gunAccent = new T.MeshLambertMaterial({ color: GFX ? 0xd2582a : 0xc8582a });
-const gunRubber = new T.MeshLambertMaterial({ color: 0x1c1e20 });
-const glow = new T.MeshBasicMaterial({ color: 0xffb547 });
-const glowCyan = new T.MeshBasicMaterial({ color: 0x8fe0ff });
-const glowRed = new T.MeshBasicMaterial({ color: 0xff6a2a });
+const gm = new T.MeshLambertMaterial({ color: 0x353c44 });          // graphite frame
+const gl = new T.MeshLambertMaterial({ color: 0x7c868f });          // bright machined metal
+const gunPoly = new T.MeshLambertMaterial({ color: 0x2b3036 });
+const gunSteel = new T.MeshLambertMaterial({ color: 0x59626b });
+const gunShell = new T.MeshLambertMaterial({ color: 0xd3d8dc });    // satin white armour
+const gunSlate = new T.MeshLambertMaterial({ color: 0x5f7488 });
+const gunRed = new T.MeshLambertMaterial({ color: 0x74211d });
+const gunNavy = new T.MeshLambertMaterial({ color: 0x2c4058 });
+const gunAccent = new T.MeshLambertMaterial({ color: 0xe0662a });
+const gunRubber = new T.MeshLambertMaterial({ color: 0x1b1e22 });
+function gunFinish() {
+  for (const [m, r, me, e] of [[gm, 0.46, 0.45, 1], [gl, 0.28, 0.85, 1.1], [gunPoly, 0.7, 0.05, 0.8], [gunSteel, 0.34, 0.8, 1], [gunShell, 0.3, 0.04, 0.95], [gunSlate, 0.32, 0.3, 1], [gunRed, 0.44, 0.15, 0.8], [gunNavy, 0.3, 0.35, 1.1], [gunAccent, 0.36, 0.05, 0.9], [gunRubber, 0.78, 0.0, 0.7]])
+    if (m.isMeshStandardMaterial) { m.roughness = r; m.metalness = me; m.envMapIntensity = e; }
+}
+gunFinish();
+const glow = new T.MeshBasicMaterial({ color: 0xff8f14 });
+const glowCyan = new T.MeshBasicMaterial({ color: 0x189cff });
+const glowRed = new T.MeshBasicMaterial({ color: 0xff3010 });
+if (GFX) for (const m of [glow, glowCyan, glowRed]) m.color.multiplyScalar(1.7);
 // VK-9 heat bars: white when the mag is full, shifting to red as it empties, back to white as it vents
 const heatMat = new T.MeshBasicMaterial({ color: 0xf4f8ff });
 const HEAT_COOL = new T.Color(0xf4f8ff), HEAT_HOT = new T.Color(0xff2414);
@@ -2993,501 +3045,278 @@ function weaponStats(id, att) {
   const c = v => Math.max(4, Math.min(100, Math.round(v)));
   return { dmg: c(b.dmg * M_.dmg), rate: c(b.rate / M_.rate), range: c(b.range * M_.range / Math.sqrt(M_.spread)), ctrl: c(b.ctrl / M_.recoil), handling: c(b.handling * M_.ads), mobility: c(b.mobility * M_.move), mag: w.mag + M_.mag };
 }
-// a holo sight on a short riser; returns the sight height for aiming
-function holoSight(B, railY, z, glowMat) {
-  B(0.05, 0.016, 0.09, 0, railY + 0.008, z); B(0.007, 0.05, 0.01, 0.027, railY + 0.04, z - 0.025); B(0.007, 0.05, 0.01, -0.027, railY + 0.04, z - 0.025);
-  B(0.06, 0.008, 0.01, 0, railY + 0.068, z - 0.025); B(0.05, 0.04, 0.003, 0, railY + 0.042, z - 0.025, glass); B(0.004, 0.004, 0.004, 0, railY + 0.042, z - 0.027, glowMat);
-  return railY + 0.042;
+// ======================= weapon models =======================
+// Sculpted sci-fi shells: every part is a curved outline with deep rounded edges, a turned (lathe) part or a framed
+// window, shaded smooth across soft bends and crisp across hard ones. Forward is -z; outlines are [forward, up].
+function smoothGeo(g, deg = 40) {
+  if (g.index) g = g.toNonIndexed();
+  const p = g.attributes.position, n = p.count, cs = Math.cos(deg * Math.PI / 180), fn = new Float32Array(n), map = new Map(), out = new Float32Array(n * 3);
+  const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), F = [];
+  for (let i = 0; i < n; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1).sub(a); c.fromBufferAttribute(p, i + 2).sub(a); const f = b.clone().cross(c), l = f.length(); f.ar = l; if (l > 0) f.divideScalar(l); F.push(f);
+    for (let k = 0; k < 3; k++) { const j = i + k, key = `${Math.round(p.getX(j) * 2e4)},${Math.round(p.getY(j) * 2e4)},${Math.round(p.getZ(j) * 2e4)}`; let L = map.get(key); if (!L) map.set(key, L = []); L.push(f); fn[j] = 0; F[j / 3 | 0].k = 0; (g._k = g._k || [])[j] = L; } }
+  for (let j = 0; j < n; j++) { const f = F[j / 3 | 0]; a.set(0, 0, 0); for (const q of g._k[j]) if (q.dot(f) > cs) a.addScaledVector(q, q.ar); a.normalize(); out.set([a.x, a.y, a.z], j * 3); }
+  delete g._k; g.setAttribute('normal', new T.BufferAttribute(out, 3)); return g;
 }
-// optics for rifles that mount on a flat top rail; returns the sight height (eye line)
-function railOptic(B, C, op, ry, z) {
-  const dk = gm, lt = gl;
-  if (op === 'reflex') { B(0.036, 0.012, 0.05, 0, ry + 0.006, z); for (const sx of [-1, 1]) B(0.006, 0.03, 0.01, sx * 0.017, ry + 0.026, z - 0.01); B(0.04, 0.006, 0.012, 0, ry + 0.043, z - 0.01); B(0.032, 0.03, 0.003, 0, ry + 0.026, z - 0.01, glass); B(0.003, 0.003, 0.003, 0, ry + 0.026, z - 0.012, glowRed); return ry + 0.026; }
-  if (op === 'holo') return holoSight(B, ry, z, glowCyan);
-  if (op === 'prism') { B(0.042, 0.03, 0.09, 0, ry + 0.012, z); B(0.05, 0.04, 0.06, 0, ry + 0.042, z); C(0.02, 0.02, 0.02, 0, ry + 0.042, z + 0.06); C(0.024, 0.024, 0.004, 0, ry + 0.042, z - 0.035, glass); return ry + 0.042; }
-  if (op === 'acog') { const y = ry + 0.045; B(0.04, 0.022, 0.12, 0, ry + 0.012, z); C(0.022, 0.022, 0.15, 0, y, z); C(0.022, 0.03, 0.05, 0, y, z - 0.1); C(0.026, 0.022, 0.03, 0, y, z + 0.09); B(0.012, 0.016, 0.02, 0, y + 0.024, z, dk); C(0.03, 0.03, 0.004, 0, y, z - 0.126, glass); return y; }
-  if (op === 'hybrid' || (op === 'thermal' && ry > 0.09)) { const y = ry + 0.048; B(0.04, 0.02, 0.14, 0, ry + 0.01, z); C(0.024, 0.024, 0.24, 0, y, z - 0.01); C(0.024, 0.034, 0.06, 0, y, z - 0.15); C(0.03, 0.024, 0.04, 0, y, z + 0.13);
-    C(0.032, 0.032, 0.004, 0, y, z - 0.182, op === 'thermal' ? new T.MeshBasicMaterial({ color: 0x40e0c0, transparent: true, opacity: 0.55 }) : glass); B(0.012, 0.02, 0.03, 0.03, y, z - 0.02, op === 'thermal' ? glowCyan : dk); return y; }
-  if (['snip', 'var', 'lowmag', 'thermal'].includes(op)) {
-    // long sniper scope on two rings, with elevation and windage turrets
-    const y = ry + 0.058, L = op === 'var' ? 0.36 : op === 'lowmag' ? 0.26 : 0.32, bell = op === 'lowmag' ? 0.034 : 0.044;
-    for (const dz of [-0.07, 0.07]) { B(0.03, 0.03, 0.022, 0, ry + 0.022, z + dz, dk); C(0.03, 0.03, 0.024, 0, y, z + dz, dk); }
-    C(0.025, 0.025, L, 0, y, z, dk); C(0.025, bell, 0.08, 0, y, z - L / 2 - 0.04, dk); C(0.034, 0.025, 0.06, 0, y, z + L / 2 + 0.03, dk);
-    C(bell + 0.002, bell + 0.002, 0.012, 0, y, z - L / 2 - 0.074, lt);
-    B(0.026, 0.026, 0.026, 0, y + 0.034, z, lt); B(0.026, 0.026, 0.026, 0.034, y, z, lt);
-    if (op === 'var') B(0.06, 0.012, 0.012, 0, y, z + L / 2 - 0.02, lt);
-    C(bell, bell, 0.004, 0, y, z - L / 2 - 0.08, op === 'thermal' ? new T.MeshBasicMaterial({ color: 0x40e0c0, transparent: true, opacity: 0.55 }) : glass);
-    if (op === 'thermal') B(0.03, 0.034, 0.06, -0.034, y - 0.01, z + 0.02, glowCyan);
-    return y;
-  }
-  // iron sights for rifles without their own
-  B(0.03, 0.016, 0.03, 0, ry + 0.008, z + 0.16); for (const sx of [-1, 1]) B(0.006, 0.04, 0.026, sx * 0.018, ry + 0.032, z + 0.16, lt);
-  B(0.004, 0.012, 0.004, 0, ry + 0.02, z - 0.3, dk); B(0.003, 0.003, 0.003, 0, ry + 0.028, z - 0.3, glow);
-  return ry + 0.032;
+function gunKit(g) {
+  const put = (geo, mat, x = 0, y = 0, z = 0, par = g) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); par.add(m); return m; };
+  const K = {
+    put,
+    // side outline `w` wide with rounded edges; o: x, y, z, rx, bev, holes, par
+    S(pts, w, mat = gm, o = {}) {
+      const b = Math.min(o.bev ?? 0.008, w * 0.48), sh = shapeOf(pts); for (const h of o.holes || []) { const q = shapeOf(h); sh.holes.push(new T.Path(q.getPoints(8))); }
+      const geo = new T.ExtrudeGeometry(sh, { depth: w - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b * 0.85, bevelOffset: -b * 0.85, bevelSegments: b > 0.004 ? 5 : 2, curveSegments: 10 });
+      geo.translate(0, 0, -(w - 2 * b) / 2); geo.rotateY(Math.PI / 2); const m = put(smoothGeo(geo), mat, o.x, o.y, o.z, o.par || g); if (o.rx) m.rotation.x = o.rx; return m; },
+    // turned part along the barrel axis: [forward, radius] pairs
+    V(prof, mat = gm, y = 0, x = 0, z = 0, par = g, seg = 28) { const geo = new T.LatheGeometry(prof.map(([f, r]) => new T.Vector2(Math.max(r, 0.00001), f)), seg); geo.rotateX(-Math.PI / 2); return put(smoothGeo(geo, 32), mat, x, y, z, par); },
+    // a front-facing frame: outer and inner outline [x, y], `len` deep along the barrel
+    F(outer, inner, len, mat = gm, x = 0, y = 0, z = 0, bev = 0.0015, par = g) { const sh = shapeOf(outer); if (inner) sh.holes.push(new T.Path(shapeOf(inner).getPoints(8)));
+      const geo = new T.ExtrudeGeometry(sh, { depth: Math.max(0.0004, len - 2 * bev), bevelEnabled: bev > 0, bevelThickness: bev, bevelSize: bev * 0.8, bevelOffset: -bev * 0.8, bevelSegments: 2, curveSegments: 10 }); geo.translate(0, 0, -(len - 2 * bev) / 2); return put(smoothGeo(geo), mat, x, y, z, par); },
+    ring(r0, r1, len, mat, x, y, z, par = g) { const c = r => Array.from({ length: 24 }, (_, i) => [Math.cos(i / 24 * 6.2832) * r, Math.sin(i / 24 * 6.2832) * r]); return K.F(c(r0), c(r1), len, mat, x, y, z, 0.0008, par); },
+    lens(r, y, z, mat = glass, x = 0) { const m = put(new T.CircleGeometry(r, 28), mat, x, y, z); m.rotation.y = Math.PI; return m; },
+    group(ms) { const G = new T.Group(); g.add(G); for (const m of ms) { g.remove(m); G.add(m); } return G; },
+    // ergonomic grip, trigger and guard shared by the long guns (z: grip centre)
+    grip(y, z, rx, mat = gunRubber, sc = 1) { const m = K.S([[0.022, 0.064], ['q', 0.034, 0.03, 0.024, 0.012], ['q', 0.03, -0.006, 0.026, -0.03], ['q', 0.026, -0.058, 0.016, -0.064], [-0.02, -0.064], ['q', -0.032, -0.05, -0.029, -0.012], ['q', -0.026, 0.026, -0.044, 0.05], [-0.034, 0.064]], 0.042, mat, { y, z, rx, bev: 0.013 }); m.scale.setScalar(sc);
+      const cap = K.S([[0.018, -0.055], [0.016, -0.068], [-0.022, -0.068], [-0.029, -0.052]], 0.044, gm, { y, z, rx, bev: 0.006 }); cap.scale.setScalar(sc); return m; },
+    guard(f, y = -0.046, l = 0.09) { K.S([[f - l / 2, y], [f + l / 2, y], [f + l / 2 + 0.004, y - 0.02], ['q', f + l / 2 - 0.006, y - 0.042, f + l / 4, y - 0.043], [f - l / 2 + 0.006, y - 0.04]], 0.013, gm, { bev: 0.004, holes: [[[f - l / 2 + 0.007, y - 0.005], [f + l / 2 - 0.006, y - 0.005], ['q', f + l / 2 - 0.006, y - 0.034, f + l / 4 - 0.004, y - 0.035], [f - l / 2 + 0.012, y - 0.033]]] });
+      K.S([[f - 0.006, y + 0.002], [f + 0.006, y + 0.002], ['q', f + 0.01, y - 0.016, f + 0.002, y - 0.028], [f - 0.003, y - 0.026], ['q', f + 0.003, y - 0.014, f - 0.006, y + 0.002]], 0.007, gunAccent, { bev: 0.002 }); },
+    // sight channel along the top of the shell; its flat top is where optics sit
+    spine(f0, f1, y, h = 0.012, w = 0.022) { K.S([[f0, y - h], [f0 + 0.012, y], [f1 - 0.018, y], [f1, y - h]], w, gm, { bev: 0.003 }); K.S([[f0 + 0.03, y - 0.002], [f1 - 0.04, y - 0.002], [f1 - 0.04, y + 0.0006], [f0 + 0.03, y + 0.0006]], 0.006, gunRubber, { bev: 0.0002 }); },
+    // built-in sights: a floating ring at the back, a hooded post with a lit tip at the front. Returns the eye line.
+    irons(ry, zr, zf, gmat = glow) { const y = ry + 0.027; K.S([[-0.014, 0], [0.014, 0], [0.007, 0.016], [-0.009, 0.016]], 0.02, gm, { y: ry - 0.001, z: zr, bev: 0.003 }); K.ring(0.0165, 0.0118, 0.014, gm, 0, y, zr);
+      K.S([[-0.016, 0], [0.016, 0], [0.006, 0.014], [-0.006, 0.014]], 0.018, gm, { y: ry - 0.001, z: zf, bev: 0.003 }); K.F([[-0.0155, -0.016], [0.0155, -0.016], [0.0165, 0.008], [0.0105, 0.016], [0.0075, 0.016], [0.0115, 0.007], [0.0105, -0.011], [-0.0105, -0.011], [-0.0115, 0.007], [-0.0075, 0.016], [-0.0105, 0.016], [-0.0165, 0.008]], null, 0.018, gm, 0, y, zf); K.F([[-0.0016, -0.013], [0.0016, -0.013], [0.0011, -0.001], [-0.0011, -0.001]], null, 0.005, gm, 0, y, zf, 0.0003); K.F([[-0.0014, -0.0016], [0.0014, -0.0016], [0.0014, 0.0012], [-0.0014, 0.0012]], null, 0.0052, gmat, 0, y, zf, 0.0002); return y; }
+  };
+  return K;
+}
+const rr2 = (w, h, r, y = 0) => rrect(-w / 2, y - h / 2, w / 2, y + h / 2, r);
+// optics on the sight channel at height ry; returns the sight height (eye line)
+function railOptic(K, op, ry, z) {
+  const thermal = op === 'thermal' ? new T.MeshBasicMaterial({ color: 0x40e0c0, transparent: true, opacity: 0.55 }) : glass;
+  const foot = (l, w = 0.032) => K.S([[-l / 2, 0], [l / 2, 0], [l / 2 - 0.012, 0.016], [-l / 2 + 0.01, 0.016]], w, gm, { y: ry - 0.002, z, bev: 0.004 });
+  if (op === 'reflex') { const y = ry + 0.03; foot(0.054, 0.028); K.F(rr2(0.044, 0.042, 0.014), rr2(0.036, 0.034, 0.011), 0.01, gm, 0, y, z - 0.012); K.put(new T.PlaneGeometry(0.035, 0.033), glass, 0, y, z - 0.012); K.F(rr2(0.0022, 0.0022, 0.001), null, 0.001, glowRed, 0, y, z - 0.013, 0); return y; }
+  if (op === 'holo') { const y = ry + 0.038; foot(0.1, 0.044); K.S([[-0.05, 0.008], [0.046, 0.008], [0.036, 0.02], [-0.044, 0.02]], 0.05, gunShell, { y: ry, z, bev: 0.005 }); K.F(rr2(0.062, 0.054, 0.012), rr2(0.053, 0.045, 0.009), 0.03, gm, 0, y, z - 0.022); K.F(rr2(0.0535, 0.0455, 0.009), rr2(0.0515, 0.0435, 0.008), 0.031, glowCyan, 0, y, z - 0.022, 0);
+    K.put(new T.PlaneGeometry(0.052, 0.044), glass, 0, y, z - 0.026); K.F(rr2(0.0024, 0.0024, 0.001), null, 0.001, glowCyan, 0, y, z - 0.027, 0); return y; }
+  if (op === 'prism') { const y = ry + 0.042; foot(0.08); K.S([[-0.042, -0.03], [0.046, -0.026], ['q', 0.056, 0.0, 0.046, 0.026], [-0.036, 0.022]], 0.054, gunShell, { y, z, bev: 0.014 }); K.V([[0.02, 0.022], [0.058, 0.027], [0.066, 0.027], [0.066, 0.022], [0.056, 0.02]], gm, y, 0, z); K.lens(0.021, y, z - 0.058, thermal); K.V([[-0.064, 0.016], [-0.066, 0.02], [-0.05, 0.021], [-0.03, 0.02]], gunRubber, y, 0, z); return y; }
+  // tube scopes: one flowing body from eyepiece to bell, a mount fairing under it and a single dial on top
+  const T_ = { acog: [0.13, 0.021, 0.029, 0.05], scope2: [0.13, 0.021, 0.029, 0.05], hybrid: [0.19, 0.022, 0.032, 0.052], thermal: [0.2, 0.027, 0.036, 0.056], lowmag: [0.25, 0.024, 0.033, 0.058], snip: [0.31, 0.025, 0.041, 0.062], var: [0.35, 0.026, 0.043, 0.062] }[op] || [0.13, 0.021, 0.029, 0.05];
+  const [L, r, bell, up] = T_, y = ry + up, h = L / 2;
+  K.S([[-h * 0.55, 0], [h * 0.6, 0], ['q', h * 0.5, up * 0.45, h * 0.28, up - r * 0.6], [-h * 0.3, up - r * 0.6], ['q', -h * 0.5, up * 0.4, -h * 0.55, 0]], 0.026, gm, { y: ry - 0.002, z, bev: 0.006 });
+  K.V([[-h, r * 0.86], [-h, r * 1.2], [-h + 0.012, r * 1.26], [-h + 0.04, r * 1.12], [-h + 0.06, r * 0.95], [h * 0.25, r * 0.95], [h * 0.62, bell * 0.92], [h, bell], [h + 0.02, bell * 0.98], [h + 0.02, bell * 0.86], [h - 0.004, bell * 0.84]], gm, y, 0, z);
+  K.V([[-h * 0.22, r * 1.0], [-h * 0.2, r * 1.14], [h * 0.14, r * 1.14], [h * 0.16, r * 1.0]], gunShell, y, 0, z); K.V([[h * 0.7, bell * 0.955], [h * 0.72, bell * 0.985], [h * 0.8, bell * 0.995], [h * 0.82, bell * 0.96]], op === 'thermal' ? glowCyan : gunAccent, y, 0, z);
+  const d = new T.CylinderGeometry(r * 0.5, r * 0.56, 0.018, 20), k = K.put(d, gunRubber, 0, y + r * 1.14 + 0.006, z + h * 0.03); if (L > 0.22) { const s = K.put(d.clone(), gunRubber, r * 1.14 + 0.006, y, z + h * 0.03); s.rotation.z = Math.PI / 2; }
+  K.lens(bell * 0.86, y, z - h - 0.012, thermal); K.V([[-h - 0.001, 0], [-h - 0.0012, r * 0.88]], gunRubber, y, 0, z); if (op === 'thermal') K.S([[-0.03, -0.012], [0.04, -0.012], [0.03, 0.012], [-0.03, 0.012]], 0.014, gunShell, { x: -r - 0.006, y, z, bev: 0.005 });
+  return y;
 }
 // swap the physical parts on a weapon model: barrel length, muzzle device, magazine, stock, underbarrel grip
-function applyAttVisuals(g, id, A, R, B, C, muzzle) {
-  const dk = gm, lt = gl, y = R.barrelY;
-  if (['long', 'short', 'heavy', 'ovc', 'integ', 'fluted'].includes(A.barrel)) {
-    const dz = { long: id === 'breaker' ? -0.16 : -0.14, short: id === 'breaker' ? 0.2 : 0.07, heavy: -0.08, ovc: -0.1, integ: -0.06, fluted: -0.03 }[A.barrel];
+function applyAttVisuals(g, id, A, R, K, muzzle) {
+  const y = R.barrelY, r = R.barrelR, { S, V, put } = K;
+  if (['long', 'short', 'heavy', 'ovc', 'integ', 'fluted'].includes(A.barrel) && !R.pistol) {
+    const dz = { long: id === 'breaker' ? -0.16 : -0.14, short: id === 'breaker' ? 0.14 : 0.07, heavy: -0.08, ovc: -0.1, integ: -0.06, fluted: -0.03 }[A.barrel];
     for (const t of R.tips) t.position.z += dz;
-    const len0 = Math.abs(muzzle - R.barrelZ0);
-    const sc = Math.max(0.2, (len0 - dz) / len0); R.barrel.scale.z = sc;   // cylinder length runs along z after the rotation
-    R.barrel.position.z = R.barrelZ0 + (R.barrel.position.z - R.barrelZ0) * sc;
-    if (A.barrel === 'long' && id !== 'breaker') B(R.barrelR * 2.6, R.barrelR * 2.6, 0.08, 0, y, muzzle - 0.02, dk);   // gas block on the extension
-    muzzle += dz;
-    const L = Math.abs(muzzle - R.barrelZ0), mid = (muzzle + R.barrelZ0) / 2;
-    if (A.barrel === 'heavy') { R.barrel.visible = false; C(R.barrelR * 1.9, R.barrelR * 1.9, L, 0, y, mid, dk); }
-    if (A.barrel === 'fluted') for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; B(0.004, 0.004, L * 0.7, Math.cos(a) * R.barrelR * 1.05, y + Math.sin(a) * R.barrelR * 1.05, mid, lt); }
-    if (A.barrel === 'integ') { R.barrel.visible = false; C(R.barrelR * 2.3, R.barrelR * 2.3, L, 0, y, mid, dk); for (let i = 0; i < 5; i++) C(R.barrelR * 2.45, R.barrelR * 2.45, 0.012, 0, y, R.barrelZ0 - L * (0.15 + i * 0.17), lt); }
-    if (A.barrel === 'ovc') { for (let i = 0; i < 6; i++) { const r = new T.Mesh(new T.TorusGeometry(R.barrelR * 1.6, 0.004, 4, 12), glowCyan); r.position.set(0, y, R.barrelZ0 - L * (0.12 + i * 0.14)); g.add(r); } }
+    const len0 = Math.abs(muzzle - R.barrelZ0), sc = Math.max(0.2, (len0 - dz) / len0); R.barrel.scale.z = sc; R.barrel.position.z = R.barrelZ0 + (R.barrel.position.z - R.barrelZ0) * sc;
+    muzzle += dz; const f0 = -R.barrelZ0, f1 = -muzzle, L = f1 - f0;
+    if (A.barrel === 'long') V([[f1 - L * 0.42, r], [f1 - L * 0.4, r * 1.45], [f1 - L * 0.24, r * 1.45], [f1 - L * 0.2, r]], gm, y);
+    if (A.barrel === 'heavy') V([[f0, r * 1.9], [f1 - 0.03, r * 1.8], [f1 - 0.02, r * 1.4]], gl, y);
+    if (A.barrel === 'fluted') for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, m = S([[f0 + L * 0.12, -0.0016], [f1 - L * 0.2, -0.0016], [f1 - L * 0.22, 0.0024], [f0 + L * 0.15, 0.0024]], 0.004, gl, { bev: 0.001 }); const G = new T.Group(); G.position.y = y; G.rotation.z = a; g.add(G); m.position.y = r; G.add(m); }
+    if (A.barrel === 'integ') { V([[f0, r * 1.6], [f0 + 0.02, r * 2.3], [f1 - 0.012, r * 2.3], [f1, r * 1.8]], gm, y); for (let i = 0; i < 4; i++) V([[f0 + L * (0.2 + i * 0.18), r * 2.28], [f0 + L * (0.205 + i * 0.18), r * 2.38], [f0 + L * (0.235 + i * 0.18), r * 2.38], [f0 + L * (0.24 + i * 0.18), r * 2.28]], gunRubber, y); }
+    if (A.barrel === 'ovc') for (let i = 0; i < 5; i++) { const f = f0 + L * (0.12 + i * 0.15); V([[f, r * 0.7], [f + 0.002, r * 1.75], [f + 0.01, r * 1.75], [f + 0.012, r * 0.7]], glowCyan, y); }
   }
-  const m = A.muzzle;
-  if (m === 'comp' && id === 'wasp') { B(0.034, 0.03, 0.04, 0, y - 0.004, muzzle - 0.02, dk); B(0.02, 0.004, 0.02, 0, y + 0.012, muzzle - 0.02, glow); muzzle -= 0.04; }
-  else if (m === 'comp') { B(0.036, 0.036, 0.08, 0, y, muzzle - 0.04); B(0.038, 0.006, 0.05, 0, y + 0.02, muzzle - 0.04, glow); muzzle -= 0.08; }
-  if (m === 'flash') { C(0.02, 0.022, 0.07, 0, y, muzzle - 0.035); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; B(0.006, 0.006, 0.04, Math.cos(a) * 0.016, y + Math.sin(a) * 0.016, muzzle - 0.09, dk); } muzzle -= 0.11; }
-  if (m === 'supp') { const r = id === 'breaker' ? 0.034 : id === 'wasp' ? 0.015 : 0.026, L = id === 'wasp' ? 0.12 : 0.22; C(r, r, L, 0, y, muzzle - L / 2, dk); C(r * 1.08, r * 1.08, 0.02, 0, y, muzzle - 0.02, lt); C(r * 1.08, r * 1.08, 0.02, 0, y, muzzle - L + 0.02, lt); muzzle -= L; }
-  if (m === 'brake') { B(0.05, 0.034, 0.07, 0, y, muzzle - 0.035, dk); for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) B(0.008, 0.024, 0.01, sx * 0.026, y, muzzle - 0.015 - i * 0.02, lt); muzzle -= 0.07; }
-  if (m === 'tport') { C(0.018, 0.018, 0.06, 0, y, muzzle - 0.03, dk); for (let i = 0; i < 3; i++) B(0.03, 0.004, 0.006, 0, y + 0.018, muzzle - 0.012 - i * 0.017, glow); muzzle -= 0.06; }
-  if (m === 'hsupp') { const r = 0.032; C(r, r, 0.3, 0, y, muzzle - 0.15, dk); for (const z of [0.02, 0.1, 0.2, 0.28]) C(r * 1.08, r * 1.08, 0.016, 0, y, muzzle - z, lt); muzzle -= 0.3; }
-  if (m === 'choke') { C(0.026, 0.024, 0.06, 0, y, muzzle - 0.03, lt); muzzle -= 0.06; }
-  if (m === 'wide') { C(0.024, 0.034, 0.06, 0, y, muzzle - 0.03, lt); B(0.07, 0.006, 0.05, 0, y, muzzle - 0.03, dk); muzzle -= 0.06; }
+  const m = A.muzzle, f = -muzzle, q = R.pistol ? 0.62 : 1;
+  const dev = (prof, len, mat = gm) => { V(prof.map(([a, b]) => [f + a, b * q]), mat, y); muzzle -= len; };
+  if (m === 'comp') { S([[f - 0.004, -0.018 * q], [f + 0.05, -0.02 * q], ['q', f + 0.066, 0, f + 0.05, 0.022 * q], [f - 0.004, 0.018 * q]], 0.04 * q, gm, { y, bev: 0.01 * q }); S([[f + 0.008, 0.017 * q], [f + 0.042, 0.0175 * q], [f + 0.042, 0.0225 * q], [f + 0.008, 0.0215 * q]], 0.016 * q, glow, { y, bev: 0.001 }); muzzle -= 0.06; }
+  if (m === 'flash') { dev([[-0.004, 0.014], [0.0, 0.02], [0.05, 0.021], [0.06, 0.017], [0.06, 0.012]], 0.09); for (let i = 0; i < 4; i++) { const G = new T.Group(); G.position.y = y; G.rotation.z = i * Math.PI / 2 + Math.PI / 4; g.add(G); G.add(S([[f + 0.05, 0.011], [f + 0.09, 0.015], [f + 0.086, 0.02], [f + 0.05, 0.02]], 0.006, gm, { bev: 0.0015 })); } }
+  if (m === 'supp' || m === 'hsupp') { const L = m === 'hsupp' ? 0.3 : R.pistol ? 0.12 : 0.21, R_ = (m === 'hsupp' ? 0.032 : id === 'breaker' ? 0.033 : 0.025); dev([[-0.006, R_ * 0.7], [0.004, R_], [L - 0.012, R_], [L, R_ * 0.82], [L, 0.007], [L - 0.01, 0.006]], L); V([[f + 0.012, R_ * q], [f + 0.013, R_ * q * 1.05], [f + 0.026, R_ * q * 1.05], [f + 0.027, R_ * q]], gunAccent, y); V([[f + L * 0.45, R_ * q], [f + L * 0.455, R_ * q * 1.03], [f + L * 0.9, R_ * q * 1.03], [f + L * 0.905, R_ * q]], gunShell, y); }
+  if (m === 'brake') { S([[f - 0.004, -0.015], [f + 0.06, -0.021], [f + 0.074, -0.012], [f + 0.074, 0.012], [f + 0.06, 0.021], [f - 0.004, 0.015]], 0.054, gm, { y, bev: 0.006, holes: [0.014, 0.034, 0.054].map(a => [[f + a - 0.006, -0.009], [f + a, -0.009], [f + a + 0.004, 0.009], [f + a - 0.002, 0.009]]) }); muzzle -= 0.074; }
+  if (m === 'tport') { dev([[-0.004, 0.013], [0.002, 0.019], [0.052, 0.019], [0.06, 0.013]], 0.06); for (let i = 0; i < 3; i++) V([[f + 0.01 + i * 0.015, 0.0185], [f + 0.011 + i * 0.015, 0.0197], [f + 0.016 + i * 0.015, 0.0197], [f + 0.017 + i * 0.015, 0.0185]], glow, y); }
+  if (m === 'choke') dev([[-0.006, 0.026], [0.004, 0.031], [0.05, 0.027], [0.06, 0.023], [0.06, 0.017]], 0.06, gl);
+  if (m === 'wide') { S([[f - 0.004, -0.02], [f + 0.05, -0.014], [f + 0.06, -0.01], [f + 0.06, 0.01], [f + 0.05, 0.014], [f - 0.004, 0.02]], 0.078, gl, { y, bev: 0.008 }); muzzle -= 0.06; }
   if (R.pistol) {
-    if (A.barrel === 'ported') for (let i = 0; i < 3; i++) { const v = new T.Mesh(new T.BoxGeometry(0.012, 0.003, 0.01), glow); v.position.set(0, 0.0465, -0.12 + i * 0.022); R.slide.add(v); }
-    if (A.barrel === 'long') { R.slide.scale.z = 1.25; R.slide.position.z += -0.055 * -0.25; }
-    if (A.barrel === 'short') { R.slide.scale.z = 0.86; R.slide.position.z += -0.055 * 0.14; }
-    if (A.stock === 'brace') { B(0.012, 0.012, 0.16, 0, -0.04, 0.12, dk); B(0.04, 0.05, 0.03, 0, -0.04, 0.2, lt); }
-    if (A.stock === 'kit') { B(0.034, 0.03, 0.03, 0, -0.06, 0.04, dk); B(0.016, 0.016, 0.22, 0, -0.045, 0.15, dk); B(0.016, 0.016, 0.2, 0, -0.085, 0.15, dk, -0.12); B(0.028, 0.03, 0.06, 0, -0.03, 0.2, lt); B(0.04, 0.11, 0.03, 0, -0.06, 0.27, dk); }
-    if (A.grip === 'laser') {
-      B(0.02, 0.014, 0.034, 0, -0.033, -0.12, dk); B(0.006, 0.006, 0.002, 0, -0.033, -0.1375, new T.MeshBasicMaterial({ color: 0xff3030 }));
-      // the beam is aimed every frame so it converges on the crosshair (see aimLaser)
-      const bg = new T.BoxGeometry(0.0026, 0.0026, 1); bg.translate(0, 0, 0.5);
-      const beam = new T.Mesh(bg, new T.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.55, depthWrite: false }));
-      beam.position.set(0, -0.033, -0.138); beam.userData.noFit = true; beam.rotation.y = Math.PI; beam.scale.z = 0.6; g.add(beam); g.userData.laser = beam;   // points forward until aimLaser takes over
-    }
-    if (A.grip === 'light') { C(0.012, 0.014, 0.05, 0, -0.038, -0.12, dk); C(0.011, 0.011, 0.002, 0, -0.038, -0.146, new T.MeshBasicMaterial({ color: 0xfff6d8 })); }
-    if (A.grip === 'vert') { B(0.016, 0.04, 0.018, 0, -0.05, -0.12, dk); }
-    if (A.mag === 'ext' || A.mag === 'drum') { const k = A.mag === 'ext' ? 0.035 : 0.075; const ex = new T.Mesh(new T.BoxGeometry(0.025, k, 0.032), dk); ex.position.set(0, -0.104 - k / 2, 0.001); R.mag.add(ex); R.mag.children[1].position.y -= k; }
-    if (A.mag === 'fast') { const fl = new T.Mesh(new T.BoxGeometry(0.034, 0.012, 0.048), lt); fl.position.set(0, -0.098, 0.002); R.mag.parent.add(fl); }
+    if (A.barrel === 'ported') for (let i = 0; i < 3; i++) R.slide.add(S([[0.1 + i * 0.018, 0.036], [0.108 + i * 0.018, 0.036], [0.111 + i * 0.018, 0.0418], [0.103 + i * 0.018, 0.0418]], 0.016, glow, { bev: 0.001 }));
+    if (A.barrel === 'long') { R.slide.scale.z = 1.2; R.barrel.position.z -= 0.034; muzzle -= 0.034; }
+    if (A.barrel === 'short') { R.slide.scale.z = 0.88; R.barrel.position.z += 0.02; muzzle += 0.02; }
+    if (A.stock === 'brace' || A.stock === 'kit') { S([[-0.02, -0.03], ['q', -0.12, -0.02, -0.21, 0.0], [-0.236, -0.004], [-0.236, -0.08], ['q', -0.2, -0.088, -0.17, -0.07], ['q', -0.08, -0.046, -0.02, -0.05]], 0.03, A.stock === 'kit' ? gunShell : gm, { bev: 0.009, holes: [[[-0.1, -0.034], ['q', -0.16, -0.022, -0.205, -0.018], [-0.205, -0.062], ['q', -0.16, -0.056, -0.1, -0.042]]] }); if (A.stock === 'kit') S([[-0.232, 0.004], [-0.248, 0.004], [-0.248, -0.088], [-0.232, -0.086]], 0.036, gunRubber, { bev: 0.006 }); }
+    if (A.grip === 'laser' || A.grip === 'light') S([[0.092, -0.044], [0.142, -0.044], ['q', 0.152, -0.034, 0.142, -0.02], [0.092, -0.018]], 0.024, gm, { bev: 0.006 });
+    if (A.grip === 'laser') laserBeam(g, -0.033, -0.1466, 0.0026);
+    if (A.grip === 'light') K.lens(0.0095, -0.032, -0.1474, new T.MeshBasicMaterial({ color: 0xfff6d8 }));
+    if (A.grip === 'vert') S([[0.1, -0.016], [0.134, -0.016], ['q', 0.124, -0.04, 0.128, -0.066], [0.106, -0.068], ['q', 0.106, -0.04, 0.1, -0.016]], 0.02, gunRubber, { bev: 0.007 });
+    if (A.mag === 'ext' || A.mag === 'drum') { const k = A.mag === 'ext' ? 0.035 : 0.07; R.mag.add(S([[0.017, -0.095], [0.016, -0.1 - k], [-0.02, -0.1 - k], [-0.021, -0.095]], A.mag === 'drum' ? 0.036 : 0.026, gunShell, { bev: 0.007 })); R.mag.children[1].position.y -= k; }
+    if (A.mag === 'fast') R.mag.parent.add(S([[0.024, -0.09], [0.028, -0.104], [-0.03, -0.104], [-0.027, -0.09]], 0.038, gunAccent, { bev: 0.004 }));
     return muzzle;
   }
   // magazine
+  const mt_ = R.magTop, mf = -R.magZ;
   if (R.mag) {
-    if (R.tube) { const sz = (A.barrel === 'short' ? 0.78 : 1) * (A.mag === 'ext' ? 1.25 : 1); R.mag.scale.z = sz; R.mag.position.z = -0.18 * (1 - sz); }
-    else if (A.mag === 'ext') { const s_ = 1.4; R.mag.scale.y = s_; R.mag.position.y = R.magTop * (1 - s_); }
+    if (R.tube) { const sz = (A.barrel === 'short' ? 0.78 : 1) * (A.mag === 'ext' ? 1.2 : 1); R.mag.scale.z = sz; R.mag.position.z = -0.18 * (1 - sz); }
+    else if (A.mag === 'ext') { R.mag.scale.y = 1.32; R.mag.position.y = mt_ * -0.32; }
     else if (A.mag === 'drum') {
       for (const c of R.mag.children) c.visible = false;
-      B(0.04, 0.05, 0.06, 0, R.magTop - 0.025, R.magZ, dk);
-      const d = new T.Mesh(new T.CylinderGeometry(0.075, 0.075, 0.06, 14), dk); d.rotation.z = Math.PI / 2; d.position.set(0, R.magTop - 0.1, R.magZ - 0.01); g.add(d);
-      const cap = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.064, 14), lt); cap.rotation.z = Math.PI / 2; cap.position.copy(d.position); g.add(cap);
-      R.mag = null;
-    } else if (A.mag === 'cool') { B(0.046, 0.08, 0.074, 0, R.magTop - 0.07, R.magZ, lt); B(0.048, 0.012, 0.03, 0, R.magTop - 0.05, R.magZ + 0.02, glowCyan); B(0.048, 0.012, 0.03, 0, R.magTop - 0.09, R.magZ + 0.02, glowCyan);
-    } else if (A.mag === 'twin') { R.mag.position.x = -0.022; const c2 = R.mag.clone(); c2.position.x = 0.022; g.add(c2); B(0.09, 0.012, 0.03, 0, R.magTop - 0.1, R.magZ, lt);
-    } else if (A.mag === 'ovc') { R.mag.scale.y = 0.8; R.mag.position.y = R.magTop * 0.2; B(0.046, 0.03, 0.074, 0, R.magTop - 0.05, R.magZ, glowRed);
-    } else if (A.mag === 'fast') { const f_ = R.magFast || [R.magTop - 0.15, R.magZ + 0.045, R.magZ]; B(0.03, 0.02, 0.012, 0, f_[0], f_[1], glowCyan); B(0.044, 0.025, 0.074, 0, R.magTop - 0.06, f_[2], lt); }
+      S([[mf - 0.032, mt_ + 0.01], [mf + 0.032, mt_ + 0.01], [mf + 0.026, mt_ - 0.06], [mf - 0.026, mt_ - 0.06]], 0.044, gm, { bev: 0.006 });
+      const d = V([[-0.034, 0.05], [-0.034, 0.064], [-0.026, 0.074], [0.026, 0.074], [0.034, 0.064], [0.034, 0.05]], gunShell, 0); d.rotation.y = Math.PI / 2; d.position.set(0, mt_ - 0.1, R.magZ - 0.008);
+      const e = V([[-0.037, 0], [-0.037, 0.034], [-0.033, 0.05], [0.033, 0.05], [0.037, 0.034], [0.037, 0]], gm, 0); e.rotation.y = Math.PI / 2; e.position.copy(d.position); const w = V([[-0.0365, 0.04], [-0.0365, 0.045], [0.0365, 0.045], [0.0365, 0.04]], glowCyan, 0); w.rotation.y = Math.PI / 2; w.position.copy(d.position); R.mag = null;
+    } else if (A.mag === 'cool') for (const k of [0.05, 0.075, 0.1]) R.mag.add(S([[mf - 0.03, mt_ - k], [mf + 0.036, mt_ - k], [mf + 0.036, mt_ - k - 0.01], [mf - 0.03, mt_ - k - 0.01]], 0.05, glowCyan, { bev: 0.003 }));
+    else if (A.mag === 'twin') { R.mag.position.x = -0.0235; const c2 = R.mag.clone(); c2.position.x = 0.0235; g.add(c2); S([[mf - 0.026, mt_ - 0.075], [mf + 0.03, mt_ - 0.075], [mf + 0.032, mt_ - 0.095], [mf - 0.024, mt_ - 0.095]], 0.094, gunAccent, { bev: 0.004 }); }
+    else if (A.mag === 'ovc') { R.mag.scale.y = 0.85; R.mag.position.y = mt_ * 0.15; S([[mf - 0.03, mt_ - 0.03], [mf + 0.034, mt_ - 0.03], [mf + 0.036, mt_ - 0.05], [mf - 0.028, mt_ - 0.05]], 0.05, glowRed, { bev: 0.004 }); }
+    else if (A.mag === 'fast') S([[mf - 0.04, mt_ - 0.002], [mf + 0.042, mt_ - 0.002], [mf + 0.046, mt_ - 0.022], [mf - 0.042, mt_ - 0.022]], 0.058, gunAccent, { bev: 0.006 });
   }
   // stock
   if (R.stock && A.stock && A.stock !== 'std') {
     for (const c of R.stock.children) c.visible = false;
-    if (A.stock === 'light') { B(0.012, 0.012, 0.24, 0, 0.02, 0.27, dk); B(0.012, 0.012, 0.24, 0, -0.045, 0.26, dk, 0.16); B(0.04, 0.1, 0.016, 0, -0.015, 0.38, dk); }
-    if (A.stock === 'fold') { B(0.014, 0.05, 0.16, 0.042, -0.02, 0.1, dk); B(0.014, 0.12, 0.02, 0.042, -0.04, 0.02, lt); }
-    if (A.stock === 'tac') { B(0.024, 0.024, 0.2, 0, 0.0, 0.26, dk); B(0.05, 0.06, 0.1, 0, -0.01, 0.34, lt); B(0.06, 0.12, 0.022, 0, -0.025, 0.4, dk); B(0.02, 0.03, 0.04, 0, -0.06, 0.32, dk); }
-    if (A.stock === 'mark') { B(0.05, 0.09, 0.28, 0, -0.015, 0.31, dk, 0.03); B(0.042, 0.03, 0.12, 0, 0.05, 0.31, lt); B(0.064, 0.14, 0.03, 0, -0.025, 0.46, lt); B(0.03, 0.04, 0.04, 0, -0.09, 0.42, dk); }
-    if (A.stock === 'heavy') { B(0.056, 0.085, 0.24, 0, -0.01, 0.3, dk, 0.04); B(0.05, 0.03, 0.14, 0, 0.045, 0.3, lt); B(0.066, 0.13, 0.04, 0, -0.02, 0.43, lt); }
+    const pad = (f_, a, b, w = 0.05) => S([[-f_ + 0.006, a], [-f_ - 0.012, a - 0.004], [-f_ - 0.012, b + 0.004], [-f_ + 0.006, b]], w, gunRubber, { bev: 0.006 }), a = -(R.stockZ ?? 0.17);
+    if (A.stock === 'light') { S([[a, 0.034], ['q', -0.3, 0.05, -0.385, 0.046], [-0.39, -0.07], ['q', -0.36, -0.076, -0.34, -0.06], ['q', -0.27, -0.03, a, -0.018]], 0.024, gm, { bev: 0.008, holes: [[[a - 0.02, 0.02], ['q', -0.3, 0.036, -0.366, 0.032], [-0.37, -0.05], ['q', -0.29, -0.02, a - 0.02, -0.006]]] }); pad(0.386, 0.048, -0.074, 0.034); }
+    if (A.stock === 'fold') S([[a + 0.02, 0.034], [a - 0.02, 0.03], ['q', a - 0.026, -0.04, a + 0.06, -0.05], ['q', a + 0.15, -0.05, a + 0.16, -0.034], ['q', a + 0.08, -0.02, a + 0.03, 0.0]], 0.02, gm, { x: 0.044, bev: 0.008 });
+    if (A.stock === 'tac') { S([[a, 0.026], [-0.34, 0.03], [-0.34, -0.002], [a, -0.004]], 0.03, gm, { bev: 0.01 }); S([[-0.27, 0.05], ['q', -0.34, 0.066, -0.396, 0.058], [-0.4, -0.085], ['q', -0.36, -0.09, -0.33, -0.05], ['q', -0.3, -0.012, -0.262, -0.008]], 0.05, gunShell, { bev: 0.013 }); pad(0.398, 0.06, -0.088); }
+    if (A.stock === 'mark' || A.stock === 'heavy') { const e = A.stock === 'mark' ? 0.45 : 0.42; S([[a, 0.05], ['q', -0.3, 0.05, -e, 0.05], [-e, -0.1], ['q', -e + 0.05, -0.1, -e + 0.1, -0.07], ['q', -0.26, -0.04, a, -0.034]], A.stock === 'mark' ? 0.048 : 0.06, gunShell, { bev: 0.015 }); S([[-0.24, 0.044], [-e + 0.04, 0.046], [-e + 0.05, 0.078], ['q', -0.28, 0.08, -0.24, 0.044]], 0.042, gunRubber, { bev: 0.012 }); pad(e, 0.052, -0.104, 0.058); }
   }
   // underbarrel grip, just ahead of the support hand
   if (!R.noGrip && A.grip && A.grip !== 'none') {
-    const gz = R.guardZ - 0.085, gy = R.guardY;
-    if (A.grip === 'vert') { B(0.03, 0.095, 0.034, 0, gy - 0.05, gz, dk); B(0.034, 0.012, 0.038, 0, gy - 0.1, gz, lt); }
-    if (A.grip === 'angled') B(0.03, 0.035, 0.1, 0, gy - 0.02, gz + 0.02, dk, 0.45);
-    if (A.grip === 'stubby') B(0.03, 0.05, 0.032, 0, gy - 0.025, gz, dk);
-    if (A.grip === 'stop') B(0.026, 0.028, 0.02, 0, gy - 0.014, gz - 0.06, dk, -0.3);
-    if (A.grip === 'ranger') { B(0.032, 0.13, 0.036, 0, gy - 0.065, gz, dk, 0.12); B(0.036, 0.012, 0.04, 0, gy - 0.13, gz + 0.008, lt); }
-    if (A.grip === 'laser') {
-      B(0.024, 0.02, 0.05, 0, gy - 0.012, gz - 0.04, dk); B(0.008, 0.008, 0.002, 0, gy - 0.012, gz - 0.066, new T.MeshBasicMaterial({ color: 0xff3030 }));
-      const bg = new T.BoxGeometry(0.003, 0.003, 1); bg.translate(0, 0, 0.5);
-      const beam = new T.Mesh(bg, new T.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.5, depthWrite: false }));
-      beam.position.set(0, gy - 0.012, gz - 0.067); beam.userData.noFit = true; beam.rotation.y = Math.PI; beam.scale.z = 0.6; g.add(beam); g.userData.laser = beam;   // points forward until aimLaser takes over
-    }
-    if (A.grip === 'bipod') { B(0.04, 0.03, 0.05, 0, gy - 0.015, gz, dk); for (const sx of [-1, 1]) B(0.01, 0.01, 0.16, sx * 0.012, gy - 0.035, gz + 0.075, lt); }
+    const gf = -R.guardZ + 0.085, gy = R.guardY + 0.004;
+    if (A.grip === 'vert' || A.grip === 'ranger') S([[gf - 0.026, gy], [gf + 0.026, gy], ['q', gf + 0.014, gy - 0.04, gf + 0.02, gy - 0.1], [gf - 0.018, gy - 0.104], ['q', gf - 0.018, gy - 0.05, gf - 0.026, gy]], 0.034, gunRubber, { bev: 0.012 });
+    if (A.grip === 'angled') S([[gf - 0.06, gy], [gf + 0.05, gy], ['q', gf + 0.04, gy - 0.036, gf + 0.02, gy - 0.044], ['q', gf - 0.03, gy - 0.02, gf - 0.06, gy]], 0.032, gunRubber, { bev: 0.011 });
+    if (A.grip === 'stubby') S([[gf - 0.026, gy], [gf + 0.026, gy], ['q', gf + 0.014, gy - 0.03, gf + 0.018, gy - 0.056], [gf - 0.018, gy - 0.058], [gf - 0.026, gy]], 0.034, gunRubber, { bev: 0.012 });
+    if (A.grip === 'stop') S([[gf - 0.02, gy], [gf + 0.09, gy], [gf + 0.07, gy - 0.03], ['q', gf + 0.05, gy - 0.012, gf - 0.02, gy]], 0.026, gm, { bev: 0.007 });
+    if (A.grip === 'laser') { S([[gf - 0.02, gy + 0.004], [gf + 0.06, gy + 0.004], ['q', gf + 0.07, gy - 0.014, gf + 0.056, gy - 0.026], [gf - 0.004, gy - 0.026]], 0.026, gm, { bev: 0.007 }); laserBeam(g, gy - 0.011, -gf - 0.0638, 0.003); }
+    if (A.grip === 'bipod') { S([[gf - 0.03, gy + 0.004], [gf + 0.03, gy + 0.004], [gf + 0.02, gy - 0.018], [gf - 0.02, gy - 0.018]], 0.04, gm, { bev: 0.006 }); for (const sx of [-1, 1]) S([[gf - 0.17, gy - 0.03], [gf + 0.01, gy - 0.008], [gf + 0.012, gy - 0.02], [gf - 0.168, gy - 0.042]], 0.009, gl, { x: sx * 0.017, bev: 0.003 }); }
   }
   return muzzle;
 }
+// the beam is aimed every frame so it converges on the crosshair (see aimLaser)
+function laserBeam(g, y, z, w) {
+  const e = new T.Mesh(new T.CircleGeometry(0.004, 12), new T.MeshBasicMaterial({ color: 0xff3030 })); e.rotation.y = Math.PI; e.position.set(0, y, z - 0.0005); g.add(e);
+  const bg = new T.BoxGeometry(w, w, 1); bg.translate(0, 0, 0.5); const beam = new T.Mesh(bg, new T.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.5, depthWrite: false }));
+  beam.position.set(0, y, z - 0.001); beam.userData.noFit = true; beam.rotation.y = Math.PI; beam.scale.z = 0.6; g.add(beam); g.userData.laser = beam;   // points forward until aimLaser takes over
+}
 // Builds a weapon model. Forward is -z; origin sits at the receiver.
 function makeGun(id, att = {}) {
-  const g = new T.Group();
-  const B = (w, h, d, x, y, z, mat = gm, rx = 0) => { const mn = Math.min(w, h, d), geo = GFX && mn > 0.0035 ? roundBox(w, h, d, 0.12, Math.min(0.0045, mn * 0.28)) : new T.BoxGeometry(w, h, d); const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.x = rx; g.add(m); return m; };
-  // detailed parts: a side profile (forward, up) extruded across the gun, or a cross-section run along it
-  const P_ = (pts, th, x, y, z, mat = gm, bev = 0.0025, rx = 0, parent = g, holes) => { const m = new T.Mesh(profGeo(pts, th, bev, holes), mat); m.position.set(x, y, z); m.rotation.x = rx; parent.add(m); return m; };
-  const X_ = (pts, len, x, y, z, mat = gm, bev = 0.002, parent = g) => { const m = new T.Mesh(xsecGeo(pts, len, bev), mat); m.position.set(x, y, z); parent.add(m); return m; };
-  const pin = (x, y, z, r = 0.0035, mat = gl) => { const c = new T.Mesh(new T.CylinderGeometry(r, r, 0.003, 12), mat); c.rotation.z = Math.PI / 2; c.position.set(x, y, z); g.add(c); return c; };
-  const grp = ms => { const G = new T.Group(); g.add(G); for (const m of ms) { g.remove(m); G.add(m); } return G; };
-  const AT = normAtt(id, att); let RF = null;
-  const C = (rRear, rFront, len, x, y, z, mat = gm, seg = 8) => { const geo = new T.CylinderGeometry(rRear, rFront, len, GFX ? Math.max(seg, 20) : seg); geo.rotateX(Math.PI / 2); const m = new T.Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; };
-  let muzzle = -0.7, sightY = 0.115;
+  const g = new T.Group(), K = gunKit(g), { S, V, F, group: grp } = K, AT = normAtt(id, att);
+  const dk = gm, wh = gunShell, acc = gunAccent, rub = gunRubber, cy = glowCyan; let RF = null, muzzle = -0.7, sightY = 0.115;
   if (id === 'vk9') {
-    // VK-9: slim conventional carbine. Alloy upper with a long top-rail bridge, polymer lower, vented handguard.
-    const dk = gm, lt = gl;
-    let magV, stockV, barV, tipV;
-    if (GFX) {
-      // VK-9 Pulse Carbine, modern finish: a chunky plated rifle built to read from a distance. Bone-white ceramic
-      // armour over a gunmetal core, a tall top spine carrying the rail, a hexagonal shroud with glowing heat
-      // sinks, a side-mounted ammo display, an energy-cell magazine and a solid plated stock.
-      const poly = gunPoly, steel = gunSteel, shell = gunShell, acc = gunAccent, rub = gunRubber;
-      // --- receiver ---
-      // gunmetal core
-      P_([[-0.19, -0.014], [0.205, -0.014], [0.215, 0.006], [0.215, 0.07], [-0.19, 0.07]], 0.06, 0, 0, 0, dk, 0.003);
-      // ceramic side armour, one plate each side with a chamfered nose and a stepped tail
-      for (const sx of [-1, 1]) {
-        P_([[-0.17, 0.0], [0.11, 0.0], [0.15, 0.012], [0.2, 0.012], [0.212, 0.03], [0.212, 0.058], [0.17, 0.068], [-0.06, 0.068], [-0.11, 0.06], [-0.17, 0.06]], 0.006, sx * 0.032, 0, 0, shell, 0.002);
-        B(0.002, 0.003, 0.26, sx * 0.0355, 0.034, 0.02, dk);                     // panel line
-        B(0.002, 0.03, 0.003, sx * 0.0355, 0.03, -0.06, dk);
-        B(0.0025, 0.006, 0.12, sx * 0.0356, 0.05, 0.07, acc);                    // orange accent stripe
-        for (let i = 0; i < 3; i++) pin(sx * 0.0362, 0.008, 0.12 - i * 0.07, 0.0032, steel);
-      }
-      // ammo display on the left side: dark bezel, glowing readout
-      B(0.004, 0.026, 0.05, -0.037, 0.03, 0.12, rub); B(0.002, 0.017, 0.04, -0.0392, 0.03, 0.12, glowCyan);
-      // right side: ejection port and a forward charging lever
-      B(0.004, 0.022, 0.06, 0.0365, 0.03, -0.03, rub); B(0.01, 0.012, 0.03, 0.041, 0.046, -0.16, lt);
-      // tall top spine running the length of the gun, carrying the optics rail
-      P_([[0.53, 0.066], [0.53, 0.082], [0.5, 0.092], [-0.17, 0.092], [-0.19, 0.082], [-0.19, 0.066]], 0.032, 0, 0, 0, dk, 0.003);
-      B(0.026, 0.012, 0.62, 0, 0.098, -0.14, dk);
-      for (let i = 0; i < 14; i++) B(0.03, 0.005, 0.008, 0, 0.106, -0.42 + i * 0.044, steel);
-      for (const sx of [-1, 1]) B(0.003, 0.004, 0.5, sx * 0.0165, 0.08, -0.2, heatMat);   // glow line along the spine
-      // lower receiver: polymer, flared mag well, trigger housing
-      P_([[-0.155, -0.01], [0.146, -0.01], [0.154, -0.044], [0.14, -0.074], [0.06, -0.074], [0.052, -0.05], [-0.032, -0.05], [-0.058, -0.034], [-0.155, -0.03]], 0.06, 0, 0, 0, poly, 0.003);
-      for (const [y, z] of [[-0.022, -0.06], [-0.022, 0.07], [-0.04, 0.0]]) { pin(0.031, y, z); pin(-0.031, y, z); }
-      B(0.003, 0.01, 0.018, 0.031, -0.03, 0.035, acc);                             // fire selector
-      B(0.004, 0.016, 0.01, -0.031, -0.03, -0.045, lt);                            // mag release
-      // pistol grip with finger grooves and a beavertail
-      P_([[0.026, 0.056], [0.03, 0.036], [0.023, 0.02], [0.03, 0.004], [0.023, -0.012], [0.03, -0.028], [0.022, -0.05], [-0.016, -0.057], [-0.027, -0.04], [-0.03, 0.03], [-0.04, 0.05], [-0.02, 0.056]], 0.042, 0, -0.105, 0.07, poly, 0.004, -0.3);
-      // trigger guard and trigger
-      P_(rrect(-0.04, -0.088, 0.052, -0.046, 0.012), 0.012, 0, 0, 0, poly, 0.002, 0, g, [rrect(-0.032, -0.081, 0.044, -0.05, 0.008)]);
-      P_([[0.004, -0.05], [0.012, -0.05], ['q', 0.014, -0.064, 0.006, -0.076], [0.002, -0.074], ['q', 0.008, -0.064, 0.004, -0.05]], 0.006, 0, 0, 0, steel, 0.001);
-      // --- shroud: hexagonal gunmetal tube with ceramic side plates and glowing heat sinks underneath ---
-      X_([[-0.033, -0.03], [0.033, -0.03], [0.035, 0.02], [0.026, 0.068], [-0.026, 0.068], [-0.035, 0.02]], 0.33, 0, 0, -0.365, dk, 0.003);
-      for (const sx of [-1, 1]) {
-        P_([[0.22, 0.05], [0.42, 0.05], [0.47, 0.03], [0.47, 0.012], [0.44, 0.0], [0.22, 0.0]], 0.006, sx * 0.034, 0, 0, shell, 0.002);
-        B(0.002, 0.003, 0.2, sx * 0.0372, 0.025, -0.33, dk);
-        for (let i = 0; i < 5; i++) { B(0.004, 0.014, 0.022, sx * 0.0345, -0.016, -0.25 - i * 0.045, rub); B(0.002, 0.008, 0.016, sx * 0.0352, -0.016, -0.25 - i * 0.045, heatMat); }
-        B(0.0025, 0.006, 0.08, sx * 0.0372, 0.04, -0.26, acc);
-      }
-      // coolant line from the receiver into the shroud
-      { const cg = new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-0.036, 0.0, 0.0), new T.Vector3(-0.042, -0.006, -0.1), new T.Vector3(-0.038, -0.004, -0.2)]), 12, 0.0045, 8, false); const cl = new T.Mesh(cg, rub); g.add(cl); }
-      B(0.03, 0.012, 0.26, 0, -0.036, -0.36, dk);                                  // lower accessory rail
-      for (let i = 0; i < 8; i++) B(0.032, 0.004, 0.008, 0, -0.043, -0.46 + i * 0.03, steel);
-      // angular nose cap
-      P_([[0.53, 0.066], [0.56, 0.05], [0.565, 0.0], [0.55, -0.026], [0.53, -0.03]], 0.064, 0, 0, 0, dk, 0.003);
-      for (const sx of [-1, 1]) B(0.003, 0.03, 0.012, sx * 0.032, 0.02, -0.548, heatMat);
-      // --- energy-cell magazine: angular, ceramic face plates, a glowing cell window ---
-      const mb = P_([[0.136, -0.055], [0.062, -0.055], [0.066, -0.12], [0.082, -0.19], [0.172, -0.19], [0.158, -0.12]], 0.044, 0, 0, 0, dk, 0.003);
-      const mfs = [-1, 1].map(sx => P_([[0.13, -0.075], [0.07, -0.075], [0.076, -0.13], [0.09, -0.178], [0.16, -0.178], [0.148, -0.12]], 0.004, sx * 0.023, 0, 0, shell, 0.0015));
-      const mwin = [-1, 1].map(sx => B(0.002, 0.07, 0.012, sx * 0.0255, -0.125, -0.1, glowCyan, -0.12));
-      const mp = P_([[0.078, -0.19], [0.176, -0.19], [0.178, -0.206], [0.076, -0.206]], 0.048, 0, 0, 0, rub, 0.003);
-      magV = grp([mb, ...mfs, ...mwin, mp]);
-      // --- solid plated stock with a cheek rest, accent stripe and rubber pad ---
-      const sk = P_([[-0.19, 0.064], [-0.36, 0.06], [-0.395, 0.046], [-0.395, -0.094], [-0.37, -0.104], [-0.29, -0.074], [-0.19, -0.036]], 0.044, 0, 0, 0, dk, 0.003);
-      const sps = [-1, 1].map(sx => P_([[-0.2, 0.05], [-0.35, 0.048], [-0.38, 0.03], [-0.38, -0.07], [-0.3, -0.05], [-0.2, -0.02]], 0.004, sx * 0.0235, 0, 0, shell, 0.0015));
-      const sacc = [-1, 1].map(sx => B(0.0025, 0.006, 0.1, sx * 0.026, 0.0, 0.3, acc));
-      const ck = B(0.048, 0.02, 0.12, 0, 0.07, 0.3, rub);
-      const bp = B(0.054, 0.15, 0.022, 0, -0.024, 0.404, rub);
-      stockV = grp([sk, ...sps, ...sacc, ck, bp]);
-      // --- barrel and a heavy ported muzzle brake ---
-      barV = C(0.014, 0.014, 0.18, 0, 0.012, -0.55, steel); muzzle = -0.66;
-      for (const z of [-0.578, -0.6]) C(0.017, 0.017, 0.008, 0, 0.012, z, dk);
-      tipV = new T.Group(); g.add(tipV); tipV.position.set(0, 0.012, muzzle + 0.025);
-      { const bk = new T.Mesh(roundBox(0.04, 0.034, 0.05, 0.12, 0.004), dk); tipV.add(bk);
-        for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { const pt = new T.Mesh(new T.BoxGeometry(0.004, 0.02, 0.008), rub); pt.position.set(sx * 0.0195, 0, -0.016 + i * 0.016); tipV.add(pt); }
-        const cap = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 0.004, 14), rub); cap.rotation.x = Math.PI / 2; cap.position.z = -0.026; tipV.add(cap); }
-    } else {
-    B(0.068, 0.07, 0.36, 0, 0.02, 0.0, lt);                 // upper receiver
-    B(0.064, 0.05, 0.3, 0, -0.04, 0.0, dk);                 // lower receiver
-    B(0.07, 0.012, 0.36, 0, 0.0, 0.0, dk);                  // seam band
-    B(0.062, 0.058, 0.3, 0, 0.012, -0.33, lt);              // slim handguard
-    B(0.05, 0.02, 0.26, 0, -0.026, -0.33, dk);              // handguard underside
-    for (const s of [-1, 1]) {
-      for (let i = 0; i < 4; i++) B(0.004, 0.012, 0.036, s * 0.032, 0.016, -0.24 - i * 0.055, heatMat); // thermal vents
-      B(0.004, 0.008, 0.2, s * 0.035, 0.04, 0.0, heatMat);     // receiver heat strip
-      B(0.004, 0.03, 0.06, s * 0.035, 0.012, 0.09, dk);     // side panel
-    }
-    // top rail bridge with an open window between its two posts
-    B(0.026, 0.012, 0.52, 0, 0.098, -0.1, dk);
-    B(0.026, 0.056, 0.05, 0, 0.068, -0.34, lt);
-    B(0.04, 0.035, 0.08, 0, 0.072, 0.1, lt);
-    for (let i = 0; i < 12; i++) B(0.03, 0.005, 0.008, 0, 0.106, -0.34 + i * 0.044, dk);
-    // magazine ahead of the grip, pistol grip, trigger guard
-    magV = grp([B(0.042, 0.15, 0.07, 0, -0.13, -0.1, dk, -0.12), B(0.044, 0.01, 0.04, 0, -0.07, -0.1, glow)]);
-    B(0.042, 0.11, 0.05, 0, -0.11, 0.07, dk, -0.3);
-    B(0.01, 0.01, 0.09, 0, -0.085, -0.01, dk);
-    // skeletal stock
-    stockV = grp([B(0.02, 0.02, 0.2, 0, 0.0, 0.28, dk), B(0.018, 0.018, 0.2, 0, -0.05, 0.27, dk, -0.25), B(0.05, 0.03, 0.12, 0, 0.03, 0.3, lt), B(0.06, 0.13, 0.025, 0, -0.03, 0.39, dk)]);
-    // barrel and muzzle
-    barV = C(0.013, 0.013, 0.18, 0, 0.012, -0.55); muzzle = -0.64;
-    tipV = B(0.026, 0.026, 0.04, 0, 0.012, muzzle + 0.02);
-    }
-    RF = { barrel: barV, barrelZ0: -0.46, barrelY: 0.012, barrelR: 0.013, tips: [tipV], mag: magV, magTop: -0.06, magZ: -0.1, stock: stockV, guardY: -0.036, guardZ: -0.33, magFast: GFX ? [-0.17, -0.084, -0.108] : null };
-    const op = AT.optic;
-    if (op === 'iron') {
-      // rear aperture sight: base on the rail, two protective ears, peep ring at eye height
-      B(0.034, 0.018, 0.045, 0, 0.113, -0.02, dk);
-      for (const sx of [-1, 1]) B(0.008, 0.056, 0.034, sx * 0.022, 0.146, -0.02, lt);
-      const ring = new T.Mesh(new T.TorusGeometry(0.0125, 0.0022, 6, 18), dk); ring.position.set(0, 0.146, -0.02); g.add(ring);
-      B(0.036, 0.008, 0.03, 0, 0.128, -0.02, lt);
-      // front sight tower on the handguard: hooded post
-      B(0.024, 0.07, 0.026, 0, 0.078, -0.46, dk);
-      B(0.036, 0.012, 0.03, 0, 0.115, -0.46, lt);
-      for (const sx of [-1, 1]) B(0.007, 0.05, 0.026, sx * 0.015, 0.142, -0.46, dk);
-      B(0.004, 0.03, 0.004, 0, 0.133, -0.46, dk);
-      B(0.003, 0.003, 0.003, 0, 0.147, -0.46, glow);
-      sightY = 0.146;
-    }
-    if (op === 'holo') {
-      B(0.05, 0.016, 0.1, 0, 0.11, -0.1); B(0.007, 0.06, 0.01, 0.027, 0.145, -0.13); B(0.007, 0.06, 0.01, -0.027, 0.145, -0.13);
-      B(0.06, 0.008, 0.01, 0, 0.175, -0.13); B(0.05, 0.048, 0.003, 0, 0.145, -0.13, glass); sightY = 0.145;
-    }
-    if (op === 'reflex') {
-      B(0.036, 0.012, 0.05, 0, 0.11, -0.1); B(0.006, 0.03, 0.01, 0.017, 0.13, -0.11); B(0.006, 0.03, 0.01, -0.017, 0.13, -0.11);
-      B(0.04, 0.006, 0.012, 0, 0.147, -0.11); B(0.032, 0.03, 0.003, 0, 0.13, -0.11, glass); B(0.003, 0.003, 0.003, 0, 0.13, -0.112, glowRed); sightY = 0.13;
-    }
-    if (op === 'prism') {
-      B(0.042, 0.03, 0.09, 0, 0.115, -0.1); B(0.05, 0.04, 0.06, 0, 0.145, -0.1); C(0.02, 0.02, 0.02, 0, 0.145, -0.04); C(0.024, 0.024, 0.004, 0, 0.145, -0.135, glass); sightY = 0.145;
-    }
-    if (op === 'hybrid' || op === 'thermal') {
-      B(0.04, 0.02, 0.14, 0, 0.11, -0.1); C(0.024, 0.024, 0.24, 0, 0.152, -0.11); C(0.024, 0.034, 0.06, 0, 0.152, -0.25); C(0.03, 0.024, 0.04, 0, 0.152, 0.03);
-      C(0.032, 0.032, 0.004, 0, 0.152, -0.282, op === 'thermal' ? new T.MeshBasicMaterial({ color: 0x40e0c0, transparent: true, opacity: 0.55 }) : glass);
-      B(0.012, 0.02, 0.03, 0.03, 0.152, -0.12, op === 'thermal' ? glowCyan : gm); if (op === 'thermal') B(0.03, 0.03, 0.05, -0.03, 0.135, -0.06, gm);
-      sightY = 0.152;
-    }
-    if (op === 'acog') {
-      B(0.04, 0.024, 0.1, 0, 0.112, -0.1); C(0.022, 0.022, 0.15, 0, 0.15, -0.1); C(0.022, 0.03, 0.045, 0, 0.15, -0.195);
-      C(0.026, 0.022, 0.026, 0, 0.15, -0.012); C(0.027, 0.027, 0.004, 0, 0.15, -0.219, glass); B(0.01, 0.018, 0.026, 0, 0.18, -0.1, glow); sightY = 0.15;
-    }
-    g.userData.adsZ = { acog: -0.3, prism: -0.3, hybrid: -0.26, thermal: -0.26, iron: -0.16, reflex: -0.36 }[op] || -0.38;
+    // VK-9: one long sweeping upper shell over an open channel, the coil core glowing in the gap above the forearm
+    S([[-0.2, -0.018], [0.3, -0.02], [0.5, -0.008], [0.525, 0.012], [0.5, 0.036], [0.3, 0.05], [-0.2, 0.056]], 0.042, dk);
+    S([[-0.215, 0.026], ['q', -0.2, 0.06, -0.15, 0.074], ['q', -0.08, 0.092, 0.02, 0.092], [0.3, 0.092], ['q', 0.45, 0.092, 0.54, 0.064], ['q', 0.56, 0.052, 0.545, 0.036], ['q', 0.44, 0.058, 0.34, 0.055], [0.2, 0.053], ['q', 0.13, 0.05, 0.09, 0.026], ['q', 0.07, 0.01, 0.03, 0.01], [-0.17, 0.008]], 0.066, wh, { bev: 0.015 });
+    S([[0.165, 0.02], ['q', 0.24, 0.034, 0.34, 0.034], ['q', 0.47, 0.032, 0.515, 0.002], ['q', 0.49, -0.022, 0.44, -0.03], ['q', 0.34, -0.04, 0.23, -0.038], ['q', 0.17, -0.034, 0.15, -0.006]], 0.062, wh, { bev: 0.015 });
+    S([[-0.155, 0.02], [0.17, 0.02], ['q', 0.182, -0.03, 0.155, -0.068], [0.058, -0.068], ['q', 0.05, -0.046, 0.03, -0.046], [-0.03, -0.046], ['q', -0.06, -0.03, -0.165, -0.026]], 0.05, dk, { bev: 0.01 });
+    S([[0.19, 0.047], [0.45, 0.047], [0.48, 0.036], [0.19, 0.039]], 0.045, heatMat, { bev: 0.002 });                       // the coil channel
+    S([[-0.14, 0.05], [0.04, 0.056], ['q', 0.1, 0.056, 0.13, 0.066], [0.3, 0.068], [0.3, 0.063], [0.14, 0.061], ['q', 0.1, 0.048, 0.04, 0.05], [-0.13, 0.044]], 0.0672, acc, { bev: 0.0012 });
+    for (const f of [0.25, 0.3, 0.35, 0.4]) S([[f, 0.012], [f + 0.026, 0.015], [f + 0.02, 0.003], [f - 0.006, 0.0]], 0.0632, dk, { bev: 0.0012 });
+    S([[-0.14, 0.036], [-0.07, 0.036], [-0.062, 0.02], [-0.132, 0.02]], 0.004, rub, { x: -0.0325, bev: 0.001 }); S([[-0.133, 0.0335], [-0.075, 0.0335], [-0.069, 0.0225], [-0.127, 0.0225]], 0.004, cy, { x: -0.0334, bev: 0.0005 });   // ammo readout
+    S([[-0.01, 0.045], [0.07, 0.045], ['q', 0.06, 0.028, 0.04, 0.026], [-0.01, 0.026]], 0.004, rub, { x: 0.0325, bev: 0.001 });
+    K.spine(-0.16, 0.36, 0.104, 0.018); K.grip(-0.105, 0.07, -0.3); K.guard(0.006, -0.044);
+    const mag = grp([S([[0.066, -0.05], [0.14, -0.05], ['q', 0.15, -0.12, 0.182, -0.186], [0.108, -0.2], ['q', 0.072, -0.12, 0.066, -0.05]], 0.04, wh, { bev: 0.01 }), S([[0.092, -0.09], [0.106, -0.09], ['q', 0.114, -0.13, 0.136, -0.172], [0.122, -0.175], ['q', 0.098, -0.13, 0.092, -0.09]], 0.0412, cy, { bev: 0.001 }), S([[0.1, -0.192], [0.184, -0.176], [0.192, -0.194], [0.106, -0.212]], 0.044, rub, { bev: 0.006 })]);
+    const stock = grp([S([[-0.17, 0.052], ['q', -0.3, 0.074, -0.4, 0.064], [-0.408, -0.088], ['q', -0.37, -0.1, -0.33, -0.07], ['q', -0.26, -0.026, -0.17, -0.022]], 0.05, wh, { bev: 0.015, holes: [[[-0.23, 0.02], ['q', -0.3, 0.038, -0.36, 0.034], ['q', -0.366, -0.02, -0.352, -0.054], ['q', -0.29, -0.016, -0.23, -0.004]]] }),
+      S([[-0.26, 0.058], [-0.38, 0.062], [-0.37, 0.078], ['q', -0.3, 0.08, -0.26, 0.058]], 0.034, rub, { bev: 0.008 }), S([[-0.4, 0.066], [-0.418, 0.062], [-0.42, -0.088], [-0.402, -0.092]], 0.052, rub, { bev: 0.007 })]);
+    const barrel = V([[0.46, 0.013], [0.56, 0.013], [0.562, 0.0105], [0.64, 0.0105]], gl, 0.012); muzzle = -0.66;
+    const tip = grp([V([[-0.028, 0.012], [-0.024, 0.017], [0.0, 0.018], [0.016, 0.015], [0.02, 0.012], [0.02, 0.007], [0.012, 0.006]], dk, 0), V([[-0.014, 0.0172], [-0.013, 0.0186], [-0.006, 0.0188], [-0.005, 0.0176]], heatMat, 0)]); tip.position.set(0, 0.012, muzzle + 0.02);
+    RF = { barrel, barrelZ0: -0.46, barrelY: 0.012, barrelR: 0.0105, tips: [tip], mag, magTop: -0.05, magZ: -0.104, stock, guardY: -0.036, guardZ: -0.33 };
+    const op = AT.optic; sightY = op === 'iron' ? K.irons(0.104, -0.02, -0.31) : railOptic(K, op, 0.104, -0.09);
+    g.userData.adsZ = { acog: -0.3, prism: -0.3, hybrid: -0.26, thermal: -0.26, iron: -0.17, reflex: -0.36 }[op] || -0.38;
   } else if (id === 'hail') {
-    // Hailstorm: compact SMG. Square-shouldered receiver with a sloped nose, straight box magazine,
-    // skeletal folding stock, cyan heat lines. A sleek, futuristic take on the classic boxy SMG.
-    const dk = gm, lt = gl;
-    B(0.062, 0.078, 0.4, 0, 0.016, -0.02, lt);                 // upper receiver
-    B(0.058, 0.05, 0.3, 0, -0.046, -0.04, dk);                 // lower / mag well
-    B(0.064, 0.012, 0.4, 0, -0.016, -0.02, dk);                // seam band
-    P_([[0.212, -0.0], [0.212, 0.055], [0.3, 0.035], [0.3, -0.0]], 0.06, 0, 0, 0, dk, GFX ? 0.002 : 0);   // sloped nose: a wedge from the receiver down onto the shroud
-    B(0.058, 0.062, 0.15, 0, 0.004, -0.29, dk);                // front shroud
-    for (let i = 0; i < 3; i++) for (const sx of [-1, 1]) B(0.004, 0.012, 0.026, sx * 0.03, 0.01, -0.25 - i * 0.04, glowCyan);
-    const barH = C(0.011, 0.011, 0.1, 0, 0.008, -0.41), tipH = B(0.026, 0.026, 0.05, 0, 0.008, -0.46, dk); muzzle = -0.5;
-    for (const sx of [-1, 1]) B(0.003, 0.008, 0.24, sx * 0.0325, 0.03, -0.02, glowCyan);   // heat lines
-    const chH = B(0.02, 0.018, 0.04, -0.038, 0.03, -0.17, dk);  // charging handle (animated on reload)
-    // straight box magazine, a touch forward-raked, with a round counter window
-    const magG = new T.Group(); g.add(magG);
-    for (const m of [B(0.038, 0.19, 0.066, 0, -0.165, -0.12, dk, -0.08), B(0.04, 0.05, 0.012, 0, -0.14, -0.084, glowCyan, -0.08), B(0.042, 0.02, 0.07, 0, -0.262, -0.128, dk, -0.08)]) { g.remove(m); magG.add(m); }
-    g.userData.mag = magG; g.userData.ch = chH;
-    B(0.04, 0.11, 0.05, 0, -0.11, 0.07, dk, -0.25);              // pistol grip
-    B(0.01, 0.01, 0.08, 0, -0.08, 0.0, dk);                     // trigger guard
-    // skeletal folding stock
-    const stockH = grp([...[-1, 1].map(sx => B(0.012, 0.018, 0.22, sx * 0.022, 0.0, 0.29, dk)), B(0.05, 0.12, 0.02, 0, -0.02, 0.4, lt), B(0.05, 0.03, 0.05, 0, 0.0, 0.19, dk)]);
-    // top rail and sights
-    B(0.024, 0.01, 0.32, 0, 0.06, -0.05, dk);
-    for (let i = 0; i < 8; i++) B(0.028, 0.005, 0.008, 0, 0.067, -0.18 + i * 0.036, dk);
-    if (AT.optic === 'holo') sightY = holoSight(B, 0.072, -0.06, glowCyan);
-    else if (AT.optic === 'reflex' || AT.optic === 'prism') sightY = railOptic(B, C, AT.optic, 0.072, -0.06);
-    else {
-      B(0.03, 0.016, 0.03, 0, 0.074, 0.11, dk);
-      for (const sx of [-1, 1]) B(0.006, 0.04, 0.026, sx * 0.018, 0.098, 0.11, lt);
-      const ring = new T.Mesh(new T.TorusGeometry(0.0105, 0.0022, 6, 18), dk); ring.position.set(0, 0.098, 0.11); g.add(ring);
-      B(0.018, 0.03, 0.02, 0, 0.08, -0.19, dk); for (const sx of [-1, 1]) B(0.005, 0.03, 0.02, sx * 0.012, 0.106, -0.19, dk);   // front sight sits on the rail
-      B(0.004, 0.018, 0.004, 0, 0.098, -0.19, dk); B(0.003, 0.003, 0.003, 0, 0.108, -0.19, glowCyan);
-      sightY = 0.098;
-    }
-    g.userData.adsZ = AT.optic === 'holo' || AT.optic === 'reflex' ? -0.3 : AT.optic === 'prism' ? -0.26 : -0.22;
-    RF = { barrel: barH, barrelZ0: -0.36, barrelY: 0.008, barrelR: 0.011, tips: [tipH], mag: magG, magTop: -0.075, magZ: -0.12, stock: stockH, guardY: -0.028, guardZ: -0.29 };
+    // Hailstorm: a compact teardrop of slate armour, forward magazine, wire-loop stock, three slanted vents at the nose
+    S([[-0.16, -0.012], [0.3, -0.016], [0.36, 0.008], [0.3, 0.036], [-0.16, 0.044]], 0.044, dk);
+    S([[-0.205, 0.004], ['q', -0.2, 0.05, -0.13, 0.057], [0.14, 0.061], ['q', 0.28, 0.058, 0.372, 0.018], ['q', 0.376, 0.0, 0.35, -0.012], ['q', 0.3, -0.032, 0.22, -0.034], ['q', 0.17, -0.032, 0.14, -0.012], [-0.08, -0.004], [-0.19, -0.016]], 0.062, gunSlate, { bev: 0.017 });
+    S([[-0.14, 0.036], [0.08, 0.044], ['q', 0.18, 0.044, 0.24, 0.024], ['q', 0.18, 0.012, 0.12, 0.014], [-0.1, 0.01]], 0.0634, wh, { bev: 0.003 });
+    S([[-0.1, 0.026], [0.12, 0.032], ['q', 0.17, 0.032, 0.205, 0.024], [0.13, 0.026], [-0.1, 0.021]], 0.0642, cy, { bev: 0.0008 });
+    for (const f of [0.255, 0.285, 0.315]) S([[f, 0.02], [f + 0.012, 0.02], [f + 0.002, -0.012], [f - 0.01, -0.012]], 0.0612, cy, { bev: 0.001 });
+    S([[-0.15, 0.006], [0.19, 0.006], ['q', 0.21, -0.04, 0.178, -0.08], [0.066, -0.08], ['q', 0.056, -0.048, 0.034, -0.046], [-0.03, -0.046], ['q', -0.06, -0.03, -0.16, -0.026]], 0.048, dk, { bev: 0.01 });
+    K.spine(-0.16, 0.22, 0.07, 0.014); K.grip(-0.105, 0.07, -0.25); K.guard(0.004, -0.044, 0.084);
+    const ch = S([[-0.02, -0.007], [0.02, -0.007], [0.012, 0.008], [-0.02, 0.008]], 0.014, dk, { x: -0.034, y: 0.036, z: -0.17, bev: 0.004 });
+    const mag = grp([S([[0.084, -0.07], [0.156, -0.07], ['q', 0.158, -0.18, 0.176, -0.262], [0.108, -0.268], ['q', 0.088, -0.18, 0.084, -0.07]], 0.038, wh, { bev: 0.01 }), S([[0.112, -0.1], [0.124, -0.1], ['q', 0.126, -0.18, 0.14, -0.244], [0.128, -0.245], ['q', 0.114, -0.18, 0.112, -0.1]], 0.0392, cy, { bev: 0.001 }), S([[0.102, -0.26], [0.18, -0.254], [0.186, -0.274], [0.106, -0.282]], 0.044, rub, { bev: 0.006 })]);
+    g.userData.mag = mag; g.userData.ch = ch;
+    const stock = grp([S([[-0.17, 0.034], ['q', -0.3, 0.05, -0.4, 0.044], [-0.406, -0.07], ['q', -0.37, -0.078, -0.34, -0.058], ['q', -0.26, -0.022, -0.17, -0.016]], 0.03, dk, { bev: 0.01, holes: [[[-0.2, 0.02], ['q', -0.3, 0.034, -0.376, 0.03], [-0.38, -0.05], ['q', -0.28, -0.012, -0.2, -0.004]]] }), S([[-0.394, 0.052], [-0.414, 0.048], [-0.416, -0.074], [-0.398, -0.078]], 0.046, rub, { bev: 0.007 })]);
+    const barrel = V([[0.34, 0.017], [0.38, 0.016], [0.384, 0.0095], [0.48, 0.0095]], gl, 0.008); muzzle = -0.5; const tip = V([[-0.046, 0.011], [-0.04, 0.016], [-0.006, 0.0165], [0, 0.013], [0, 0.007], [-0.008, 0.006]], dk, 0); tip.position.set(0, 0.008, muzzle);
+    sightY = AT.optic === 'iron' || !AT.optic ? K.irons(0.07, 0.1, -0.18, cy) : railOptic(K, AT.optic, 0.07, -0.05);
+    g.userData.adsZ = AT.optic === 'holo' || AT.optic === 'reflex' ? -0.3 : AT.optic === 'prism' ? -0.26 : -0.24;
+    RF = { barrel, barrelZ0: -0.36, barrelY: 0.008, barrelR: 0.0095, tips: [tip], mag, magTop: -0.072, magZ: -0.12, stock, guardY: -0.032, guardZ: -0.17 };
   } else if (id === 'breaker') {
-    // Breaker-12: pump shotgun. Alloy receiver with top rail, tube magazine, racking pump grip.
-    const dk = gm, lt = gl;
-    B(0.085, 0.1, 0.42, 0, 0, 0.02, lt);
-    B(0.08, 0.045, 0.38, 0, -0.065, 0.02, dk);
-    B(0.03, 0.012, 0.36, 0, 0.056, 0, dk);
-    for (let i = 0; i < 8; i++) B(0.034, 0.005, 0.008, 0, 0.064, -0.15 + i * 0.04, dk);
-    for (const sx of [-1, 1]) B(0.004, 0.012, 0.16, sx * 0.043, 0.02, -0.03, glow);
-    const barB = C(0.022, 0.022, 0.6, 0, 0.02, -0.48, dk);
-    const tubeB = grp([C(0.019, 0.019, 0.5, 0, -0.035, -0.43, dk)]);
-    const capB = B(0.05, 0.075, 0.03, 0, -0.008, -0.74, dk);
-    const pump = new T.Group(); pump.position.set(0, -0.035, -0.4); g.add(pump);
-    const pg = new T.Mesh(new T.BoxGeometry(0.07, 0.062, 0.2), dk); pump.add(pg);
-    for (let i = 0; i < 5; i++) { const r = new T.Mesh(new T.BoxGeometry(0.074, 0.066, 0.012), lt); r.position.z = -0.08 + i * 0.04; pump.add(r); }
-    B(0.06, 0.13, 0.055, 0, -0.12, 0.13, dk, -0.3);
-    B(0.012, 0.012, 0.1, 0, -0.095, 0.05, dk);
-    const stockB = grp([B(0.07, 0.09, 0.26, 0, -0.025, 0.36, dk, 0.05), B(0.075, 0.115, 0.03, 0, -0.03, 0.5, lt)]);
-    const post = [B(0.006, 0.07, 0.006, 0, 0.057, -0.74, dk), B(0.007, 0.007, 0.007, 0, 0.092, -0.74, glow)];
-    muzzle = -0.79;
-    if (AT.optic === 'holo' || AT.optic === 'reflex') { sightY = AT.optic === 'holo' ? holoSight(B, 0.068, 0.0, glow) : railOptic(B, C, 'reflex', 0.068, 0.0); for (const m of post) m.visible = false; }
-    else {
-      // ghost-ring rear sight and post front sight, lined up at the same height
-      B(0.04, 0.02, 0.03, 0, 0.069, 0.1, dk);
-      for (const sx of [-1, 1]) B(0.007, 0.045, 0.026, sx * 0.02, 0.092, 0.1, dk);
-      const ring = new T.Mesh(new T.TorusGeometry(0.011, 0.0024, 6, 18), dk); ring.position.set(0, 0.092, 0.1); g.add(ring);
-      sightY = 0.092;
-    }
+    // Breaker-12: a heavy brute with a crimson carapace, a vented barrel shroud and a sculpted pump
+    S([[-0.2, -0.05], [0.19, -0.056], ['q', 0.22, -0.02, 0.2, 0.045], [-0.2, 0.045]], 0.062, dk, { bev: 0.012 });
+    S([[-0.235, -0.01], ['q', -0.225, 0.05, -0.15, 0.06], [0.1, 0.064], ['q', 0.21, 0.064, 0.25, 0.042], ['q', 0.24, 0.02, 0.2, 0.0], ['q', 0.16, -0.036, 0.1, -0.038], [-0.1, -0.034], ['q', -0.2, -0.034, -0.235, -0.01]], 0.084, gunRed, { bev: 0.02 });
+    S([[0.2, 0.052], [0.62, 0.05], ['q', 0.7, 0.048, 0.72, 0.034], ['q', 0.7, 0.024, 0.66, 0.024], [0.56, 0.018], [0.22, 0.014]], 0.056, gunRed, { bev: 0.0045, holes: [0.3, 0.38, 0.46, 0.54].map(f => [[f, 0.041], [f + 0.05, 0.041], [f + 0.042, 0.031], [f - 0.008, 0.031]]) });
+    S([[0.26, 0.044], [0.62, 0.043], [0.62, 0.028], [0.26, 0.028]], 0.04, glow, { bev: 0.003 });                                     // hot barrel seen through the vents
+    S([[-0.17, 0.026], [0.06, 0.03], ['q', 0.14, 0.03, 0.19, 0.044], ['q', 0.13, 0.014, 0.08, 0.012], [-0.16, 0.012]], 0.0852, wh, { bev: 0.002 });
+    S([[0.07, -0.022], [0.12, -0.022], [0.12, -0.05], [0.0, -0.052], [0.0, -0.034]], 0.03, rub, { bev: 0.004 });
+    for (let i = 0; i < 4; i++) { const f = -0.13 + i * 0.034, a = V([[-0.024, 0.011], [-0.018, 0.0125], [0.016, 0.0125], [0.022, 0.009]], acc, 0), b = V([[-0.03, 0.0095], [-0.029, 0.0133], [-0.02, 0.0133], [-0.019, 0.012]], gl, 0); for (const m of [a, b]) { m.rotation.x = -Math.PI / 2; m.position.set(-0.05, -0.004, -f); } }                    // spare shells on the left
+    S([[-0.155, 0.012], [0.0, 0.012], [0.0, -0.02], [-0.155, -0.02]], 0.02, rub, { x: -0.04, bev: 0.005 });
+    const barrel = V([[0.18, 0.021], [0.73, 0.021], [0.78, 0.0205], [0.78, 0.015], [0.77, 0.0145]], gl, 0.02), tube = grp([V([[0.18, 0.018], [0.66, 0.018], [0.68, 0.014], [0.685, 0.0]], dk, -0.035)]);
+    const cap = S([[0.7, 0.046], [0.75, 0.044], ['q', 0.764, 0.0, 0.74, -0.05], [0.69, -0.056], ['q', 0.68, -0.02, 0.7, 0.046]], 0.05, dk, { bev: 0.014 });
+    const pump = new T.Group(); pump.position.set(0, -0.035, -0.4); g.add(pump); S([[-0.1, 0.026], [0.1, 0.026], ['q', 0.122, 0.0, 0.1, -0.03], ['q', 0.0, -0.044, -0.09, -0.034], ['q', -0.116, -0.006, -0.1, 0.026]], 0.068, rub, { par: pump, bev: 0.018 });
+    for (let i = 0; i < 6; i++) S([[-0.075 + i * 0.028, 0.02], [-0.063 + i * 0.028, 0.02], [-0.071 + i * 0.028, -0.032], [-0.083 + i * 0.028, -0.032]], 0.0705, dk, { par: pump, bev: 0.003 }); S([[-0.09, 0.03], [0.095, 0.03], [0.085, 0.018], [-0.085, 0.018]], 0.0715, gunRed, { par: pump, bev: 0.004 });
+    K.grip(-0.115, 0.13, -0.3, rub, 1.08); K.guard(-0.05, -0.052, 0.1); K.spine(-0.16, 0.16, 0.07, 0.014);
+    const stock = grp([S([[-0.19, 0.04], ['q', -0.34, 0.05, -0.49, 0.03], [-0.5, -0.1], ['q', -0.45, -0.112, -0.4, -0.086], ['q', -0.3, -0.04, -0.19, -0.04]], 0.058, gunRed, { bev: 0.018, holes: [[[-0.27, 0.012], ['q', -0.34, 0.02, -0.41, 0.008], [-0.42, -0.04], ['q', -0.34, -0.026, -0.27, -0.018]]] }), S([[-0.48, 0.034], [-0.51, 0.03], [-0.516, -0.1], [-0.492, -0.108]], 0.062, rub, { bev: 0.01 })]);
+    const post = grp([S([[-0.012, 0], [0.012, 0], [0.004, 0.036], [-0.004, 0.036]], 0.008, dk, { y: 0.046, z: -0.725, bev: 0.0025 }), S([[-0.003, 0], [0.003, 0], [0.003, 0.008], [-0.003, 0.008]], 0.0085, glow, { y: 0.08, z: -0.725, bev: 0.0015 })]); muzzle = -0.785;
+    if (AT.optic === 'holo' || AT.optic === 'reflex') { sightY = railOptic(K, AT.optic, 0.07, 0.0); post.visible = false; }
+    else { sightY = 0.092; K.S([[-0.014, 0], [0.014, 0], [0.006, 0.012], [-0.008, 0.012]], 0.022, gm, { y: 0.068, z: 0.1, bev: 0.003 }); K.ring(0.0175, 0.012, 0.014, gm, 0, 0.092, 0.1); }
     g.userData.adsZ = AT.optic === 'holo' || AT.optic === 'reflex' ? -0.32 : -0.27; g.userData.pump = pump;
-    RF = { barrel: barB, barrelZ0: -0.18, barrelY: 0.02, barrelR: 0.022, tips: [capB, ...post], mag: tubeB, tube: true, stock: stockB, guardY: -0.07, guardZ: -0.4, noGrip: true };
+    RF = { barrel, barrelZ0: -0.18, barrelY: 0.02, barrelR: 0.021, tips: [cap, post], mag: tube, tube: true, stock, guardY: -0.07, guardZ: -0.4, noGrip: true };
   } else if (id === 'wasp') {
-    // Kestrel P-7: compact polymer-framed striker pistol. Squared slide with front and rear serrations,
-    // amber heat line, accessory rail, flared mag well.
-    const dk = gm, lt = gl;
-    const mid = new T.MeshLambertMaterial({ map: TX.gunmetal, color: 0x50565c });
-    // slide: squared top, fine serrations cut into the rear and front, ejection port on the right
-    const slide = GFX ? grp([
-      // chamfered slide cross-section run the length of the gun, with a lowered nose
-      X_([[-0.017, -0.016], [0.017, -0.016], [0.017, 0.009], [0.0105, 0.0175], [-0.0105, 0.0175], [-0.017, 0.009]], 0.2, 0, 0.0235, -0.055, lt, 0.0016),
-      X_([[-0.0125, -0.006], [0.0125, -0.006], [0.0125, 0.003], [0.008, 0.007], [-0.008, 0.007], [-0.0125, 0.003]], 0.024, 0, 0.034, -0.168, lt, 0.0012),
-      // angled cocking serrations front and rear, ejection port, extractor and a striker indicator
-      ...[0, 1, 2, 3, 4, 5].map(i => { const s = B(0.0352, 0.019, 0.0018, 0, 0.022, 0.012 + i * 0.0068, gunSteel); s.rotation.x = -0.25; return s; }),
-      ...[0, 1, 2].map(i => { const s = B(0.0352, 0.014, 0.0018, 0, 0.025, -0.138 + i * 0.0068, gunSteel); s.rotation.x = 0.25; return s; }),
-      B(0.0015, 0.013, 0.036, 0.0172, 0.031, -0.035, gunSteel), B(0.0018, 0.003, 0.014, 0.0174, 0.026, -0.012, dk),
-      B(0.004, 0.004, 0.003, 0, 0.03, 0.046, glow)
-    ]) : grp([B(0.034, 0.036, 0.2, 0, 0.022, -0.055, lt), B(0.03, 0.006, 0.19, 0, 0.042, -0.055, lt),
-      ...[0, 1, 2, 3, 4].map(i => B(0.0345, 0.02, 0.0025, 0, 0.024, 0.016 + i * 0.008, mid)), ...[0, 1, 2].map(i => B(0.0345, 0.016, 0.0025, 0, 0.026, -0.134 + i * 0.008, mid)),
-      B(0.002, 0.014, 0.034, 0.0172, 0.03, -0.035, dk)]);
-    if (GFX) {
-      // polymer frame: tapered dust cover with an integral rail, slide stop and takedown lever in steel
-      P_([[0.092, 0.011], [0.092, -0.004], [0.084, -0.012], [0.03, -0.014], [-0.02, -0.014], [-0.09, -0.01], [-0.092, 0.011]], 0.03, 0, -0.008, -0.058, gunPoly, 0.002);
-      B(0.021, 0.006, 0.07, 0, -0.023, -0.115, gunPoly);
-      for (let i = 0; i < 4; i++) B(0.023, 0.003, 0.004, 0, -0.026, -0.145 + i * 0.016, gunSteel);
-      B(0.0025, 0.005, 0.03, 0.0158, -0.003, -0.03, gunSteel); pin(0.0158, -0.008, -0.075, 0.003, gunSteel);
-      B(0.003, 0.006, 0.012, 0.0158, -0.012, -0.004, gunSteel);                         // mag release
-    } else {
-      B(0.03, 0.022, 0.18, 0, -0.008, -0.058, dk);                        // frame
-      B(0.02, 0.006, 0.07, 0, -0.021, -0.115, dk);                         // accessory rail
-      for (let i = 0; i < 3; i++) B(0.022, 0.003, 0.005, 0, -0.025, -0.14 + i * 0.02, mid);
-    }
-    const barW = C(0.008, 0.008, 0.03, 0, 0.022, -0.16, dk); muzzle = -0.165;
-    // grip: angled frame with a back strap, beavertail, finger grooves and stippled side panels
+    // Kestrel P-7: a smooth white slide wrapped over a dark frame, a lit charge line and a swept grip
+    const slide = grp([S([[-0.047, 0.008], [0.14, 0.006], ['q', 0.176, 0.008, 0.18, 0.02], ['q', 0.176, 0.036, 0.14, 0.041], [-0.03, 0.0425], ['q', -0.046, 0.041, -0.047, 0.026]], 0.036, wh, { bev: 0.0095 }),
+      S([[-0.04, 0.018], [0.03, 0.02], ['q', 0.08, 0.021, 0.1, 0.03], [0.15, 0.03], [0.156, 0.024], [0.11, 0.024], ['q', 0.08, 0.013, 0.03, 0.013], [-0.04, 0.012]], 0.0368, dk, { bev: 0.0012 }), S([[-0.036, 0.0165], [0.03, 0.018], ['q', 0.07, 0.0185, 0.092, 0.0265], [0.088, 0.0225], ['q', 0.07, 0.0155, 0.03, 0.0148], [-0.036, 0.0138]], 0.0374, cy, { bev: 0.0004 }),
+      ...[0, 1, 2, 3].map(i => S([[-0.036 + i * 0.008, 0.038], [-0.033 + i * 0.008, 0.038], [-0.03 + i * 0.008, 0.024], [-0.033 + i * 0.008, 0.024]], 0.0366, dk, { bev: 0.0006 })), S([[0.02, 0.036], [0.066, 0.036], [0.058, 0.0425], [0.03, 0.0428]], 0.02, dk, { x: 0.006, bev: 0.002 })]);
+    S([[-0.036, 0.012], [0.146, 0.01], ['q', 0.162, 0.0, 0.15, -0.012], ['q', 0.1, -0.022, 0.05, -0.02], [0.0, -0.018], [-0.036, -0.012]], 0.03, dk, { bev: 0.008 }); S([[0.075, -0.004], [0.148, -0.004], [0.144, -0.009], [0.075, -0.009]], 0.0308, acc, { bev: 0.0008 });
+    const barrel = V([[0.12, 0.009], [0.178, 0.0088], [0.184, 0.0075], [0.184, 0.005], [0.176, 0.0045]], gl, 0.022); muzzle = -0.186;
     const gripG = new T.Group(); gripG.position.set(0, -0.016, 0.006); gripG.rotation.x = 0.1; g.add(gripG);
-    const gb = (w, h, d, x, y, z, m, rx = 0) => { const q = new T.Mesh(new T.BoxGeometry(w, h, d), m); q.position.set(x, y, z); q.rotation.x = rx; gripG.add(q); return q; };
-    if (GFX) {
-      // one-piece grip profile: finger swells up front, rounded heel, beavertail over the web of the hand
-      P_([[0.02, -0.002], [0.0215, -0.024], ['q', 0.016, -0.03, 0.0215, -0.038], ['q', 0.016, -0.045, 0.0215, -0.053], ['q', 0.016, -0.06, 0.0205, -0.07],
-        [0.019, -0.1], [-0.022, -0.1], ['q', -0.026, -0.06, -0.025, -0.03], ['q', -0.026, -0.008, -0.034, 0.004], [-0.033, 0.009], [-0.02, 0.006]], 0.029, 0, 0, 0, gunPoly, 0.0026, 0, gripG);
-      for (const sx of [-1, 1]) gb(0.0016, 0.05, 0.03, sx * 0.0146, -0.055, 0.001, gunPoly);  // stippled panels
-    } else {
-      gb(0.029, 0.1, 0.04, 0, -0.05, 0, dk);
-      gb(0.026, 0.094, 0.01, 0, -0.05, 0.022, dk);                       // back strap
-      for (const y of [-0.026, -0.048, -0.07]) gb(0.027, 0.007, 0.006, 0, y, -0.022, mid);   // finger grooves
-      for (const sx of [-1, 1]) gb(0.002, 0.055, 0.028, sx * 0.0148, -0.052, 0.002, mid);    // side panels
-    }
-    const magP = new T.Group(); gripG.add(magP);
-    magP.add(new T.Mesh(new T.BoxGeometry(0.024, 0.09, 0.032), dk)); magP.children[0].position.set(0, -0.05, 0);
-    const base = new T.Mesh(new T.BoxGeometry(0.031, 0.01, 0.044), mid); base.position.set(0, -0.104, 0.002); magP.add(base);
-    // squared trigger guard and trigger
-    if (GFX) {
-      P_(rrect(0.02, -0.04, 0.066, -0.006, 0.009), 0.009, 0, 0, 0, gunPoly, 0.0015, 0, g, [rrect(0.0255, -0.0345, 0.0605, -0.011, 0.006)]);
-      P_([[0.036, -0.012], [0.037, -0.02], ['q', 0.038, -0.03, 0.031, -0.034], [0.0295, -0.0325], ['q', 0.0335, -0.027, 0.032, -0.012]], 0.005, 0, 0, 0, gunSteel, 0.001);
-    } else { B(0.006, 0.006, 0.048, 0, -0.034, -0.036, dk); B(0.006, 0.026, 0.006, 0, -0.023, -0.06, dk); B(0.004, 0.022, 0.006, 0, -0.024, -0.03, lt, 0.2); }
-    if (AT.optic === 'reflex') { B(0.026, 0.008, 0.03, 0, 0.044, -0.03, dk); B(0.004, 0.022, 0.006, 0.012, 0.058, -0.04, dk); B(0.004, 0.022, 0.006, -0.012, 0.058, -0.04, dk); B(0.028, 0.004, 0.006, 0, 0.07, -0.04, dk); B(0.022, 0.02, 0.002, 0, 0.058, -0.04, glass); B(0.002, 0.002, 0.002, 0, 0.058, -0.041, glowRed); sightY = 0.058; }
-    else if (AT.optic === 'tri') { for (const sx of [-1, 1]) { B(0.006, 0.012, 0.008, sx * 0.009, 0.046, 0.035, dk); B(0.003, 0.003, 0.003, sx * 0.009, 0.05, 0.03, glowCyan); } B(0.005, 0.012, 0.006, 0, 0.046, -0.145, dk); B(0.003, 0.003, 0.003, 0, 0.051, -0.149, glowCyan); sightY = 0.05; }
-    else { for (const sx of [-1, 1]) B(0.006, 0.012, 0.008, sx * 0.009, 0.046, 0.035, dk); B(0.005, 0.012, 0.006, 0, 0.046, -0.145, dk); B(0.002, 0.002, 0.002, 0, 0.052, -0.148, glow); sightY = 0.05; }
+    S([[0.02, 0.004], ['q', 0.022, -0.02, 0.0185, -0.034], ['q', 0.022, -0.06, 0.018, -0.098], [-0.024, -0.1], ['q', -0.029, -0.06, -0.026, -0.034], ['q', -0.025, -0.008, -0.038, 0.006], [-0.03, 0.012]], 0.0315, rub, { par: gripG, bev: 0.01 }); S([[0.006, -0.02], ['q', 0.01, -0.05, 0.006, -0.084], [-0.014, -0.084], ['q', -0.016, -0.05, -0.012, -0.02]], 0.0328, dk, { par: gripG, bev: 0.002 });
+    const magP = new T.Group(); gripG.add(magP); S([[0.014, -0.01], [0.014, -0.096], [-0.018, -0.096], [-0.018, -0.01]], 0.022, dk, { par: magP, bev: 0.004 }); S([[0.02, -0.096], [0.022, -0.108], [-0.028, -0.11], [-0.026, -0.097]], 0.034, wh, { par: magP, bev: 0.005 });
+    K.S([[0.016, -0.008], [0.068, -0.008], [0.07, -0.022], ['q', 0.066, -0.04, 0.05, -0.041], [0.018, -0.039]], 0.009, dk, { bev: 0.003, holes: [[[0.022, -0.013], [0.063, -0.013], ['q', 0.063, -0.034, 0.048, -0.035], [0.024, -0.033]]] }); S([[0.032, -0.01], [0.04, -0.01], ['q', 0.042, -0.024, 0.034, -0.033], [0.031, -0.031], ['q', 0.037, -0.022, 0.032, -0.01]], 0.006, acc, { bev: 0.0018 });
+    const tops = [];
+    if (AT.optic === 'reflex') { sightY = railOptic(K, 'reflex', 0.042, -0.02); tops.push(...g.children.slice(-4)); }
+    else { const c = AT.optic === 'tri' ? cy : glow; sightY = 0.05; for (const sx of [-1, 1]) { tops.push(S([[-0.006, 0], [0.006, 0], [0.004, 0.01], [-0.004, 0.01]], 0.006, dk, { x: sx * 0.0085, y: 0.0405, z: 0.034, bev: 0.0015 })); if (AT.optic === 'tri') tops.push(S([[-0.002, 0], [0.002, 0], [0.002, 0.003], [-0.002, 0.003]], 0.003, c, { x: sx * 0.0085, y: 0.0455, z: 0.039, bev: 0.0005 })); } tops.push(S([[-0.007, 0], [0.007, 0], [0.003, 0.011], [-0.003, 0.011]], 0.005, dk, { y: 0.039, z: -0.142, bev: 0.0014 }), S([[-0.0035, 0], [0.0035, 0], [0.0035, 0.0032], [-0.0035, 0.0032]], 0.0032, c, { y: 0.0482, z: -0.142, bev: 0.0005 })); }
     // power cell seated in the back of the slide: this is what gets swapped on reload
-    const cell = grp([B(0.026, 0.026, 0.05, 0, 0.024, 0.024, mid), B(0.028, 0.028, 0.006, 0, 0.024, 0.049, dk), B(0.012, 0.012, 0.003, 0, 0.024, 0.0525, glowCyan), B(0.003, 0.016, 0.03, 0.0137, 0.024, 0.026, glowCyan), B(0.003, 0.016, 0.03, -0.0137, 0.024, 0.026, glowCyan)]);
-    // the top of the slide is a cover hinged at the front: it swings up on reload to expose the cell
-    const hinge = new T.Group(); hinge.position.set(0, 0.03, -0.15); g.add(hinge);
-    g.remove(slide); hinge.add(slide); slide.position.set(0, -0.03, 0.15);
-    for (const m of [...g.children]) if (m.isMesh && m.position.y >= 0.04) { g.remove(m); hinge.add(m); m.position.y -= 0.03; m.position.z += 0.15; }
-    g.userData.hinge = hinge;
-    g.userData.adsZ = AT.optic === 'reflex' ? -0.3 : -0.26; g.userData.mag = cell; g.userData.ch = slide; g.userData.cellPistol = true;
-    RF = { barrel: barW, barrelZ0: -0.145, barrelY: 0.022, barrelR: 0.008, tips: [], mag: magP, magTop: -0.1, magZ: 0.012, stock: null, guardY: -0.03, guardZ: -0.05, noGrip: true, pistol: true, slide };
+    const cell = grp([S([[-0.05, 0.012], [0.0, 0.012], [0.0, 0.036], [-0.05, 0.036]], 0.026, dk, { bev: 0.007 }), S([[-0.052, 0.018], [-0.044, 0.018], [-0.044, 0.03], [-0.052, 0.03]], 0.014, cy, { bev: 0.002 }), S([[-0.04, 0.02], [-0.008, 0.02], [-0.008, 0.028], [-0.04, 0.028]], 0.0268, cy, { bev: 0.001 })]);
+    // the slide is a cover hinged at the front: it swings up on reload to expose the cell, sights and all
+    const hinge = new T.Group(); hinge.position.set(0, 0.03, -0.15); g.add(hinge); for (const m of [slide, ...tops]) { g.remove(m); hinge.add(m); m.position.y -= 0.03; m.position.z += 0.15; }
+    g.userData.hinge = hinge; g.userData.adsZ = AT.optic === 'reflex' ? -0.3 : -0.26; g.userData.mag = cell; g.userData.ch = slide; g.userData.cellPistol = true;
+    RF = { barrel, barrelZ0: -0.145, barrelY: 0.022, barrelR: 0.008, tips: [], mag: magP, magTop: -0.1, magZ: 0.012, stock: null, guardY: -0.03, guardZ: -0.05, noGrip: true, pistol: true, slide };
   } else if (id === 'lancer') {
-    // Lancer DMR: a slab-sided bullpup marksman rifle. Tall chassis that runs straight into a skeletal thumbhole
-    // butt, a flat full-length optics rail, slim slotted handguard, and a long exposed fluted barrel ending in a
-    // ported brake. The side magazine plugs into the left of the chassis behind the grip.
-    const dk = gm, lt = gl, mid = new T.MeshLambertMaterial({ map: TX.gunmetal, color: 0x3a3f46 }), bev = GFX ? 0.003 : 0;
-    // chassis profile (x = forward, y = up) with the thumbhole cut through the butt
-    P_([[0.215, 0.044], [0.215, -0.03], [0.17, -0.05], [-0.075, -0.05], [-0.2, -0.044], [-0.31, -0.062], [-0.4, -0.09], [-0.44, -0.09], [-0.44, 0.06], [-0.3, 0.062], [-0.19, 0.05], [0.1, 0.05]],
-      0.064, 0, 0, 0, dk, bev, 0, g, [[[-0.235, -0.004], [-0.245, 0.03], ['q', -0.3, 0.044, -0.365, 0.03], [-0.39, -0.035], ['q', -0.33, -0.04, -0.26, -0.022]]]);
-    for (const sx of [-1, 1]) { P_([[0.2, 0.03], [0.2, -0.026], [-0.18, -0.03], [-0.18, 0.034]], 0.004, sx * 0.032, 0, 0, mid, 0);    // inset side panels
-      B(0.004, 0.005, 0.3, sx * 0.0345, 0.04, 0.02, heatMat); }
-    B(0.07, 0.17, 0.028, 0, -0.016, 0.452, mid);                                // rubber butt pad
-    B(0.05, 0.022, 0.13, 0, 0.073, 0.33, mid);                                  // cheek riser
-    // flat optics rail from the butt to the end of the handguard
-    B(0.03, 0.012, 0.76, 0, 0.056, -0.13, dk);
-    for (let i = 0; i < 17; i++) B(0.034, 0.004, 0.008, 0, 0.064, -0.49 + i * 0.044, dk);
-    // slim square handguard with long slots and a few heat vents
-    B(0.05, 0.064, 0.3, 0, 0.018, -0.35, mid);                                  // handguard rises to meet the optics rail
-    for (const sx of [-1, 1]) { B(0.002, 0.01, 0.2, sx * 0.0255, 0.0, -0.36, dk); for (let i = 0; i < 3; i++) B(0.003, 0.014, 0.024, sx * 0.0255, 0.024, -0.26 - i * 0.07, heatMat); }
-    B(0.034, 0.012, 0.24, 0, -0.019, -0.36, dk);                                // under rail
-    const chL = B(0.012, 0.016, 0.05, 0.031, -0.004, -0.23, lt);                // forward charging lever
+    // Lancer DMR: a long white bullpup with an open thumbhole butt and a pair of accelerator rails around the barrel
+    S([[0.22, 0.044], ['q', 0.24, 0.0, 0.2, -0.032], [0.14, -0.052], [-0.075, -0.052], ['q', -0.2, -0.04, -0.31, -0.064], ['q', -0.38, -0.1, -0.445, -0.09], [-0.445, 0.056], ['q', -0.3, 0.064, -0.18, 0.05]], 0.05, dk, { bev: 0.012, holes: [[[-0.225, -0.006], ['q', -0.235, 0.028, -0.29, 0.036], ['q', -0.34, 0.036, -0.372, 0.024], ['q', -0.39, -0.01, -0.38, -0.044], ['q', -0.3, -0.04, -0.225, -0.006]]] });
+    S([[-0.19, 0.012], ['q', -0.18, 0.05, -0.12, 0.056], [0.24, 0.057], ['q', 0.42, 0.055, 0.51, 0.028], ['q', 0.48, 0.014, 0.4, 0.016], ['q', 0.27, 0.018, 0.21, -0.004], ['q', 0.16, -0.024, 0.08, -0.024], [-0.16, -0.012]], 0.066, wh, { bev: 0.016 });
+    S([[-0.24, 0.046], ['q', -0.34, 0.066, -0.448, 0.06], [-0.448, 0.03], [-0.39, 0.03], ['q', -0.33, 0.046, -0.27, 0.036]], 0.058, wh, { bev: 0.012 }); S([[-0.31, -0.054], ['q', -0.37, -0.07, -0.4, -0.03], [-0.446, -0.02], [-0.446, -0.09], ['q', -0.38, -0.1, -0.31, -0.066]], 0.056, wh, { bev: 0.012 });
+    S([[0.2, -0.006], ['q', 0.3, 0.012, 0.47, 0.01], ['q', 0.5, 0.002, 0.48, -0.012], ['q', 0.4, -0.03, 0.26, -0.03], [0.19, -0.026]], 0.054, dk, { bev: 0.014 });
+    S([[-0.15, 0.03], [0.1, 0.034], ['q', 0.2, 0.036, 0.26, 0.038], [0.36, 0.036], [0.36, 0.0315], [0.26, 0.033], ['q', 0.2, 0.03, 0.1, 0.028], [-0.145, 0.024]], 0.0672, heatMat, { bev: 0.0008 }); S([[-0.1, 0.012], [0.04, 0.014], [0.05, 0.004], [-0.09, 0.002]], 0.0668, acc, { bev: 0.0008 });
+    S([[-0.436, 0.064], [-0.458, 0.06], [-0.462, -0.09], [-0.44, -0.098]], 0.06, rub, { bev: 0.008 }); S([[-0.25, 0.056], [-0.41, 0.06], [-0.39, 0.08], ['q', -0.3, 0.084, -0.25, 0.056]], 0.038, rub, { bev: 0.012 });
+    K.spine(-0.2, 0.42, 0.068, 0.014); K.grip(-0.1, -0.05, -0.28); K.guard(0.13, -0.05, 0.11);
+    const ch = S([[-0.026, -0.008], [0.026, -0.008], [0.016, 0.008], [-0.026, 0.008]], 0.016, acc, { x: 0.032, y: -0.004, z: -0.23, bev: 0.005 });
     // side magazine: a flat block that plugs into the left of the chassis behind the grip
-    const extL = AT.mag === 'ext' ? 0.035 : 0, mL = 0.15 + extL, mC = 0.024 - mL / 2, mO = 0.024 - mL;
-    const magL = grp([B(mL, 0.048, 0.084, mC, -0.02, 0.13, dk), B(mL - 0.03, 0.008, 0.06, mC - 0.01, 0.007, 0.13, mid),
-      B(0.01, 0.056, 0.092, mO - 0.004, -0.02, 0.13, mid), B(0.08, 0.01, 0.004, mO + 0.055, -0.008, 0.173, glowCyan), B(0.08, 0.01, 0.004, mO + 0.055, -0.008, 0.087, glowCyan),
-      B(0.004, 0.018, 0.04, mO - 0.01, -0.014, 0.13, glowCyan),
-      ...(AT.mag === 'fast' ? [B(0.014, 0.03, 0.05, mO - 0.016, -0.02, 0.13, lt)] : []), ...(AT.mag === 'ovc' ? [B(0.06, 0.014, 0.004, mO + 0.055, -0.03, 0.173, glowRed)] : [])]);
-    g.userData.magC = mC; g.userData.magO = mO;
-    g.userData.mag = magL; g.userData.ch = chL;
-    B(0.042, 0.11, 0.05, 0, -0.105, -0.05, dk, -0.28);           // pistol grip, well forward
-    B(0.01, 0.01, 0.13, 0, -0.08, -0.13, dk); B(0.01, 0.04, 0.01, 0, -0.065, -0.19, dk);   // long trigger guard
-    // folding monopod tucked under the butt
-    B(0.014, 0.07, 0.014, 0, -0.115, 0.37, lt); B(0.03, 0.008, 0.03, 0, -0.152, 0.37, dk);
-    if (AT.stock === 'mark') { B(0.05, 0.03, 0.14, 0, 0.096, 0.33, mid); B(0.054, 0.006, 0.12, 0, 0.112, 0.33, heatMat); }
-    if (AT.stock === 'heavy') B(0.08, 0.18, 0.04, 0, -0.016, 0.48, mid);
-    if (AT.stock === 'tac') { B(0.07, 0.15, 0.016, 0, -0.016, 0.474, mid); B(0.074, 0.17, 0.012, 0, -0.016, 0.488, lt); }
-    // long exposed fluted barrel and a ported brake
-    const barL = C(0.011, 0.011, 0.26, 0, 0.012, -0.63); muzzle = -0.82;
-    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, fl = B(0.003, 0.003, 0.2, Math.cos(a) * 0.0105, 0.012 + Math.sin(a) * 0.0105, -0.63, gunSteel); barL.userData.fl = (barL.userData.fl || []).concat(fl); }
-    const tipL = grp([B(0.03, 0.028, 0.06, 0, 0.012, -0.79, dk), ...[-0.775, -0.795].map(z => B(0.032, 0.008, 0.008, 0, 0.012, z, gunSteel))]);
-    RF = { barrel: barL, barrelZ0: -0.5, barrelY: 0.012, barrelR: 0.011, tips: [tipL], mag: null, stock: null, guardY: -0.025, guardZ: -0.36 }; g.userData.sideMag = true;
-    const op = AT.optic, ry = 0.066;
-    if (op === 'iron') {   // flip-up sights on the rail
-      B(0.03, 0.014, 0.036, 0, ry + 0.007, 0.15, dk); for (const sx of [-1, 1]) B(0.007, 0.04, 0.028, sx * 0.02, ry + 0.028, 0.15, lt);
-      const ring = new T.Mesh(new T.TorusGeometry(0.011, 0.002, 6, 18), dk); ring.position.set(0, ry + 0.03, 0.15); g.add(ring);
-      B(0.022, 0.016, 0.024, 0, ry + 0.008, -0.46, dk); for (const sx of [-1, 1]) B(0.006, 0.036, 0.024, sx * 0.014, ry + 0.03, -0.46, dk);
-      B(0.004, 0.026, 0.004, 0, ry + 0.024, -0.46, dk); B(0.003, 0.003, 0.003, 0, ry + 0.03, -0.462, glow); sightY = ry + 0.03;
-    } else sightY = railOptic(B, C, op === 'scope2' ? 'acog' : op, ry, -0.04);
-    g.userData.adsZ = { iron: -0.34, reflex: -0.34, holo: -0.34, prism: -0.28, scope2: -0.26, acog: -0.26, hybrid: -0.24, thermal: -0.24 }[op] || -0.3;
-    g.userData.hip = new T.Vector3(0.205, -0.15, -0.47);            // carried further out and forward than the carbine
+    const extL = AT.mag === 'ext' ? 0.035 : 0, mL = 0.15 + extL, mC = 0.024 - mL / 2, mO = 0.024 - mL, blk = (w, a, b, f0, f1, x, mat, bev) => S([[f0, a], [f1, a], [f1, b], [f0, b]], w, mat, { x, bev });
+    const mag = grp([blk(mL, -0.042, 0.004, -0.172, -0.088, mC, wh, 0.01), blk(mL - 0.05, -0.024, -0.014, -0.1735, -0.0865, mC - 0.012, cy, 0.0015), blk(0.022, -0.047, 0.009, -0.177, -0.083, mO, rub, 0.007), ...(AT.mag === 'fast' ? [blk(0.012, -0.036, -0.002, -0.155, -0.105, mO - 0.014, acc, 0.004)] : []), ...(AT.mag === 'ovc' ? [blk(0.05, -0.036, -0.028, -0.174, -0.086, mO + 0.055, glowRed, 0.0015)] : [])]);
+    g.userData.magC = mC; g.userData.magO = mO; g.userData.mag = mag; g.userData.ch = ch; g.userData.sideMag = true;
+    if (AT.stock === 'mark') S([[-0.26, 0.074], [-0.4, 0.078], [-0.38, 0.1], ['q', -0.3, 0.104, -0.26, 0.074]], 0.036, wh, { bev: 0.011 });
+    if (AT.stock === 'heavy' || AT.stock === 'tac') S([[-0.455, 0.07], [-0.49, 0.064], [-0.492, -0.096], [-0.458, -0.104]], AT.stock === 'heavy' ? 0.076 : 0.064, AT.stock === 'heavy' ? gl : rub, { bev: 0.012 });
+    const barrel = grp([V([[0.46, 0.0125], [0.77, 0.0105]], gl, 0.012), ...[-1, 1].map(s => S([[0.47, s * 0.026 - 0.004], [0.72, s * 0.019 - 0.003], [0.74, s * 0.017], [0.72, s * 0.019 + 0.003], [0.47, s * 0.026 + 0.004]], 0.012, dk, { y: 0.012, bev: 0.0035 })), ...[0.52, 0.59, 0.66].map(f => V([[f, 0.012], [f + 0.002, 0.0165], [f + 0.012, 0.0165], [f + 0.014, 0.012]], heatMat, 0.012))]);
+    muzzle = -0.82; const tip = V([[-0.085, 0.012], [-0.075, 0.018], [-0.03, 0.02], [-0.028, 0.0165], [-0.022, 0.0165], [-0.02, 0.02], [-0.006, 0.0185], [0, 0.014], [0, 0.007], [-0.01, 0.006]], dk, 0); tip.position.set(0, 0.012, muzzle);
+    RF = { barrel, barrelZ0: -0.46, barrelY: 0.012, barrelR: 0.011, tips: [tip], mag: null, stock: null, guardY: -0.028, guardZ: -0.27 };
+    const op = AT.optic; sightY = op === 'iron' ? K.irons(0.068, 0.12, -0.36) : railOptic(K, op === 'scope2' ? 'acog' : op, 0.068, -0.04);
+    g.userData.adsZ = { iron: -0.34, reflex: -0.34, holo: -0.34, prism: -0.28, scope2: -0.26, acog: -0.26, hybrid: -0.24, thermal: -0.24 }[op] || -0.3; g.userData.hip = new T.Vector3(0.205, -0.15, -0.47);            // carried further out and forward than the carbine
   } else if (id === 'longshot') {
-    // Longshot-X: heavy bolt-action sniper. Chassis receiver, long fluted barrel with a built-in brake,
-    // 5-round box mag, adjustable skeleton chassis stock, big turret scope.
-    const dk = gm, lt = gl;
-    B(0.07, 0.07, 0.36, 0, 0.022, 0.0, lt);                     // receiver
-    B(0.074, 0.05, 0.46, 0, -0.035, -0.06, dk);                 // chassis
-    B(0.064, 0.056, 0.38, 0, 0.0, -0.36, dk);                   // forend, runs back into the receiver
-    P_([[0.17, 0.028], [0.17, 0.0], [0.29, 0.0], [0.29, 0.03], [0.24, 0.059], [0.17, 0.059]], 0.064, 0, 0, 0, dk, GFX ? 0.002 : 0);   // rail riser that steps the forend up to the receiver
-    for (const sx of [-1, 1]) for (let i = 0; i < 4; i++) B(0.004, 0.02, 0.05, sx * 0.033, 0.0, -0.3 - i * 0.07, lt);
-    B(0.026, 0.012, 0.42, 0, 0.065, -0.06, dk);                 // scope rail
-    // bolt handle: slides back after every shot (driven like a pump)
-    const bolt = grp([C(0.007, 0.007, 0.05, 0.05, 0.03, 0.06, lt), B(0.05, 0.008, 0.008, 0.03, 0.03, 0.06, lt), new T.Mesh(new T.SphereGeometry(0.012, 8, 6), dk)]);
-    bolt.children[2].position.set(0.06, 0.022, 0.06); g.userData.pump = bolt;
-    const magS = grp([B(0.04, 0.07, 0.08, 0, -0.085, -0.06, dk), B(0.044, 0.012, 0.084, 0, -0.124, -0.06, lt)]);
-    g.userData.mag = magS; g.userData.ch = bolt;
-    B(0.044, 0.11, 0.05, 0, -0.1, 0.1, dk, -0.32);               // grip
-    B(0.01, 0.01, 0.09, 0, -0.07, 0.02, dk);
-    // one-piece chassis stock with a thumbhole, cheek riser on top, rubber pad and a folding monopod underneath
-    const stockS = grp([P_([[-0.16, 0.05], [-0.33, 0.05], [-0.34, 0.062], [-0.442, 0.062], [-0.442, -0.1], [-0.405, -0.112], [-0.3, -0.062], [-0.16, -0.062]], 0.03, 0, 0, 0, dk, GFX ? 0.003 : 0, 0, g,
-        [[[-0.2, 0.024], [-0.29, 0.028], [-0.305, -0.03], [-0.215, -0.036]]]),
-      B(0.042, 0.022, 0.11, 0, 0.073, 0.385, lt), B(0.06, 0.17, 0.024, 0, -0.022, 0.452, lt), B(0.016, 0.05, 0.016, 0, -0.13, 0.4, dk), B(0.034, 0.008, 0.03, 0, -0.157, 0.4, lt)]);
-    C(0.024, 0.02, 0.05, 0, 0.012, -0.565, dk);                    // barrel shoulder where it leaves the forend
-    const barS = C(0.016, 0.014, 0.6, 0, 0.012, -0.84); muzzle = -1.18;
-    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; B(0.004, 0.004, 0.42, Math.cos(a) * 0.0155, 0.012 + Math.sin(a) * 0.0155, -0.82, lt); }
-    const tipS = B(0.04, 0.034, 0.06, 0, 0.012, muzzle + 0.03, dk);
-    for (const sx of [-1, 1]) B(0.006, 0.02, 0.012, sx * 0.02, 0.012, muzzle + 0.03, lt);
-    RF = { barrel: barS, barrelZ0: -0.54, barrelY: 0.012, barrelR: 0.015, tips: [tipS], mag: magS, magTop: -0.05, magZ: -0.06, stock: stockS, guardY: -0.03, guardZ: -0.44 };
-    sightY = railOptic(B, C, AT.optic, 0.071, -0.06);
-    g.userData.adsZ = AT.optic === 'reflex' ? -0.34 : -0.2;
+    // Longshot-X: a slender midnight-blue frame around a long split accelerator, one red line of light down its length
+    S([[-0.17, -0.036], [0.3, -0.04], [0.52, -0.012], [0.53, 0.024], [0.3, 0.04], [-0.17, 0.05]], 0.046, dk, { bev: 0.01 });
+    S([[-0.2, 0.02], ['q', -0.19, 0.056, -0.13, 0.062], [0.2, 0.062], ['q', 0.42, 0.06, 0.6, 0.03], ['q', 0.56, 0.018, 0.46, 0.022], ['q', 0.28, 0.026, 0.2, 0.006], ['q', 0.14, -0.012, 0.06, -0.012], [-0.17, -0.004]], 0.068, gunNavy, { bev: 0.017 });
+    S([[0.12, -0.012], ['q', 0.24, 0.01, 0.42, 0.012], ['q', 0.55, 0.012, 0.57, 0.004], ['q', 0.5, -0.03, 0.34, -0.04], ['q', 0.2, -0.05, 0.1, -0.05], [-0.14, -0.044], [-0.16, -0.014]], 0.062, wh, { bev: 0.016 });
+    S([[-0.15, 0.036], [0.16, 0.042], ['q', 0.32, 0.044, 0.5, 0.034], [0.5, 0.0305], ['q', 0.32, 0.038, 0.16, 0.036], [-0.145, 0.03]], 0.0692, glowRed, { bev: 0.0008 });
+    const bolt = grp([V([[-0.02, 0.0085], [0.03, 0.0085], [0.034, 0.005]], gl, 0.03, 0.036, 0.05), S([[-0.056, 0.022], [-0.04, 0.022], [-0.042, 0.036], [-0.054, 0.036]], 0.05, gl, { x: 0.056, bev: 0.005 }), K.put(new T.SphereGeometry(0.0125, 18, 14), acc, 0.083, 0.028, 0.048)]); g.userData.pump = bolt;
+    const mag = grp([S([[0.024, -0.044], [0.1, -0.044], ['q', 0.102, -0.09, 0.114, -0.122], [0.036, -0.126]], 0.042, dk, { bev: 0.01 }), S([[0.05, -0.07], [0.08, -0.07], [0.088, -0.108], [0.056, -0.11]], 0.0432, glowRed, { bev: 0.001 }), S([[0.03, -0.12], [0.116, -0.116], [0.12, -0.132], [0.032, -0.138]], 0.046, rub, { bev: 0.005 })]); g.userData.mag = mag; g.userData.ch = bolt;
+    K.spine(-0.15, 0.3, 0.074, 0.015); K.grip(-0.1, 0.1, -0.32); K.guard(-0.03, -0.042, 0.09);
+    const stock = grp([S([[-0.15, 0.052], ['q', -0.3, 0.066, -0.45, 0.056], [-0.456, -0.1], ['q', -0.41, -0.118, -0.35, -0.08], ['q', -0.26, -0.03, -0.15, -0.03]], 0.05, gunNavy, { bev: 0.015, holes: [[[-0.21, 0.02], ['q', -0.31, 0.034, -0.4, 0.024], ['q', -0.41, -0.03, -0.396, -0.062], ['q', -0.3, -0.018, -0.21, -0.006]]] }),
+      S([[-0.24, 0.054], [-0.42, 0.054], [-0.4, 0.084], ['q', -0.3, 0.09, -0.24, 0.054]], 0.04, rub, { bev: 0.013 }), S([[-0.444, 0.06], [-0.466, 0.056], [-0.47, -0.102], [-0.448, -0.11]], 0.054, rub, { bev: 0.008 })]);
+    const barrel = grp([V([[0.52, 0.021], [0.6, 0.018], [0.602, 0.013], [1.12, 0.0115]], gl, 0.012), ...[-1, 1].map(s => S([[0.53, s * 0.024 - 0.005], [0.96, s * 0.0165 - 0.003], [1.0, s * 0.0135], [0.96, s * 0.0165 + 0.003], [0.53, s * 0.024 + 0.005]], 0.014, gunNavy, { y: 0.012, bev: 0.004 })), ...[0.66, 0.74, 0.82, 0.9].map(f => V([[f, 0.013], [f + 0.002, 0.0165], [f + 0.01, 0.0165], [f + 0.012, 0.013]], glowRed, 0.012))]); muzzle = -1.18;
+    const tip = grp([S([[-0.075, -0.014], [-0.01, -0.022], ['q', 0.004, 0, -0.01, 0.022], [-0.075, 0.014]], 0.044, dk, { bev: 0.009, holes: [-0.052, -0.032].map(f => [[f, -0.008], [f + 0.008, -0.008], [f + 0.012, 0.008], [f + 0.004, 0.008]]) }), V([[-0.004, 0.009], [0, 0.0095], [0.0005, 0.006]], gl, 0)]); tip.position.set(0, 0.012, muzzle);
+    RF = { barrel, barrelZ0: -0.54, barrelY: 0.012, barrelR: 0.0125, tips: [tip], mag, magTop: -0.05, magZ: -0.066, stock, stockZ: 0.15, guardY: -0.04, guardZ: -0.29 };
+    sightY = railOptic(K, AT.optic, 0.074, -0.06); g.userData.adsZ = AT.optic === 'reflex' ? -0.34 : -0.2;
   } else if (id === 'furnace') {
-    B(0.16, 0.18, 0.5, 0, 0, 0); C(0.06, 0.07, 0.22, 0, 0, -0.36);
-    for (const z of [-0.08, -0.16, -0.24]) C(0.075, 0.075, 0.02, 0, 0, z, glowCyan);
-    C(0.04, 0.04, 0.34, 0, 0.13, 0, gl); B(0.02, 0.02, 0.3, 0, 0.17, 0, glowRed);
-    B(0.07, 0.13, 0.07, 0, -0.14, 0.12, gm, -0.3); B(0.1, 0.1, 0.24, 0, -0.02, 0.35); C(0.04, 0.04, 0.02, 0, 0, -0.48, glowCyan); muzzle = -0.5;
-  } else if (id === 'talon') {
-    B(0.05, 0.06, 0.26, 0, 0.03, 0); B(0.046, 0.04, 0.2, 0, -0.02, 0); B(0.045, 0.13, 0.06, 0, -0.1, 0.08, gm, -0.25);
-    B(0.052, 0.01, 0.16, 0, 0.062, -0.01, gl); B(0.01, 0.012, 0.01, 0, 0.065, 0.11, glow); B(0.052, 0.01, 0.04, 0, 0, -0.08, glow); muzzle = -0.13;
-  } else if (id === 'pike') {
-    C(0.016, 0.016, 0.22, 0, 0.025, -0.17); B(0.03, 0.02, 0.2, 0, 0.045, -0.16); C(0.036, 0.036, 0.07, 0, 0.005, -0.02, gm, 6);
-    B(0.04, 0.06, 0.12, 0, 0.01, 0.05); B(0.042, 0.13, 0.055, 0, -0.09, 0.13, gm, 0.4); B(0.012, 0.03, 0.02, 0, 0.05, 0.09); B(0.008, 0.02, 0.008, 0, 0.06, -0.27, glow); muzzle = -0.28;
-  } else if (id === 'ember') {
-    B(0.07, 0.09, 0.3, 0, 0.03, 0); B(0.062, 0.05, 0.24, 0, -0.03, 0); B(0.06, 0.14, 0.07, 0, -0.12, 0.09, gm, -0.25);
-    for (const z of [-0.1, -0.04, 0.02]) B(0.072, 0.02, 0.03, 0, 0.05, z, glowRed);
-    C(0.025, 0.03, 0.06, 0, 0.03, -0.17); B(0.074, 0.012, 0.3, 0, 0.08, 0, gl); muzzle = -0.2;
+    // Furnace: an arc projector, a caged reactor drum between two armoured jaws
+    S([[-0.3, 0.02], ['q', -0.26, 0.1, -0.12, 0.112], [0.12, 0.112], ['q', 0.32, 0.104, 0.4, 0.074], [0.41, 0.05], ['q', 0.34, 0.046, 0.26, 0.05], ['q', 0.1, 0.066, 0.0, 0.05], [-0.16, 0.034]], 0.12, wh, { bev: 0.02 }); S([[-0.26, 0.03], [-0.14, -0.07], ['q', 0.0, -0.096, 0.2, -0.09], ['q', 0.32, -0.086, 0.39, -0.066], [0.4, -0.042], ['q', 0.3, -0.036, 0.2, -0.046], ['q', 0.04, -0.06, -0.06, -0.03]], 0.11, dk, { bev: 0.015 });
+    V([[-0.2, 0.03], [-0.16, 0.05], [0.24, 0.05], [0.3, 0.036], [0.42, 0.03], [0.44, 0.024], [0.44, 0.014], [0.4, 0.012]], gl, 0.004); for (const f of [-0.04, 0.03, 0.1, 0.17, 0.24]) V([[f, 0.044], [f + 0.004, 0.054], [f + 0.024, 0.054], [f + 0.028, 0.044]], cy, 0.004);
+    S([[-0.2, 0.074], [0.1, 0.086], ['q', 0.24, 0.084, 0.34, 0.058], ['q', 0.22, 0.072, 0.1, 0.074], [-0.19, 0.062]], 0.1215, acc, { bev: 0.0015 }); K.grip(-0.13, 0.12, -0.3, rub, 1.15); K.guard(-0.03, -0.074, 0.11);
+    S([[-0.24, 0.05], ['q', -0.36, 0.056, -0.44, 0.04], [-0.446, -0.08], ['q', -0.38, -0.086, -0.32, -0.04], [-0.22, -0.02]], 0.07, wh, { bev: 0.02, holes: [[[-0.29, 0.02], [-0.39, 0.018], [-0.394, -0.036], ['q', -0.34, -0.014, -0.29, -0.004]]] }); S([[-0.434, 0.046], [-0.46, 0.04], [-0.464, -0.08], [-0.438, -0.088]], 0.074, rub, { bev: 0.01 }); muzzle = -0.46;
+  } else if (id === 'talon' || id === 'pike' || id === 'ember') {
+    const M = { talon: wh, pike: gunNavy, ember: gunRed }[id], G = { talon: cy, pike: glow, ember: glowRed }[id];
+    K.grip(-0.072, 0.052, id === 'pike' ? -0.42 : -0.22, rub, 0.98); K.guard(0.014, -0.012, 0.07);
+    if (id === 'talon') { S([[-0.075, 0.0], [0.15, 0.0], ['q', 0.21, 0.004, 0.214, 0.026], ['q', 0.2, 0.058, 0.13, 0.062], [-0.05, 0.06], ['q', -0.078, 0.05, -0.075, 0.0]], 0.046, M, { bev: 0.014 }); S([[-0.05, 0.004], [0.15, 0.004], ['q', 0.17, -0.014, 0.14, -0.022], [-0.04, -0.02]], 0.038, dk, { bev: 0.01 }); S([[-0.05, 0.03], [0.08, 0.034], [0.12, 0.046], [0.17, 0.044], [0.12, 0.04], [0.08, 0.026], [-0.05, 0.022]], 0.0472, G, { bev: 0.001 }); V([[0.16, 0.015], [0.225, 0.014], [0.228, 0.008]], gl, 0.03); muzzle = -0.228; }
+    if (id === 'pike') { S([[-0.07, 0.0], [0.0, -0.014], [0.09, -0.014], [0.11, 0.0], ['q', 0.24, 0.006, 0.28, 0.018], ['q', 0.29, 0.05, 0.26, 0.058], [0.1, 0.062], ['q', 0.0, 0.07, -0.05, 0.052]], 0.03, M, { bev: 0.01 }); V([[0.0, 0.02], [0.004, 0.029], [0.012, 0.031], [0.076, 0.031], [0.084, 0.029], [0.088, 0.02]], gl, 0.018); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; V([[0.016, 0.0055], [0.018, 0.0075], [0.07, 0.0075], [0.072, 0.0055]], G, 0.018 + Math.sin(a) * 0.0265, Math.cos(a) * 0.0265); } S([[0.12, 0.05], [0.25, 0.048], [0.25, 0.042], [0.12, 0.043]], 0.0312, G, { bev: 0.001 }); V([[0.24, 0.011], [0.31, 0.0105], [0.314, 0.006]], gl, 0.03); muzzle = -0.314; }
+    if (id === 'ember') { S([[-0.09, -0.004], [0.12, -0.012], ['q', 0.21, -0.006, 0.22, 0.03], ['q', 0.21, 0.076, 0.12, 0.082], [-0.05, 0.08], ['q', -0.094, 0.064, -0.09, -0.004]], 0.062, M, { bev: 0.0095, holes: [0.03, 0.08, 0.13].map(f => [[f, 0.058], [f + 0.034, 0.058], [f + 0.022, 0.026], [f - 0.012, 0.026]]) }); S([[0.0, 0.06], [0.17, 0.06], [0.17, 0.024], [0.0, 0.024]], 0.044, G, { bev: 0.006 }); S([[-0.06, 0.0], [0.13, -0.006], ['q', 0.14, -0.026, 0.1, -0.03], [-0.05, -0.024]], 0.046, dk, { bev: 0.012 }); V([[0.19, 0.022], [0.236, 0.021], [0.24, 0.016], [0.238, 0.012]], gl, 0.036); muzzle = -0.24; }
+    const top = { talon: 0.06, pike: 0.06, ember: 0.08 }[id], fz = { talon: -0.16, pike: -0.24, ember: -0.16 }[id]; for (const sx of [-1, 1]) S([[-0.008, 0], [0.008, 0], [0.004, 0.012], [-0.005, 0.012]], 0.007, dk, { x: sx * 0.009, y: top - 0.002, z: 0.035, bev: 0.002 }); S([[-0.01, 0], [0.01, 0], [0.003, 0.013], [-0.003, 0.013]], 0.006, G, { y: top - 0.003, z: fz, bev: 0.002 }); sightY = top + 0.01;
   }
-  if (RF) muzzle = applyAttVisuals(g, id, AT, RF, B, C, muzzle);
+  if (RF) muzzle = applyAttVisuals(g, id, AT, RF, K, muzzle);
   g.userData = { muzzle, sightY, adsZ: g.userData.adsZ, pump: g.userData.pump, pumpZ: g.userData.pump ? g.userData.pump.position.z : 0, mag: g.userData.mag, ch: g.userData.ch, hinge: g.userData.hinge, cellPistol: g.userData.cellPistol, laser: g.userData.laser, sideMag: g.userData.sideMag, magC: g.userData.magC, magO: g.userData.magO, chZ0: g.userData.ch ? g.userData.ch.position.z : 0, hip: id === 'wasp' ? new T.Vector3(0.11, -0.1, -0.33) : g.userData.hip || null };
   return g;
 }
@@ -5782,19 +5611,21 @@ let R2 = null, pvScene, pvCam, pvPivot = null, pvKey = '', pvSel = null;
 const thumbs = new Map();
 function initPreview() {
   if (R2) return;
-  R2 = new T.WebGLRenderer({ canvas: $('wpCanvas'), antialias: false, alpha: true, preserveDrawingBuffer: true });
+  R2 = new T.WebGLRenderer({ canvas: $('wpCanvas'), antialias: true, alpha: true, preserveDrawingBuffer: true });
   if (GFX) { R2.outputEncoding = T.sRGBEncoding; R2.toneMapping = T.ACESFilmicToneMapping; }
   R2.setClearColor(0x000000, 0);
   pvScene = new T.Scene();
-  pvScene.add(new T.HemisphereLight(0xe4efff, 0x2a3040, 0.95));
-  const l = new T.DirectionalLight(0xffffff, 0.8); l.position.set(2, 3, 2); pvScene.add(l);
+  pvScene.add(new T.HemisphereLight(0xe4efff, 0x2a3040, GFX ? 0.35 : 0.95));
+  const l = new T.DirectionalLight(0xffffff, GFX ? 1.5 : 0.8); l.position.set(2, 3, 2); pvScene.add(l); const l2 = new T.DirectionalLight(0x8fc4ff, GFX ? 1.2 : 0.3); l2.position.set(1, -0.5, -3); pvScene.add(l2);
+  if (GFX) pvScene.environment = studioCube([0.55, 0.6, 0.66], [0.2, 0.23, 0.28], [0.05, 0.06, 0.08], 1.1);
   pvCam = new T.PerspectiveCamera(28, 2, 0.1, 50); pvCam.position.set(3.6, 0.8, 0.2); pvCam.lookAt(0, 0, 0);
 }
 function fitted(id, att) {
   const m = makeGun(id, att), piv = new T.Group(); piv.add(m);
   const box = new T.Box3(); m.updateMatrixWorld(true); m.traverse(o => { if (o.isMesh && !o.userData.noFit) { o.geometry.computeBoundingBox(); box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } });
   const size = box.getSize(new T.Vector3()), c = box.getCenter(new T.Vector3());
-  const s = (pvSel && !$('detailView').hidden ? 1.9 : 1.55) / Math.max(size.x, size.y, size.z, 0.01);
+  // fill the frame: visible height is about 1.8 units, the width follows the canvas shape
+  const big = pvSel && !$('detailView').hidden, wv = 1.8 * pvCam.aspect, s = Math.min((big ? 0.62 : 0.84) * wv / Math.max(size.z, 0.01), (big ? 0.95 : 1.4) / Math.max(size.y, 0.01));
   m.scale.setScalar(s); m.position.copy(c).multiplyScalar(-s);
   return piv;
 }
@@ -5803,8 +5634,8 @@ function thumb(id) {
   const key = id + attKey(id);
   if (thumbs.has(key)) return thumbs.get(key);
   initPreview();
-  R2.setPixelRatio(1); R2.setSize(144, 64, false);
-  pvCam.aspect = 144 / 64; pvCam.updateProjectionMatrix();
+  R2.setPixelRatio(1); R2.setSize(480, 214, false);
+  pvCam.aspect = 480 / 214; pvCam.updateProjectionMatrix();
   const piv = fitted(id, attOf(id)); piv.rotation.y = 0.12; pvScene.add(piv);
   if (pvPivot) pvPivot.visible = false;
   R2.clear(); R2.render(pvScene, pvCam);
@@ -5817,10 +5648,10 @@ function renderPreview() {
   if (!R2 || !pvSel) return;
   const c2 = R2.domElement, w = c2.clientWidth, h = c2.clientHeight;
   if (!w || !h) return;
-  const pr = Math.min(1, 340 / h);
+  const pr = GFX ? Math.min(2, devicePixelRatio || 1) : Math.min(1, 340 / h);
   if (c2.width !== Math.floor(w * pr) || c2.height !== Math.floor(h * pr)) { R2.setPixelRatio(pr); R2.setSize(w, h, false); }
   pvCam.aspect = w / h; pvCam.updateProjectionMatrix();
-  const key = pvSel.id + attKey(pvSel.id);
+  const key = pvSel.id + attKey(pvSel.id) + pvCam.aspect.toFixed(1);
   if (key !== pvKey) {
     if (pvPivot) pvScene.remove(pvPivot);
     pvPivot = pvSel.id === 'none' ? null : fitted(pvSel.id, attOf(pvSel.id));
@@ -6083,146 +5914,176 @@ function placeGsTags() {
   $('gsLines').innerHTML = lines;
 }
 
-// ---------------- menu scene: frigate in orbit ----------------
-const menuScene = new T.Scene();
-const menuCam = new T.PerspectiveCamera(42, 1, 0.1, 3000);
-let ship, stars, planet, engineGlows = [], GTEX, menuAtmo, menuSun, LB = 1, menuAmb, menuRim, menuSunSprite;
-function glowTex() {
-  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
-  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.3, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c);
+// ---------------- menu scene: the Aster Vale in orbit ----------------
+// Planets, clouds and the nebula are painted once on the GPU from 3D noise, so nothing stretches at the poles.
+const NOISE_GLSL = `
+float h3(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 7; i++) { s += a * n3(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; } return s; }`;
+function bakeSphere(body, w, uniforms = {}) {
+  const rt = new T.WebGLRenderTarget(w, w / 2, { generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, depthBuffer: false });
+  rt.texture.anisotropy = 8;
+  const m = new T.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: 'varying vec2 vUv;' + NOISE_GLSL + 'uniform float kind; void main(){ float ph = vUv.x * 6.2831853, th = (1.0 - vUv.y) * 3.14159265; vec3 d = vec3(-cos(ph) * sin(th), cos(th), sin(ph) * sin(th));' + body + '}' });
+  const q = new T.Mesh(new T.PlaneGeometry(2, 2), m), s = new T.Scene(); q.frustumCulled = false; s.add(q);
+  R.setRenderTarget(rt); R.render(s, new T.OrthographicCamera(-1, 1, 1, -1, 0, 1)); R.setRenderTarget(null); m.dispose(); return rt.texture;
 }
-// Earth from orbit: oceans, continents, ice caps and cloud bands (painted procedurally, low-res)
-let EARTH_TEX, KESSA_TEX;
-function earthTex(P = {}) {
-  const ocean = P.ocean || ['#1f5a92', '#2a74b8'], dry = P.dry || ['#c4a66a', '#b0935a', '#8a9450'], wet = P.wet || ['#4f8a40', '#5e9846', '#6f9a4c', '#437a3a'], clouds = P.clouds || 900, land0 = P.land;
-  const w = 512, h = 256, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
-  const og = g.createLinearGradient(0, 0, 0, h); og.addColorStop(0, ocean[0]); og.addColorStop(0.5, ocean[1]); og.addColorStop(1, ocean[0]);
-  g.fillStyle = og; g.fillRect(0, 0, w, h);
-  // continents: clusters of overlapping blobs, green toward the equator and tan in the dry belts
-  const land = land0 || [[0.18, 0.32, 60], [0.24, 0.62, 46], [0.5, 0.3, 54], [0.53, 0.58, 50], [0.7, 0.28, 70], [0.82, 0.68, 34], [0.36, 0.18, 30]];
-  for (const [cx, cy, r] of land) for (let i = 0; i < 26; i++) {
-    const x = (cx + (srand() - 0.5) * r / w * 2.2) * w, y = (cy + (srand() - 0.5) * r / h * 1.6) * h, rr = r * srnd(0.25, 0.6);
-    const lat = Math.abs(y / h - 0.5);
-    g.fillStyle = lat > 0.18 && lat < 0.3 ? dry[i % dry.length] : wet[i % wet.length];
-    const ry = rr * srnd(0.5, 0.9), rot = srand() * 3;
-    for (const ox of [-w, 0, w]) { g.beginPath(); g.ellipse(x + ox, y, rr, ry, rot, 0, Math.PI * 2); g.fill(); }
-  }
-  // polar ice
-  for (const [y0, dir] of [[0, 1], [h, -1]]) for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(240,246,250,.9)'; const ix = srand() * w, iy = y0 + dir * srand() * 18 - (dir < 0 ? 6 : 0), iw = 10 + srand() * 30; g.fillRect(ix, iy, iw, 6); g.fillRect(ix - w, iy, iw, 6); }
-  // cloud bands and swirls
-  for (let i = 0; i < clouds; i++) {
-    const y = h * (0.5 + (srand() - 0.5) * 0.9), x = srand() * w;
-    g.fillStyle = `rgba(255,255,255,${(0.08 + srand() * 0.3).toFixed(2)})`;
-    const cw = 4 + srand() * 22, ch = 1.5 + srand() * 4, cr = (srand() - 0.5) * 0.4;
-    for (const ox of [-w, 0, w]) { g.beginPath(); g.ellipse(x + ox, y, cw, ch, cr, 0, Math.PI * 2); g.fill(); }
-  }
-  const t = new T.CanvasTexture(c); return t;
+// surface: rgb = colour (square-root encoded), a = open water
+const SURF_GLSL = `
+  vec3 q = d * 1.55 + kind * 7.3; vec3 w = vec3(fbm(q + 4.1), fbm(q + 8.7), fbm(q + 1.3));
+  float h = fbm(q + w * 1.15), sea = kind < 0.5 ? 0.555 : 0.47, lat = abs(d.y) + (fbm(d * 6.0) - 0.5) * 0.16;
+  float land = smoothstep(sea - 0.004, sea + 0.006, h), e = clamp((h - sea) * 5.0, 0.0, 1.0), det = fbm(d * 22.0 + w), dry = smoothstep(0.42, 0.62, fbm(d * 3.1 + 5.5) + (0.18 - abs(lat - 0.36)));
+  vec3 deep = kind < 0.5 ? vec3(0.008, 0.035, 0.11) : vec3(0.01, 0.075, 0.1), shal = kind < 0.5 ? vec3(0.02, 0.15, 0.22) : vec3(0.03, 0.24, 0.26);
+  vec3 col = mix(deep, shal, smoothstep(sea - 0.07, sea, h));
+  vec3 wet = kind < 0.5 ? mix(vec3(0.035, 0.085, 0.025), vec3(0.09, 0.14, 0.05), det) : mix(vec3(0.17, 0.15, 0.13), vec3(0.3, 0.26, 0.22), det);
+  vec3 arid = kind < 0.5 ? mix(vec3(0.3, 0.21, 0.11), vec3(0.46, 0.35, 0.21), det) : mix(vec3(0.36, 0.25, 0.17), vec3(0.52, 0.4, 0.3), det);
+  vec3 g = mix(wet, arid, dry); g = mix(g, vec3(0.24, 0.2, 0.17) * (0.6 + det), smoothstep(0.35, 0.8, e)); g *= (0.72 + 0.56 * det) * (kind < 0.5 ? 1.0 : 0.62);
+  col = mix(col, g, land); float ice = smoothstep(kind < 0.5 ? 0.84 : 0.93, kind < 0.5 ? 0.9 : 0.97, lat + e * 0.08); col = mix(col, vec3(0.78, 0.84, 0.9), ice);
+  gl_FragColor = vec4(sqrt(col), (1.0 - land) * (1.0 - ice));`;
+// weather: r = cloud cover with swirling fronts, g = city lights on the coasts and plains
+const SKY_GLSL = `
+  vec3 q = d * vec3(2.1, 3.4, 2.1) + kind * 3.1; vec3 w = vec3(fbm(q), fbm(q + 5.2), fbm(q + 9.8)); vec3 w2 = vec3(fbm(q + 3.2 * w + 1.7), fbm(q + 3.2 * w + 9.2), 0.5);
+  float c = fbm(q + 2.4 * w2), wisp = fbm(d * 11.0 + w * 5.0); c = smoothstep(kind < 0.5 ? 0.56 : 0.6, 0.86, c + (wisp - 0.5) * 0.5) * (0.5 + 0.75 * wisp); c = clamp(c, 0.0, 1.0);
+  vec3 s = d * 1.55 + kind * 7.3; vec3 sw = vec3(fbm(s + 4.1), fbm(s + 8.7), fbm(s + 1.3)); float h = fbm(s + sw * 1.15), sea = kind < 0.5 ? 0.555 : 0.47;
+  float pop = smoothstep(sea, sea + 0.02, h) * (1.0 - smoothstep(sea + 0.05, sea + 0.16, h)) * smoothstep(0.5, 0.66, fbm(d * 7.0)), city = pop * smoothstep(0.62, 0.8, n3(d * 150.0)) * (kind < 0.5 ? 1.0 : 0.25);
+  gl_FragColor = vec4(c, city, 0.0, 1.0);`;
+const menuScene = new T.Scene();
+const menuCam = new T.PerspectiveCamera(36, 1, 0.1, 3000);
+let ship, stars, planet, engineGlows = [], GTEX, menuAtmo, menuSun, LB = 1, menuAmb, menuRim, menuSunSprite, WORLD_TEX = null;
+const menuSunDir = { value: new T.Vector3(1, 0.4, 0.2).normalize() };
+function glowTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.16, 'rgba(255,255,255,.55)'); gr.addColorStop(0.45, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c);
 }
 function setPlanet(which) {
-  const k = which === 'kessa', m = planet.material;
-  m.map = m.emissiveMap = k ? KESSA_TEX : EARTH_TEX; m.emissive.setHex(k ? 0x26302e : 0x3a4a5a); m.needsUpdate = true;
-  menuAtmo.material.uniforms.glow.value.setHex(k ? 0x9fe0d8 : 0x7cc8ff);
+  const k = which === 'kessa' ? 1 : 0, u = planet.material.uniforms;
+  u.surf.value = WORLD_TEX[k][0]; u.sky.value = WORLD_TEX[k][1]; u.air.value.setHex(k ? 0x8fd0d8 : 0x5fa8f0);
+  menuAtmo.material.uniforms.glow.value.setHex(k ? 0x9adfe0 : 0x6fb4ff);
 }
+// light the menu scene from a direction; the shadow camera sits near the ship, wherever it has flown to
+function setMenuSun(x, y, z) { menuSunDir.value.set(x, y, z).normalize(); menuSun.target.position.copy(ship.position); menuSun.position.copy(ship.position).addScaledVector(menuSunDir.value, 40); menuSun.target.updateMatrixWorld(); }
+function drawMenu() { if (GFX && POST) POST.render(false, menuScene, menuCam); else { R.clear(); R.render(menuScene, menuCam); } }
 function buildMenu() {
-  // nebula backdrop
-  const nc = document.createElement('canvas'); nc.width = 512; nc.height = 256; const ng = nc.getContext('2d');
-  ng.fillStyle = '#04050b'; ng.fillRect(0, 0, 512, 256);
-  const tints = [['rgba(96,62,170,', .32], ['rgba(28,112,150,', .28], ['rgba(170,72,92,', .16]];
-  for (let i = 0; i < 28; i++) {
-    const [c, a] = tints[i % 3], x = srand() * 512, y = 70 + srand() * 120, r = 30 + srand() * 90;
-    const gr = ng.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c + (a * srnd(.4, 1)) + ')'); gr.addColorStop(1, c + '0)');
-    ng.fillStyle = gr; ng.fillRect(x - r, y - r, r * 2, r * 2);
-  }
-  menuScene.add(new T.Mesh(new T.SphereGeometry(1500, 24, 16), new T.MeshBasicMaterial({ map: new T.CanvasTexture(nc), side: T.BackSide })));
-  // stars
-  const n = 2000, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) {
-    const u = srand() * 2 - 1, th = srand() * Math.PI * 2, s = Math.sqrt(1 - u * u), r = 1000;
-    pos[i * 3] = Math.cos(th) * s * r; pos[i * 3 + 1] = u * r; pos[i * 3 + 2] = Math.sin(th) * s * r;
-    const b = srnd(.45, 1), w = srand();
-    col[i * 3] = b * (w > .85 ? .75 : 1); col[i * 3 + 1] = b * .95; col[i * 3 + 2] = b * (w < .15 ? .7 : 1);
-  }
-  const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(pos, 3)); sg.setAttribute('color', new T.BufferAttribute(col, 3));
-  stars = new T.Points(sg, new T.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true }));
-  menuScene.add(stars);
-  // planet
-  const pc = document.createElement('canvas'); pc.width = 256; pc.height = 128; const pg = pc.getContext('2d');
-  const pal = ['#2f6a6e', '#3d8a7c', '#c7b07a', '#8a6a45', '#2a5560', '#d9cfa6'];
-  for (let y = 0; y < 128; y++) {
-    const v = (Math.sin(y * 0.21) + Math.sin(y * 0.057 + 1) * 1.6 + 2.6) / 5.2;
-    pg.fillStyle = pal[Math.min(5, Math.floor(v * 6))]; pg.fillRect(0, y, 256, 1);
-  }
-  for (let i = 0; i < 2600; i++) { pg.fillStyle = `rgba(255,255,255,${srand() * .1})`; pg.fillRect(srand() * 256 | 0, srand() * 128 | 0, 3 + srand() * 9 | 0, 1); }
-  const ptex = new T.CanvasTexture(pc); ptex.magFilter = T.NearestFilter;
-  EARTH_TEX = earthTex();
-  // Kessa-4: jungle world, teal seas, heavy cloud
-  KESSA_TEX = earthTex({ ocean: ['#1a5a62', '#227a7e'], dry: ['#7a8a48', '#9a9658'], wet: ['#2c6a30', '#357a36', '#2a5e2c', '#3f8a3c'], clouds: 1500,
-    land: [[0.12, 0.4, 70], [0.3, 0.55, 64], [0.48, 0.38, 80], [0.66, 0.5, 74], [0.85, 0.42, 66], [0.4, 0.72, 40], [0.75, 0.22, 44]] });
-  planet = new T.Mesh(new T.SphereGeometry(70, 48, 32), new T.MeshLambertMaterial({ map: EARTH_TEX, emissiveMap: EARTH_TEX, emissive: 0x3a4a5a }));
+  const Q = isTouch ? 1024 : 2048;
+  // backdrop: near-black space with a faint band of dust and gas
+  const neb = bakeSphere(`vec3 w = vec3(fbm(d * 2.0), fbm(d * 2.0 + 5.0), fbm(d * 2.0 + 9.0)); float band = exp(-pow((d.y * 0.8 + d.x * 0.45 + (w.x - 0.5) * 0.7) * 2.4, 2.0)), a = fbm(d * 3.0 + w * 2.0), b = fbm(d * 7.0 + w * 3.0);
+    vec3 c = vec3(0.0035, 0.005, 0.011) + band * smoothstep(0.4, 0.8, a) * vec3(0.035, 0.06, 0.12) + band * smoothstep(0.52, 0.85, b) * vec3(0.13, 0.075, 0.06) * 0.7; c *= 1.0 - 0.6 * band * smoothstep(0.5, 0.7, fbm(d * 5.0 + 20.0));
+    gl_FragColor = vec4(sqrt(c), 1.0);`, Q);
+  menuScene.add(new T.Mesh(new T.SphereGeometry(1500, 48, 32), new T.ShaderMaterial({ uniforms: { t: { value: neb } }, side: T.BackSide, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform sampler2D t; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; gl_FragColor = vec4(c * c, 1.0);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' })));
+  // stars: many faint, a few bright
+  stars = new T.Group(); menuScene.add(stars);
+  for (const [n, size, lo, hi] of [[2600, 1.3, 0.12, 0.5], [260, 2.4, 0.6, 1.3]]) {
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const u = srand() * 2 - 1, th = srand() * Math.PI * 2, s = Math.sqrt(1 - u * u), b = srnd(lo, hi), w = srand();
+      pos.set([Math.cos(th) * s * 1000, u * 1000, Math.sin(th) * s * 1000], i * 3); col.set([b * (w > 0.8 ? 0.7 : 1), b * 0.93, b * (w < 0.2 ? 0.7 : 1)], i * 3); }
+    const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(pos, 3)); sg.setAttribute('color', new T.BufferAttribute(col, 3));
+    stars.add(new T.Points(sg, new T.PointsMaterial({ size: size * (GFX ? Math.min(2, devicePixelRatio || 1) : 1), sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false }))); }
+  // Earth and Kessa-4: highlands, teal lakes, thin weather
+  WORLD_TEX = [0, 1].map(k => [bakeSphere(SURF_GLSL, Q, { kind: { value: k } }), bakeSphere(SKY_GLSL, Q, { kind: { value: k } })]);
+  const VS = 'varying vec2 vUv; varying vec3 vN; varying vec3 vP; void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }';
+  planet = new T.Mesh(new T.SphereGeometry(70, 160, 112), new T.ShaderMaterial({
+    uniforms: { surf: { value: WORLD_TEX[0][0] }, sky: { value: WORLD_TEX[0][1] }, sun: menuSunDir, air: { value: new T.Color(0x5fa8f0) }, drift: { value: 0 } }, vertexShader: VS,
+    fragmentShader: `uniform sampler2D surf, sky; uniform vec3 sun, air; uniform float drift; varying vec2 vUv; varying vec3 vN; varying vec3 vP;
+      void main(){ vec3 N = normalize(vN), V = normalize(cameraPosition - vP), H = normalize(V + sun); vec4 s = texture2D(surf, vUv); vec3 alb = s.rgb * s.rgb;
+        vec2 cu = vUv + vec2(drift, 0.0); vec4 k = texture2D(sky, cu); float cl = k.r, sh = texture2D(sky, cu + vec2(0.0016, 0.0012)).r;
+        float nl = dot(N, sun), day = smoothstep(-0.06, 0.3, nl), nv = max(dot(N, V), 0.0);
+        vec3 light = mix(vec3(1.0, 0.45, 0.2), vec3(1.0, 0.97, 0.92), smoothstep(0.0, 0.35, nl)) * day * 1.15;
+        vec3 c = alb * light * (1.0 - 0.55 * sh) + vec3(1.0, 0.9, 0.75) * pow(max(dot(N, H), 0.0), 70.0) * s.a * (1.0 - cl) * day * 0.9;
+        c = mix(c, vec3(0.86, 0.9, 0.95) * light * (0.72 + 0.4 * (cl - sh + 0.3)), cl * 0.94);
+        c += vec3(1.0, 0.62, 0.28) * texture2D(sky, vUv).g * (1.0 - day) * (1.0 - cl * 0.8) * 0.9;
+        float rim = pow(clamp(1.0 - nv, 0.0, 1.0), 3.2); c = mix(c, air * (0.25 + 1.0 * day) * day, clamp(rim * 0.85 + 0.05, 0.0, 1.0) * day);
+        gl_FragColor = vec4(c, 1.0);
+        #include <tonemapping_fragment>
+        #include <encodings_fragment>
+      }` }));
   planet.position.set(-80, -60, -170); planet.rotation.z = 0.3; menuScene.add(planet);
-  const atmo = new T.Mesh(new T.SphereGeometry(76, 48, 32), new T.ShaderMaterial({
-    uniforms: { glow: { value: new T.Color(0x7cc8ff) }, power: { value: 0.75 } },
-    vertexShader: 'varying vec3 vN; varying vec3 vV; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 glow; uniform float power; varying vec3 vN; varying vec3 vV; void main() { float f = pow(1.0 - abs(dot(vN, vV)), 3.0); gl_FragColor = vec4(glow * f * 1.6 * power, f * power); }',
-    transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.FrontSide
-  }));
+  const atmo = new T.Mesh(new T.SphereGeometry(72.2, 160, 112), new T.ShaderMaterial({
+    uniforms: { glow: { value: new T.Color(0x6fb4ff) }, power: { value: 0.75 }, sun: menuSunDir }, vertexShader: VS,
+    fragmentShader: 'uniform vec3 glow, sun; uniform float power; varying vec3 vN; varying vec3 vP; void main(){ vec3 N = normalize(vN); float v = abs(dot(N, normalize(cameraPosition - vP))), f = v < 0.25 ? pow(v / 0.25, 2.2) : pow(max(1.0 - v, 0.0) / 0.75, 7.0); f *= smoothstep(-0.25, 0.45, dot(N, sun)) * power; gl_FragColor = vec4(glow * f, f);\n#include <encodings_fragment>\n}',
+    transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
   atmo.position.copy(planet.position); menuScene.add(atmo); menuAtmo = atmo;
-  const sunL = new T.DirectionalLight(0xfff2dc, 1.25); sunL.position.set(80, 30, 40); menuScene.add(sunL); menuSun = sunL;
-  menuAmb = new T.AmbientLight(0x30406a, 0.6); menuScene.add(menuAmb);
-  menuRim = new T.DirectionalLight(0x6fb8ff, 0); menuRim.position.set(30, 10, 80); menuScene.add(menuRim);
-  const gtex = glowTex();
-  const sunS = new T.Sprite(new T.SpriteMaterial({ map: gtex, color: 0xfff0d0, blending: T.AdditiveBlending, depthWrite: false }));
-  sunS.position.set(800, 300, 400); sunS.scale.setScalar(160); menuScene.add(sunS); menuSunSprite = sunS;
-
-  GTEX = gtex;
-  ship = makeShip(0xd4d8dc, 0xffb547);
-  engineGlows = ship.userData.glows;
-  menuScene.add(ship);
+  menuSun = new T.DirectionalLight(0xfff0dc, GFX ? 2.3 : 1.2); menuScene.add(menuSun, menuSun.target);
+  if (GFX) { menuSun.castShadow = true; menuSun.shadow.mapSize.set(2048, 2048); const c = menuSun.shadow.camera; c.left = c.bottom = -9; c.right = c.top = 9; c.near = 5; c.far = 80; menuSun.shadow.bias = -0.004; menuSun.shadow.normalBias = 0.05; }
+  menuAmb = new T.AmbientLight(0x30406a, 0.5); menuScene.add(menuAmb);
+  menuRim = new T.DirectionalLight(0x5f9ff0, 0); menuRim.position.set(10, -30, 30); menuScene.add(menuRim);   // light bounced up off the planet
+  if (GFX) menuScene.environment = studioCube([0.05, 0.07, 0.12], [0.02, 0.03, 0.05], [0.16, 0.3, 0.5]);
+  GTEX = glowTex();
+  const sunS = new T.Sprite(new T.SpriteMaterial({ map: GTEX, color: 0xffe8c4, blending: T.AdditiveBlending, depthWrite: false }));
+  sunS.material.color.multiplyScalar(GFX ? 2.5 : 1); sunS.scale.setScalar(200); menuScene.add(sunS); menuSunSprite = sunS;
+  ship = makeShip(0xb4bcc4, 0xc23c0c); engineGlows = ship.userData.glows; menuScene.add(ship);
 }
-// A ship model; nose points -z. Hull and accent colours vary per player.
+// small painted light box used for reflections in the menu and the armoury: top, sides and bottom colours plus two soft panels
+function studioCube(top, side, bottom, panel = 0) {
+  const dirs = [(u, v) => [1, -v, -u], (u, v) => [-1, -v, u], (u, v) => [u, 1, v], (u, v) => [u, -1, -v], (u, v) => [u, -v, 1], (u, v) => [-u, -v, -1]], N = 32;
+  const t = new T.CubeTexture(dirs.map(f => { const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), id = g.createImageData(N, N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const d = f((x + 0.5) / N * 2 - 1, (y + 0.5) / N * 2 - 1), l = Math.hypot(...d), Y = d[1] / l, X = d[0] / l, i = (y * N + x) * 4;
+      const p = panel * (Math.max(0, 1 - Math.abs(Y - 0.55) * 4) + 0.5 * Math.max(0, 1 - Math.abs(X - 0.8) * 5));
+      for (let k = 0; k < 3; k++) id.data[i + k] = 255 * Math.min(1, Math.pow(Math.max(0, (Y > 0 ? side[k] + (top[k] - side[k]) * Math.sqrt(Y) : side[k] + (bottom[k] - side[k]) * Math.sqrt(-Y)) + p), 1 / 2.2)); id.data[i + 3] = 255; }
+    g.putImageData(id, 0, 0); return c; }));
+  t.encoding = T.sRGBEncoding; t.needsUpdate = true; return t;
+}
+// The player's ship; nose points -z. One lofted hull with the wings, engines and tail growing out of it: every part is
+// anchored inside its neighbour. Hull and accent colours vary per player.
+let shipTex = null;
 function makeShip(hullCol, accentCol) {
-  const s = new T.Group(); const glows = [], navs = [];
-  const hull = new T.MeshPhongMaterial({ map: TX.concrete, color: hullCol, specular: 0x8899aa, shininess: 70 });
-  const dark = new T.MeshLambertMaterial({ map: TX.armor, color: 0x6a7078 });
-  const win = new T.MeshBasicMaterial({ color: 0xffd890 });
-  const cyan = new T.MeshBasicMaterial({ color: 0x8fe0ff });
-  const accent = new T.MeshBasicMaterial({ color: accentCol });
-  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); s.add(m); return m; };
-  add(boxGeo(1.7, 1.0, 7, 1.5), hull, 0, 0, 0);
-  add(boxGeo(1.1, 0.5, 6, 1.5), dark, 0, -0.62, 0.3);
-  add(boxGeo(0.9, 0.55, 4.5, 1.5), dark, 0, 0.75, 0.9);
-  const nose = new T.CylinderGeometry(0, 1, 3.2, 4, 1); nose.rotateY(Math.PI / 4); nose.rotateX(-Math.PI / 2); nose.scale(1.2, 0.71, 1);
-  add(nose, hull, 0, 0, -5.1);
-  add(new T.BoxGeometry(0.7, 0.1, 0.5), win, 0, 0.53, -2.6);
+  const s = new T.Group(), b = new T.Group(), glows = [], navs = []; s.add(b); b.scale.setScalar(0.82);
+  if (!shipTex) { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = '#e4e7ea'; g.fillRect(0, 0, 512, 512);
+    const cut = (x, y, w, h, d) => { if (w < 90 && h < 90 || d > 4) { const v = 214 + r() * 26 | 0; g.fillStyle = `rgb(${v},${v + 2},${v + 5})`; g.fillRect(x, y, w, h); g.strokeStyle = 'rgba(40,48,58,.55)'; g.lineWidth = 1.6; g.strokeRect(x, y, w, h); if (r() < 0.22) { g.fillStyle = 'rgba(50,58,68,.6)'; g.fillRect(x + 7, y + 7, Math.min(22, w - 14), 4); } return; }
+      if (w > h) { const k = w * (0.35 + r() * 0.3); cut(x, y, k, h, d + 1); cut(x + k, y, w - k, h, d + 1); } else { const k = h * (0.35 + r() * 0.3); cut(x, y, w, k, d + 1); cut(x, y + k, w, h - k, d + 1); } };
+    cut(0, 0, 512, 512, 0); shipTex = new T.CanvasTexture(c); shipTex.wrapS = shipTex.wrapT = T.RepeatWrapping; shipTex.anisotropy = 8; }
+  const M_ = (p) => new T.MeshStandardMaterial(Object.assign({ side: T.DoubleSide }, p));
+  const hull = M_({ map: shipTex, color: hullCol, roughness: 0.42, metalness: 0.3 }), dark = M_({ map: shipTex, color: 0x3b444d, roughness: 0.5, metalness: 0.55 }), black = M_({ color: 0x0c0f13, roughness: 0.6, metalness: 0.4 });
+  const accent = M_({ color: accentCol, roughness: 0.45, metalness: 0.1 }), canopy = M_({ color: 0x0a1420, roughness: 0.06, metalness: 0.9 });
+  const lit = (h, k) => { const m = new T.MeshBasicMaterial({ color: h }); m.color.multiplyScalar(GFX ? k : 1); return m; }, win = lit(0xffd9a0, 1.8), hot = lit(0x8fd8ff, 3.2);
+  // each facet is its own strip, so edges stay crisp around the hull and smooth along it
+  const strips = (rows, mat, close = true) => { const P = [], U = [], I = []; let v = 0; const n = rows[0].length;
+    for (let k = 0; k < (close ? n : n - 1); k++) { let run = 0; rows.forEach((row, i) => { const p = row[k], q = row[(k + 1) % n]; if (i) { const o = rows[i - 1][k]; run += Math.hypot(p[0] - o[0], p[1] - o[1], p[2] - o[2]); } const w = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+        P.push(...p, ...q); U.push(run / 4, k * 0.37, run / 4, k * 0.37 + w / 4); if (i) I.push(v - 2, v - 1, v, v - 1, v + 1, v); v += 2; }); }
+    for (const row of [rows[0], rows[rows.length - 1]]) { const c = row.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n, a[2] + p[2] / n], [0, 0, 0]), b0 = v; P.push(...c); U.push(0, 0); v++; for (const p of row) { P.push(...p); U.push(p[0] / 4, p[1] / 4); v++; } for (let k = 0; k < n; k++) I.push(b0, b0 + 1 + k, b0 + 1 + (k + 1) % n); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals();
+    const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; b.add(m); return m; };
+  // hull section: chined and flat-bellied. st = [z, half width, height above, depth below, centre y]
+  const ring = ([z, w, t, d, y], x0 = 0) => { const h = [[0.34, 1], [0.7, 0.72], [1, 0.05], [0.86, -0.45], [0.5, -1]]; return [...h.map(([a, c]) => [x0 + a * w, y + (c > 0 ? c * t : c * d), z]), ...h.slice().reverse().map(([a, c]) => [x0 - a * w, y + (c > 0 ? c * t : c * d), z])]; };
+  const loft = (st, mat, x0 = 0) => strips(st.map(q => ring(q, x0)), mat);
+  // wing or fin between two points in the cross-section plane: [x, y, leading z, trailing z, thickness]
+  const blade = (st, mat) => strips(st.map(([x, y, l, t, th], i) => { const a = st[Math.max(0, i - 1)], c = st[Math.min(st.length - 1, i + 1)], L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, nx = -(c[1] - a[1]) / L * th / 2, ny = (c[0] - a[0]) / L * th / 2, at = k => l + (t - l) * k;
+    return [[x, y, at(0)], [x + nx, y + ny, at(0.22)], [x + nx * 0.9, y + ny * 0.9, at(0.68)], [x, y, at(1)], [x - nx * 0.9, y - ny * 0.9, at(0.68)], [x - nx, y - ny, at(0.22)]]; }), mat);
+  const HULL = [[-9.6, 0.06, 0.05, 0.05, -0.3], [-8.6, 0.34, 0.2, 0.16, -0.26], [-6.6, 0.78, 0.5, 0.32, -0.14], [-4.4, 1.12, 0.84, 0.46, -0.02], [-1.8, 1.42, 1.02, 0.6, 0.04], [1.2, 1.62, 1.06, 0.7, 0.06], [3.8, 1.5, 0.92, 0.66, 0.06], [5.3, 1.05, 0.66, 0.5, 0.06]];
+  const at = z => { for (let i = 1; i < HULL.length; i++) if (z <= HULL[i][0]) { const p = HULL[i - 1], q = HULL[i], k = (z - p[0]) / (q[0] - p[0]); return p.map((v, j) => v + (q[j] - v) * k); } return HULL[HULL.length - 1]; };
+  const band = (z0, z1, k, mat) => loft([z0, z1].map(z => { const q = at(z).slice(); q[0] = z; q[1] *= k; q[2] *= k; q[3] *= k; return q; }), mat);
+  loft(HULL, hull); band(-7.3, -6.9, 1.025, accent); band(-1.1, -0.95, 1.012, dark); band(2.6, 2.75, 1.012, dark);
+  loft([[-6.1, 0.12, 0.12, 0.3, 0.32], [-5.2, 0.42, 0.4, 0.4, 0.42], [-3.9, 0.58, 0.52, 0.5, 0.62], [-2.5, 0.5, 0.4, 0.5, 0.78], [-1.6, 0.3, 0.2, 0.4, 0.86]], canopy);
+  loft([[-2.6, 0.26, 0.2, 0.4, 0.92], [-1.2, 0.52, 0.42, 0.4, 0.96], [2.2, 0.6, 0.5, 0.4, 0.96], [5.0, 0.42, 0.34, 0.4, 0.66]], dark);     // dorsal spine
+  loft([[-3.4, 0.34, 0.4, 0.14, -0.42], [-1.6, 0.7, 0.4, 0.26, -0.5], [2.8, 0.76, 0.4, 0.28, -0.56], [4.6, 0.5, 0.4, 0.16, -0.42]], dark);    // ventral bay
   for (const sd of [-1, 1]) {
-    add(new T.BoxGeometry(0.02, 0.08, 3.2), win, sd * 0.86, 0.18, -0.6);
-    add(new T.BoxGeometry(0.02, 0.08, 1.6), win, sd * 0.86, -0.08, 1.4);
-    add(boxGeo(4.6, 0.14, 2.4, 1.5), hull, sd * 2.9, -0.15, 1.7, 0, -sd * 0.42, -sd * 0.1);
-    add(boxGeo(0.12, 0.9, 1.3, 1), dark, sd * 4.95, 0.12, 2.75, 0, -sd * 0.42, 0);
-    add(new T.BoxGeometry(0.12, 0.12, 0.12), new T.MeshBasicMaterial({ color: sd < 0 ? 0xff3a30 : 0x3aff7a }), sd * 5.05, 0.62, 2.4);
-    const nav = new T.Sprite(new T.SpriteMaterial({ map: GTEX, color: sd < 0 ? 0xff4a3a : 0x4aff8a, blending: T.AdditiveBlending, depthWrite: false }));
-    nav.position.set(sd * 5.05, 0.62, 2.4); nav.scale.setScalar(1.1); s.add(nav); navs.push(nav);
-    add(new T.BoxGeometry(0.05, 0.05, 2.6), accent, sd * 0.88, 0.35, 0.2);
-    add(new T.BoxGeometry(1.2, 0.05, 0.3), accent, sd * 2.6, -0.07, 1.2, 0, -sd * 0.42, -sd * 0.1);
-    const eng = new T.CylinderGeometry(0.45, 0.55, 2.4, 8); eng.rotateX(Math.PI / 2);
-    add(eng, dark, sd * 1.15, -0.05, 3.4);
-    const disc = new T.CylinderGeometry(0.4, 0.4, 0.05, 8); disc.rotateX(Math.PI / 2);
-    add(disc, cyan, sd * 1.15, -0.05, 4.62);
+    const W = [[0.8, 0.0, -3.6, 4.4, 0.62], [2.2, -0.04, -1.3, 4.6, 0.5], [4.4, -0.2, 1.4, 5.0, 0.26], [6.6, -0.42, 3.5, 5.7, 0.12], [7.5, -0.52, 4.7, 6.1, 0.05]].map(q => [q[0] * sd, ...q.slice(1)]);
+    blade(W, hull);
+    const wa = x => { const X = x; for (let i = 1; i < W.length; i++) { const p = W[i - 1], q = W[i]; if (X <= Math.abs(q[0])) { const k = (X - Math.abs(p[0])) / (Math.abs(q[0]) - Math.abs(p[0])); return p.map((v, j) => v + (q[j] - v) * k); } } return W[W.length - 1]; };
+    const stripe = (x0, x1, mat, k = 1.12) => blade([x0, x1].map(x => { const q = wa(x).slice(); q[4] = q[4] * k + 0.012; return q; }), mat);
+    stripe(4.9, 5.35, accent); stripe(5.5, 5.62, accent); stripe(3.5, 3.58, dark);
+    // engine nacelle blended over the wing root, dark intake mouth, two-stage nozzle
+    const nx = sd * 2.45; loft([[-1.9, 0.5, 0.36, 0.36, 0.02], [-1.2, 0.72, 0.56, 0.5, 0.06], [1.4, 0.84, 0.72, 0.6, 0.1], [4.2, 0.78, 0.68, 0.58, 0.1], [5.7, 0.62, 0.54, 0.5, 0.08]], hull, nx);
+    loft([[-1.96, 0.4, 0.27, 0.27, 0.02], [-1.0, 0.36, 0.24, 0.24, 0.04]], black, nx); loft([[2.0, 0.862, 0.742, 0.62, 0.1], [2.5, 0.86, 0.74, 0.618, 0.1]], accent, nx);
+    const cy = (r0, r1, l, z, m, open) => { const g = new T.CylinderGeometry(r1, r0, l, 28, 1, !!open); g.rotateX(Math.PI / 2); const q = new T.Mesh(g, m); q.position.set(nx, 0.08, z); q.castShadow = true; b.add(q); return q; };
+    cy(0.56, 0.5, 1.2, 5.9, dark); cy(0.5, 0.44, 0.7, 6.6, black, true); cy(0.42, 0.42, 0.06, 6.42, hot);
+    blade([[sd * 2.5, 0.45, 1.9, 5.4, 0.3], [sd * 3.15, 1.75, 3.5, 5.9, 0.16], [sd * 3.6, 2.7, 4.8, 6.3, 0.06]], hull); blade([[sd * 3.0, 1.46, 3.14, 5.79, 0.225], [sd * 3.12, 1.7, 3.44, 5.88, 0.2]], accent);
+    blade([[sd * 2.6, -0.3, 3.0, 5.4, 0.2], [sd * 3.0, -1.15, 4.4, 5.9, 0.06]], dark);
+    // cabin lights set into the chine, wingtip beacons
+    for (let i = 0; i < 9; i++) { const z = -4.6 + i * 0.32, q = at(z), m = new T.Mesh(new T.BoxGeometry(0.1, 0.07, 0.17), win); m.position.set(sd * (q[1] * 0.93), q[4] + q[2] * 0.22, z); b.add(m); }
+    const tip = new T.Mesh(new T.BoxGeometry(0.22, 0.09, 0.5), lit(sd < 0 ? 0xff3a30 : 0x3aff7a, 2)); tip.position.set(sd * 7.45, -0.515, 5.4); b.add(tip);
+    const nav = new T.Sprite(new T.SpriteMaterial({ map: GTEX, color: sd < 0 ? 0xff4a3a : 0x4aff8a, blending: T.AdditiveBlending, depthWrite: false })); nav.position.set(sd * 7.5, -0.5, 5.4); nav.scale.setScalar(1.5); b.add(nav); navs.push(nav);
+    // exhaust: a soft core and a tapering plume, both scaled by the throttle
+    const g = new T.Sprite(new T.SpriteMaterial({ map: GTEX, color: 0x6fc0ff, blending: T.AdditiveBlending, depthWrite: false })); g.position.set(nx, 0.08, 6.9); b.add(g); glows.push([g, 2.5]);
+    const pg = new T.CylinderGeometry(0.0, 0.4, 3.4, 20, 8, true); pg.rotateX(Math.PI / 2); pg.translate(0, 0, 1.7);
+    const pl = new T.Mesh(pg, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, vertexShader: 'varying float vZ; void main(){ vZ = position.z / 3.4; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'varying float vZ; void main(){ float a = pow(clamp(1.0 - vZ, 0.0, 1.0), 2.4) * 0.8; gl_FragColor = vec4(vec3(0.35, 0.72, 1.5) * a, a); }' })); pl.position.set(nx, 0.08, 6.45); b.add(pl); glows.push([pl, 0.9]);
   }
-  add(new T.BoxGeometry(1.72, 0.06, 2.2), accent, 0, -0.3, -2.2);
-  const ceng = new T.CylinderGeometry(0.55, 0.62, 1.6, 8); ceng.rotateX(Math.PI / 2); add(ceng, dark, 0, 0.25, 3.7);
-  const cdisc = new T.CylinderGeometry(0.5, 0.5, 0.05, 8); cdisc.rotateX(Math.PI / 2); add(cdisc, cyan, 0, 0.25, 4.52);
-  for (const [x, y, z, sc] of [[-1.15, -0.05, 5.0, 3.2], [1.15, -0.05, 5.0, 3.2], [0, 0.25, 4.9, 3.8]]) {
-    const g = new T.Sprite(new T.SpriteMaterial({ map: GTEX, color: 0x7fd4ff, blending: T.AdditiveBlending, depthWrite: false }));
-    g.position.set(x, y, z); g.scale.setScalar(sc); s.add(g); glows.push([g, sc]);
-  }
-  for (let i = 0; i < 10; i++) add(new T.BoxGeometry(rnd(.15, .4), rnd(.08, .2), rnd(.2, .7)), dark, rnd(-.6, .6), 0.55 + (Math.random() < .6 ? .55 : 0), rnd(-3, 3));
-  const halo = new T.Sprite(new T.SpriteMaterial({ map: GTEX, color: accentCol, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.22, transparent: true }));
-  halo.position.set(0, 0, 4.6); halo.scale.setScalar(7); s.add(halo);
-  s.userData.glows = glows; s.userData.navs = navs;
-  return s;
+  s.userData.glows = glows; s.userData.navs = navs; return s;
 }
 // squadmates' ships: colours come from their id, so every player sees the same colours
 function shipColors(id) {
@@ -6232,9 +6093,9 @@ function shipColors(id) {
 }
 // Squadmates' ships fly in and hold formation on the player's ship (children of it, so they
 // follow it through the launch and hyperspace cinematics too).
-const SLOTS = [[-6.5, 2.6, 8.5], [7, -1.6, -1.5], [0.5, 5.6, 15]];
+const SLOTS = [[-9, 2.6, 9], [12, -1.8, 6], [1.5, 5.8, 17]];
 // tighter formation used in hyperspace and on approach, kept ahead of the chase camera so squadmates stay in frame
-const TSLOTS = [[5.5, 2.4, -7], [-1.5, 4.2, -12], [9, -0.8, -15]];
+const TSLOTS = [[9.5, 2.4, -9], [-3, 5.2, -15], [14, -1.2, -20]];
 const fleet = new Map();
 function syncFleet(dt) {
   const ids = NET.on ? [...NET.peers.keys()].sort() : [];
@@ -6256,35 +6117,28 @@ function syncFleet(dt) {
   });
 }
 
-const PLANET_HOME = new T.Vector3(-80, -60, -170), PLANET_LOBBY = new T.Vector3(70, -272, 210);
+const PLANET_LOBBY = new T.Vector3(70, -300, 190);
+// front three-quarter view of the ship (and squad), low sun ahead of it, the planet filling the lower frame
 function renderMenu(dt) {
-  mt += dt;
-  syncFleet(dt);
+  mt += dt; syncFleet(dt);
   if (Math.abs(menuCam.aspect - W / H) > 0.001) { menuCam.aspect = W / H; menuCam.updateProjectionMatrix(); }
-  // main menu: close orbit behind the frigate. Lobby: pulled-back front three-quarter shot of the
-  // whole squad with the planet filling the background.
-  LB = 1;
-  const k = LB * LB * (3 - 2 * LB);
-  const a = 0.85 + Math.sin(mt * 0.06) * 0.5;
-  _ta.set(Math.cos(a) * 14, 3 + Math.sin(mt * 0.13) * 0.8, Math.sin(a) * 14);
-  _tb.set(-15 + Math.sin(mt * 0.05) * 1.8, 5.5 + Math.sin(mt * 0.11) * 0.6, -21);
-  menuCam.position.copy(_ta).lerp(_tb, k);
-  menuCam.lookAt(_tc.set(0, 0, -1).lerp(_tb.set(1.5, 0.6, 6), k));
-  if (W > H * 1.1) menuCam.translateX(-4.2 - 3.6 * k); else menuCam.translateY(-3.2 - 2 * k);
-  planet.position.copy(PLANET_HOME).lerp(PLANET_LOBBY, k); menuAtmo.position.copy(planet.position);
-  planet.scale.setScalar(1 + 2.6 * k); menuAtmo.scale.copy(planet.scale);
-  menuAtmo.material.uniforms.power.value = 0.75 + 0.5 * k;
+  const wide = W > H * 1.1;
+  menuCam.position.set(-12.5 + Math.sin(mt * 0.05) * 1.6, 3.4 + Math.sin(mt * 0.11) * 0.5, -17.5 + Math.sin(mt * 0.07) * 0.8);
+  if (!wide) menuCam.position.multiplyScalar(Math.min(2.6, 1.15 / menuCam.aspect));
+  menuCam.lookAt(0, 0.1, -0.6);
+  if (wide) menuCam.translateX(-3.4); else menuCam.translateY(-7.5);
+  if (wide) menuCam.translateY(-0.4);
+  planet.position.copy(PLANET_LOBBY); planet.scale.setScalar(3.6); menuAtmo.position.copy(planet.position); menuAtmo.scale.copy(planet.scale); menuAtmo.material.uniforms.power.value = 1.1;
   menuCam.updateMatrixWorld();
-  _ta.set(-430, 270, -700).applyMatrix4(menuCam.matrixWorld);
-  menuSunSprite.position.lerpVectors(_tb.set(800, 300, 400), _ta, k); menuSunSprite.scale.setScalar(160 + 140 * k);
-  menuSun.position.lerpVectors(_tb.set(80, 30, 40), _ta, k);
-  menuAmb.intensity = 0.6 + 0.35 * k; menuRim.intensity = 0.9 * k;
+  _ta.set(-520, 330, -700).applyMatrix4(menuCam.matrixWorld); menuSunSprite.position.copy(_ta); menuSunSprite.scale.setScalar(260);
+  ship.position.y = Math.sin(mt * 0.5) * 0.2; ship.rotation.z = Math.sin(mt * 0.35) * 0.05 - 0.06; ship.rotation.x = Math.sin(mt * 0.27) * 0.02;
+  setMenuSun(-0.62, 0.62, -0.48);
+  menuAmb.intensity = 0.7; menuRim.intensity = 0.9;
   for (const n of ship.userData.navs) n.visible = (mt * 1.2) % 1 < 0.5;
-  ship.position.y = Math.sin(mt * 0.5) * 0.25;
-  ship.rotation.z = Math.sin(mt * 0.35) * 0.05; ship.rotation.x = Math.sin(mt * 0.27) * 0.02;
-  for (const [g, sc] of engineGlows) g.scale.setScalar(sc * (0.92 + Math.random() * 0.12));
-  stars.rotation.y = mt * 0.003; planet.rotation.y += dt * 0.01;
-  R.clear(); R.render(menuScene, menuCam);
+  for (const [g, sc] of engineGlows) g.scale.setScalar(sc * (0.92 + Math.random() * 0.08));
+  stars.rotation.y = mt * 0.002; planet.rotation.set(1.25, 2.1 + mt * 0.004, 0.3);   // tipped so the camera looks across the temperate belt, not down on the pole
+  planet.material.uniforms.drift.value = mt * 0.0002;
+  drawMenu();
 }
 
 // ---------------- magnified scope lens ----------------
@@ -6675,6 +6529,7 @@ function buildStreaks() {
   rays.position.set(9, 6, -190); rays.scale.setScalar(150); rays.visible = false; menuScene.add(rays);
   const core = new T.Sprite(new T.SpriteMaterial({ map: GTEX, color: 0xe8f6ff, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
   core.position.copy(rays.position); core.scale.setScalar(70); core.visible = false; menuScene.add(core);
+  tube.renderOrder = -2; rays.renderOrder = -1; core.renderOrder = -1; l.renderOrder = 1;   // the light at the far end shines over the tunnel walls
   streaks = { l, data, pos, g, tube, ttex, rays, core };
 }
 function startTravel(kind, name, sub, done) {
@@ -6694,7 +6549,7 @@ function endTravel() {
   const tr = travel; travel = null;
   ship.position.set(0, 0, 0); ship.rotation.set(0, 0, 0); planet.visible = true; menuAmb.intensity = 0.95;
   menuCam.up.set(0, 1, 0); if (tr && tr.fov0) { menuCam.fov = tr.fov0; menuCam.updateProjectionMatrix(); }
-  setPlanet('earth'); menuAtmo.visible = true; planet.rotation.set(0, 0, 0.3);
+  menuSunSprite.visible = true; setPlanet('earth'); menuAtmo.visible = true; planet.rotation.set(0, 0, 0.3);
   if (streaks) { streaks.l.material.opacity = 0; for (const o of [streaks.tube, streaks.rays, streaks.core]) if (o) o.visible = false; }
   const f = $('tFade');
   $('travel').classList.add('out');
@@ -6717,29 +6572,24 @@ function renderTravel(dt) {
   else f.style.opacity = 0;
 
   if (tr.kind === 'approach') {
-    // Destiny-style launch: from orbit over Earth the fleet turns, burns away and jumps to
+    // cinematic launch: from orbit over Earth the fleet cruises, burns away and jumps to
     // hyperspace; we ride the tunnel, drop out in front of Kessa-4 and fly straight at it.
     const J = 5.4, X = 9.0;                          // jump time, exit time
     if (!tr.cam0) { tr.cam0 = menuCam.position.clone(); tr.look0 = new T.Vector3(1.5, 0.6, 6); tr.fov0 = menuCam.fov; }
     const cl = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x);
     let boost = 1;
     if (tr.t < J) {
-      // a heavy ship: it swings round slowly on its thrusters, settles, then the main engines light and it
-      // builds speed before the jump
-      const turnK = sm(cl(tr.t / 3.4)), burnK = cl((tr.t - 2.6) / (J - 2.6)), k = burnK;
-      if (!tr.D) tr.D = new T.Vector3().sub(tr.cam0).setY(0).normalize().add(new T.Vector3(0, 0.12, 0)).normalize();
-      ship.position.copy(tr.D).multiplyScalar(3 * turnK + 420 * Math.pow(burnK, 2.8));
-      ship.position.y += Math.sin(mt * 0.8) * 0.15 - 0.4 * Math.sin(turnK * Math.PI);
-      _tObj.position.copy(ship.position); _tObj.lookAt(_td.copy(ship.position).sub(tr.D));
-      _tObj.rotateZ(-0.22 * Math.sin(turnK * Math.PI));
-      ship.quaternion.slerpQuaternions(tr.q0, _tObj.quaternion, turnK);
-      if (tr.t > 2.6 && !tr.lit) { tr.lit = true; sTone(60, 90, 1.6, 0.12, 'sawtooth'); sNoise(1.8, 500, 0.14); }
-      menuCam.position.copy(tr.cam0);
-      menuCam.lookAt(_te.copy(tr.look0).lerp(ship.position, Math.min(0.5, k * 0.6)));
-      boost = 1 + (tr.lit ? 0.6 : 0) + k * 2.5;
-      if (k > 0.75 && !tr.whoosh) { tr.whoosh = true; SFX.whoosh(); }
-      const fl = cl((k - 0.82) / 0.18); if (fl > 0) { f.style.background = '#eaf6ff'; f.style.opacity = sm(fl).toFixed(3); }
-      planet.position.copy(PLANET_LOBBY); planet.scale.setScalar(3.6);
+      // the camera drifts from the ship's flank round to its tail while it cruises over the planet; then the main
+      // engines light, it pulls away and jumps
+      const k = cl((tr.t - 3.1) / (J - 3.1)), sw = sm(cl(tr.t / 4.2)), a = -2.35 + sw * 1.72, r = 19 - sw * 2.5;
+      if (tr.t > 3.1 && !tr.lit) { tr.lit = true; sTone(60, 90, 1.6, 0.12, 'sawtooth'); sNoise(1.8, 500, 0.14); }
+      ship.position.set(0, Math.sin(mt * 0.8) * 0.12, -420 * Math.pow(k, 3.4)); ship.rotation.set(-0.03 * k, 0, Math.sin(tr.t * 0.7) * 0.06 - 0.1 * (1 - sw));
+      menuCam.position.set(Math.sin(a) * r, 2.6 + sw * 1.2, Math.cos(a) * r); menuCam.lookAt(_te.set(1.5 * (1 - sw), 0.3, -1.5 - 12 * k * k)); menuCam.fov = 40 + 12 * k * k; menuCam.updateProjectionMatrix();
+      boost = 1 + (tr.lit ? 0.4 : 0) + k * 2.2;
+      if (k > 0.7 && !tr.whoosh) { tr.whoosh = true; SFX.whoosh(); }
+      const fl = cl((k - 0.84) / 0.16); if (fl > 0) { f.style.background = '#eaf6ff'; f.style.opacity = sm(fl).toFixed(3); }
+      planet.position.set(40, -300, -60); planet.scale.setScalar(3.6); planet.rotation.set(1.25 + tr.t * 0.012, 2.1, 0.3); planet.material.uniforms.drift.value = mt * 0.0002;
+      menuSunSprite.position.set(-420, 330, -760); menuSunSprite.scale.setScalar(280); setMenuSun(-0.55, 0.6, -0.55); menuAmb.intensity = 0.6;
     } else if (tr.t < X) {
       // hyperspace tunnel
       if (!tr.inWarp) { tr.inWarp = true; planet.visible = false; if (!streaks) buildStreaks(); ship.position.set(0, 0, 0); ship.rotation.set(0, 0, 0); }
@@ -6748,7 +6598,7 @@ function renderTravel(dt) {
       ship.position.set(Math.sin(mt * 9) * 0.05 * ramp, Math.sin(mt * 7) * 0.05 * ramp, 0);
       ship.rotation.set(0, 0, Math.sin(mt * 1.3) * 0.05);
       // low over the ship's left shoulder, looking past it at the light at the end of the tunnel
-      menuCam.position.set(-4.4, -1.8, 14.5); menuCam.lookAt(2.2, 1.5, -40);
+      menuCam.position.set(-6.2, 3.4, 17.5); menuCam.lookAt(2.4, -1.5, -40); setMenuSun(0.2, 0.5, -1); menuAmb.intensity = 1.4; menuSunSprite.visible = false;
       menuCam.fov = 48 + ramp * 14; menuCam.updateProjectionMatrix();
       const st = streaks, speed = 60 + ramp * 280;
       for (const o of [st.tube, st.rays, st.core]) o.visible = true;
@@ -6773,12 +6623,12 @@ function renderTravel(dt) {
         if (streaks) { streaks.l.material.opacity = 0; for (const o of [streaks.tube, streaks.rays, streaks.core]) o.visible = false; }
         menuCam.fov = tr.fov0; menuCam.updateProjectionMatrix();
         planet.position.set(-30, 10, -900); planet.scale.setScalar(3.7); planet.rotation.set(0.25, 1.2, 0.35);
-        menuSun.position.set(-500, 400, -300); menuAmb.intensity = 0.55;
+        menuAmb.intensity = 0.55; menuSunSprite.visible = true; menuSunSprite.position.set(-700, 460, -500);
       }
       const k = cl((tr.t - X) / (tr.dur - X)), e = Math.pow(k, 1.7);
       const fo = cl(1 - (tr.t - X) / 0.5); if (fo > 0) { f.style.background = '#eaf6ff'; f.style.opacity = (fo * fo).toFixed(3); }
       // ship enters close on the right and races away into the planet
-      ship.position.set(5.5 + 26 * e, -2.4 - 5 * e, 4 - 330 * e);
+      ship.position.set(5 + 26 * e, -2.6 - 5 * e, -2 - 330 * e); setMenuSun(-0.72, 0.55, 0.35);
       _tObj.position.copy(ship.position); _tObj.lookAt(_td.copy(ship.position).multiplyScalar(2).sub(planet.position));
       _tObj.rotateZ(-0.25 + Math.sin(tr.t * 0.8) * 0.05);
       ship.quaternion.copy(_tObj.quaternion);
@@ -6807,7 +6657,7 @@ function renderTravel(dt) {
     s.l.material.opacity = 0.25 + ramp * 0.75;
     for (const [g, sc] of engineGlows) g.scale.setScalar(sc * (1 + ramp) * (0.9 + Math.random() * 0.15));
   }
-  R.clear(); R.render(menuScene, menuCam);
+  drawMenu();
   if (tr.t >= tr.dur) endTravel();
 }
 
@@ -7884,12 +7734,8 @@ function gfxInit() {
   tune(M.concrete, 0.86, 0, 1); tune(M.trim, 0.5, 0.35, 1); tune(M.crate, 0.72, 0.05, 1); tune(M.grass, 0.95, 0, 1); tune(M.dirt, 0.97, 0, 1);
   tune(M.rock, 0.82, 0, 1); tune(M.bark, 0.9, 0, 1); tune(M.leaf, 0.7, 0, 0); tune(M.grate, 0.42, 0.7, 1);
   for (const k of ['metal', 'burnt', 'char', 'synth', 'cloth', 'cloth2']) if (MX[k]) tune(MX[k], k === 'metal' ? 0.4 : 0.85, k === 'metal' ? 0.75 : 0, 1);
-  if (gm.isMeshStandardMaterial) { gm.roughness = 0.5; gm.metalness = 0.35; gm.envMapIntensity = 0.8; }
-  if (gl.isMeshStandardMaterial) { gl.roughness = 0.38; gl.metalness = 0.55; gl.envMapIntensity = 0.85; }
-  if (gunPoly.isMeshStandardMaterial) { gunPoly.roughness = 0.68; gunPoly.metalness = 0.05; gunPoly.envMapIntensity = 0.8; }
-  for (const [m_, r_, mt_] of [[gunShell, 0.42, 0.05], [gunAccent, 0.5, 0.1], [gunRubber, 0.92, 0]]) if (m_.isMeshStandardMaterial) { m_.roughness = r_; m_.metalness = mt_; m_.envMapIntensity = 0.9; }
+  gunFinish();
   if (HM.glove.isMeshStandardMaterial) { HM.glove.roughness = 0.92; HM.plate.roughness = 0.5; HM.plate.metalness = 0.15; HM.skin.roughness = 0.55; HM.sleeve.roughness = 0.9; HM.cuff.roughness = 0.45; HM.cuff.metalness = 0.6; }
-  if (gunSteel.isMeshStandardMaterial) { gunSteel.roughness = 0.4; gunSteel.metalness = 0.7; gunSteel.envMapIntensity = 0.9; }
   scene.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial && o.material.vertexColors && !wetMats.includes(o.material)) tune(o.material, 0.93, 0, 1); });
   // rain hitting the ground: rings that pop up and spread around you
   const rg = new T.RingGeometry(0.075, 0.09, 14); rg.rotateX(-Math.PI / 2);
@@ -7987,8 +7833,8 @@ function makePost() {
   const sizeV = new T.Vector2();
   const P_ = {
     resize() { R.getDrawingBufferSize(sizeV); main.setSize(sizeV.x, sizeV.y); levels.forEach((l, i) => { const d = 2 << i; l[0].setSize(Math.max(1, sizeV.x / d | 0), Math.max(1, sizeV.y / d | 0)); l[1].setSize(Math.max(1, sizeV.x / d | 0), Math.max(1, sizeV.y / d | 0)); }); },
-    render(withGun) {
-      R.setRenderTarget(main); R.clear(); R.render(scene, cam);
+    render(withGun, sc = scene, cm = cam) {
+      R.setRenderTarget(main); R.clear(); R.render(sc, cm);
       if (withGun) { R.clearDepth(); R.render(gunScene, gunCam); }
       bright.uniforms.t.value = main.texture; pass(bright, levels[0][0]);
       let src = levels[0][0];
@@ -7999,7 +7845,7 @@ function makePost() {
         src = l[0];
       });
       comp.uniforms.t.value = main.texture; comp.uniforms.b0.value = levels[0][0].texture; comp.uniforms.b1.value = levels[1][0].texture; comp.uniforms.b2.value = levels[2][0].texture;
-      comp.uniforms.wet.value = env.rain;
+      comp.uniforms.wet.value = sc === scene ? env.rain : 0;
       R.setRenderTarget(null); quad.material = comp; R.render(qs, qc);
     }
   };
@@ -8147,7 +7993,8 @@ setTimeout(() => {
   // map cards: the level is built once per page load, so picking another map reloads straight back into this menu
   for (const b of document.querySelectorAll('.mapc[data-map]')) {
     const on = b.dataset.map === MAP; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    const im = b.querySelector('img'); if (im && !on) im.alt = '';
+    const im = b.querySelector('img'); if (im && !on) { im.alt = ''; const g = (a, b, c) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'><defs><linearGradient id='s' x2='0' y2='1'><stop stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='160' height='90' fill='url(#s)'/>${c}</svg>`)}`;
+      im.src = b.dataset.map === 'dune' ? g('#4d93d6', '#f0dcb4', "<circle cx='122' cy='22' r='8' fill='#fff3d0'/><path d='M0 62 40 50 78 60 120 47 160 58V90H0Z' fill='#d8ac6c'/><path d='M18 66V46h26v-9h14v9h20v20Z' fill='#b98346'/><path d='M92 72V52h34v20Z' fill='#a6733c'/><path d='M0 72 60 66 160 74V90H0Z' fill='#c4925a'/>") : g('#5c93cc', '#cfe0ea', "<circle cx='44' cy='26' r='15' fill='#b9cbe0'/><path d='M0 64 30 46 52 62 110 50 160 62V90H0Z' fill='#a89f98'/><path d='M80 14 84 60H76Z' fill='#eef2f5'/><path d='M22 58h116l8 14H14Z' fill='#dfe5ea'/><path d='M0 74 160 70V90H0Z' fill='#5b646c'/><path d='M74 90 78 71h4l4 19Z' fill='#4bb4ff'/>"); }
     b.addEventListener('click', () => { if (b.dataset.map === MAP) return; try { localStorage.setItem('vp-map', b.dataset.map); } catch (e) {} location.href = location.pathname + '?map=' + b.dataset.map + '#play'; });
   }
   if (location.hash === '#lobby') {
