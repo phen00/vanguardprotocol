@@ -909,7 +909,7 @@ body, button, input { font-weight: 400 !important; }
 #game .streakbar { font-size: 14px; } #game .kslot { background: rgba(21,21,31,.88); border: 0; box-shadow: var(--frame); opacity: 1; color: var(--k5); padding: 8px 12px; } #game .etag, #game #etags :is(b, span) { font: 15px/1 var(--mono); text-shadow: 0 2px 0 var(--k0), 2px 0 0 var(--k0), -2px 0 0 var(--k0); } #lootLog { position: absolute; left: 50%; bottom: 132px; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px; pointer-events: none; font: 23px/1 var(--display); text-shadow: 0 3px 0 var(--k0), 3px 0 0 var(--k0), -3px 0 0 var(--k0), 0 -3px 0 var(--k0); } #lootLog div { animation: lootUp 2.2s steps(12) forwards; } @keyframes lootUp { 0% { opacity: 0; transform: translateY(14px); } 12%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @media (pointer: coarse) { #lootLog { bottom: 130px; } }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { #game .mpanel h1 { font-size: 66px; } #game .mgo { margin-bottom: 8px; padding: 9px 16px 12px; } #game .mgo b { font-size: 26px; } #game .mli { font-size: 20px; padding: 4px 6px 4px 30px !important; } }
-#game .ob-pts { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; width: 200px; } #game .ob-pts > span { font: 16px/1 var(--mono); text-transform: none; letter-spacing: 0; color: var(--k6); } #game #scoreN { font: 34px/1 var(--display); color: var(--gold); text-shadow: 0 3px 0 var(--k0); white-space: nowrap; transform-origin: 100% 60%; text-align: right; } #game #scoreN.gain { animation: gain .22s steps(4); } @keyframes gain { 0% { transform: scale(1.22); color: #fffbe8; } 100% { transform: none; } }
+#game .ob-pts { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; width: 200px; } #game .ob-pts > span { font: 16px/1 var(--mono); text-transform: none; letter-spacing: 0; color: var(--k6); } #haulL { grid-column: 1 / -1; text-align: right; } #game #scoreN { grid-column: 1 / -1; font: 34px/1 var(--display); color: var(--gold); text-shadow: 0 3px 0 var(--k0); white-space: nowrap; transform-origin: 100% 60%; text-align: right; } #game #scoreN.gain { animation: gain .22s steps(4); } @keyframes gain { 0% { transform: scale(1.22); color: #fffbe8; } 100% { transform: none; } }
 #cashPops { position: absolute; left: calc(50% + 64px); top: calc(50% - 14px); pointer-events: none; } .cashp { position: absolute; left: 0; top: 0; white-space: nowrap; transform: translateY(calc(var(--row, 0) * -32px)); font: 32px/1 var(--display); color: var(--gold); text-shadow: 0 3px 0 var(--k0), 3px 0 0 var(--k0), -3px 0 0 var(--k0), 0 -3px 0 var(--k0); } .cashp b { font: inherit; display: block; } .cashp span { font: 18px/1 var(--mono); color: var(--bone); } .cashp.lots { font-size: 46px; color: #ffe27a; } .cashp.up2 b { animation: cashp .2s steps(4); } @keyframes cashp { 0% { transform: scale(1.5); color: #fff; } 100% { transform: none; } } .cashp.fly { transform: translate(var(--fx), var(--fy)) scale(.6); opacity: .6; transition: transform .3s cubic-bezier(.5, 0, .9, .5), opacity .3s; }
 #conHud { position: absolute; left: 24px; top: 128px; width: 290px; display: grid; gap: 7px; pointer-events: none; background: rgba(21,21,31,.88); box-shadow: var(--frame); padding: 13px 15px 15px; font: 17px/1.1 var(--mono); color: var(--bone); } #conHud[hidden] { display: none; } #conHud > b { font: 20px/1 var(--display); color: var(--gold); }
 .con { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; color: var(--bone); font: 17px/1.1 var(--mono); } .con i { display: none; } .con em { font-style: normal; color: var(--k6); } .con u { grid-column: 1 / -1; height: 6px; background: var(--k0); text-decoration: none; overflow: hidden; } .con s { display: block; height: 100%; background: var(--ice); transform-origin: 0 0; } .con.done em, .con.done span { color: var(--gold); } .con.done s { background: var(--gold); }
@@ -946,6 +946,11 @@ body, button, input { font-weight: 400 !important; }
 .gt, #over .panel, .icard, .crc, .fg { box-sizing: border-box; } .tb.use { z-index: 4; }
 @media (pointer: coarse) and (min-aspect-ratio: 1/1) { #gcard { left: 29%; top: 54%; transform: translate(-50%, -50%) scale(.76); } .tb.skip { top: 128px !important; } }
 @media (pointer: coarse) and (max-aspect-ratio: 1/1) { #interHud:not([hidden]), #missionHud:not([hidden]), #objHud:not([hidden]) { top: 214px !important; } .tb.skip { top: 270px !important; } #conHud { top: 214px; } #interHud:not([hidden]) { left: auto !important; right: 12px !important; transform: none !important; max-width: 150px; } .tb.skip { left: auto !important; right: 14px !important; } }
+#evBox { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; font: 17px/1.15 var(--mono); color: var(--k6); text-align: center; z-index: 3; } #evBox[hidden] { display: none; } #evBox > b { font: 26px/1 var(--display); color: var(--gold); text-shadow: 0 3px 0 var(--k0), 3px 0 0 var(--k0), -3px 0 0 var(--k0); } #evBox > small { font: 16px/1 var(--mono); color: var(--bone); text-shadow: 0 2px 0 var(--k0), 2px 0 0 var(--k0), -2px 0 0 var(--k0); } #evBox > div { display: flex; gap: 12px; } #evBox span { position: relative; pointer-events: auto; width: 188px; box-sizing: border-box; background: rgba(21,21,31,.93); box-shadow: var(--frame); padding: 14px 14px 15px 44px; text-align: left; display: grid; gap: 5px; align-content: start; } #evBox span b { font: 22px/1 var(--display); color: var(--bone); } #evBox u { text-decoration: none; } #evBox i { position: absolute; left: 12px; top: 13px; font: 21px/1 var(--display); font-style: normal; color: var(--ember); }
+.omk.emk i { border-color: var(--ec); background: rgba(20,14,8,.5); color: var(--ec); } #game .omk.emk span { color: var(--bone); font: 17px/1 var(--mono); text-shadow: 0 2px 0 var(--k0), 2px 0 0 var(--k0), -2px 0 0 var(--k0); white-space: nowrap; }
+#pauseCon { display: grid; gap: 10px; margin-top: 22px; width: min(340px, 80vw); } #pauseCon small { font: 17px/1 var(--mono); color: var(--k6); }
+@media (pointer: coarse) { #evBox { top: 126px; } #evBox > div { gap: 8px; } #evBox span { width: 150px; padding: 11px; font-size: 14px; } #evBox i { display: none; } #evBox span b { font-size: 19px; } }
+@media (pointer: coarse) and (max-aspect-ratio: 1/1) { #evBox { top: 330px; } #evBox > div { flex-direction: column; } #evBox span { width: 250px; } }
 </style>
 
 <div id="game">
@@ -1003,7 +1008,7 @@ body, button, input { font-weight: 400 !important; }
       <div class="ob-w">Wave <b id="waveN">1</b></div>
       <div class="ob-bar"><i id="obFill"></i></div>
       <div class="ob-s"><span>Hostiles <b id="leftN">0</b></span></div>
-      <div class="ob-pts"><span>Haul</span><b id="scoreN">0Ȼ</b><i id="ptsDelta"></i></div>
+      <div class="ob-pts"><span id="haulL">Haul</span><b id="scoreN">0Ȼ</b><i id="ptsDelta"></i></div>
     </div>
   </div>
   <div class="edge mammo" id="mAmmo" data-act="swap"></div>
@@ -1012,6 +1017,7 @@ body, button, input { font-weight: 400 !important; }
   <div id="cashPops"></div>
   <div id="conHud" hidden></div>
   <div id="gcard" hidden></div>
+  <div id="evBox" hidden></div>
   <div class="feed" id="feed"><div class="total" id="feedTotal"></div></div>
   <div class="edge xp"><span class="xpb" id="xpBadge"></span><span class="xprank" id="xpRank"></span><div class="bars"><div class="track"><i id="xpFill"></i></div><div class="track tal"><i id="tFill"></i></div></div><span class="val"><span id="xpVal"></span><span id="tVal"></span></span><span class="tpchip" id="tChip" hidden></span></div>
 
@@ -1039,7 +1045,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.3 · Earth orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.4 · Earth orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Holdout · Solo or squad</small></button><button class="mli" id="loadoutBtn" type="button">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1182,6 +1188,7 @@ body, button, input { font-weight: 400 !important; }
         <button class="ghost" id="pScoreBtn" type="button">Scoreboard</button>
         <button class="ghost" id="quitBtn" type="button">Quit to menu</button>
       </div>
+      <div id="pauseCon"></div>
     </div>
   </div>
 
@@ -3911,7 +3918,7 @@ function makeEnemy(type, x, z, nid) {
   const D = ENEMY[type], mult = (1 + (S.wave - 1) * 0.1) * (type === 'walker' ? 0.6 + 0.4 * (NET.on ? NET.peers.size : 0) : 1);
   const e = { nid: nid || ++enemySeq, type, D, g: new T.Group(), hit: [], hp: D.hp * mult, max: D.hp * mult, x, z, y: 0, vy: 0, kx: 0, kz: 0, cd: rnd(1, 2.5), burst: 0, phase: Math.random() * 6,
     strafe: Math.random() < .5 ? 1 : -1, los: false, losT: 0, stuckT: 0, detour: 0, dx: 0, dz: 0, lastX: x, lastZ: z, flash: 0, mats: [], charge: 0 };
-  const o_ = type === 'turret' || type === 'walker' ? buildEmplaced(e, D, x, z) : buildFoe(e, D, x, z); if (isBounty(e.nid, type)) { e.hp *= 1.6; e.max *= 1.6; markBounty(e); } return o_;
+  const o_ = type === 'turret' || type === 'walker' ? buildEmplaced(e, D, x, z) : buildFoe(e, D, x, z); const ek_ = eliteKind(e.nid, type); if (ek_) markElite(e, ek_); else if (isBounty(e.nid, type)) { e.hp *= 1.6; e.max *= 1.6; markBounty(e); } return o_;
 }
 const ENAMES = { trooper: 'Synth Trooper', stalker: 'Synth Stalker', heavy: 'Synth Heavy', walker: 'Crab Walker', turret: 'Broken Sentry', shambler: 'Hollow', lurcher: 'Hollow Lurcher', brute: 'Hollow Brute' };
 let dnums = [];
@@ -3923,6 +3930,7 @@ function dmgNum(x, y, z, amount, crit) {
 }
 function hurtEnemy(e, dmg, headshot, cause, by) {
   if (e.dead) return;
+  if (e.ward > 0) { const a = dmg * (headshot ? 2.2 : 1); e.ward -= a; e.hurtT = 4; if (!by || by === NET.id) dmgNum(e.x, e.y + 2 * e.D.scale, e.z, a, headshot); spark(e.x, e.y + 1.2, e.z, 0x9bdcff, 4, 3, 2); play('sh.hit', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.5, ref: 8, max: 60, cap: 3 }); if (e.ward <= 0) wardBreak(e); return; }
   e.hp -= dmg * (headshot ? 2.2 : 1); e.flash = 0.08; e.hurtT = 4; SFX.impact(e); if (S.t - (e.cryT || -9) > 0.5 && e.hp > 0 && Math.random() < 0.6) { e.cryT = S.t; SFX.foe(e, 'hurt', { g: 0.75 }); }
   if (!by || by === NET.id) dmgNum(e.x, e.y + 2 * e.D.scale, e.z, dmg * (headshot ? 2.2 : 1), headshot);
   if (e.hp <= 0) killEnemy(e, headshot, cause, by);
@@ -3955,9 +3963,9 @@ function killEnemy(e, headshot, cause, by) {
   if (e.beam) { scene.remove(e.beam, e.beamDot); e.beam = null; }
   const mine = !by || by === NET.id;
   if (NET.on && NET.host) netSend({ t: 'kill', n: e.nid, ty: ETYPES.indexOf(e.type), by: by || NET.id, h: headshot ? 1 : 0, c: cause || '' });
-  if (!mine) squadCash(e.type, headshot, e.bty);
+  if (!mine) squadCash(e.type, headshot, e.bty, e.elk);
   if (mine) { creditKill(e.type, headshot, cause, e); showHit(true); freeze(headshot || e.D.hp > 300 ? 0.07 : 0.035); }
-  FX.gore(e, headshot || cause === 'nade' || cause === 'pulse' || e.D.hp > 300); rollLoot(e); rollExtras(e); rollGear(e);
+  FX.gore(e, headshot || cause === 'nade' || cause === 'pulse' || e.D.hp > 300); rollLoot(e); rollExtras(e); rollGear(e); eliteDeath(e);
   if (!e.D.zombie) spark(e.x, e.y + 1.3 * e.D.scale, e.z, e.D.visor, 24, 5, 4);
   e.g.updateMatrixWorld(true);
   if (e.rest) dropFoe(e, headshot, cause === 'nade' || cause === 'pulse' || cause === 'blast');
@@ -4102,7 +4110,7 @@ function updateEnemies(dt) {
       e.detour = 0;
     }
     if (e.detour > 0) { e.detour -= dt; mx = e.dx; mz = e.dz; }
-    if (e.chill > 0) sp *= 0.5; e.x += (mx * sp + e.kx) * dt; e.z += (mz * sp + e.kz) * dt;
+    if (e.chill > 0) sp *= 0.5; sp *= dealV('fast'); e.x += (mx * sp + e.kx) * dt; e.z += (mz * sp + e.kz) * dt;
     const decay = Math.pow(0.03, dt); e.kx *= decay; e.kz *= decay;
     if (e.type === 'walker') { e.kx = 0; e.kz = 0; }
 
@@ -4256,7 +4264,7 @@ function newGame() {
   for (const d of domes) scene.remove(d.g); domes = [];
   if (typeof clearObjFx === 'function') { clearObjFx(); clearWeatherFx(); }
   { const dn = $('downed'); if (dn) dn.hidden = true; const vs = $('visor'); if (vs) vs.hidden = true; const sh = $('shop'); if (sh) sh.hidden = true; const pr = $('pred'); if (pr) pr.hidden = true; $('game').classList.remove('predator'); }
-  for (const f of fallen) scene.remove(f.g); fallen = []; clearFX(); clearGear(); cash.shown = cash.pend = 0; cash.last = null; $('cashPops').innerHTML = '';
+  for (const f of fallen) scene.remove(f.g); fallen = []; clearFX(); clearGear(); cash.shown = cash.pend = 0; cash.last = null; $('cashPops').innerHTML = ''; clearEv(); $('haulL').textContent = 'Haul';
   for (const d of debris) scene.remove(d.m);
   for (const k of pickups) scene.remove(k.m);
   enemies = []; bolts = []; debris = []; pickups = [];
@@ -4294,7 +4302,7 @@ function damagePlayer(d, fromX, fromZ) {
   const P = S.p; if (!S.running || P.dead || P.downed || P.aboard || mode !== 'game') return;
   P.sinceHit = 0;
   if (hasT('s3')) d *= 0.8;
-  d *= (1 - Math.min(0.5, PK.dr || 0)) * (PK.leg.guard && P.hp < 40 ? 0.5 : 1);
+  d *= (1 - Math.min(0.5, PK.dr || 0)) * (PK.leg.guard && P.hp < 40 ? 0.5 : 1) * dealV('hurt');
   if (P.swT > 0) d *= 0.5;
   const s = Math.min(P.shield, d); P.shield -= s; d -= s;
   if (s > 0 && P.shield <= 0 && hasT('s4') && !(P.swCd > 0)) { P.swT = 2; P.swCd = 20; d *= 0.5; }
@@ -4354,7 +4362,7 @@ function respawn() {
 }
 function waveCleared() {
   const P = S.p;
-  const clean = !S.hullHit; S.hullHit = 0; S.net0 = S.score; earn(400 * S.wave * (clean ? 1.5 : 1), 'wave', { tag: clean ? 'Wave held · untouched' : 'Wave held' }); tally('wave', 1); if (clean) tally('clean', 1); sweepGear();
+  const clean = !S.hullHit; S.hullHit = 0; S.net0 = S.score; earn(400 * S.wave * (clean ? 1.5 : 1), 'wave', { tag: clean ? 'Wave held · untouched' : 'Wave held' }); tally('wave', 1); if (clean) tally('clean', 1); sweepGear(); evWaveClear();
   P.reserve = Math.min(GS.maxRes, P.reserve + GS.wave);
   banner('Wave cleared', S.wave % 2 === 0 ? 'Ammo, health and support are ready' : 'Ammo and health are ready', 2.6);
   gainXP(200 + 50 * S.wave, 'Wave cleared', true);
@@ -4714,7 +4722,7 @@ function update(dt) {
     P.assistAds = CFG.autoFire !== false && P.adsHold > 0 && !(P.visT > 0);
   }
   const adsOn = input.ads || input.adsToggle || !!P.assistAds;
-  const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (GS.move || 1);
+  const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (GS.move || 1) * (P.carry ? 0.76 : 1);
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   const air = P.launch ? 0.25 : 1;
   P.x += (fx * iy + rx * ix) * speed * dt * air; P.z += (fz * iy + rz * ix) * speed * dt * air;
@@ -4802,12 +4810,12 @@ function update(dt) {
   P.ads += ((adsOn && P.reloadT <= 0 ? 1 : 0) - P.ads) * Math.min(1, dt * 12 * (GS.ads || 1));
 
   // shields
-  P.sinceHit += dt;
+  P.sinceHit += dt; if (dealV('noShield', 0)) { P.shield = 0; P.sinceHit = 0; }
   if (P.sinceHit > Math.max(0.8, (hasT('s2') ? 2.5 : 3.5) - (PK.shDelay || 0)) && P.shield < P.shMax) {
     if (!P.recharging) { P.recharging = true; SFX.recharge(); }
     P.shield = Math.min(P.shMax, P.shield + (38 + (P.shMax - 100) * 0.3) * (1 + (PK.shRate || 0)) * dt);
   } else P.recharging = false;
-  if (P.shield <= 0.01 && !P.recharging) { P.beepT -= dt; if (P.beepT <= 0) { SFX.beep(); P.beepT = 0.36; } } else P.beepT = 0;
+  if (P.shield <= 0.01 && !P.recharging && !dealV('noShield', 0)) { P.beepT -= dt; if (P.beepT <= 0) { SFX.beep(); P.beepT = 0.36; } } else P.beepT = 0;
   P.hurt = Math.max(0, P.hurt - dt * 1.2);
   if (P.lagHp > P.hp) { P.lagT -= dt; if (P.lagT <= 0) P.lagHp = Math.max(P.hp, P.lagHp - 70 * dt); } else P.lagHp = P.hp;
 
@@ -4819,7 +4827,7 @@ function update(dt) {
     else if (!enemies.some(e => !e.dead && !e.route)) { S.sweep = 0; S.intermission = 10; despawnRoute(); sweepCleared(); }
   } else if (S.intermission > 0) {
     S.intermission -= dt;
-    if (S.intermission <= 0) { S.wave++; S.queue = makeWave(S.wave); if (isObjWave(S.wave)) startObjective(); else { banner(`Wave ${S.wave}`, `${S.queue.length} hostiles inbound`, 2); SFX.wave(); } waveOmen(S.wave, S.queue); }
+    if (S.intermission <= 0) { S.wave++; S.queue = evWaveStart(makeWave(S.wave)); if (isObjWave(S.wave)) startObjective(); else { banner(`Wave ${S.wave}`, `${S.queue.length} hostiles inbound`, 2); SFX.wave(); } waveOmen(S.wave, S.queue); }
   } else {
     S.spawnCd -= dt;
     if (S.exfil) { hostExfilTick(dt); if (S.queue.length < 4) S.queue.push(...makeWave(S.wave + 1).slice(0, 8)); }
@@ -4882,7 +4890,7 @@ function update(dt) {
     st.mat.color.setHex(st.active ? (Math.sin(S.t * 14) > 0 ? 0xffffff : 0x5dff96) : free ? 0x5dff96 : 0xff4b3a);
   }
   S.nearStation = near;
-  updateGear(dt);
+  updateGear(dt); updateEvents(dt);
   updateTerminal();
   updateExfil(dt);
   areaCheck();
@@ -5118,13 +5126,13 @@ function cashHud(dt) {
   const s = CR(cash.shown); if (ui.score.textContent !== s) ui.score.textContent = s;
 }
 const wavePay = () => 1 + 0.35 * Math.max(0, S.wave - 1);      // later waves pay more
-const isBounty = (nid, type) => S && S.wave >= 2 && ['trooper', 'stalker', 'heavy', 'shambler', 'lurcher', 'brute'].includes(type) && ((nid * 2654435761) >>> 0) % 1000 < ODDS.gold;   // from the id, so the whole squad sees the same targets
-const killPay = (type, head, gold) => ENEMY[type].pts * wavePay() * (head ? 1.25 : 1) * (S.obj && type !== 'walker' ? 0.35 : 1) * (gold ? 8 : 1);
+const isBounty = (nid, type) => S && S.wave >= 2 && ['trooper', 'stalker', 'heavy', 'shambler', 'lurcher', 'brute'].includes(type) && ((nid * 2654435761) >>> 0) % 1000 < ODDS.gold * (S.mod && S.mod.w === S.wave && S.mod.gold || 1);   // from the id, so the whole squad sees the same targets
+const killPay = (type, head, gold, elite) => (elite ? 4 : 1) * payMul() * ENEMY[type].pts * wavePay() * (head ? 1.25 : 1) * (S.obj && type !== 'walker' ? 0.35 : 1) * (gold ? 8 : 1);
 // a squadmate's kill pays you the same; it only shows in the counter, without the pop-up
-const squadCash = (type, head, gold) => earn(killPay(type, head, gold), 'squad', { quiet: 1 });
+const squadCash = (type, head, gold, elite) => { earn(killPay(type, head, gold, elite), 'squad', { quiet: 1 }); if (gold) tally('bounty', 1); };
 function killCash(e, type, head, cause) {
   const gold = e && e.bty, P_ = S.p; let k = 1; if (PK.leg.tab) { P_.tabN = (P_.tabN || 0) + 1; if (P_.tabN % 10 === 0) k = 5; }
-  earn(killPay(type, head, gold) * k, gold ? 'bounty' : 'kill', gold ? { tag: 'Bounty', gold: 1 } : type === 'walker' ? { tag: 'Crab Walker', gold: 1 } : k > 1 ? { tag: 'On the tab · ×5', gold: 1 } : {});
+  const elk = e && e.elk; earn(killPay(type, head, gold, elk) * k, gold ? 'bounty' : 'kill', gold ? { tag: 'Bounty', gold: 1 } : elk ? { tag: ELITE[elk][0] + ' elite', gold: 1 } : type === 'walker' ? { tag: 'Crab Walker', gold: 1 } : k > 1 ? { tag: 'On the tab · ×5', gold: 1 } : {});
   const P = S.p, d = e ? Math.hypot(e.x - P.x, e.z - P.z) : 20;
   if (head) tally('head', 1); if (cause === 'nade') tally('nade', 1); if (d < 8 && !cause) tally('near', 1); if (type === 'heavy' || type === 'brute' || type === 'walker') tally('big', 1); if (gold) tally('bounty', 1); if (!cause && curW === sideW()) tally('side', 1);
   gearKill(e, head, cause);
@@ -5151,7 +5159,7 @@ function tally(m, n, top) {
 }
 const conRow = c => `<div class="con${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? CR(CON_CR[c.k]) : c.v.toLocaleString('en-GB') + ' / ' + c.n.toLocaleString('en-GB')}</em><u><s style="transform:scaleX(${(c.v / c.n).toFixed(3)})"></s></u></div>`;
 function conHud(dt) {
-  S.conShow = Math.max(0, (S.conShow || 0) - dt); const on = S.running && !S.missile && !(isTouch && S.nearGear) && (S.conShow > 0 || (S.intermission > 0 && S.wave > 0)), el = $('conHud');
+  S.conShow = Math.max(0, (S.conShow || 0) - dt); const on = S.running && !S.missile && !(isTouch && S.nearGear) && $('evBox').hidden && S.conShow > 0, el = $('conHud');
   if (el.hidden === on) { el.hidden = !on; S.conDirty = 1; } if (on && S.conDirty) { S.conDirty = 0; el.innerHTML = '<b>Contracts</b>' + S.con.map(conRow).join(''); }
 }
 // ================= gear =================
@@ -5218,7 +5226,7 @@ function gearGun() {
   if (PK.res) { GS.maxRes = Math.round(GS.maxRes * (1 + PK.res)); GS.reserve = Math.round(GS.reserve * (1 + PK.res)); }
   if (PK.mv) GS.move = (GS.move || 1) * (1 + PK.mv);
 }
-const gearHitMul = head => { const P = S.p; return (1 + (PK.dmg || 0)) * (head ? 1 + (GS.crit || 0) : 1) * (PK.leg.full && P.shield >= P.shMax - 0.5 ? 1.25 : 1) * (GS.leg === 'ramp' ? 1 + 0.15 * Math.min(6, P.ramp || 0) : 1); };
+const gearHitMul = head => { const P = S.p; return dealV('dmg') * (1 + (PK.dmg || 0)) * (head ? 1 + (GS.crit || 0) : 1) * (PK.leg.full && P.shield >= P.shMax - 0.5 ? 1.25 : 1) * (GS.leg === 'ramp' ? 1 + 0.15 * Math.min(6, P.ramp || 0) : 1); };
 // damage that isn't a bullet: the host applies it, everyone else asks the host to
 function strike(e, d, chill) {
   if (!e || e.dead) return; if (isAuth()) { if (chill) e.chill = 2; if (d > 0) hurtEnemy(e, d, false, 'gear'); }
@@ -5250,7 +5258,7 @@ function gSprite(kind, r) { const key = kind + r; if (gTex[key]) return gTex[key
   const t = new T.CanvasTexture(c); t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; if (GFX) t.encoding = T.sRGBEncoding; return gTex[key] = { t, url: c.toDataURL(), w, h }; }
 function rollGear(e) {
   const c = ODDS.drop[e.type] ?? ODDS.drop.any; S.dry = (S.dry || 0) + 1;
-  if (e.type !== 'walker' && Math.random() > (c + Math.min(0.04, S.dry * ODDS.dry)) * (e.bty ? 7 : 1) * (S.obj ? 0.4 : 1)) return;
+  if (e.type !== 'walker' && Math.random() > (c + Math.min(0.04, S.dry * ODDS.dry)) * (e.bty ? 7 : e.elk ? 5 : 1) * dealV('gear') * (S.obj ? 0.4 : 1)) return;
   S.dry = 0; const luck = (PK.luck || 0) + S.wave * 0.02; for (let i = e.type === 'walker' ? 2 : 1; i > 0; i--) dropGear(mkItem(rollR(luck, 0, e.type === 'walker' ? ODDS.boss : ODDS.kill), { lv: S.wave >> 1 }), e.x + rnd(-0.6, 0.6), e.y, e.z + rnd(-0.6, 0.6));
 }
 // ---- crafting materials
@@ -5262,7 +5270,7 @@ function addMat(i, n) { prog.mat[i] = (prog.mat[i] || 0) + n; if (S && S.running
 function rollExtras(e) {   // chits and materials: they come to you when you walk close
   const big = e.D.hp > 300 ? 4 : 1, farm = S.obj && e.type !== 'walker' ? 0.35 : 1, at = [e.x, e.y + 1, e.z], put = (id, v) => { dropLoot(id, ...at); loot[loot.length - 1].v = v; };
   if (PK.leg.midas || Math.random() < ODDS.chit * (big > 1 ? 3 : 1) * farm) { const n = big > 1 ? 4 : 1; for (let i = 0; i < n; i++) put('chit', Math.round(e.D.pts * 0.5 * wavePay() / n * rnd(0.8, 1.3))); }
-  ODDS.mats.forEach((p, i) => { if (e.type === 'walker' ? i < 2 || Math.random() < 0.15 : Math.random() < p * big * farm) put('m' + i, i ? 1 : 1 + (Math.random() * 3 | 0)); });
+  ODDS.mats.forEach((p, i) => { if (e.type === 'walker' ? i < 2 || Math.random() < 0.15 : Math.random() < p * big * farm * dealV('mats')) put('m' + i, i ? 1 : 1 + (Math.random() * 3 | 0)); });
 }
 function takeVal(l) {
   if (l.id === 'chit') { earn(l.v, 'chit'); play('coin', { bus: 'ui', g: 0.4, rate: 1.1 }); return; }
@@ -5441,14 +5449,170 @@ function styleButtons(list, key, after) {
 function renderStyle() {
   wallet(); const s = styleButtons(SUITS, 'suit', renderStyle); $('sPanel').innerHTML = `<div class="stbar"><span>Suit colours · your arms and gloves in the field</span></div><div class="styg" id="styS">${s.html}</div>`; s.bind($('styS'));
 }
+// ================= surprise events =================
+// Now and then the host picks one. Never two at once, never one of the last two kinds again, always at least one quiet wave
+// in between, and nothing on screen unless one is happening. All of them pay the whole squad the same.
+const EVENTS = { offer: { min: 5, w: 0.9 }, smug: { min: 2, w: 1.1 }, elite: { min: 3, w: 1.2 }, gamble: { min: 3, w: 1.1 }, heist: { min: 4, w: 0.8 } };
+const EV_CHANCE = 0.4, EV_GROW = 0.2;
+const DEALS = [
+  { id: 'bare', n: 'Bare skin', d: 'No shields. Kills pay two and a half times over.', pay: 2.5, noShield: 1 },
+  { id: 'glass', n: 'Glass', d: 'You hit twice as hard. So do they.', pay: 1.5, dmg: 2, hurt: 2 },
+  { id: 'rush', n: 'Rush hour', d: 'Everything moves a third faster and pays double.', pay: 2, fast: 1.35 },
+  { id: 'big', n: 'Big game', d: 'Half as many, all of them huge.', pay: 1, big: 1 },
+  { id: 'dry', n: 'No refills', d: 'Ammo and health stay shut. Gear drops far more often.', pay: 1, shut: 1, gear: 5 },
+  { id: 'crowd', n: 'Full house', d: 'Twice the crowd at the usual rate.', pay: 1, crowd: 2 },
+  { id: 'scrap', n: 'Scrap run', d: 'Half pay, but the dead are full of materials.', pay: 0.5, mats: 7 },
+  { id: 'gold', n: 'Gold rush', d: 'Ordinary kills pay half. Gold targets everywhere.', pay: 0.5, gold: 5 }
+];
+const deal = () => (S && S.mod && S.mod.w === S.wave && !(S.intermission > 0) ? S.mod : null), dealV = (k, d = 1) => { const m = deal(); return (m && m[k]) || d; };
+const payMul = () => (S.push || 1) * dealV('pay');
+// ---- elites
+const ELITE = { ward: ['Warded', 0x55b8ff], volatile: ['Volatile', 0xff6a2a], blink: ['Blinking', 0xb060ff] };
+const eliteKind = (nid, type) => S && S.elite && S.elite === S.wave && ['trooper', 'stalker', 'heavy', 'shambler', 'lurcher', 'brute'].includes(type) && ((nid * 40503 + 977) >>> 0) % 100 < 24 ? ['ward', 'volatile', 'blink'][((nid * 7919) >>> 0) % 3] : null;
+let haloTex = null;
+function markElite(e, k) {
+  if (!haloTex) haloTex = pxTex(24, 24, g => { for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) { const r = Math.hypot(x - 11.5, y - 11.5) / 11.5, a = r > 1 ? 0 : r > 0.86 ? 0.95 : r > 0.76 ? 0.28 : 0.1; if (a) { g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(x, y, 1, 1); } } });
+  e.elk = k; e.hp *= 1.4; e.max *= 1.4; if (k === 'ward') e.ward = e.max; e.blT = 2 + Math.random() * 2;
+  const s = new T.Sprite(new T.SpriteMaterial({ map: haloTex, color: ELITE[k][1], transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.9 })); const q = 2.5 * e.D.scale; s.scale.set(q * (k === 'ward' ? 1 : 0.8), q, 1); s.position.y = 1.05 * e.D.scale; e.g.add(s); e.halo = s;
+}
+function wardBreak(e, remote) { e.ward = 0; if (e.halo && e.elk === 'ward') e.halo.visible = false; spark(e.x, e.y + 1.2, e.z, 0x9bdcff, 26, 6, 4); play('sh.break', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.9, ref: 8, max: 60 }); if (!remote && NET.on && NET.host) netSend({ t: 'evb', n: e.nid }); }
+function eliteDeath(e) {
+  if (e.elk !== 'volatile') return; const x = e.x, y = e.y + 0.8, z = e.z; play('beep', { at: { x, y, z }, g: 1, ref: 8, max: 50, rate: 1.4 }); fxPuff('fire', x, y, z, { s: 0.6, s1: 2, life: 0.6, vy: 0.4 });
+  setTimeout(() => { if (S && S.running) { burst(x, y, z, 4.5, 60, e); splash({ x, y, z }, 4.8, 55); addShake(0.35); } }, 650);
+}
+function updateElites(dt) {
+  for (const e of enemies) {
+    if (!e.elk || e.dead) continue; if (e.halo && e.elk !== 'ward') e.halo.material.opacity = e.elk === 'volatile' ? 0.45 + 0.45 * Math.abs(Math.sin(S.t * 6 + e.nid)) : 0.8;
+    if (e.elk === 'blink' && isAuth() && !e.climb && (e.blT -= dt) <= 0) {
+      e.blT = 2.6 + Math.random() * 2; for (let i = 0; i < 8; i++) { const a = Math.random() * 6.283, r = rnd(3, 6.5), x = e.x + Math.cos(a) * r, z = e.z + Math.sin(a) * r, y = groundAt(x, z, e.y + 0.6); if (!inWorld(x, z) || Math.abs(y - e.y) > 0.7 || inSolid(x, y + 1, z) || inSolid(x + 0.5, y + 1, z) || inSolid(x - 0.5, y + 1, z) || inSolid(x, y + 1, z + 0.5) || inSolid(x, y + 1, z - 0.5)) continue; if (MAP === 'dune' && !navDir(x, z)) continue; blinkFx(e); e.x = e.lastX = x; e.z = e.lastZ = z; e.y = y; blinkFx(e); break; }
+    }
+  }
+}
+function blinkFx(e) { for (let i = 0; i < 3; i++) fxPuff('mist', e.x + rnd(-0.3, 0.3), e.y + rnd(0.5, 1.6), e.z + rnd(-0.3, 0.3), { s: 0.5, s1: 1.3, life: 0.45, vy: 0.4 }); spark(e.x, e.y + 1.1, e.z, 0xb060ff, 12, 4, 2); }
+// ---- choosing: host decides what is offered, everyone votes
+const squadN = () => 1 + (NET.on ? NET.peers.size : 0);
+function rollEvent() {
+  if (!isAuth() || !S.running || S.exfil) return; S.evDry = (S.evDry || 0) + 1; const next = S.wave + 1;
+  if (S.ev || S.evArm || S.evDry < 2 || isObjWave(next) || Math.random() > EV_CHANCE + EV_GROW * (S.evDry - 2)) return;
+  const last = S.evLast || [], pool = Object.keys(EVENTS).filter(k => next >= EVENTS[k].min && !last.includes(k) && (k !== 'smug' || evSpots().length)); if (!pool.length) return;
+  let x = Math.random() * pool.reduce((a, k) => a + EVENTS[k].w, 0), k = pool[0]; for (const q of pool) { x -= EVENTS[q].w; if (x < 0) { k = q; break; } }
+  startEvent(k);
+}
+function startEvent(k) {
+  S.evDry = 0; S.evLast = [k, ...(S.evLast || [])].slice(0, 2);
+  if (k === 'smug' && S.intermission > 0) { S.evArm = k; return; }       // the case only turns up once the wave is running
+  const d = { k, w: S.wave + 1 };
+  if (k === 'gamble') { const a = DEALS.map((_, i) => i); d.o = [0, 1, 2].map(() => a.splice(Math.random() * a.length | 0, 1)[0]); }
+  if (k === 'smug' || k === 'heist') { const sp = evSpots(), p = sp[Math.random() * sp.length | 0]; if (!p) return; Object.assign(d, { x: r2(p[0]), z: r2(p[1]), y: r2(p[2]), until: S.wave + (k === 'heist' ? 3 : 1) }); }
+  if (NET.on && NET.host) netSend({ t: 'ev', d }); beginEvent(d);
+}
+// open ground away from the terminal; on Dunebreak only once the market is open
+function evSpots() {
+  const c = MAP === 'dune' ? (DUNE.zones.middle ? [[-28, 14], [28, 14], [0, 2], [-8, 14], [30, -16], [10, 20]] : []) : [[-42, -2], [40, 4], [-8, -46], [22, -30], [-24, 22], [26, 24]];
+  return c.map(p => findOpen(...p)).filter(p => p[2] < 0.6).filter(p => !terminal || Math.hypot(p[0] - terminal.x, p[1] - terminal.z) > 15);
+}
+function beginEvent(d) {
+  if (!S || !S.running) return; clearEv(); const k = d.k;
+  if (k === 'elite') { S.elite = d.w; omen('Something meaner is coming. Elites in the next wave..'); play('sh.warn', { bus: 'ui', g: 0.6 }); return; }
+  S.ev = Object.assign({ votes: new Map(), mine: null, p: 0, by: null }, d);
+  if (k === 'offer') S.ev.opts = [['Leave now', 'Bank everything, plus a quarter on top.' + (squadN() > 1 ? ' Needs the whole squad.' : '')], ['Push on', `Every kill pays 40% more from here. Go down for good and you lose ${Math.round(Math.min(0.6, (S.risk || 0) + 0.3) * 100)}% of your haul.` + (squadN() > 1 ? ' Needs the whole squad.' : '')]];
+  if (k === 'gamble') S.ev.opts = d.o.map(i => [DEALS[i].n, DEALS[i].d]);
+  if (k === 'offer') omen('A pilot is on the line. One lift out, right now..'); if (k === 'gamble') omen('Somebody wants to make the next wave interesting..');
+  if (k === 'smug') { omen('A sealed case, no owner. Get it to the support terminal..'); S.ev.g = caseModel(); } if (k === 'heist') { omen('There is a vault out there. The drill needs company..'); S.ev.g = vaultModel(); }
+  if (S.ev.g) { S.ev.g.position.set(d.x, d.y, d.z); scene.add(S.ev.g); } play('objective', { bus: 'ui', g: 0.6 }); renderEv();
+}
+function renderEv() {
+  const b = $('evBox'), E = S && S.ev, on = E && E.opts && S.running && S.intermission > 0; b.hidden = !on; if (!on) return;
+  b.innerHTML = E.mine != null ? `<small>${E.opts[E.mine][0]}${squadN() > 1 ? ' · waiting for the squad' : ''}</small>` : `<b>${E.k === 'offer' ? 'A way out' : 'A wager on the next wave'}</b><div>${E.opts.map((o, i) => `<span data-act="ev${i}"><i>${isTouch ? 'Tap' : 6 + i}</i><b>${o[0]}</b><u>${o[1]}</u></span>`).join('')}</div><small>Ignore it to carry on as normal</small>`;
+}
+function evVote(i) { const E = S && S.ev; if (!E || !E.opts || E.mine != null || !E.opts[i] || !(S.intermission > 0)) return; E.mine = i; play('ui.click', { bus: 'ui', g: 0.7 }); renderEv(); if (NET.on && !NET.host) netSend({ t: 'evq', to: NET.hostId, a: 'v', i }); else E.votes.set('me', i); }
+function evResolve() {
+  const E = S.ev, v = [...E.votes.values()], n = squadN(); let r = -1;
+  if (E.k === 'offer') { if (v.length >= n && v.every(q => q === v[0])) r = v[0]; } else { const c = [0, 1, 2].map(i => v.filter(q => q === i).length), m = Math.max(...c); if (m * 2 >= n && m > 0) r = c.indexOf(m); }
+  if (NET.on && NET.host) netSend({ t: 'evr', i: r }); evApply(r);
+}
+function evApply(i) {
+  const E = S && S.ev; if (!E || !E.opts) return; const k = E.k, o = E.o; clearEv(); if (i < 0) return;
+  if (k === 'gamble') { S.mod = Object.assign({ w: S.wave + 1 }, DEALS[o[i]]); banner(S.mod.n, S.mod.d, 3); SFX.level(); return; }
+  if (i === 1) { S.push = (S.push || 1) * 1.4; S.risk = Math.min(0.6, (S.risk || 0) + 0.3); $('haulL').textContent = `Haul · ${Math.round(S.risk * 100)}% at risk`; banner('Push on', 'Kills pay 40% more. Don\'t go down', 2.8); SFX.level(); return; }
+  S.exResult = 'out'; S.intermission = 60; S.p.dead = false; earn(S.score * 0.25, 'exfil', { tag: 'Out alive · +25%', gold: 1 }); addMat(1, 1); banner('Lifted out', 'Everything you earned comes with you', 3.2); SFX.level(); play('arrive', { bus: 'ui', g: 0.8 }); const mine = S; setTimeout(() => { if (S === mine && S.running) gameOver(); }, 3400);
+}
+// ---- the case and the vault
+function caseModel() {
+  const g = new T.Group(), dk = new T.MeshLambertMaterial({ color: 0x20242c }), au = new T.MeshLambertMaterial({ color: 0xf0a828, emissive: 0x5a3406 }), B = (w, h, d, m, x, y, z) => { const q = new T.Mesh(new T.BoxGeometry(w, h, d), m); q.position.set(x, y, z); g.add(q); return q; };
+  B(0.86, 0.5, 0.34, dk, 0, 0.27, 0); B(0.08, 0.53, 0.37, au, -0.28, 0.27, 0); B(0.08, 0.53, 0.37, au, 0.28, 0.27, 0); B(0.3, 0.05, 0.06, au, 0, 0.6, 0); B(0.05, 0.1, 0.06, au, -0.13, 0.56, 0); B(0.05, 0.1, 0.06, au, 0.13, 0.56, 0); B(0.14, 0.12, 0.04, au, 0, 0.32, 0.18); evBeam(g, 0xf8b83c, 9); return g;
+}
+function evBeam(g, c, h) { const b = new T.Mesh(new T.PlaneGeometry(0.6, h), new T.MeshBasicMaterial({ map: beamTex, color: c, transparent: true, opacity: 0.8, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); b.position.y = h / 2; g.add(b); g.userData.beam = b; }
+function vaultModel() {
+  const g = new T.Group(), dk = new T.MeshLambertMaterial({ map: TX.gunmetal, color: 0x59626e }), dd = new T.MeshLambertMaterial({ color: 0x23272e }), au = new T.MeshLambertMaterial({ color: 0xf0a828, emissive: 0x4a2a04 }), lt = new T.MeshBasicMaterial({ color: 0x5dff96 }), B = (w, h, d, m, x, y, z) => { const q = new T.Mesh(new T.BoxGeometry(w, h, d), m); q.position.set(x, y, z); g.add(q); return q; };
+  B(1.7, 1.8, 1.3, dk, 0, 0.9, 0); B(1.84, 0.16, 1.44, dd, 0, 0.08, 0); B(1.84, 0.16, 1.44, dd, 0, 1.76, 0); for (const x of [-0.84, 0.84]) for (const z of [-0.64, 0.64]) B(0.16, 1.8, 0.16, dd, x, 0.9, z);
+  const door = B(1.3, 1.36, 0.1, dd, 0, 0.9, 0.68), wh = new T.Mesh(new T.TorusGeometry(0.27, 0.05, 6, 14), au); wh.position.set(0.28, 0.95, 0.78); g.add(wh); const hub = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 0.12, 8), au); hub.rotation.x = Math.PI / 2; hub.position.copy(wh.position); g.add(hub);
+  const drill = new T.Group(); drill.position.set(-0.3, 0.95, 1.12); g.add(drill); const b1 = new T.Mesh(new T.BoxGeometry(0.34, 0.34, 0.5), new T.MeshLambertMaterial({ color: 0xd9622b })), bit = new T.Mesh(new T.ConeGeometry(0.08, 0.34, 6), dk); bit.rotation.x = -Math.PI / 2; bit.position.z = -0.38; drill.add(b1, bit); for (const x of [-0.2, 0.2]) { const l = B(0.05, 0.98, 0.05, dd, -0.3 + x, 0.46, 1.28); l.rotation.x = -0.16; } const lamp = new T.Mesh(new T.BoxGeometry(0.1, 0.1, 0.1), lt); lamp.position.set(0, 0.22, 0.1); drill.add(lamp);
+  Object.assign(g.userData, { bit, lamp: lt, door, wh }); evBeam(g, 0x55b8d0, 10); return g;
+}
+function clearEv() { if (!S) return; if (S.ev && S.ev.g) scene.remove(S.ev.g); S.ev = null; if (S.p) S.p.carry = 0; const b = $('evBox'), m = $('evMk'); if (b) b.hidden = true; if (m) m.hidden = true; }
+function evMark(x, y, z, t, c) {
+  let mk = $('evMk'); if (!mk) { mk = document.createElement('div'); mk.id = 'evMk'; mk.className = 'omk emk'; mk.innerHTML = '<i>◆</i><span></span>'; $('tags').append(mk); }
+  _ta.set(x, y, z).project(cam); const bh = _ta.z > 1, u = Math.max(0.04, Math.min(0.96, _ta.x * 0.5 + 0.5)), v = Math.max(0.1, Math.min(0.88, -_ta.y * 0.5 + 0.5)); mk.hidden = !!S.missile; mk.style.left = (bh ? (u < 0.5 ? 0.96 : 0.04) : u) * 100 + '%'; mk.style.top = (bh ? 0.5 : v) * 100 + '%'; mk.style.setProperty('--ec', c); const s = mk.lastChild; if (s.textContent !== t) s.textContent = t;
+}
+const evPeer = id => id === 'me' || id === NET.id ? { x: S.p.x, y: S.p.y, z: S.p.z, ok: !S.p.dead && !S.p.downed } : (p => p ? { x: p.x, y: p.y, z: p.z, ok: p.a && !p.dn } : null)(NET.peers.get(id));
+const evMe = () => NET.on ? NET.id : 'me';
+function evAsk(a) { if (NET.on && !NET.host) netSend({ t: 'evq', to: NET.hostId, a }); else hostEv(a, evMe()); }
+function hostEv(a, id, i) {   // requests from players, handled by the host
+  const E = S && S.ev; if (!E) return;
+  if (a === 'v' && E.opts) E.votes.set(id, i | 0);
+  if (a === 'grab' && E.k === 'smug' && E.by == null) { E.by = id; if (!E.hot) { E.hot = 1; const m = makeWave(S.wave).slice(0, 5 + Math.min(5, S.wave >> 1)); if (S.intermission > 0) S.evExtra = m; else S.queue.push(...m); } evSend(); if (id === evMe()) evGrabbed(); }
+  if (a === 'drop' && E.k === 'smug' && E.by === id) evEnd(1);
+  if (a === 'fix' && E.k === 'heist' && E.jam) { E.jam = 0; E.jt = rnd(17, 26); evSend(); }
+}
+function evSend() { const E = S.ev; if (E && NET.on && NET.host) netSend({ t: 'evs', p: r2(E.p), j: E.jam ? 1 : 0, by: E.by, x: r2(E.x), y: r2(E.y), z: r2(E.z), r: E.run ? 1 : 0 }); }
+function evGrabbed() { S.p.carry = 1; omen('Heavy, and they know you have it..'); play('pickup', { bus: 'ui', g: 0.8, rate: 0.7 }); }
+function evEnd(ok) { if (NET.on && NET.host) netSend({ t: 'eve', ok }); evDone(ok); }
+function evDone(ok) {
+  const E = S && S.ev; if (!E) return; const { k, x, y, z } = E; clearEv(); if (!ok) { omen(k === 'heist' ? 'The vault crew packed up. Too slow..' : 'The case is gone. Somebody else has it now..'); return; }
+  if (k === 'smug') { earn(5000 * wavePay(), 'event', { tag: 'Contraband delivered', gold: 1 }); addMat(1, 1); gainXP(1000, 'Contraband delivered', true, true); }
+  if (k === 'heist') { earn(11000 * wavePay(), 'event', { tag: 'Vault cracked', gold: 1 }); addMat(0, 8); addMat(1, 2); gainXP(2500, 'Vault cracked', true, true); burst(x, y + 1, z, 3, 40); dropGear(mkItem(rollR(PK.luck || 0, 0, ODDS.boss), { lv: S.wave >> 1 }), x, y, z + 1.6); addShake(0.4); }
+  play('cash.big', { bus: 'ui', g: 0.9 });
+}
+function updateEvents(dt) {
+  updateElites(dt); const E = S.ev; if (!E) return; const P = S.p;
+  if (E.opts) { if (isAuth() && (E.votes.size >= squadN() || S.intermission < 0.5)) evResolve(); else if (!(S.intermission > 0)) clearEv(); return; }
+  const g = E.g, me = !P.dead && !P.downed && !P.aboard, dMe = Math.hypot(P.x - E.x, P.z - E.z); g.userData.beam.rotation.y = Math.atan2(cam.position.x - g.position.x, cam.position.z - g.position.z) - g.rotation.y;
+  if (E.k === 'smug') {
+    if (E.by == null) { g.visible = true; g.position.set(E.x, E.y + 0.12 + Math.sin(S.t * 2) * 0.05, E.z); g.rotation.y += dt * 0.7; evMark(E.x, E.y + 1.6, E.z, 'Case · ' + Math.round(dMe) + 'm', '#f8b83c'); if (me && dMe < 1.5 && Math.abs(P.y - E.y) < 1.6 && !(E.ask > S.t)) { E.ask = S.t + 1; evAsk('grab'); } }
+    else {
+      const mine = E.by === evMe(), c = evPeer(E.by); g.visible = !mine; if (c) { g.position.set(c.x, c.y + 0.9, c.z); }
+      if (mine) { evMark(terminal.x, terminal.y0 + 2.2, terminal.z - 0.9, 'Deliver · ' + Math.round(Math.hypot(P.x - terminal.x, P.z - terminal.z)) + 'm', '#f8b83c'); if (me && Math.hypot(P.x - terminal.x, P.z - terminal.z) < 2.2 && Math.abs(P.y - terminal.y0) < 1.6 && !(E.ask > S.t)) { E.ask = S.t + 1; evAsk('drop'); } } else if (c) evMark(c.x, c.y + 2.6, c.z, 'Carrier', '#f8b83c');
+      if (S.ev !== E) return; if (isAuth() && (!c || !c.ok)) { if (c) { E.x = c.x; E.y = c.y; E.z = c.z; } E.by = null; P.carry = 0; evSend(); }
+    }
+    return;
+  }
+  // the vault
+  if (dMe < 1.35 && Math.abs(P.y - E.y) < 1.7) { const q = 1.35 / Math.max(0.05, dMe); P.x = E.x + (P.x - E.x) * q; P.z = E.z + (P.z - E.z) * q; }
+  if (isAuth()) {
+    const near = [evMe(), ...(NET.on ? NET.peers.keys() : [])].some(id => { const q = evPeer(id); return q && q.ok && Math.hypot(q.x - E.x, q.z - E.z) < 10; });
+    const run = near && !(S.intermission > 0) && !E.jam; if (run) { E.p += dt / 65; E.jt = (E.jt ?? rnd(15, 22)) - dt; if (E.jt <= 0) { E.jam = 1; evSend(); play('deny', {}); } }
+    if (E.run !== run) { E.run = run; evSend(); } E.st = (E.st || 0) - dt; if (E.st <= 0) { E.st = 0.7; evSend(); } if (E.p >= 1) { evEnd(1); return; }
+  }
+  const u = g.userData; u.lamp.color.setHex(E.jam ? (Math.sin(S.t * 10) > 0 ? 0xff4b3a : 0x5a1410) : E.run ? 0x5dff96 : 0xffb547);
+  if (E.run) { u.bit.rotation.y += dt * 30; u.wh.rotation.z += dt * 0.8; if (Math.random() < dt * 14) spark(E.x - 0.3, E.y + 0.95, E.z + 0.7, 0xffc060, 3, 3, 2); E.sn = (E.sn || 0) - dt; if (E.sn <= 0) { E.sn = 0.5; play('scrap', { at: { x: E.x, y: E.y + 1, z: E.z }, g: 0.25, rate: 1.7, ref: 5, max: 40 }); } }
+  const canFix = E.jam && me && dMe < 2.6, held = canFix && (input.keys.x || input.useHeld); S.nearVault = canFix; E.fx = held ? (E.fx || 0) + dt : 0; if (canFix) input.use = false; if (E.fx > 0.9) { E.fx = -1; evAsk('fix'); play('vk9.seat', { bus: 'ui', g: 0.8 }); }
+  evMark(E.x, E.y + 2.5, E.z, E.jam ? (canFix ? `${isTouch ? 'Hold USE' : 'Hold X'} · unjam` : 'Drill jammed · ' + Math.round(dMe) + 'm') : `Vault ${Math.floor(E.p * 100)}% · ` + (E.run ? 'drilling' : S.intermission > 0 ? 'starts with the wave' : dMe < 10 ? '' : Math.round(dMe) + 'm'), E.jam ? '#f0693f' : '#55b8d0');
+}
+function evWaveStart(q) {   // the wave the host is about to send, bent by a deal or a hot case
+  if (S.evArm) { const k = S.evArm; S.evArm = null; setTimeout(() => { if (S && S.running && !S.ev && !(S.intermission > 0) && !S.exfil) startEvent(k); }, 5000); }
+  if (S.evExtra) { q.push(...S.evExtra); S.evExtra = null; } const m = S.mod && S.mod.w === S.wave ? S.mod : null; if (!m) return q;
+  if (m.crowd) q.push(...makeWave(S.wave)); if (m.big) return q.slice(0, Math.ceil(q.length / 2)).map(() => MAP === 'dune' ? 'brute' : 'heavy'); return q;
+}
+function evWaveClear() { if (S.mod && S.mod.w <= S.wave) S.mod = null; if (S.elite && S.elite <= S.wave) S.elite = 0; if (isAuth()) { if (S.ev && !S.ev.opts && S.wave >= S.ev.until) evEnd(0); setTimeout(() => S && S.running && S.intermission > 0 && rollEvent(), 3200); } }
 // ================= end of a run =================
-function bankRun() { if (!S || S.banked) return; S.banked = 1; sweepGear0(); S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.contracts = (stats.contracts || 0) + S.con.filter(c => c.done).length; stats.gear = (stats.gear || 0) + S.loot.length; saveProg(); }
+function bankRun() { if (!S || S.banked) return; S.banked = 1; sweepGear0(); clearEv(); if (S.risk && S.exResult !== 'out') { const l = Math.round(S.score * S.risk); S.score -= l; S.led.lost = l; } S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.contracts = (stats.contracts || 0) + S.con.filter(c => c.done).length; stats.gear = (stats.gear || 0) + S.loot.length; saveProg(); }
 function sweepGear0() { for (const d of gDrops.slice()) { const it = d.it; it.i = prog.gear.n++; S.loot.push(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); } else { it.sold = 1; S.score += gVal(it); S.led.sold = (S.led.sold || 0) + gVal(it); } } clearGear(); }
-const LEDN = [['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['sold', 'Gear sold'], ['exfil', 'Got out alive'], ['spent', 'Spent in the field']];
+const LEDN = [['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['sold', 'Gear sold'], ['event', 'Side jobs'], ['exfil', 'Got out alive'], ['lost', 'Lost when you fell'], ['spent', 'Spent in the field']];
 function renderOver() {
   const m = Math.floor(S.t / 60), sec = String(Math.floor(S.t % 60)).padStart(2, '0'), waves = S.exResult ? S.wave : Math.max(0, S.wave - 1), rec = S.net > 0 && S.net >= (stats.bestHaul || 0), L = S.loot.slice().sort((a, b) => b.r - a.r), max = prog.level >= MAX_LEVEL;
   const hid = new Set(reduceMotion ? [] : L.filter(sealed));
-  $('overBody').innerHTML = `<div class="ocash"><small>${rec ? 'Best haul yet' : 'Banked'}</small><b id="oCash">0Ȼ</b><div class="oled">${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${k === 'spent' ? ' class="neg"' : ''}><span>${n}</span><b>${k === 'spent' ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || '<div><span>Nothing earned this time</span></div>'}</div><div class="owal"><span>Your credits</span><b>${CR(prog.cr)}</b></div><div class="ocard" id="oCard"></div></div>
+  $('overBody').innerHTML = `<div class="ocash"><small>${rec ? 'Best haul yet' : 'Banked'}</small><b id="oCash">0Ȼ</b><div class="oled">${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${k === 'spent' || k === 'lost' ? ' class="neg"' : ''}><span>${n}</span><b>${k === 'spent' || k === 'lost' ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || '<div><span>Nothing earned this time</span></div>'}</div><div class="owal"><span>Your credits</span><b>${CR(prog.cr)}</b></div><div class="ocard" id="oCard"></div></div>
     <div class="oright"><div class="oxp"><div><small>XP earned</small><b>+${S.xp.toLocaleString('en-GB')}</b><span>Level ${prog.level}${prog.level > S.lv0 ? ` <em>up ${prog.level - S.lv0}</em>` : ''}</span></div><div class="track"><i id="oXpF" style="transform:scaleX(${prog.level > S.lv0 || max ? 0 : (S.xp0 / xpNeed(S.lv0)).toFixed(3)})"></i></div></div>
     <div class="osec"><small>Contracts · ${S.con.filter(c => c.done).length} of 3 completed</small>${S.con.map(conRow).join('')}</div>
     <div class="osec"><small>Loot collected · ${L.length}</small><div class="oloot">${L.map(i => hid.has(i) ? `<button type="button" class="gt r${i.r}" aria-label="${sealName(i)}, unidentified">${sealIcon(i)}<span>${sealName(i)}</span></button>` : tile(i, '', i.sold ? '<em>Sold</em>' : '')).join('') || '<p class="stnone">No gear dropped this time.</p>'}</div>${S.mats.some(Boolean) ? `<div class="cmats">${S.mats.map((n, i) => n ? matTxt(i, n).replace('</span>', ' ' + MATN[i] + '</span>') : '').join('')}</div>` : ''}</div>
@@ -5570,7 +5734,7 @@ function updateEnemyTags(dt) {
     if (_tv.z > 1 || Math.abs(_tv.x) > 1.1 || Math.abs(_tv.y) > 1.1) { if (el) el.hidden = true; continue; }
     if (!el) {
       el = document.createElement('div'); el.className = 'etag' + (e.type === 'heavy' ? ' heavy' : '');
-      const n = document.createElement('b'); n.textContent = ENAMES[e.type];
+      const n = document.createElement('b'); n.textContent = (e.elk ? ELITE[e.elk][0] + ' ' : '') + ENAMES[e.type]; if (e.elk) n.style.color = '#' + ELITE[e.elk][1].toString(16).padStart(6, '0');
       const bar = document.createElement('i'); bar.append(document.createElement('u'), document.createElement('em'));
       el.append(n, bar); $('etags').append(el); etagEls.set(e, el); el.lag = 1;
     }
@@ -5645,7 +5809,7 @@ function hud() {
   if (S.waveSeen !== S.wave) { S.waveSeen = S.wave; S.waveMax = 0; }
   S.waveMax = Math.max(S.waveMax || 0, enemies.length + S.queue.length);
   ui.obFill.style.transform = `scaleX(${S.waveMax ? (enemies.length + S.queue.length) / S.waveMax : 0})`;
-  drawVitals(P); { const n_ = performance.now(), d_ = Math.min(0.1, (n_ - (cash.t || n_)) / 1000); cash.t = n_; cashHud(d_); conHud(d_); }
+  drawVitals(P); { const n_ = performance.now(), d_ = Math.min(0.1, (n_ - (cash.t || n_)) / 1000); cash.t = n_; cashHud(d_); conHud(d_); if (!(S.intermission > 0) && !$('evBox').hidden) renderEv(); }
   const vc = ui.vitals.classList;
   vc.toggle('low', P.hp < 30); vc.toggle('lowsh', P.shield < 30 && P.shield > 0.01);
   vc.toggle('empty', P.shield <= 0.01 && !P.recharging); vc.toggle('charging', !!P.recharging);
@@ -5663,18 +5827,18 @@ function hud() {
   else { stt = `In combat · Wave ${S.wave}`; sc = '#ffb547'; }
   if (ui.npStatusT.textContent !== stt) { ui.npStatusT.textContent = stt; ui.npStatus.style.setProperty('--c', sc); }
   const st = S.nearStation; let msg = '';
-  if (st && S.running) msg = P.mend ? 'Healing…' : st.cd > 0 ? 'Health pack used · back next wave' : P.hp >= P.hpMax ? 'Health full' : (isTouch ? 'Tap USE · health pack · one a wave' : 'Press X · health pack · one a wave');
+  if (st && S.running) msg = P.mend ? 'Healing…' : st.cd > 0 ? (dealV('shut', 0) ? 'Shut for this wave' : 'Health pack used · back next wave') : P.hp >= P.hpMax ? 'Health full' : (isTouch ? 'Tap USE · health pack · one a wave' : 'Press X · health pack · one a wave');
   if (S.missile || P.downed) msg = '';
   else if (!msg && S.nearDoor) msg = S.score >= S.nearDoor.cost ? `${isTouch ? 'Hold USE' : 'Hold X'} · open ${S.nearDoor.name} · ${CR(S.nearDoor.cost)}` : `${S.nearDoor.name} · ${CR(S.nearDoor.cost)} (you have ${CR(S.score)})`;
   else if (!msg && S.revPeer) msg = S.revHold > 0 ? `Reviving ${S.revPeer.name || 'squadmate'}… ${Math.round(S.revHold / REVIVE_T * 100)}%` : `${isTouch ? 'Hold USE' : 'Hold X'} · revive ${S.revPeer.name || 'squadmate'}`;
   else if (!msg && S.nearTerm) msg = supReady() ? (P.streaks && P.streaks.length >= 3 ? 'Support slots full' : `${isTouch ? 'Tap USE' : 'Press X'} · claim a Predator Missile`) : `Support is back after wave ${S.supNext}`;
   if (!msg && !S.missile && S.nearExTerm) msg = exfilReady() ? (S.exHold > 0 ? `Calling the dropship… ${Math.round(S.exHold / EX_HOLD_X * 100)}%` : `${isTouch ? 'Hold USE' : 'Hold X'} · call the dropship · out alive pays +${CR(S.score * 0.5)}`) : S.exfil ? 'Exfil underway' : S.wave < EXFIL_WAVE ? 'Exfil locked · clears after the wave 10 objective' : 'Exfil can be called between waves';
-  if (!msg && !S.missile && S.nearAmmo) msg = S.nearAmmo === 'full' ? 'Ammo full' : S.nearAmmo === 'used' ? 'Ammo used · back next wave' : `${isTouch ? 'Tap USE' : 'Press X'} · fill your ammo · one a wave`;
+  if (!msg && !S.missile && S.nearAmmo) msg = S.nearAmmo === 'full' ? 'Ammo full' : S.nearAmmo === 'used' ? (dealV('shut', 0) ? 'Shut for this wave' : 'Ammo used · back next wave') : `${isTouch ? 'Tap USE' : 'Press X'} · fill your ammo · one a wave`;
   if (S.nearGear) msg = '';
   if (ui.prompt.textContent !== msg) ui.prompt.textContent = msg;
   ui.prompt.style.backgroundImage = S.revHold > 0 ? `linear-gradient(90deg, rgba(93,255,150,.35) ${S.revHold / REVIVE_T * 100}%, transparent 0)` : S.exHold > 0 ? `linear-gradient(90deg, rgba(93,255,150,.35) ${S.exHold / EX_HOLD_X * 100}%, transparent 0)` : '';
   ui.prompt.hidden = !msg;
-  ui.tUse.hidden = !(S.nearGear || S.nearDoor || (S.nearTerm && supReady()) || (S.nearExTerm && exfilReady()) || S.nearAmmo === 'ready' || (st && S.running && !st.active && st.cd <= 0 && P.hp < P.hpMax));
+  ui.tUse.hidden = !(S.nearGear || S.nearVault || S.nearDoor || (S.nearTerm && supReady()) || (S.nearExTerm && exfilReady()) || S.nearAmmo === 'ready' || (st && S.running && !st.active && st.cd <= 0 && P.hp < P.hpMax));
   const scoped = S.running && GS.optic === 'acog' && P.ads > 0.85;
   ui.scope.hidden = !scoped;
   if (scoped) ui.scope.style.setProperty('--d', scopeD() + 'px');
@@ -5851,6 +6015,7 @@ addEventListener('keydown', e => {
   if (k === '2' && curW === primW()) switchWeapon();
   if (k === 'x') input.use = true;
   if (k === 'v') voteSkip();
+  if (k === '6' || k === '7' || k === '8') evVote(+k - 6);
   if (k === '3' || k === '4' || k === '5') useStreak(+k - 3);
   if (k === 'e') useBubble();
   if (k === 'f') useVisor();
@@ -5914,7 +6079,7 @@ document.addEventListener('pointerlockchange', () => {
   if (!S || !S.running || isTouch || mode !== 'game') return;
   if (lookMode === 'lock' && !paused) openPause();
 });
-function openPause(note) {
+function openPause(note) { if (S && S.con) $('pauseCon').innerHTML = '<small>Contracts</small>' + S.con.map(conRow).join('');
   paused = true; input.fire = false; input.ads = false;
   $('pauseNote').textContent = note || (NET.on ? 'Menu · the squad keeps fighting while you are here' : 'Paused');
   $('pause').hidden = false;
@@ -6003,6 +6168,7 @@ function act(name, down, el) {
   if (down && name === 'crouch') { input.crouchToggle = !input.crouchToggle; $('tCrouch').classList.toggle('on', input.crouchToggle); }
   if (down && name === 'use') input.use = true;
   if (down && name === 'skip') voteSkip();
+  if (down && /^ev\d$/.test(name)) evVote(+name[2]);
   if (down && name.startsWith('streak')) useStreak(+name.slice(6) || 0);
   if (down && name === 'score') { if ($('score').hidden) showScore(true, true); else showScore(false, false); }
   if (down && name === 'menu') openPause();
@@ -6689,6 +6855,12 @@ function onNet(m) {
     case 'pk': if (!NET.host && S && S.running) dropPickup(m.x, m.z, m.k, m.id, true); break;
     case 'took': removePickup(m.id); break;
     case 'over': if (S && S.running) { if (m.why === 'obj') S.failReason = 'Objective failed'; gameOver(); } break;
+    case 'ev': if (!NET.host && S && S.running) beginEvent(m.d); break;
+    case 'evr': if (!NET.host && S && S.running) evApply(m.i); break;
+    case 'evq': if (NET.host && S && S.running) hostEv(m.a, m.from, m.i); break;
+    case 'evs': if (!NET.host && S && S.ev) { const E = S.ev, was = E.by; E.p = +m.p || 0; E.jam = m.j; E.by = m.by; E.x = +m.x; E.y = +m.y; E.z = +m.z; E.run = !!m.r; if (was !== E.by) { if (E.by === NET.id) evGrabbed(); else S.p.carry = 0; } } break;
+    case 'eve': if (!NET.host && S && S.running) evDone(m.ok); break;
+    case 'evb': { const e = enemies.find(x => x.nid === m.n); if (e) wardBreak(e, 1); break; }
     case 'wx': setWeather(m.w); break;
     case 'omen': omen(m.s); break;
     case 'obj': if (S && S.running && !NET.host) objFromNet(m); break;
@@ -6720,6 +6892,7 @@ function updateProxies(dt) {
   for (const e of enemies) {
     if (e.dead) continue;
     const px = e.x, pz = e.z;
+    if (e.elk === 'blink' && e.tx !== undefined && Math.hypot(e.tx - e.x, e.tz - e.z) > 2.4) { blinkFx(e); e.x = e.tx; e.z = e.tz; e.y = e.ty; blinkFx(e); }
     if (e.tx !== undefined) { e.x += (e.tx - e.x) * k; e.z += (e.tz - e.z) * k; e.y += (e.ty - e.y) * k; }
     if (e.tr !== undefined) { let dr = e.tr - e.g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); e.g.rotation.y += dr * k; }
     e.g.position.set(e.x, e.y, e.z);
@@ -7380,7 +7553,7 @@ function buildAmmoBox(x = 15.0, z = 9.6, y0 = 0) {
 }
 function pickNote(t) { const el = $('pickNote'); el.textContent = t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
 function spendNote(n) { S.led.spent = (S.led.spent || 0) + n; const el = $('ptsDelta'); el.textContent = '−' + CR(n); el.style.color = '#ff7a6a'; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
-const canClaim = k => S.claim[k] !== S.wave;
+const canClaim = k => S.claim[k] !== S.wave && !dealV('shut', 0);
 function updateAmmoBox() {
   if (!ammoBox || !S) return;
   const P = S.p, full = P.reserve >= GS.maxRes && P.mag >= GS.mag, free = canClaim('ammo');
