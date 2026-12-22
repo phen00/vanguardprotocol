@@ -1038,7 +1038,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.7 · Earth orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.7.1 · Earth orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Holdout · Solo or squad</small></button><button class="mli" id="loadoutBtn" type="button">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -4976,6 +4976,7 @@ function update(dt) {
   const crouching = !P.dead && (P.downed || !!k.c || input.crouchToggle);
   P.ch += ((crouching ? 1 : 0) - P.ch) * Math.min(1, dt * 12);
   const sprint = (k.shift && iy > 0 && !input.fire && !crouching) ? 1.5 : 1;
+  P.sprinting = sprint > 1;
   if (isTouch && S.missile) { const lx = input.lx || 0, ly = input.ly || 0; if (Math.hypot(lx, ly) > 0.05) look(lx * 2.2 * dt / 0.0058, ly * 2.2 * dt / 0.0058, 0.0058); }
   if (isTouch && !P.dead && !S.missile) {
     const lx = input.lx || 0, ly = input.ly || 0, m = Math.hypot(lx, ly);
@@ -5068,7 +5069,7 @@ function update(dt) {
   for (const k of ['bubCd', 'odCd', 'odT', 'swT', 'swCd', 'momT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt);
   updateDomes(dt);
   P.bloom = Math.max(0, (P.bloom || 0) - dt * 2.6);
-  P.runT = Math.max(0, (P.runT || 0) - dt); P.slipT = Math.max(0, (P.slipT || 0) - dt); P.sprinting = sprint > 1 && moving;
+  P.runT = Math.max(0, (P.runT || 0) - dt); P.slipT = Math.max(0, (P.slipT || 0) - dt);
   P.shake = Math.max(0, P.shake - dt * 4); P.gk = Math.max(0, (P.gk || 0) * Math.pow(0.0004, dt) - dt * 0.05);
   P.shFlash = Math.max(0, (P.shFlash || 0) - dt * 3.2);
   P.punchP *= Math.pow(0.002, dt); P.punchY *= Math.pow(0.002, dt);
