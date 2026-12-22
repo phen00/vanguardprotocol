@@ -910,7 +910,6 @@ body, button, input { font-weight: 400 !important; }
 @media (pointer: coarse) { #lootLog { bottom: 130px; } }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { #game .mpanel h1 { font-size: 66px; } #game .mgo { margin-bottom: 8px; padding: 9px 16px 12px; } #game .mgo b { font-size: 26px; } #game .mli { font-size: 20px; padding: 4px 6px 4px 30px !important; } }
 #game .ob-pts { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; width: 200px; } #game .ob-pts > span { font: 16px/1 var(--mono); text-transform: none; letter-spacing: 0; color: var(--k6); } #game #scoreN { font: 34px/1 var(--display); color: var(--gold); text-shadow: 0 3px 0 var(--k0); white-space: nowrap; transform-origin: 100% 60%; text-align: right; } #game #scoreN.gain { animation: gain .22s steps(4); } @keyframes gain { 0% { transform: scale(1.22); color: #fffbe8; } 100% { transform: none; } }
-#heat { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; height: 18px; opacity: .25; font: 18px/1 var(--display); color: var(--bone); } #heat.on { opacity: 1; } #heat b { font: inherit; min-width: 34px; color: var(--ember); } #heat.max b { color: var(--gold); } #heat span { flex: 1; height: 8px; background: var(--k0); box-shadow: 0 0 0 2px var(--k3); overflow: hidden; } #heat i#heatF { position: static; opacity: 1; animation: none; display: block; width: 100%; height: 100%; background: var(--ember); transform-origin: 0 0; } #heat.max i#heatF { background: var(--gold); }
 #cashPops { position: absolute; left: calc(50% + 64px); top: calc(50% - 14px); pointer-events: none; } .cashp { position: absolute; left: 0; top: 0; white-space: nowrap; transform: translateY(calc(var(--row, 0) * -32px)); font: 32px/1 var(--display); color: var(--gold); text-shadow: 0 3px 0 var(--k0), 3px 0 0 var(--k0), -3px 0 0 var(--k0), 0 -3px 0 var(--k0); } .cashp b { font: inherit; display: block; } .cashp span { font: 18px/1 var(--mono); color: var(--bone); } .cashp.lots { font-size: 46px; color: #ffe27a; } .cashp.up2 b { animation: cashp .2s steps(4); } @keyframes cashp { 0% { transform: scale(1.5); color: #fff; } 100% { transform: none; } } .cashp.fly { transform: translate(var(--fx), var(--fy)) scale(.6); opacity: .6; transition: transform .3s cubic-bezier(.5, 0, .9, .5), opacity .3s; }
 #conHud { position: absolute; left: 24px; top: 128px; width: 290px; display: grid; gap: 7px; pointer-events: none; background: rgba(21,21,31,.88); box-shadow: var(--frame); padding: 13px 15px 15px; font: 17px/1.1 var(--mono); color: var(--bone); } #conHud[hidden] { display: none; } #conHud > b { font: 20px/1 var(--display); color: var(--gold); }
 .con { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; color: var(--bone); font: 17px/1.1 var(--mono); } .con i { display: none; } .con em { font-style: normal; color: var(--k6); } .con u { grid-column: 1 / -1; height: 6px; background: var(--k0); text-decoration: none; overflow: hidden; } .con s { display: block; height: 100%; background: var(--ice); transform-origin: 0 0; } .con.done em, .con.done span { color: var(--gold); } .con.done s { background: var(--gold); }
@@ -941,7 +940,7 @@ body, button, input { font-weight: 400 !important; }
 @media (max-width: 760px) { .eqrow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stmain, #overBody { grid-template-columns: minmax(0, 1fr); } .stside { order: -1; } #over .panel { padding: 18px 14px; } .crc p { min-height: 0; } #armTabs button { padding: 9px 9px; } #conHud { width: 230px; } #gcard { right: 50%; transform: translate(50%, -50%); } .cbox img { width: 170px; height: 130px; } }
 @media (pointer: coarse) { #gcard { right: auto; left: 50%; top: 46%; transform: translate(-50%, -50%) scale(.82); } #cashPops { left: calc(50% + 40px); } .cashp { font-size: 26px; } .cashp.lots { font-size: 34px; } #conHud { left: max(12px, env(safe-area-inset-left, 0px)); top: 74px; transform: scale(.82); transform-origin: 0 0; } #game #scoreN { font-size: 24px; } }
 
-#hud > .ob-pts { position: absolute; left: 50%; top: max(8px, env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: 170px; background: rgba(21,21,31,.88); box-shadow: var(--frame); padding: 8px 12px 7px; z-index: 2; } #game #hud > .ob-pts > span { font-size: 14px; } #game #hud > .ob-pts #heat { height: 13px; font-size: 14px; }
+#hud > .ob-pts { position: absolute; left: 50%; top: max(8px, env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: 170px; background: rgba(21,21,31,.88); box-shadow: var(--frame); padding: 8px 12px 7px; z-index: 2; } #game #hud > .ob-pts > span { font-size: 14px; }
 @media (pointer: coarse) { #interHud:not([hidden]), #missionHud:not([hidden]) { top: 74px !important; } #objHud:not([hidden]) { top: 74px !important; } #game .banner { margin-top: 26px; } }
 @media (max-height: 520px) { #loadout .armbar { position: static !important; background: none !important; } #loadout h2 { font-size: 34px !important; margin: 0; } #loadout #armoryView > .eyebrow { display: none; } .gt { height: 96px; } .eqrow { gap: 9px; } .stbar { margin: 13px 0 9px; } .icard .ib { height: 58px; } .crc img { width: 76px; height: 58px; } .crc p { min-height: 0; } .crc { padding: 12px; } #over h1 { font-size: 34px !important; } #over .panel { padding: 14px 20px; } }
 .gt, #over .panel, .icard, .crc, .fg { box-sizing: border-box; } .tb.use { z-index: 4; }
@@ -1004,7 +1003,7 @@ body, button, input { font-weight: 400 !important; }
       <div class="ob-w">Wave <b id="waveN">1</b></div>
       <div class="ob-bar"><i id="obFill"></i></div>
       <div class="ob-s"><span>Hostiles <b id="leftN">0</b></span></div>
-      <div class="ob-pts"><span>Haul</span><b id="scoreN">0Ȼ</b><i id="ptsDelta"></i><div id="heat"><b id="heatN">×1.0</b><span><i id="heatF"></i></span></div></div>
+      <div class="ob-pts"><span>Haul</span><b id="scoreN">0Ȼ</b><i id="ptsDelta"></i></div>
     </div>
   </div>
   <div class="edge mammo" id="mAmmo" data-act="swap"></div>
@@ -3956,6 +3955,7 @@ function killEnemy(e, headshot, cause, by) {
   if (e.beam) { scene.remove(e.beam, e.beamDot); e.beam = null; }
   const mine = !by || by === NET.id;
   if (NET.on && NET.host) netSend({ t: 'kill', n: e.nid, ty: ETYPES.indexOf(e.type), by: by || NET.id, h: headshot ? 1 : 0, c: cause || '' });
+  if (!mine) squadCash(e.type, headshot, e.bty);
   if (mine) { creditKill(e.type, headshot, cause, e); showHit(true); freeze(headshot || e.D.hp > 300 ? 0.07 : 0.035); }
   FX.gore(e, headshot || cause === 'nade' || cause === 'pulse' || e.D.hp > 300); rollLoot(e); rollExtras(e); rollGear(e);
   if (!e.D.zombie) spark(e.x, e.y + 1.3 * e.D.scale, e.z, e.D.visor, 24, 5, 4);
@@ -4262,7 +4262,7 @@ function newGame() {
   enemies = []; bolts = []; debris = []; pickups = [];
   for (const st of stations) { st.cd = 0; st.active = false; }
   S = {
-    running: true, t: 0, wave: 0, score: 0, kills: 0, xp: 0, streak: 0, lastKill: -9, queue: [], spawnCd: 0, intermission: 0, sweep: 1, led: {}, tr: {}, mats: [0, 0, 0], loot: [], con: rollContracts(), conShow: 14, conDirty: 1, heat: 0, heatT: 0, supNext: 2, claim: { ammo: -1, heal: -1 }, lv0: prog.level, xp0: prog.xp,
+    running: true, t: 0, wave: 0, score: 0, kills: 0, xp: 0, streak: 0, lastKill: -9, queue: [], spawnCd: 0, intermission: 0, sweep: 1, led: {}, tr: {}, mats: [0, 0, 0], loot: [], con: rollContracts(), conShow: 14, conDirty: 1, supNext: 2, claim: { ammo: -1, heal: -1 }, lv0: prog.level, xp0: prog.xp,
     p: { dead: false, x: 0, y: MAP === 'dune' ? 0 : 6.1, z: MAP === 'dune' ? 44 : INS_Z - 3, vy: 0, r: 0.4, yaw: 0, pitch: 0, onGround: true, hp: 100, lagHp: 100, lagT: 0, shield: 100, recharging: false, beepT: 0, sinceHit: 9,
          mag: GS.mag, reserve: GS.reserve, pumped: false, reloadT: 0, fireCd: 0, pulseCd: 0, recoil: 0, ads: 0, bob: 0, hurt: 0, shake: 0, ch: 0, shFlash: 0, punchP: 0, punchY: 0, nadeCd: 0, glT: -1, glFired: false }
   };
@@ -5109,30 +5109,25 @@ function cashPop(n, o = {}) {
   setTimeout(() => {
     p.fly = true; const a = el.getBoundingClientRect(), t = $('scoreN').getBoundingClientRect();
     if (a.width && t.width) { el.style.setProperty('--fx', (t.left + t.width / 2 - a.left - a.width / 2).toFixed(0) + 'px'); el.style.setProperty('--fy', (t.top + t.height / 2 - a.top - a.height / 2).toFixed(0) + 'px'); el.classList.add('fly'); }
-    setTimeout(() => { el.remove(); cash.pend = Math.max(0, cash.pend - p.n); const c = $('scoreN'); c.classList.remove('gain'); void c.offsetWidth; c.classList.add('gain'); play(p.n >= 5000 ? 'cash.big' : 'coin', { bus: 'ui', g: p.n >= 5000 ? 0.6 : 0.34, rate: 0.94 + Math.min(20, S ? S.heat || 0 : 0) * 0.022, max: 3 }); }, reduceMotion ? 20 : 300);
+    setTimeout(() => { el.remove(); cash.pend = Math.max(0, cash.pend - p.n); const c = $('scoreN'); c.classList.remove('gain'); void c.offsetWidth; c.classList.add('gain'); play(p.n >= 5000 ? 'cash.big' : 'coin', { bus: 'ui', g: p.n >= 5000 ? 0.6 : 0.34, rate: 0.94 + (cash.run = performance.now() - (cash.runT || 0) < 2500 ? Math.min(8, (cash.run || 0) + 1) : 0) * 0.05 + 0 * (cash.runT = performance.now()), max: 3 }); }, reduceMotion ? 20 : 300);
   }, o.tag ? 1000 : 520);
 }
 function cashHud(dt) {
   const t = Math.max(0, S.score - cash.pend);
   cash.shown = t < cash.shown || t - cash.shown < 3 ? t : cash.shown + (t - cash.shown) * Math.min(1, dt * 11);
   const s = CR(cash.shown); if (ui.score.textContent !== s) ui.score.textContent = s;
-  const hot = S.heat > 0, m = heatMul(), h = $('heat'); h.classList.toggle('on', hot); $('heatN').textContent = '×' + m.toFixed(1); $('heatF').style.transform = `scaleX(${hot ? Math.max(0, Math.min(1, S.heatT / heatLen())) : 0})`; h.classList.toggle('max', m >= 3);
 }
-// ---- kill streak: every kill raises the pay by a tenth, up to triple. Slow down and it drains away
 const wavePay = () => 1 + 0.35 * Math.max(0, S.wave - 1);      // later waves pay more
-const heatMul = () => 1 + Math.min(20, S.heat || 0) * 0.1, heatLen = () => 7 * (PK.leg.tab ? 2 : 1);
-function updateHeat(dt) {
-  if (!(S.heat > 0) || S.intermission > 0 || S.missile) return;     // paused between waves, so a streak can carry over
-  S.heatT -= dt; if (S.heatT <= 0) { S.heat = Math.max(0, S.heat - 2); S.heatT = S.heat ? 0.5 : 0; }
-}
 const isBounty = (nid, type) => S && S.wave >= 2 && ['trooper', 'stalker', 'heavy', 'shambler', 'lurcher', 'brute'].includes(type) && ((nid * 2654435761) >>> 0) % 1000 < ODDS.gold;   // from the id, so the whole squad sees the same targets
+const killPay = (type, head, gold) => ENEMY[type].pts * wavePay() * (head ? 1.25 : 1) * (S.obj && type !== 'walker' ? 0.35 : 1) * (gold ? 8 : 1);
+// a squadmate's kill pays you the same; it only shows in the counter, without the pop-up
+const squadCash = (type, head, gold) => earn(killPay(type, head, gold), 'squad', { quiet: 1 });
 function killCash(e, type, head, cause) {
-  S.heat = (S.heat || 0) + 1; S.heatT = heatLen(); const m = heatMul(), farm = S.obj && type !== 'walker' ? 0.35 : 1, gold = e && e.bty;
-  const got = earn(ENEMY[type].pts * wavePay() * (head ? 1.25 : 1) * m * farm * (gold ? 8 : 1), gold ? 'bounty' : 'kill', gold ? { tag: 'Bounty', gold: 1 } : type === 'walker' ? { tag: 'Crab Walker', gold: 1 } : {});
-  if (!gold) { const x = Math.round(got * (1 - 1 / m)); S.led.kill -= x; S.led.streak = (S.led.streak || 0) + x; }
+  const gold = e && e.bty, P_ = S.p; let k = 1; if (PK.leg.tab) { P_.tabN = (P_.tabN || 0) + 1; if (P_.tabN % 10 === 0) k = 5; }
+  earn(killPay(type, head, gold) * k, gold ? 'bounty' : 'kill', gold ? { tag: 'Bounty', gold: 1 } : type === 'walker' ? { tag: 'Crab Walker', gold: 1 } : k > 1 ? { tag: 'On the tab · ×5', gold: 1 } : {});
   const P = S.p, d = e ? Math.hypot(e.x - P.x, e.z - P.z) : 20;
   if (head) tally('head', 1); if (cause === 'nade') tally('nade', 1); if (d < 8 && !cause) tally('near', 1); if (type === 'heavy' || type === 'brute' || type === 'walker') tally('big', 1); if (gold) tally('bounty', 1); if (!cause && curW === sideW()) tally('side', 1);
-  tally('heat', S.heat, 1); gearKill(e, head, cause);
+  gearKill(e, head, cause);
 }
 let btyTex = null;
 function markBounty(e) {
@@ -5144,7 +5139,7 @@ function markBounty(e) {
 const CONS = [
   { m: 'head', t: 'Headshot kills', n: [12, 30, 60] }, { m: 'multi', t: 'Triple kills', n: [2, 6, 14] }, { m: 'nade', t: 'Launcher kills', n: [4, 12, 25] }, { m: 'near', t: 'Kills within 8 metres', n: [8, 25, 50] },
   { m: 'big', t: 'Heavies brought down', n: [2, 6, 14] }, { m: 'wave', t: 'Waves held', n: [3, 6, 10] }, { m: 'clean', t: 'Waves without hull damage', n: [1, 3, 5] }, { m: 'cash', t: 'Credits earned', n: [10000, 60000, 200000] },
-  { m: 'heat', t: 'Kills in one streak', n: [10, 20, 40] }, { m: 'bounty', t: 'Gold targets collected', n: [1, 3, 6] }, { m: 'gear', t: 'Gear found', n: [1, 3, 6] }, { m: 'side', t: 'Sidearm kills', n: [8, 20, 45] }
+  { m: 'bounty', t: 'Gold targets collected', n: [1, 3, 6] }, { m: 'gear', t: 'Gear found', n: [1, 3, 6] }, { m: 'side', t: 'Sidearm kills', n: [8, 20, 45] }
 ], CON_CR = [4000, 15000, 40000], CON_XP = [500, 1500, 4000];
 function rollContracts() { const a = CONS.slice(), out = []; for (let i = 0; i < 3; i++) { const c = a.splice(Math.random() * a.length | 0, 1)[0]; out.push({ m: c.m, t: c.t, n: c.n[i], k: i, v: 0 }); } return out; }
 function tally(m, n, top) {
@@ -5176,7 +5171,7 @@ const LEG = {
   lancer: ['ramp', 'Ninth Verdict', 'Each headshot in a row adds 15% damage, up to 90%. A miss resets it.'], longshot: ['chain', 'Quiet Comet', 'Hits arc to the three nearest enemies for half damage.'], wasp: ['sun', 'Pocket Sun', 'Every sixth hit bursts like a small star.'],
   shield: [['nova', 'Slack Tide', 'When your shield breaks, a shockwave hits everything within 7 metres.'], ['full', 'High Water', '25% more damage while your shield is full.']],
   armour: [['guard', 'Last Argument', 'Below 40 hull you take half damage.'], ['mend', 'Second Skin', 'Your hull slowly mends itself up to half.']],
-  module: [['tab', 'Open Tab', 'Kill streaks last twice as long.'], ['midas', 'Midas Loop', 'Fallen enemies always drop credit chits.']]
+  module: [['tab', 'Open Tab', 'Every tenth kill pays five times over.'], ['midas', 'Midas Loop', 'Fallen enemies always drop credit chits.']]
 };
 const mulb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const gMemo = new Map(), rs = () => 1 + (Math.random() * 2147483646 | 0);
@@ -5308,7 +5303,7 @@ function fieldEquip(it) {
   delete P.store[g.gun]; P.reloadT = 0; curW = g.gun; applyLoadout(); P.mag = GS.mag; P.reserve = GS.reserve; P.swapT = 0.5; P.ramp = 0; VIT.w = null; updateWeaponBar(); lastHud = ''; updateAltWidget(true); SFX.draw && SFX.draw(curW);
 }
 function updateGear(dt) {
-  const P = S.p; updateHeat(dt);
+  const P = S.p;
   if (P.mend) { P.hp = Math.min(P.hpMax, P.hp + 45 * dt); P.lagHp = Math.max(P.lagHp, P.hp); if (P.hp >= P.hpMax || P.downed || P.dead) P.mend = 0; }
   if (PK.leg.mend && P.hp > 0 && P.hp < P.hpMax / 2) P.hp = Math.min(P.hpMax / 2, P.hp + 3 * dt);
   for (const e of enemies) {
@@ -5449,7 +5444,7 @@ function renderStyle() {
 // ================= end of a run =================
 function bankRun() { if (!S || S.banked) return; S.banked = 1; sweepGear0(); S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.contracts = (stats.contracts || 0) + S.con.filter(c => c.done).length; stats.gear = (stats.gear || 0) + S.loot.length; saveProg(); }
 function sweepGear0() { for (const d of gDrops.slice()) { const it = d.it; it.i = prog.gear.n++; S.loot.push(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); } else { it.sold = 1; S.score += gVal(it); S.led.sold = (S.led.sold || 0) + gVal(it); } } clearGear(); }
-const LEDN = [['kill', 'Kills'], ['streak', 'Kill streaks'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['sold', 'Gear sold'], ['exfil', 'Got out alive'], ['spent', 'Spent in the field']];
+const LEDN = [['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['sold', 'Gear sold'], ['exfil', 'Got out alive'], ['spent', 'Spent in the field']];
 function renderOver() {
   const m = Math.floor(S.t / 60), sec = String(Math.floor(S.t % 60)).padStart(2, '0'), waves = S.exResult ? S.wave : Math.max(0, S.wave - 1), rec = S.net > 0 && S.net >= (stats.bestHaul || 0), L = S.loot.slice().sort((a, b) => b.r - a.r), max = prog.level >= MAX_LEVEL;
   const hid = new Set(reduceMotion ? [] : L.filter(sealed));
@@ -5457,7 +5452,7 @@ function renderOver() {
     <div class="oright"><div class="oxp"><div><small>XP earned</small><b>+${S.xp.toLocaleString('en-GB')}</b><span>Level ${prog.level}${prog.level > S.lv0 ? ` <em>up ${prog.level - S.lv0}</em>` : ''}</span></div><div class="track"><i id="oXpF" style="transform:scaleX(${prog.level > S.lv0 || max ? 0 : (S.xp0 / xpNeed(S.lv0)).toFixed(3)})"></i></div></div>
     <div class="osec"><small>Contracts · ${S.con.filter(c => c.done).length} of 3 completed</small>${S.con.map(conRow).join('')}</div>
     <div class="osec"><small>Loot collected · ${L.length}</small><div class="oloot">${L.map(i => hid.has(i) ? `<button type="button" class="gt r${i.r}" aria-label="${sealName(i)}, unidentified">${sealIcon(i)}<span>${sealName(i)}</span></button>` : tile(i, '', i.sold ? '<em>Sold</em>' : '')).join('') || '<p class="stnone">No gear dropped this time.</p>'}</div>${S.mats.some(Boolean) ? `<div class="cmats">${S.mats.map((n, i) => n ? matTxt(i, n).replace('</span>', ' ' + MATN[i] + '</span>') : '').join('')}</div>` : ''}</div>
-    <div class="ostat">${[['Waves', waves], ['Kills', S.kills], ['Headshots', S.tr.head || 0], ['Best streak', S.tr.heat || 0], ['Time', `${m}:${sec}`]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join('')}</div></div>`;
+    <div class="ostat">${[['Waves', waves], ['Kills', S.kills], ['Headshots', S.tr.head || 0], ['Gold targets', S.tr.bounty || 0], ['Time', `${m}:${sec}`]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join('')}</div></div>`;
   // the outlines are opened one after another, best last
   const cells = [...$('overBody').querySelectorAll('.oloot .gt')], pick = i => { cells.forEach((o, j) => o.classList.toggle('sel', i === j)); $('oCard').innerHTML = itemCard(L[i], {}); };
   const reveal = i => { const it = L[i], b = cells[i]; if (!hid.has(it) || !b.isConnected) return; hid.delete(it); b.innerHTML = gIcon(it) + `<span>${gearOf(it).name}</span>` + (it.sold ? '<em>Sold</em>' : ''); b.classList.add('rev'); b.setAttribute('aria-label', gearOf(it).name); play(it.r >= 3 ? 'loot.rare' : 'loot', { bus: 'ui', g: 0.5 + it.r * 0.12 }); if (it.r === 4) { play('level', { bus: 'ui', g: 0.7, rate: 0.84 }); pick(i); } };
@@ -6678,7 +6673,7 @@ function onNet(m) {
       if (NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) { e.kx += +m.kx || 0; e.kz += +m.kz || 0; if (m.c) e.chill = 2; if (+m.d > 0) hurtEnemy(e, Math.min(900, +m.d || 0), !!m.h, m.g ? 'gear' : '', m.from); } }
       break;
     case 'kill':
-      if (!NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) killEnemy(e, !!m.h, m.c, m.by); else if (m.by === NET.id) creditKill(ETYPES[m.ty] || 'trooper', !!m.h, m.c); }
+      if (!NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) killEnemy(e, !!m.h, m.c, m.by); else if (m.by === NET.id) creditKill(ETYPES[m.ty] || 'trooper', !!m.h, m.c); else if (S && S.running) squadCash(ETYPES[m.ty] || 'trooper', !!m.h, isBounty(m.n, ETYPES[m.ty])); }
       break;
     case 'dome': if (S && S.running) spawnDome(m.x, m.y, m.z); break;
     case 'vskip': if (NET.host && S && S.running) hostVote(m.from); break;
