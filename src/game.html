@@ -1234,6 +1234,10 @@ const T = THREE;
 const $ = id => document.getElementById(id);
 const game = $('game'), cv = $('cv');
 const isTouch = matchMedia('(pointer: coarse)').matches;
+// Raise SEASON to make everyone start over: older progress is wiped from the browser and ignored on the account server
+// (then overwritten by the new save). Sign-ins, callsigns and settings are kept.
+const SEASON = 2;
+try { if (+localStorage.getItem('vp-season') !== SEASON) { for (const k of ['kessa-prog', 'vp-stats', 'kessa-loadout', 'kessa-fps-best']) localStorage.removeItem(k); localStorage.setItem('vp-season', SEASON); } } catch (e) {}
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (isTouch) $('touchUI').hidden = false;
 
@@ -2190,7 +2194,7 @@ function updateFires(t) { for (const f of fires) { const k = 0.85 + Math.sin(t *
 // A walled sandstone town built around a central market square. You start in the fortified garrison;
 // buyable gates open the square, the side quarters and the vault. Enemies only climb in over the walls of
 // districts you have opened, and find their way to you through the streets with a flow field.
-const DUNE = { zones: { spawn: true }, doors: [], spawns: [], lanterns: [], buys: [] };
+const DUNE = { zones: { spawn: true }, doors: [], spawns: [], lanterns: [] };
 const NAV = { x0: -64, z0: -48, w: 128, h: 108, ready: false, t: 0 };
 function buildDune() {
   const R_ = (a, b) => a + srand() * (b - a);
@@ -2405,23 +2409,6 @@ function buildDune() {
     [32, -26, 10, 10, 7.2], [28, -10, 16, 6, 5.5], [-8, -42, 26, 8, 8], [16, -41, 22, 8, 7], [50, -43, 18, 8, 7.6], [-38, -32, 24, 8, 6]]) mass(x, z, w, d, h);
   for (const [x, z] of [[-30, 56], [-5, 58], [18, 57], [40, 56], [-63, 10], [63, 12], [-63, -20], [63, -30]]) datePalm(x + R_(-1, 1), z + R_(-1, 1), R_(0.9, 1.25));
 
-  // ---- weapons on the walls: a mounted gun on a plank with its price (ammo for one you own is cheaper) ----
-  const wallBuy = (id, cost, x, z, y, nx, nz) => {
-    const g = new T.Group(); g.position.set(x + nx * 0.42, y + 1.55, z + nz * 0.42); g.rotation.y = Math.atan2(nx, nz); scene.add(g);
-    const board = new T.Mesh(new T.BoxGeometry(1.9, 1.0, 0.06), Mwd); board.position.z = -0.03; g.add(board);
-    try { const gm_ = makeGun(id, {}); gm_.scale.setScalar(1.25); gm_.rotation.y = Math.PI / 2; gm_.position.set(0, 0.08, 0.06); gm_.traverse(o => { o.userData.noFit = true; }); g.add(gm_); } catch (e) {}
-    const sc = document.createElement('canvas'); sc.width = 256; sc.height = 64; const sg = sc.getContext('2d');
-    sg.fillStyle = '#20160c'; sg.fillRect(0, 0, 256, 64); sg.strokeStyle = '#e6b84a'; sg.lineWidth = 3; sg.strokeRect(3, 3, 250, 58);
-    sg.fillStyle = '#ffd36a'; sg.font = 'bold 22px sans-serif'; sg.textAlign = 'center'; sg.fillText(wById(id).name.toUpperCase(), 128, 27); sg.font = '16px sans-serif'; sg.fillText(cost.toLocaleString() + '  ·  ammo ' + Math.round(cost * 0.35 / 50) * 50, 128, 50);
-    const pl = new T.Mesh(new T.PlaneGeometry(1.5, 0.38), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc) })); pl.position.set(0, -0.68, 0.01); g.add(pl);
-    DUNE.buys.push({ id, cost, ammo: Math.round(cost * 0.35 / 50) * 50, x: x + nx * 1.0, z: z + nz * 1.0, y });
-  };
-  wallBuy('vk9', 6000, -9, 29.6, 0, 0, -1);                       // just past the Market Gate
-  wallBuy('hail', 5500, -41.6, 22, 0, 1, 0);                      // West Houses
-  wallBuy('breaker', 7000, 41.6, 24, 0, -1, 0);                   // East Stores
-  wallBuy('lancer', 9500, -13.6, -16, HY, 1, 0);                  // Elevated Hall
-  wallBuy('longshot', 12000, -59.6, 9, 0, 1, 0);                  // The Colonnade
-
   // ---- buyable gates ----
   const door = (name, cost, axis, c, a, b, y0, opens) => {
     const w = b - a, mid = (a + b) / 2, cx = axis === 'x' ? mid : c, cz = axis === 'x' ? c : mid;
@@ -2568,23 +2555,6 @@ function duneSpawnPoint() {
   const pool = pts.slice(0, 5); const o = pool[(Math.random() * pool.length) | 0];
   return o ? o.s : DUNE.spawns[0];
 }
-function buyWall(b) {
-  const P = S.p, own = curW === b.id || S.runPrimary === b.id, cost = own ? b.ammo : b.cost;
-  if (S.score < cost) { pickNote(`${CR(cost - S.score)} short`); SFX.deny(); return; }
-  S.score -= cost; spendNote(cost);
-  if (own) {
-    if (curW === b.id) { P.reserve = GS.maxRes; P.mag = GS.mag; P.reloadT = 0; } else { P.store = P.store || {}; P.store[b.id] = { mag: WSTATS[b.id].mag, reserve: WSTATS[b.id].maxRes || WSTATS[b.id].reserve }; }
-    pickNote(`${wById(b.id).name} ammo refilled`); SFX.pickup(); return;
-  }
-  // a new weapon takes the second slot (replacing anything bought before) and comes out straight away
-  P.store = P.store || {}; P.store[curW] = { mag: P.mag, reserve: P.reserve };
-  if (S.runPrimary && S.runPrimary !== b.id) delete P.store[S.runPrimary];
-  S.runPrimary = b.id; S.runGun = null; delete P.store[b.id];
-  P.reloadT = 0; 
-  curW = b.id; applyLoadout(); P.mag = GS.mag; P.reserve = GS.reserve; P.swapT = 0.5;
-  try { $('hbGun').src = thumb(curW); } catch (e) {} updateWeaponBar(); lastHud = ''; updateAltWidget(true);
-  banner(wById(b.id).name, 'Bought off the wall · 1 / 2 to swap', 1.8); SFX.level();
-}
 function openDoor(d, remote, who) {
   d.open = true; if (!remote) { S.score -= d.cost; spendNote(d.cost); if (NET.on) netSend({ t: 'door', i: DUNE.doors.indexOf(d), n: callsign }); }
   const k = boxes.indexOf(d.box); if (k >= 0) boxes.splice(k, 1);
@@ -2600,13 +2570,6 @@ function updateDoors(dt) {
     const dd = Math.hypot(P.x - d.cx, P.z - d.cz); if (dd < bd && Math.abs(P.y - d.y0) < 1.6) { bd = dd; near = d; }
   }
   S.nearDoor = P.dead || P.downed ? null : near;
-  // wall weapons
-  let nb = null, bb = 1.7;
-  if (!S.nearDoor && !P.dead && !P.downed) for (const b of DUNE.buys) { const dd = Math.hypot(P.x - b.x, P.z - b.z); if (dd < bb && Math.abs(P.y - b.y) < 1.5) { bb = dd; nb = b; } }
-  S.nearBuy = nb;
-  const hb = nb && (input.keys.x || input.useHeld);
-  S.buyHold = hb ? (S.buyHold || 0) + dt : 0;
-  if (hb && S.buyHold >= 0.5) { S.buyHold = -0.8; buyWall(nb); }
   const held = S.nearDoor && (input.keys.x || input.useHeld);
   S.doorHold = held ? (S.doorHold || 0) + dt : 0;
   if (held && S.doorHold >= 0.7) { S.doorHold = -0.8; if (S.score >= near.cost) openDoor(near); else { pickNote(`${CR(near.cost - S.score)} short`); SFX.deny(); } }
@@ -4481,9 +4444,9 @@ function updateAltWidget(anim) {
   const txt = `${st.mag} / ${st.reserve}`; if ($('hbAltAmmo').textContent !== txt) $('hbAltAmmo').textContent = txt;
   if (anim) for (const e of [el, el.parentNode]) { e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); }
 }
-// the two weapon slots: on Dunebreak they are your pistol plus whatever you bought off a wall this run
-const primW = () => MAP === 'dune' ? (S && S.runPrimary) || null : loadout.primary === 'none' ? null : loadout.primary;
-const sideW = () => MAP === 'dune' ? (S && S.runSide) || 'wasp' : loadout.sidearm;
+// the two weapon slots
+const primW = () => loadout.primary === 'none' ? null : loadout.primary;
+const sideW = () => loadout.sidearm;
 function switchWeapon() {
   const P = S && S.p; if (!P || P.dead || !S.running || !sideW() || sideW() === 'none' || !primW() || primW() === 'none' || P.swapT > 0) return;
   P.store = P.store || {};
@@ -5248,8 +5211,8 @@ const gVal = it => Math.round([900, 2600, 7500, 22000, 80000][it.r] * (1 + it.l 
 function rollR(luck = 0, min = 0, W = ODDS.kill) { const w = W.map((v, i) => i < min ? 0 : i >= 2 ? v * (1 + luck) : v); let x = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < 5; i++) { x -= w[i]; if (x < 0) return i; } return Math.max(min, 0); }
 function mkItem(r, o = {}) { const k = o.k ?? (Math.random() < (o.g || 0.52) ? 0 : 1 + (Math.random() * 3 | 0)); return { k, b: k ? Math.random() * 3 | 0 : o.b ?? (Math.random() * 6 | 0), r, l: Math.max(1, prog.level + (o.lv || 0)), s: rs(), a: rs(), f: rs(), u: 0 }; }
 const itemById = id => prog.gear.it.find(i => i.i === id), eqItem = slot => itemById(prog.gear.eq[slot]), isEq = it => Object.values(prog.gear.eq).includes(it.i);
-// the gun you are holding is a gear item if one is equipped in that slot (on Dunebreak the primary is whatever you found this run)
-function gunItem(id) { if (typeof MAP !== 'undefined' && MAP === 'dune' && S && S.running && id !== 'wasp') return S.runGun && gearOf(S.runGun).gun === id ? S.runGun : null; for (const s of ['primary', 'sidearm']) { const it = eqItem(s); if (it && gearOf(it).gun === id) return it; } return null; }
+// the gun you are holding is a gear item if one is equipped in that slot
+function gunItem(id) { for (const s of ['primary', 'sidearm']) { const it = eqItem(s); if (it && gearOf(it).gun === id) return it; } return null; }
 function calcGear() {
   PK = { leg: {} }; for (const s of ['shield', 'armour', 'module']) { const it = eqItem(s); if (!it) continue; const g = gearOf(it); for (const k in g.st) PK[k] = (PK[k] || 0) + g.st[k]; if (g.leg) PK.leg[g.leg] = 1; }
   if (S && S.p) { const P = S.p; P.hpMax = 100 + (PK.hp || 0); P.shMax = 100 + (PK.sh || 0); P.hp = Math.min(P.hp, P.hpMax); P.shield = Math.min(P.shield, P.shMax); }
@@ -5338,10 +5301,10 @@ function equipItem(it) {   // from the stash
   const g = gearOf(it); prog.gear.eq[g.slot] = it.i; it.nw = 0; syncLoadout(); saveProg();
 }
 function fieldEquip(it) {
-  const P = S.p, g = gearOf(it); if (it.sold && !(MAP === 'dune' && g.slot === 'primary')) return;
+  const P = S.p, g = gearOf(it); if (it.sold) return;
   if (!g.gun) { equipItem(it); const sh = P.shMax; calcGear(); if (P.shMax > sh) P.shield = Math.min(P.shMax, P.shield + P.shMax - sh); SFX.recharge(); lastHud = ''; return; }
   P.store = P.store || {}; P.store[curW] = { mag: P.mag, reserve: P.reserve };
-  if (MAP === 'dune' && g.slot === 'primary') { if (S.runPrimary && S.runPrimary !== g.gun) delete P.store[S.runPrimary]; S.runPrimary = g.gun; S.runGun = it; it.nw = 0; } else { equipItem(it); if (MAP === 'dune') S.runSide = 'wasp'; }
+  equipItem(it);
   delete P.store[g.gun]; P.reloadT = 0; curW = g.gun; applyLoadout(); P.mag = GS.mag; P.reserve = GS.reserve; P.swapT = 0.5; P.ramp = 0; VIT.w = null; updateWeaponBar(); lastHud = ''; updateAltWidget(true); SFX.draw && SFX.draw(curW);
 }
 function updateGear(dt) {
@@ -5380,9 +5343,9 @@ const sealIcon = it => { const g = gearOf(it); let u = null; if (g.gun) try { u 
 const sealCard = (it, foot) => `<div class="icard r${it.r}"><div class="ih"><b>${sealName(it)}</b><span>Unidentified</span></div><div class="ib">${sealIcon(it)}</div><p>Identified when you get home.</p>${foot || ''}</div>`;
 function gunNums(id, g) { const w = WSTATS[id], s = g ? g.st : {}, M_ = attMods(id, g ? g.att : {}), mg = w.mag + M_.mag, m = s.mag ? Math.max(mg + 1, Math.round(mg * (1 + s.mag))) : mg; return { Damage: w.dmg * w.pellets * M_.dmg * (1 + (s.dmg || 0)), 'Rounds a minute': 60 / (w.rate * M_.rate * (1 - (s.rate || 0))), Magazine: m, 'Reload time': (w.reload || w.shell * m) * M_.reload * (1 - (s.reload || 0)) }; }
 function itemCard(it, o = {}) {
-  const g = gearOf(it), cur = o.cmp ? (g.gun && MAP === 'dune' && S && S.running && g.slot === 'primary' ? S.runGun : eqItem(g.slot)) : null, rows = [];
+  const g = gearOf(it), cur = o.cmp ? eqItem(g.slot) : null, rows = [];
   const line = (l, v, d, good) => rows.push(`<div><span>${l}</span><b>${v}</b><em class="${!d ? '' : good ? 'up' : 'dn'}">${d ? (good ? '▲' : '▼') : ''}</em></div>`);
-  if (g.gun) { const a = gunNums(g.gun, g), cid = cur ? gearOf(cur).gun : g.slot === 'sidearm' ? 'wasp' : (MAP === 'dune' && S && S.running ? S.runPrimary : loadout.primary), b = o.cmp && cid && cid !== 'none' && WSTATS[cid] && !(cur && cur.i && cur.i === it.i) ? gunNums(cid, cur && gearOf(cur)) : null; for (const k in a) { const r = k === 'Reload time', f = v => r ? v.toFixed(1) + 's' : String(Math.round(v)), d = b ? a[k] - b[k] : 0; line(k, f(a[k]), b && f(a[k]) !== f(b[k]) ? d : 0, r ? d < 0 : d > 0); } }
+  if (g.gun) { const a = gunNums(g.gun, g), cid = cur ? gearOf(cur).gun : g.slot === 'sidearm' ? 'wasp' : loadout.primary, b = o.cmp && cid && cid !== 'none' && WSTATS[cid] && !(cur && cur.i && cur.i === it.i) ? gunNums(cid, cur && gearOf(cur)) : null; for (const k in a) { const r = k === 'Reload time', f = v => r ? v.toFixed(1) + 's' : String(Math.round(v)), d = b ? a[k] - b[k] : 0; line(k, f(a[k]), b && f(a[k]) !== f(b[k]) ? d : 0, r ? d < 0 : d > 0); } }
   else { const c = cur && cur.i !== it.i ? gearOf(cur) : null; line(AFF[g.main][0].replace(/^./, m => m.toUpperCase()), affTxt(g.main, g.st[g.main]).split(' ')[0], o.cmp && (!c || c.st[g.main] !== g.st[g.main]) ? (c ? g.st[g.main] - c.st[g.main] : 1) : 0, c ? g.st[g.main] > c.st[g.main] : true); }
   return `<div class="icard r${it.r}"><div class="ih"><b>${g.name}</b><span>${RAR[it.r]} ${g.type.toLowerCase()} · Lv ${it.l}${it.u ? ' · +' + it.u : ''}</span></div><div class="ib">${gIcon(it)}</div><div class="is">${rows.join('')}</div>${g.picks.map(a => `<p>${affTxt(a, g.st[a])}</p>`).join('')}${g.el ? `<p style="color:${ELEM[g.el][2]}">${ELEM[g.el][0]} · ${ELEM[g.el][1]}</p>` : ''}${g.gun && attNames(g.gun, g.att).length ? `<p class="at">${attNames(g.gun, g.att).join(' · ')}</p>` : ''}${g.fin ? `<p class="at"><i class="sw" style="background:linear-gradient(90deg,${css(g.fin.c[0])} 0 34%,${css(g.fin.c[3])} 34% 60%,${css(g.fin.c[1])} 60% 80%,${css(g.fin.c[2])} 80%)"></i>${g.fin.n}</p>` : ''}${g.leg ? `<p class="lg">${g.legT}</p>` : ''}${o.foot || ''}</div>`;
 }
@@ -5707,8 +5670,6 @@ function hud() {
   const st = S.nearStation; let msg = '';
   if (st && S.running) msg = P.mend ? 'Healing…' : st.cd > 0 ? 'Health pack used · back next wave' : P.hp >= P.hpMax ? 'Health full' : (isTouch ? 'Tap USE · health pack · one a wave' : 'Press X · health pack · one a wave');
   if (S.missile || P.downed) msg = '';
-  else if (!msg && S.nearBuy) { const b = S.nearBuy, own = curW === b.id || S.runPrimary === b.id, c = own ? b.ammo : b.cost, nm = wById(b.id).name;
-    msg = S.score >= c ? `${isTouch ? 'Hold USE' : 'Hold X'} · ${own ? nm + ' ammo' : 'buy ' + nm} · ${CR(c)}` : `${own ? nm + ' ammo' : nm} · ${CR(c)} (you have ${CR(S.score)})`; }
   else if (!msg && S.nearDoor) msg = S.score >= S.nearDoor.cost ? `${isTouch ? 'Hold USE' : 'Hold X'} · open ${S.nearDoor.name} · ${CR(S.nearDoor.cost)}` : `${S.nearDoor.name} · ${CR(S.nearDoor.cost)} (you have ${CR(S.score)})`;
   else if (!msg && S.revPeer) msg = S.revHold > 0 ? `Reviving ${S.revPeer.name || 'squadmate'}… ${Math.round(S.revHold / REVIVE_T * 100)}%` : `${isTouch ? 'Hold USE' : 'Hold X'} · revive ${S.revPeer.name || 'squadmate'}`;
   else if (!msg && S.nearTerm) msg = supReady() ? (P.streaks && P.streaks.length >= 3 ? 'Support slots full' : `${isTouch ? 'Tap USE' : 'Press X'} · claim a Predator Missile`) : `Support is back after wave ${S.supNext}`;
@@ -5718,7 +5679,7 @@ function hud() {
   if (ui.prompt.textContent !== msg) ui.prompt.textContent = msg;
   ui.prompt.style.backgroundImage = S.revHold > 0 ? `linear-gradient(90deg, rgba(93,255,150,.35) ${S.revHold / REVIVE_T * 100}%, transparent 0)` : S.exHold > 0 ? `linear-gradient(90deg, rgba(93,255,150,.35) ${S.exHold / EX_HOLD_X * 100}%, transparent 0)` : '';
   ui.prompt.hidden = !msg;
-  ui.tUse.hidden = !(S.nearGear || S.nearDoor || S.nearBuy || (S.nearTerm && supReady()) || (S.nearExTerm && exfilReady()) || S.nearAmmo === 'ready' || (st && S.running && !st.active && st.cd <= 0 && P.hp < P.hpMax));
+  ui.tUse.hidden = !(S.nearGear || S.nearDoor || (S.nearTerm && supReady()) || (S.nearExTerm && exfilReady()) || S.nearAmmo === 'ready' || (st && S.running && !st.active && st.cd <= 0 && P.hp < P.hpMax));
   const scoped = S.running && GS.optic === 'acog' && P.ads > 0.85;
   ui.scope.hidden = !scoped;
   if (scoped) ui.scope.style.setProperty('--d', scopeD() + 'px');
@@ -6303,7 +6264,8 @@ for (const b of document.querySelectorAll('#pTabs button')) b.addEventListener('
 const API = window.KESSA_SERVER ? 'https://' + window.KESSA_SERVER.replace(/^wss?:\/\//, '').replace(/\/$/, '') + '/api' : null;
 let auth = null;
 try { auth = JSON.parse(localStorage.getItem('vp-auth')); } catch (e) {}
-const profileData = () => ({ prog, stats, loadout, callsign, v: 1 });
+const profileData = () => ({ prog, stats, loadout, callsign, v: SEASON });
+const thisSeason = p => p && p.v === SEASON ? p : null;
 async function api(path, method = 'GET', body) {
   const r = await fetch(API + path, { method, headers: { 'content-type': 'application/json', ...(auth ? { authorization: 'Bearer ' + auth.token } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
@@ -6334,7 +6296,7 @@ async function signIn(kind) {
     auth = { token: j.token, name: j.name };
     try { localStorage.setItem('vp-auth', JSON.stringify(auth)); } catch (e) {}
     // keep whichever save has more progress
-    if (j.profile && progScore(j.profile) >= progScore(profileData())) adoptProfile(j.profile); else pushProfile();
+    if (thisSeason(j.profile) && progScore(j.profile) >= progScore(profileData())) adoptProfile(j.profile); else pushProfile();
     if (callsign === 'Operator') { callsign = j.name; try { localStorage.setItem('kessa-name', callsign); } catch (e) {} }
     renderProfile();
   } catch (e) { msg.className = 'amsg err'; msg.textContent = e.message; }
@@ -6354,7 +6316,7 @@ function renderAcct() {
   $('aIn').addEventListener('click', () => signIn('login')); $('aReg').addEventListener('click', () => signIn('register'));
 }
 // on start-up, pull the latest save for a signed-in player
-if (auth && API) api('/profile').then(j => { if (j.profile && progScore(j.profile) > progScore(profileData())) adoptProfile(j.profile); else queueSync(); }).catch(() => {});
+if (auth && API) api('/profile').then(j => { if (thisSeason(j.profile) && progScore(j.profile) > progScore(profileData())) adoptProfile(j.profile); else queueSync(); }).catch(() => {});
 let armTab = 'g';
 function showTab(t) { armTab = t; for (const o of document.querySelectorAll('#armTabs button')) o.setAttribute('aria-pressed', o.dataset.tab === t ? 'true' : 'false'); for (const k of ['g', 'm', 's', 'c']) $(k + 'Panel').hidden = k !== t; if (t === 'g') renderStash(); if (t === 'm') renderMarket(); if (t === 's') renderStyle(); }
 for (const b of document.querySelectorAll('#armTabs button')) b.addEventListener('click', () => showTab(b.dataset.tab));
@@ -8304,7 +8266,7 @@ function refreshRank() {
   $('mXp').textContent = `${prog.xp.toLocaleString()} / ${xpNeed(prog.level).toLocaleString()} XP`;
 }
 function start(tod, seed, wx) {
-  initAudio(); syncLoadout(); applySuit(); S.running = false; S.runGun = null;
+  initAudio(); syncLoadout(); applySuit(); S.running = false;
   if (wx === undefined || MAP !== 'dune') wx = 'clear';   // missions start with clear skies; the weather can turn later
   if (tod === undefined) tod = [0, 1, 2, 2, 3, 3][Math.floor(Math.random() * 6)];
   if (MAP === 'dune') { tod = 4; wx = 'clear'; }
@@ -8314,7 +8276,7 @@ function start(tod, seed, wx) {
   input.fire = false; input.adsToggle = false; input.use = false; input.crouchToggle = false; $('tZoom').classList.remove('on'); $('tCrouch').classList.remove('on');
   updateWeaponBar();
   try { $('hbGun').src = thumb(curW); } catch (e) {}
-  curW = MAP === 'dune' ? (loadout.sidearm && loadout.sidearm !== 'none' ? loadout.sidearm : 'wasp') : loadout.primary !== 'none' ? loadout.primary : loadout.sidearm; if (MAP === 'dune') S.runSide = curW; applyLoadout();   // Dunebreak: everyone starts with just their pistol
+  curW = loadout.primary !== 'none' ? loadout.primary : loadout.sidearm; applyLoadout();
   $('npName').textContent = callsign;
   newGame(); lastHud = ''; S.tod = tod; S.seed = seed;
   setWeather(wx, true); env.nextChange = MAP === 'dune' ? 1e9 : rnd(150, 240); env.flash = 0;
