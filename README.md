@@ -1,6 +1,6 @@
 # Vanguard Protocol
 
-A low-res sci-fi co-op horde shooter that runs in the browser. First map: **Holdout: Kessa**.
+A pixel-art sci-fi co-op horde shooter that runs in the browser. Version 0.2. Maps: **Halvard Station (Kessa)** and **Dunebreak**. Sound and music credits are in CREDITS.md.
 
 ## Play
 
