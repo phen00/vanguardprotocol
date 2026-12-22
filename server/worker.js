@@ -9,11 +9,11 @@
 // Dead connections: every client says something at least once a minute. Anyone silent for longer is dropped, and a player
 // who comes back replaces their own old connection, so nobody appears twice.
 
-const MAX_PLAYERS = 4, SILENT = 100000, CHECK = 30000, PROBE = 4000, ROOM_TTL = 100000;
+const MAX_PLAYERS = 4, SILENT = 100000, CHECK = 30000, PROBE = 4000, ROOM_TTL = 100000, DECK = 16;   // the shared deck (rooms ASTERVALE1, 2, …) holds more than a squad
 
 export class Room {
   constructor(ctx, env) {
-    this.ctx = ctx; this.env = env; this.seen = new Map(); this.meta = null; this.rooms = new Map();
+    this.ctx = ctx; this.env = env; this.seen = new Map(); this.meta = null; this.rooms = new Map(); this.deck = new Map();
   }
 
   async fetch(request) {
@@ -28,7 +28,7 @@ export class Room {
     if (cid && this.players().some(p => p.a.cid === cid && (p.a.k || 0) > k)) return new Response('Superseded by a newer connection', { status: 409 });
     for (const p of this.players()) if ((cid && p.a.cid === cid) || this.isDead(p.a)) this.drop(p.ws, 4001);
     const live = this.players();
-    if (live.length >= MAX_PLAYERS) return new Response('Room is full', { status: 403 });
+    if (live.length >= (/\/ASTERVALE\d$/i.test(path0) ? DECK : MAX_PLAYERS)) return new Response('Room is full', { status: 403 });
 
     const name = (url.searchParams.get('name') || 'Operator').replace(/[^\w .\-]/g, '').slice(0, 16) || 'Operator';
     const lvl = Math.max(1, Math.min(100, parseInt(url.searchParams.get('lvl') || '1', 10) || 1));
@@ -157,11 +157,13 @@ export class Room {
   async lobby(request, path) {
     if (path === '/lobby/report') {
       const r = await request.json().catch(() => null); if (!r || !r.code) return json({ ok: false }, 400);
+      const dk = /^ASTERVALE(\d)$/.exec(r.code); if (dk) { if (r.n) this.deck.set(dk[1], { names: r.names, at: Date.now() }); else this.deck.delete(dk[1]); return json({ ok: true }); }   // who is on which channel of the shared deck
       if (r.n && r.pub) this.rooms.set(r.code, { ...r, at: Date.now() }); else this.rooms.delete(r.code);
       return json({ ok: true });
     }
     const out = []; for (const [k, r] of this.rooms) { if (Date.now() - r.at > ROOM_TTL) { this.rooms.delete(k); continue; } out.push({ code: r.code, n: r.n, max: MAX_PLAYERS, names: r.names, host: r.host, lvl: r.lvl, map: r.map, st: r.st, w: r.w }); }
-    return json({ rooms: out.sort((a, b) => (a.n >= MAX_PLAYERS) - (b.n >= MAX_PLAYERS) || b.n - a.n).slice(0, 40) });
+    const deck = {}; for (const [k, d] of this.deck) { if (Date.now() - d.at > ROOM_TTL) this.deck.delete(k); else deck[k] = d.names; }
+    return json({ deck, rooms: out.sort((a, b) => (a.n >= MAX_PLAYERS) - (b.n >= MAX_PLAYERS) || b.n - a.n).slice(0, 40) });
   }
 
   drop(ws, code) {

@@ -20,7 +20,7 @@ function roster(set) { return [...set].filter(c => !c.dead).map(c => ({ id: c.id
 
 const metas = new Map(), SILENT = +process.env.SILENT || 100000;
 const server = http.createServer((req, res) => {
-  if (req.url.startsWith('/api/rooms')) { const out = []; for (const [code, set] of rooms) { const ps = roster(set), m = metas.get(code), h = ps.find(p => p.id === hostOf(set)); if (ps.length && m && m.pub) out.push({ code, n: ps.length, max: MAX_PLAYERS, names: ps.map(p => p.name), host: h && h.name, lvl: h && h.lvl, map: m.map, st: m.st, w: m.w }); } res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' }); res.end(JSON.stringify({ rooms: out })); return; }
+  if (req.url.startsWith('/api/rooms')) { const out = []; for (const [code, set] of rooms) { const ps = roster(set), m = metas.get(code), h = ps.find(p => p.id === hostOf(set)); if (ps.length && m && m.pub) out.push({ code, n: ps.length, max: MAX_PLAYERS, names: ps.map(p => p.name), host: h && h.name, lvl: h && h.lvl, map: m.map, st: m.st, w: m.w }); } res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' }); const deck = {}; for (const [code, set] of rooms) { const d = /^ASTERVALE(\d)$/.exec(code); if (d && roster(set).length) deck[d[1]] = roster(set).map(p => p.name); } res.end(JSON.stringify({ deck, rooms: out })); return; }
   res.end('Vanguard Protocol local relay is running.');
 });
 setInterval(() => { for (const set of rooms.values()) for (const c of [...set]) if (Date.now() - c.seen > SILENT) c.drop(); }, 1000);
@@ -33,7 +33,7 @@ server.on('upgrade', (req, sock) => {
   const set = rooms.get(code) || new Set(); rooms.set(code, set);
   const cid = url.searchParams.get('cid'); const k = +url.searchParams.get('k') || 0; if (cid && [...set].some(o => o.cid === cid && o.k > k)) { sock.end('HTTP/1.1 409 Conflict\r\n\r\n'); return; } if (cid) for (const o of [...set]) if (o.cid === cid) o.drop();
   if (!rooms.has(code)) rooms.set(code, set);
-  if (roster(set).length >= MAX_PLAYERS) { sock.end('HTTP/1.1 403 Forbidden\r\n\r\n'); return; }
+  if (roster(set).length >= (/^ASTERVALE\d$/.test(code) ? 16 : MAX_PLAYERS)) { sock.end('HTTP/1.1 403 Forbidden\r\n\r\n'); return; }
   const accept = crypto.createHash('sha1').update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
   sock.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ' + accept + '\r\n\r\n');
   const c = { sock, id: crypto.randomUUID().slice(0, 8), name: (url.searchParams.get('name') || 'Operator').slice(0, 16),
