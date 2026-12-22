@@ -928,6 +928,15 @@ body, button, input { font-weight: 400 !important; }
 @media (max-width: 760px) { .hmcols { grid-template-columns: minmax(0, 1fr); } .hmenu { grid-template-columns: 1fr 1fr; } .hmenu .go { grid-column: 1 / -1; } .hmside { order: -1; } }
 #lobby.inhub { background: rgba(8,8,14,.9); } #lobby.inhub .lobmap, #lobby.inhub #lobThr { display: none; }
 #playMenu.inhub .pcard + .pcard, #playMenu.inhub #soloLoadout { display: none; } #playMenu.inhub .pcols { grid-template-columns: minmax(0, 560px); }
+#starmap { padding: 0; background: #08080e; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; overflow: hidden; } #starmap[hidden] { display: none; } .smhead { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px 12px; border-bottom: 3px solid #22283a; background: #0f1019; } .smhead small { font: 17px/1 var(--mono); color: var(--ember); } #game .smhead h2 { font: 38px/.95 var(--display); color: var(--bone); margin: 4px 0 0; }
+.smcols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 372px; } .smview { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; background: #0a0b12; container-type: size; } .smfit { position: relative; width: max(100cqw, 166.67cqh); aspect-ratio: 480 / 288; flex: none; } @media (min-aspect-ratio: 1/1) { .smfit { width: min(100cqw, 166.67cqh); } } #smMap { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; } #smPins { position: absolute; inset: 0; }
+.pin { position: absolute; transform: translateX(-50%); pointer-events: auto; cursor: pointer; border: 0; background: none; padding: 3px 9px 7px; display: grid; justify-items: center; gap: 4px; color: var(--bone); font: 19px/1 var(--display); text-shadow: 2px 2px 0 #0b0a12, -1px -1px 0 #0b0a12, 1px -1px 0 #0b0a12, -1px 1px 0 #0b0a12; } .pin::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 74px; height: 58px; transform: translateX(-50%); } .pin b { font-weight: 400; } .pin i { display: block; width: 62px; height: 6px; background: #0b0a12; padding: 1px; box-sizing: border-box; } .pin i s { display: block; height: 100%; background: #8be07a; } .pin em { font: 15px/1 var(--mono); color: var(--gold); font-style: normal; } .pin:hover, .pin.on { color: var(--gold); } .pin.on { font-size: 23px; } .pin:focus-visible { outline: 2px solid var(--gold); }
+.sec { position: absolute; transform: translate(-50%, -50%); font: 17px/1 var(--mono); letter-spacing: .12em; color: #6f86a4; pointer-events: none; white-space: nowrap; } .sec.f2 { color: #c4705a; } .sec.f0 { color: #6fb096; }
+.smside { background: #12131d; border-left: 3px solid #22283a; padding: 0 20px 18px; overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 12px; pointer-events: auto; } #smBall { width: calc(100% + 40px); margin: 0 -20px; aspect-ratio: 160 / 112; image-rendering: pixelated; flex: none; max-height: 200px; object-fit: contain; background: #0b0b14; } #smInfo { flex: 1; min-height: 0; overflow-y: auto; align-content: start; margin-right: -12px; padding-right: 12px; scrollbar-width: thin; scrollbar-color: #525d70 transparent; display: grid; gap: 9px; font: 18px/1.25 var(--mono); color: var(--k6); } #smInfo > small { color: var(--ember); font-size: 17px; } #smInfo h3 { font: 36px/.95 var(--display); color: var(--bone); margin: 0; } #smInfo p { margin: 0 0 4px; }
+.smrow { display: flex; justify-content: space-between; gap: 12px; border-top: 2px solid #232839; padding-top: 7px; } .smrow b { color: var(--bone); font-weight: 400; text-align: right; } .smrow .syn { color: #7fdcff; } .smrow .hol { color: #e8b04a; } .smlib { display: grid; grid-template-columns: 1fr auto; gap: 6px; border-top: 2px solid #232839; padding-top: 9px; } .smlib b { color: #8be07a; font-weight: 400; } .smlib i { grid-column: 1 / -1; height: 12px; background: #0b0a12; padding: 2px; } .smlib s { display: block; height: 100%; background: #8be07a; } .smlib small, .smthr small { grid-column: 1 / -1; font-size: 16px; }
+.smthr { display: grid; gap: 8px; border-top: 2px solid #232839; padding-top: 9px; } .smthr > div { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; } .smthr button { pointer-events: auto; cursor: pointer; border: 0; background: #2a3044; color: var(--bone); font: 16px/1 var(--display); padding: 10px 0; } .smthr button.on { background: var(--ember); color: #14101c; } .smthr button:disabled:not(.on) { opacity: .32; cursor: default; } #game #smGo { font-size: 24px; padding: 15px; margin-top: auto; flex: none; } #smGo:disabled { opacity: .5; pointer-events: none; }
+@media (max-width: 900px) { .smcols { grid-template-columns: minmax(0, 1fr) 290px; } .pin { font-size: 15px; } .pin.on { font-size: 17px; } .sec { font-size: 14px; } } @media (min-width: 901px) and (max-height: 820px) { #smBall { max-height: 128px; } #smInfo { font-size: 17px; gap: 6px; } #smInfo h3 { font-size: 30px; } .smrow { padding-top: 5px; } } @media (max-height: 520px) { #smBall { max-height: 60px; } #game #smGo { font-size: 18px; padding: 9px; } .smside { padding-bottom: 10px; gap: 8px; } .smhead { padding: 7px 14px; } #game .smhead h2 { font-size: 24px; } .smhead small { display: none; } #smInfo { font-size: 16px; } #smInfo h3 { font-size: 26px; } }
+@media (max-aspect-ratio: 1/1) { .smcols { grid-template-columns: minmax(0, 1fr); grid-template-rows: 40% minmax(0, 1fr); } .smside { border-left: 0; border-top: 3px solid #22283a; } #smBall { display: none; } .smside { padding-top: 14px; } .smfit { width: 100cqw; } .pin { font-size: 13px; } .pin.on { font-size: 14px; } .pin i { width: 40px; } .sec { display: none; } }
 .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 13px; margin: 10px 0 24px; } .cc { background: var(--k2); box-shadow: var(--frame); border-top: 4px solid var(--c); padding: 13px 14px 14px; display: grid; gap: 8px; align-content: start; font: 17px/1.15 var(--mono); color: var(--k6); } .cc.k0 { --c: #6cc05a; } .cc.k1 { --c: #4f9be0; } .cc.k2 { --c: #f59a2c; } .cc i:not(.track i) { font-style: normal; font-size: 15px; color: var(--c); } .cc i.bty { color: #ff6a58 !important; } .cc b { font: 21px/1.1 var(--display); color: var(--bone); min-height: 2.2em; } .cc em { font-style: normal; color: var(--gold); } .cc.none { --c: #343c50; place-items: center; min-height: 118px; align-content: center; } .cc.got { opacity: .5; } .cc button { justify-self: start; margin-top: 3px; } .cc button:disabled { opacity: .5; pointer-events: none; }
 @media (pointer: coarse) { #hhTouch { display: block; pointer-events: auto; } #hhMis { width: 210px; font-size: 15px; right: max(12px, env(safe-area-inset-right, 0px)); top: 10px; } #hhMe { left: max(12px, env(safe-area-inset-left, 0px)); top: 10px; } #hhMe small { font-size: 14px; } #hhUse { left: auto; right: max(20px, env(safe-area-inset-right, 0px)); transform: none; bottom: 26px; } #hhMenu { left: max(14px, env(safe-area-inset-left, 0px)); bottom: 14px; } }
 @media (max-width: 620px) { #hhMis { display: none; } #hhUse { bottom: 92px; } }
@@ -969,7 +978,7 @@ body, button, input { font-weight: 400 !important; }
 <div id="game">
   <canvas id="cv"></canvas>
 
-  <div id="intro" hidden><div class="in-top"><b id="introTod">Insertion</b><div class="in-place">Kessa-4</div><span id="introDate"></span></div><div class="in-c"><small>Deploying in</small><div id="introN">5</div></div></div>
+  <div id="intro" hidden><div class="in-top"><b id="introTod">Insertion</b><div class="in-place" id="introPlace">Kessa-4</div><span id="introDate"></span></div><div class="in-c"><small>Deploying in</small><div id="introN">5</div></div></div>
   <div id="hud" hidden>
   <div class="vignette" id="vig"></div>
   <div class="lowshield" id="lowsh"></div>
@@ -1059,7 +1068,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.8 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.8.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1082,6 +1091,8 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay loadout" id="hubMenu" hidden><div class="lpanel"><div class="eyebrow">Frigate Aster Vale</div><h2>On deck</h2>
     <div class="hmcols"><div class="hmenu"><button class="go" type="button" data-h="back">Back to the deck</button><button class="ghost" type="button" data-h="mission">Missions</button><button class="ghost" type="button" data-h="gear">Armoury</button><button class="ghost" type="button" data-h="crates">Crates</button><button class="ghost" type="button" data-h="board">Contracts</button><button class="ghost" type="button" data-h="squad">Open squads</button><button class="ghost" type="button" data-h="record">Service record</button><button class="ghost" type="button" data-h="set">Settings</button><button class="ghost" type="button" data-h="title">Title screen</button></div>
     <div class="hmside"><div class="attlbl">Channel</div><div id="hmChan"></div><div class="attlbl">Players</div><div id="hmWho"></div></div></div></div></div>
+  <div class="overlay" id="starmap" hidden><div class="smhead"><div><small>Frigate Aster Vale · War table</small><h2>Kessa front</h2></div><button class="ghost" id="smBack" type="button">Close</button></div>
+    <div class="smcols"><div class="smview"><div class="smfit"><canvas id="smMap"></canvas><div id="smPins"></div></div></div><aside class="smside"><canvas id="smBall"></canvas><div id="smInfo"></div><button class="go" id="smGo" type="button">Set course</button></aside></div></div>
   <div class="overlay loadout" id="board" hidden><div class="lpanel"><div class="eyebrow">Frigate Aster Vale · Contracts</div><h2>Contracts</h2>
     <p class="pnote">Carry up to three. They keep their progress from run to run, and new work goes up after every mission.</p>
     <div class="attlbl">With you</div><div class="cgrid" id="bdMine"></div><div class="attlbl">On the board</div><div class="cgrid" id="bdOff"></div>
@@ -7193,7 +7204,7 @@ function netConnect(code) {
 function netReset() {
   for (const p of NET.peers.values()) { if (p.model) scene.remove(p.model.g); if (p.tag) p.tag.remove(); if (p.plate) p.plate.el.remove(); }
   NET.peers.clear();
-  Object.assign(NET, { on: false, ws: null, id: null, host: false, hostId: null });
+  NET.crs = null; Object.assign(NET, { on: false, ws: null, id: null, host: false, hostId: null });
 }
 function netLeave() {
   if (NET.ws) { const w = NET.ws; NET.ws = null; w.onclose = null; try { w.close(); } catch (e) {} }
@@ -7230,7 +7241,7 @@ function feedNote(text) {
 function onNet(m) {
   switch (m.t) {
     case 'welcome':
-      NET.on = true; NET.id = m.id;
+      NET.crs = null; NET.on = true; NET.id = m.id;
       for (const p of m.players) addPeer(p);
       setHost(m.host);
       lobbyStatus(`Connected to room ${NET.room}. Share the code with your squad.`); if (mode === 'hub') toast_(m.players.length > 1 ? 'You are in the squad.' : `Squad started · ${NET.room}`);
@@ -7239,14 +7250,15 @@ function onNet(m) {
       addPeer(m); setHost(m.host); renderLobby();
       if (NET.host) { netSend({ t: 'map', to: m.id, map: MAP }); if (MAP === 'dune' && mode === 'game') setTimeout(() => netSend({ t: 'doors', to: m.id, l: DUNE.doors.map((d, i) => d.open ? i : -1).filter(i => i >= 0) }), 1500); }
       if (mode === 'game') feedNote(`${m.name} joined`); if (mode === 'hub') toast_(`${m.name} joined your squad.`);
-      if (NET.host && (mode === 'travel' || (mode === 'game' && S && S.running))) netSend({ t: 'start', to: m.id, tod: S.tod, seed: S.seed, wx: env.w, map: MAP, thr: runThr });
+      if (NET.host && (mode === 'travel' || (mode === 'game' && S && S.running))) netSend({ t: 'start', to: m.id, tod: S.tod, seed: S.seed, wx: env.w, map: MAP, thr: runThr, wd: runWorld.id }); sendCourse(m.id);
       break;
     case 'leave': removePeer(m.id); setHost(m.host); renderLobby(); break;
     case 'map': if ((m.map === 'dune' ? 'dune' : 'kessa') !== MAP) { lobbyStatus('Switching to the host\'s map…'); goMap(m.map === 'dune' ? 'dune' : 'kessa', NET.room); } break;
     case 'door': if (MAP === 'dune' && S && S.running) { const d = DUNE.doors[m.i]; if (d && !d.open) openDoor(d, true, m.n); } break;
     case 'doors': if (MAP === 'dune' && S && S.running) for (const i of m.l || []) { const d = DUNE.doors[i]; if (d && !d.open) openDoor(d, true); } break;
     case 'start': if (m.map && m.map !== MAP) { goMap(m.map, NET.room); break; }
-      if (mode !== 'travel' && (mode !== 'game' || !S || !S.running)) start(m.tod, m.seed, m.wx, m.thr); break;
+      if (mode !== 'travel' && (mode !== 'game' || !S || !S.running)) start(m.tod, m.seed, m.wx, m.thr, m.wd); break;
+    case 'crs': NET.crs = { w: worldOf(m.w).id, t: Math.max(0, Math.min(9, m.h | 0)) }; if (hub.on) hub.k = ''; break;
     case 'probe': netSend({ t: 'ping', at: Date.now() }); break;
     case 'p': {
       let p = NET.peers.get(m.from); if (!p) { addPeer({ id: m.from, name: m.n || 'Operator', lvl: m.l }); p = NET.peers.get(m.from); if (!p) break; }
@@ -7512,7 +7524,7 @@ $('createBtn').addEventListener('click', () => {
 $('joinBtn').addEventListener('click', () => netConnect($('roomCode').value));
 $('roomCode').addEventListener('keydown', e => { if (e.key === 'Enter') netConnect($('roomCode').value); });
 $('mpStart').addEventListener('click', () => squadStart());
-function squadStart() { if (!NET.host) return; const tod = [0, 1, 2, 2, 3, 3][Math.floor(Math.random() * 6)], seed = 1 + Math.floor(Math.random() * 100000); const wx = 'clear'; netSend({ t: 'start', tod, seed, wx, map: MAP, thr: prog.tsel | 0 }); start(tod, seed, wx, prog.tsel); }
+function squadStart() { if (!NET.host) return; const W_ = worldOf(course().w), tod = W_.tod !== undefined ? W_.tod : [0, 1, 2, 2, 3, 3][Math.floor(Math.random() * 6)], seed = 1 + Math.floor(Math.random() * 100000); const wx = 'clear'; netSend({ t: 'start', tod, seed, wx, map: MAP, thr: prog.tsel | 0, wd: W_.id }); start(tod, seed, wx, prog.tsel, W_.id); }
 let armoryFrom = 'solo';
 $('mpLoadout').addEventListener('click', () => { armoryFrom = 'lobby'; mode = 'loadout'; showOnly('loadout'); $('deployBtn').textContent = 'Back to lobby'; $('deployBtn').hidden = false; showArmory(); });
 $('mpLeave').addEventListener('click', () => { netLeave(); if (hub.on) { hubOpen('squad'); return; } mode = 'menu'; showOnly('playMenu'); });
@@ -7781,7 +7793,7 @@ function startIntro() {
   g.userData.ramp.rotation.x = Math.PI / 2;                            // closed: standing up across the doorway
   S.intro = { t: 0, x0: Math.max(-0.75, Math.min(0.75, P.x * 0.35)), x1: P.x };
   S.introStamp = missionStamp((S.seed || 1) * 7 + 3);
-  $('introDate').textContent = S.introStamp; $('introTod').textContent = TOD.name + ' insertion · ' + WX[env.w].name;
+  $('introPlace').textContent = runWorld.n; $('introDate').textContent = S.introStamp; $('introTod').textContent = TOD.name + ' insertion · ' + WX[env.w].name;
   $('intro').hidden = false; $('introN').textContent = INTRO;
   P.x = S.intro.x0; P.z = INS_Z + 4.2; P.y = floor; P.yaw = 0; P.pitch = -0.04;
   SFX.ramp();
@@ -8861,6 +8873,88 @@ function makePost() {
   P_.resize(); return P_;
 }
 
+// ================= the war table: where in the sector you go next =================
+// Every world lands on one of the two maps there are; what changes is the hour, the name and your own record there.
+const SECT = [{ n: 'Kessa Reach', x: 0.30, y: 0.60, c: [30, 62, 92], f: 1 }, { n: 'Sable Drift', x: 0.36, y: 0.16, c: [40, 52, 70], f: 1 }, { n: 'Ember Line', x: 0.78, y: 0.30, c: [96, 42, 30], f: 2 }, { n: 'The Quiet', x: 0.76, y: 0.86, c: [84, 58, 26], f: 2 }, { n: 'Home Space', x: 0.04, y: 0.30, c: [26, 70, 56], f: 0 }];
+const WORLDS = [
+  { id: 'kessa', n: 'Kessa-4', s: 0, x: 0.30, y: 0.52, r: 13, map: 'kessa', foe: 'Synths', k: 'Colony world', t: 'Highlands, teal lakes and one observatory that stopped answering. Everything starts here.', cond: 'The hour changes from run to run', pal: ['#1d4a63', '#2f8f8f', '#6f8a5a', '#cbbf96'], ice: 1 },
+  { id: 'ashara', n: 'Ashara Reach', s: 0, x: 0.17, y: 0.76, r: 10, map: 'dune', foe: 'The Hollow', k: 'Desert world', t: 'The wells ran dry a century ago. The dead in Dunebreak did not get the message.', cond: 'Pitiless midday sun', pal: ['#8a4a2a', '#c47a3c', '#e2ab62', '#f2d9a0'] },
+  { id: 'wick', n: 'The Wick', s: 0, x: 0.43, y: 0.79, r: 7, map: 'kessa', tod: 3, foe: 'Synths', k: 'Moon', t: 'A burnt-down candle of a moon. It never quite turns its face to the sun.', cond: 'Permanent night', pal: ['#3a3f52', '#5a6076', '#7d8398', '#aab0c0'] },
+  { id: 'tallis', n: 'Tallis', s: 1, x: 0.27, y: 0.20, r: 11, map: 'kessa', tod: 1, foe: 'Synths', k: 'Ice world', t: 'Four hundred kilometres of glacier over a mine nobody admits to owning.', cond: 'Cold, clear daylight', pal: ['#5c8fb4', '#8fc0d8', '#c8e4ee', '#ffffff'], ice: 1 },
+  { id: 'orrin', n: 'Orrin Vale', s: 1, x: 0.47, y: 0.12, r: 10, map: 'kessa', tod: 0, foe: 'Synths', k: 'Forest world', t: 'Green from pole to pole. The patrols come out of the mist at first light.', cond: 'First light', pal: ['#1f4a3c', '#3a7a48', '#6aa04e', '#a8c070'] },
+  { id: 'halden', n: 'Halden Deep', s: 1, x: 0.52, y: 0.34, r: 9, map: 'kessa', tod: 3, foe: 'Synths', k: 'Ocean world', t: 'One ocean, no bottom anybody has found, and a single platform with its lights still on.', cond: 'Night watch', pal: ['#0f2f5a', '#18508a', '#2a7ab0', '#57a8d0'] },
+  { id: 'cinder', n: 'Cinder Ark', s: 2, x: 0.70, y: 0.20, r: 12, map: 'kessa', tod: 2, foe: 'Synths', k: 'Volcanic world', t: 'The foundries that built the first Synths. They never shut down. They stopped taking orders.', cond: 'Red dusk', pal: ['#2a1c22', '#5a2622', '#b0401f', '#ffa040'], hot: 1 },
+  { id: 'bells', n: 'Nine Bells', s: 2, x: 0.86, y: 0.37, r: 14, map: 'kessa', tod: 2, foe: 'Synths', k: 'Gas giant station', t: 'A ring of stations round a storm. Eight of them have gone quiet.', cond: 'Storm dusk', pal: ['#4a2f6a', '#7a4a8c', '#c07a9a', '#f0c0a8'], band: 1, ring: 1 },
+  { id: 'rest', n: 'Morrow\'s Rest', s: 3, x: 0.70, y: 0.80, r: 9, map: 'dune', foe: 'The Hollow', k: 'Grave world', t: 'Settled as a cemetery. The residents have started digging the other way.', cond: 'Pale midday', pal: ['#4a4436', '#6f6750', '#968c6a', '#c8bc94'] },
+  { id: 'unlit', n: 'Unlit', s: 3, x: 0.89, y: 0.73, r: 8, map: 'kessa', tod: 3, foe: 'Synths', k: 'Rogue world', t: 'It has no star. Something down there is keeping it warm.', cond: 'No sun at all', pal: ['#14121c', '#262236', '#3c3654', '#6a5f92'] }
+];
+const worldOf = id => WORLDS.find(w => w.id === id) || WORLDS[0], worldFor = map => WORLDS.find(w => w.map === map);
+let runWorld = WORLDS[0]; const LANES = [['kessa', 'ashara'], ['kessa', 'wick'], ['kessa', 'tallis'], ['tallis', 'orrin'], ['orrin', 'halden'], ['kessa', 'halden'], ['halden', 'cinder'], ['cinder', 'bells'], ['wick', 'rest'], ['rest', 'unlit'], ['bells', 'unlit']];
+// your own course, or the host's when you fly with somebody else
+const course = () => { if (NET.on && !NET.host && NET.crs) return NET.crs; let w = worldOf(prog.world); if (w.map !== MAP) w = worldFor(MAP); return { w: w.id, t: prog.tsel | 0 }; };
+const sendCourse = to => { if (NET.on && NET.host) netSend({ t: 'crs', w: course().w, h: course().t, ...(to ? { to } : {}) }); };
+const wrec = id => (prog.ws && prog.ws[id]) || { w: 0, b: 0, r: 0 };   // waves held there, best wave, runs
+const smNoise = (x, y, s) => { const h = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); }, i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; };
+const hexRGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], smPal = new Map();
+// a world, one pixel at a time: four colours of ground, a lit side, a dithered edge to the night
+function drawWorld(g, cx, cy, r, w, rot, big) {
+  if (!smPal.has(w.id)) smPal.set(w.id, w.pal.map(hexRGB)); const P = smPal.get(w.id), S_ = WORLDS.indexOf(w) + 1, pad = w.ring ? Math.ceil(r * 1.9) : r + 3, n = pad * 2 + 1, im = g.getImageData(cx - pad, cy - pad, n, n), D = im.data, lx = -0.62, ly = -0.45, lz = 0.64;
+  for (let y = -pad; y <= pad; y++) for (let x = -pad; x <= pad; x++) {
+    const d = Math.hypot(x, y) / (r + 0.35), i = ((y + pad) * n + x + pad) * 4; let c = null, a = 1;
+    if (d <= 1) {
+      const z = Math.sqrt(1 - d * d), X = x / r, Y = y / r, lon = Math.atan2(X, z) + rot, lat = Math.asin(Math.max(-1, Math.min(1, Y))), f = big ? 3.2 : 2.2; let v = w.band ? 0.5 + 0.5 * Math.sin(lat * 9 + smNoise(lon * 3, lat * 4, S_) * 2.4) : smNoise(Math.cos(lon) * f + 9, Math.sin(lon) * f + lat * f * 1.7, S_) * 0.62 + smNoise(Math.cos(lon) * f * 2.6 + 3, Math.sin(lon) * f * 2.6 + lat * f * 4, S_ + 5) * 0.38;
+      let k = v < 0.4 ? 0 : v < 0.55 ? 1 : v < 0.7 ? 2 : 3; if (w.ice && Math.abs(lat) > 1.12 + v * 0.15) k = 3; const L = X * lx + Y * ly + z * lz + (((x + y) & 1) ? 0.07 : -0.07), m = L > 0.55 ? 1.12 : L > 0.22 ? 0.86 : L > -0.05 ? 0.5 : 0.2; c = P[k].map(q => q * m); if (w.hot && k === 3) c = [255, 150, 50]; if (d > 0.86 && L > 0.1) c = c.map((q, j) => q * 0.6 + [150, 205, 255][j] * 0.4);
+    } else if (big && d < 1 + 3 / r && !w.ring) { c = [120, 180, 240]; a = 0.35 * (x * lx + y * ly > 0 ? 1 : 0.25); }
+    if (w.ring) { const u = x, v = y * 3.4 + x * 0.9, q = Math.hypot(u, v) / r; if (q > 1.35 && q < 1.85 && (d > 1 || y * 3.4 + x * 0.9 > 0) && ((q * 12 | 0) % 3)) { c = [214, 176, 150]; a = 1; } }
+    if (c) for (let j = 0; j < 3; j++) D[i + j] = D[i + j] * (1 - a) + Math.min(255, c[j]) * a; if (c) D[i + 3] = 255;
+  }
+  g.putImageData(im, cx - pad, cy - pad);
+}
+const sm = { w: null, t: 0, base: null, bt: 0, cv: null };
+const SMW = 480, SMH = 288;
+function smBase() {
+  if (sm.base) return; const c = document.createElement('canvas'); c.width = SMW; c.height = SMH; const g = c.getContext('2d'), im = g.createImageData(SMW, SMH), D = im.data, own = new Uint8Array(SMW * SMH);
+  for (let y = 0; y < SMH; y++) for (let x = 0; x < SMW; x++) { const nx = x + (smNoise(x / 34, y / 34, 3) - 0.5) * 62, ny = y + (smNoise(x / 34, y / 34, 9) - 0.5) * 62; let b = 1e9, k = 0; SECT.forEach((s, i) => { const d = Math.hypot(nx - s.x * SMW, (ny - s.y * SMH) * 1.15); if (d < b) { b = d; k = i; } }); own[y * SMW + x] = k; }
+  for (let y = 0; y < SMH; y++) for (let x = 0; x < SMW; x++) {
+    const i = y * SMW + x, k = own[i], C = SECT[k].c, edge = (x + 1 < SMW && own[i + 1] !== k) || (y + 1 < SMH && own[i + SMW] !== k), n = smNoise(x / 46, y / 46, 21) * 0.65 + smNoise(x / 15, y / 15, 4) * 0.35, dz = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]][y & 3][x & 3] / 16, lv = Math.floor(n * 5 + dz) / 5, hx = SECT[k].f === 2 && (x + y) % 9 === 0;
+    let q = C.map((v, j) => [9, 10, 18][j] + v * (0.10 + 0.5 * Math.max(0, lv - 0.3))); if (hx) q = q.map((v, j) => v + C[j] * 0.13); if ((x % 24 === 0 || y % 24 === 0)) q = q.map(v => v + 7); if (edge) q = C.map(v => Math.min(255, v * 1.9 + 24)); const st = smNoise(x * 7.7, y * 9.1, 77); if (!edge && st > 0.994) q = [200, 214, 230]; D[i * 4] = q[0]; D[i * 4 + 1] = q[1]; D[i * 4 + 2] = q[2]; D[i * 4 + 3] = 255;
+  }
+  g.putImageData(im, 0, 0); for (const w of WORLDS) drawWorld(g, Math.round(w.x * SMW), Math.round(w.y * SMH), w.r, w, 0.4); sm.base = c;
+}
+function openStarmap() { sm.w = course().w; sm.th = course().t; sm.wait = NET.on && !NET.host; showOnly('starmap'); smBase(); smLabels(); smSide(); sm.t = sm.bt = 0; }
+function smLabels() {
+  $('smPins').innerHTML = WORLDS.map(w => { const q = wrec(w.id), p = Math.min(100, q.w), here = w.id === course().w; return `<button type="button" class="pin f${SECT[w.s].f}${w.id === sm.w ? ' on' : ''}" data-w="${w.id}" style="left:${w.x * 100}%;top:${((w.y * SMH + w.r + 8) / SMH * 100).toFixed(2)}%"><b>${w.n}</b><i><s style="width:${p}%"></s></i>${here ? '<em>Course set</em>' : ''}</button>`; }).join('') + SECT.map(s => `<span class="sec f${s.f}" style="left:${(s.n === 'Home Space' ? 0.065 : s.n === 'The Quiet' ? 0.8 : s.n === 'Ember Line' ? 0.86 : s.n === 'Sable Drift' ? 0.38 : 0.36) * 100}%;top:${(s.n === 'Home Space' ? 0.44 : s.n === 'The Quiet' ? 0.95 : s.n === 'Ember Line' ? 0.08 : s.n === 'Sable Drift' ? 0.045 : 0.94) * 100}%">${s.n}</span>`).join('');
+  for (const b of $('smPins').querySelectorAll('.pin')) b.addEventListener('click', () => smPick(b.dataset.w));
+}
+function smPick(id) { if (id === sm.w) return; sm.w = id; SFX.tick(); smLabels(); smSide(); sm.bt = 0; }
+function smSide() {
+  const w = worldOf(sm.w), q = wrec(w.id), p = Math.min(100, q.w), S_ = SECT[w.s], wait = sm.wait, lv = 10 + sm.th * 50;
+  $('smInfo').innerHTML = `<small>${S_.n} · ${w.k}</small><h3>${w.n}</h3><p>${w.t}</p>
+    <div class="smrow"><span>Held by</span><b class="${w.foe === 'Synths' ? 'syn' : 'hol'}">${w.foe}</b></div><div class="smrow"><span>Landing site</span><b>${w.map === 'dune' ? 'Dunebreak' : 'Vesper Point'}</b></div><div class="smrow"><span>Conditions</span><b>${w.cond}</b></div>
+    <div class="smlib"><span>${p >= 100 ? 'Secured' : 'Your campaign'}</span><b>${p}%</b><i><s style="width:${p}%"></s></i><small>${q.r ? `${q.w} ${q.w === 1 ? 'wave' : 'waves'} held in ${q.r} ${q.r === 1 ? 'run' : 'runs'} · best ${q.b}` : 'You have not set foot here yet. Hold 100 waves to secure it.'}</small></div>
+    <div class="smthr"><span>Threat</span><div>${Array.from({ length: 10 }, (_, i) => `<button type="button" data-t="${i}" aria-label="${i ? 'Threat ' + ROMAN_[i] : 'Standard'}${i > prog.tmax && !wait ? ', locked' : ''}" class="${i === sm.th ? 'on' : ''}" ${i > prog.tmax || wait ? 'disabled' : ''}>${i ? ROMAN_[i] : '0'}</button>`).join('')}</div><small>${sm.th ? 'Threat ' + ROMAN_[sm.th] : 'Standard'} · starts at level ${lv}${sm.th ? ` · pays ${35 * sm.th}% more` : ''}${sm.th === prog.tmax && prog.tmax < 9 && !wait ? ` · hold wave 10 to unlock ${ROMAN_[prog.tmax + 1]}` : ''}</small></div>`;
+  $('smGo').textContent = wait ? 'The host sets the course' : 'Set course'; $('smGo').disabled = wait;
+  for (const b of $('smInfo').querySelectorAll('[data-t]')) b.addEventListener('click', () => { sm.th = +b.dataset.t; SFX.tick(); smSide(); });
+}
+function smGo() {
+  if (sm.wait) return; const w = worldOf(sm.w); prog.world = w.id; prog.tsel = sm.th; saveProg(); play('objective', { bus: 'ui', g: 0.7 });
+  if (w.map !== MAP) { if (NET.on) netSend({ t: 'map', map: w.map }); const code = NET.on ? NET.room : ''; $('smGo').textContent = 'Plotting course…'; $('smGo').disabled = true; setTimeout(() => goMap(w.map, code), 250); return; }
+  sendCourse(); hubBack(); toast_(`Course set for ${w.n}. Board the dropship when you are ready.`);
+}
+function smTick(dt) {
+  sm.t += dt; if ((sm.bt -= dt) > 0) return; sm.bt = 0.08; const c = $('smMap'), g = c.getContext('2d'); if (c.width !== SMW) { c.width = SMW; c.height = SMH; } g.drawImage(sm.base, 0, 0); const at = id => { const w = worldOf(id); return [w.x * SMW, w.y * SMH, w.r]; };
+  // supply lanes: dots that crawl along
+  for (const [a, b] of LANES) { const [x0, y0, r0] = at(a), [x1, y1, r1] = at(b), L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L; for (let d = r0 + 6 + (sm.t * 7) % 7; d < L - r1 - 5; d += 7) { g.fillStyle = 'rgba(190,208,226,.42)'; g.fillRect(Math.round(x0 + ux * d), Math.round(y0 + uy * d), 2, 1); } }
+  // the ship waits off the world you last set course for, and the plotted jump runs to the one you are looking at
+  const [hx, hy, hr] = at(course().w), [x, y, r] = at(sm.w), sx = Math.round(hx + hr + 8), sy = Math.round(hy - hr - 5); if (sm.w !== course().w) { const L = Math.hypot(x - sx, y - sy); for (let d = 6 + (sm.t * 22) % 9; d < L - r - 7; d += 9) { g.fillStyle = '#f8c56c'; g.fillRect(Math.round(sx + (x - sx) / L * d), Math.round(sy + (y - sy) / L * d), 3, 2); } }
+  g.fillStyle = '#0b0a12'; for (const [a, b, q, e] of [[-6, -2, 13, 5], [-2, -5, 5, 10]]) g.fillRect(sx + a, sy + b, q, e); g.fillStyle = '#f4f0e2'; g.fillRect(sx - 5, sy - 1, 11, 3); g.fillRect(sx - 1, sy - 4, 3, 8); g.fillStyle = '#e89a48'; g.fillRect(sx - 5, sy, 2, 1);
+  // brackets round the choice, and a slow sweep
+  const R0 = r + 6 + Math.round(1.5 + 1.5 * Math.sin(sm.t * 4)); g.fillStyle = '#f8c56c'; for (const a of [-1, 1]) for (const b of [-1, 1]) { g.fillRect(Math.round(x + a * R0) - (a > 0 ? 5 : 0), Math.round(y + b * R0), 6, 2); g.fillRect(Math.round(x + a * R0), Math.round(y + b * R0) - (b > 0 ? 4 : 0), 2, 6); } const sw = (sm.t * 46) % (SMW + 120) - 60; g.fillStyle = 'rgba(150,215,255,.05)'; g.fillRect(sw, 0, 22, SMH); g.fillRect(sw + 16, 0, 6, SMH);
+  const q = $('smBall'), k = q.getContext('2d'); if (q.width !== 160) { q.width = 160; q.height = 112; } k.fillStyle = '#0b0b14'; k.fillRect(0, 0, 160, 112); for (let i = 0; i < 46; i++) { const v = smNoise(i * 3.3, 1.7, 8), u = smNoise(i * 5.1, 9.2, 2); k.fillStyle = i % 5 ? '#39415a' : '#9fb4c8'; k.fillRect(v * 160 | 0, u * 112 | 0, 1, 1); } const W_ = worldOf(sm.w); drawWorld(k, 80, 56, W_.ring ? 34 : 44, W_, sm.t * 0.16, true);
+}
+$('smGo').addEventListener('click', smGo); $('smBack').addEventListener('click', () => hubBack());
+addEventListener('keydown', e => { if ($('starmap').hidden) return; const k = e.key.toLowerCase(), i = WORLDS.findIndex(w => w.id === sm.w); if (k === 'arrowright' || k === 'd') smPick(WORLDS[(i + 1) % WORLDS.length].id); else if (k === 'arrowleft' || k === 'a') smPick(WORLDS[(i + WORLDS.length - 1) % WORLDS.length].id); else if (k === 'enter' && !e.repeat && document.activeElement.tagName !== 'BUTTON') smGo(); });
+
 // ================= the Aster Vale: the deck you walk around between missions =================
 // Its own small scene, in third person. Stations open the same screens the menus use; the dropship at the far end starts the run.
 // Everyone who is aboard sees everyone else: a second, separate connection carries only where people stand.
@@ -8972,7 +9066,7 @@ function buildHub() {
   for (const s of hub.stations) if (s.hot) { const m = new T.Sprite(new T.SpriteMaterial({ map: mk, color: 0xffc04a, transparent: true, alphaTest: 0.5 })); m.scale.set(0.36, 0.52, 1); hubScene.add(m); s.mk = m; }
   hub.me = hubFolk(palOf(loadout.suit)); hub.me.ph0 = 0;
 }
-const MAPN = () => MAP === 'dune' ? 'Dunebreak' : 'Vesper Point', THRN = () => prog.tsel ? 'Threat ' + ROMAN_[prog.tsel] : 'Standard';
+const MAPN = () => worldOf(course().w).n, THRN = () => course().t ? 'Threat ' + ROMAN_[course().t] : 'Standard';
 // ---- in and out
 function enterHub(pos) {
   try { buildHub(); } catch (e) { console.error(e); toMenu(); return; }
@@ -8992,12 +9086,13 @@ function hubOpen(id) {
   hub.ui = true; hub.had = false; input.keys = {}; hubHudShow(false); if (document.pointerLockElement) document.exitPointerLock(); SFX.tick();
   const arm = t => { armoryFrom = 'hub'; mode = 'loadout'; showOnly('loadout'); $('deployBtn').hidden = true; showArmory(); showTab(t); };
   if (id === 'gear') arm('g'); else if (id === 'crates') arm('m'); else if (id === 'suit') arm('s'); else if (id === 'class') arm('c');
-  else { mode = 'menu'; if (id === 'mission') { $('playMenu').classList.add('inhub'); $('soloDeploy').textContent = 'Set course'; showOnly('playMenu'); } else if (id === 'squad') { $('lobby').classList.add('inhub'); showOnly('lobby'); renderLobby(); $('lobBack').hidden = false; $('mpLeave').hidden = !NET.on; if (!NET.on) lobbyStatus('Start a squad, join one from the list, or walk up to somebody on the deck.'); } else if (id === 'board') { showOnly('board'); renderBoard(); } else if (id === 'record') { showOnly('profile'); renderProfile(); } else if (id === 'menu') { showOnly('hubMenu'); hubWho.t = 0; hub.wk = ''; hubMenu(); } }
+  else { mode = 'menu'; if (id === 'mission') openStarmap(); else if (id === 'squad') { $('lobby').classList.add('inhub'); showOnly('lobby'); renderLobby(); $('lobBack').hidden = false; $('mpLeave').hidden = !NET.on; if (!NET.on) lobbyStatus('Start a squad, join one from the list, or walk up to somebody on the deck.'); } else if (id === 'board') { showOnly('board'); renderBoard(); } else if (id === 'record') { showOnly('profile'); renderProfile(); } else if (id === 'menu') { showOnly('hubMenu'); hubWho.t = 0; hub.wk = ''; hubMenu(); } }
 }
 // back to walking; false when the hub isn't where we came from
-function hubBack() {
-  if (!hub.on) return false; hub.ui = false; mode = 'hub'; showOnly(null); calcGear(); hubDress(); hubBoardTex(); hubHudShow(true); HN.t = 0;
-  if (!isTouch && lookMode === 'lock' && navigator.userActivation && navigator.userActivation.isActive) lockPointer(); return true;
+function hubBack(e) {
+  if (!hub.on) return false; const esc = e === 'esc'; hub.shut = performance.now(); hub.had = false; hub.ui = false; mode = 'hub'; showOnly(null); calcGear(); hubDress(); hubBoardTex(); hubHudShow(true); HN.t = 0;
+  // the browser lets go of the mouse on the same press of Escape, so take it back a moment later
+  const grab = () => { if (mode === 'hub' && !hub.ui && !isTouch && lookMode === 'lock' && navigator.userActivation && navigator.userActivation.isActive) lockPointer(); }; if (esc) setTimeout(grab, 350); else grab(); return true;
 }
 function hubLaunch() {
   if (NET.on && !NET.host) { const h = NET.peers.get(NET.hostId); toast_(`${h ? h.name : 'The host'} launches the ship. You go when they do.`); SFX.deny(); return; }
@@ -9005,9 +9100,9 @@ function hubLaunch() {
 }
 // ---- the pages in the corner
 function hubPanel() {
-  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), MAP, prog.tsel, prog.con.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
+  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), MAPN(), THRN(), prog.con.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
   $('hhMe').innerHTML = `<span>${badgeSVG(prog.level, 44)}</span><div><b></b><small>Level ${prog.level} · ${rk.title}</small><small>Gear level <u>${Math.floor(PK.gl || 0)}</u> · <i>${CR(prog.cr)}</i></small></div>`; $('hhMe').querySelector('b').textContent = callsign;
-  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${THRN()} · starts at level ${10 + (prog.tsel | 0) * 50}</span>${prog.con.length ? '<small>Contracts</small>' + prog.con.map(c => `<div><span>${c.t}</span><em>${c.v.toLocaleString('en-GB')} / ${c.n.toLocaleString('en-GB')}</em></div>`).join('') : ''}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
+  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${THRN()} · starts at level ${10 + course().t * 50}</span>${prog.con.length ? '<small>Contracts</small>' + prog.con.map(c => `<div><span>${c.t}</span><em>${c.v.toLocaleString('en-GB')} / ${c.n.toLocaleString('en-GB')}</em></div>`).join('') : ''}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
 }
 function hubToast(a, b, f, g) { const e = $('hhAsk'); e.innerHTML = `<b></b><div><button class="go" type="button">${b}${isTouch ? '' : ' · Y'}</button><button class="ghost" type="button">No${isTouch ? '' : ' · N'}</button></div>`; e.querySelector('b').textContent = a; e.hidden = false; hub.ask = [f, g]; const [y, n] = e.querySelectorAll('button'); y.onclick = () => hubAnswer(1); n.onclick = () => hubAnswer(0); clearTimeout(hub.askT); hub.askT = setTimeout(() => hubAnswer(0), 20000); play('objective', { bus: 'ui', g: 0.6 }); }
 function hubAnswer(y) { if (!hub.ask) return; const [f, g] = hub.ask; hub.ask = null; $('hhAsk').hidden = true; clearTimeout(hub.askT); if (y) f(); else if (g) g(); }
@@ -9098,11 +9193,11 @@ const hubLook = (dx, dy, s) => { if (hub.boarding) return; hub.yaw -= dx * s; hu
 function hubUse() { const n = hub.near; if (!n || hub.ui || hub.boarding) return; if (n.p) hubMeet(n.p); else hubOpen(n.id); }
 document.addEventListener('mousemove', e => { if (mode !== 'hub' || isTouch || !sane(e.movementX, e.movementY)) return; if (document.pointerLockElement === cv || (lookMode === 'drag' && e.buttons & 2)) hubLook(e.movementX, e.movementY, SENS * CFG.sens); });
 cv.addEventListener('mousedown', () => { if (mode === 'hub' && !isTouch && lookMode === 'lock' && document.pointerLockElement !== cv) lockPointer(); });
-document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement === cv) { hub.had = mode === 'hub'; return; } const had = hub.had; hub.had = false; if (had && mode === 'hub' && !hub.ui && !hub.boarding && !document.hidden) hubOpen('menu'); });
+document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement === cv) { hub.had = mode === 'hub'; return; } const had = hub.had; hub.had = false; if (performance.now() - (hub.shut || 0) < 700) return; if (had && mode === 'hub' && !hub.ui && !hub.boarding && !document.hidden) hubOpen('menu'); });
 addEventListener('keydown', e => {
-  if (!hub.on || (e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) return; const k = e.key.toLowerCase(); if (hub.ask && !e.repeat && (k === 'y' || k === 'n')) { hubAnswer(k === 'y'); return; }
+  if (!hub.on) return; const k = e.key.toLowerCase(); if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) { if (k === 'escape') e.target.blur(); else return; } if (k === 'escape' && (e.repeat || performance.now() - (hub.shut || 0) < 300)) return; if (hub.ask && !e.repeat && (k === 'y' || k === 'n')) { hubAnswer(k === 'y'); return; }
   if (mode === 'hub') { if (k === ' ' || k.startsWith('arrow')) e.preventDefault(); if ((k === 'x' || k === 'e' || k === 'enter') && !e.repeat) hubUse(); if (k === 'escape' && performance.now() - unlockedAt > 300) hubOpen('menu'); }
-  else if (k === 'escape' && hub.ui && $('settings').hidden && performance.now() - unlockedAt > 300) { if (!$('loadout').hidden && detailOpen) return; hubBack(); }
+  else if (k === 'escape' && hub.ui) { if (!$('settings').hidden) closeSettings(); else if (!$('crate').hidden) { const b = $('crDone'); if (b && !b.hidden) b.click(); } else if (!$('loadout').hidden && detailOpen) $('detailBack').click(); else hubBack('esc'); }
 });
 { const pad = $('hhTouch'); let mv = null, lk = null; pad.addEventListener('pointerdown', e => { initAudio(); if (e.clientX < W * 0.45 && !mv) { mv = { id: e.pointerId, x: e.clientX, y: e.clientY }; $('hhStick').hidden = false; $('hhStick').style.left = e.clientX + 'px'; $('hhStick').style.top = e.clientY + 'px'; } else if (!lk) lk = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { pad.setPointerCapture(e.pointerId); } catch (q) {} e.preventDefault(); });
   pad.addEventListener('pointermove', e => { if (mv && mv.id === e.pointerId) { let dx = e.clientX - mv.x, dy = e.clientY - mv.y; const d = Math.hypot(dx, dy), m = 50; if (d > m) { dx *= m / d; dy *= m / d; } hub.stick = [dx / m, -dy / m]; $('hhStick').firstElementChild.style.transform = `translate(${dx}px, ${dy}px)`; } else if (lk && lk.id === e.pointerId) { hubLook(e.clientX - lk.x, e.clientY - lk.y, 0.0058 * CFG.touchSens); lk.x = e.clientX; lk.y = e.clientY; } });
@@ -9136,7 +9231,7 @@ function frame_(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (AC) { if (mode === 'game' || mode === 'travel') { if (music.on) musicStop(mode === 'travel' ? 3 : 1); if (mode === 'game' && S && S.running) scoreTick(dt); } else { scoreStop(); if (!music.on) musicPlay(); } audioTick(paused ? 0 : dt); }
   if (mode === 'travel') renderTravel(dt);
-  else if (mode !== 'game') { if (hub.on) renderHub(dt); else renderMenu(dt); if (mode === 'loadout' && detailOpen) renderPreview(); }
+  else if (mode !== 'game') { if (hub.on) { renderHub(dt); if (!$('starmap').hidden) smTick(dt); } else renderMenu(dt); if (mode === 'loadout' && detailOpen) renderPreview(); }
   else if (S) {
     if (S.running && (NET.on || (!paused && !document.hidden))) { let d = dt; if (hitStop > 0) { hitStop -= dt; d = dt * 0.08; } update(d); updateFX(d, S.p); }
     placeCamera(); updateGrass();
@@ -9163,6 +9258,7 @@ function recordRun() {
   S.recorded = true;
   const cleared = S.exResult ? S.wave : Math.max(0, S.wave - 1);
   if (S.exResult === 'out') stats.exfils = (stats.exfils || 0) + 1;
+  { prog.ws = prog.ws || {}; const q = prog.ws[runWorld.id] || (prog.ws[runWorld.id] = { w: 0, b: 0, r: 0 }); q.w += cleared; q.r++; q.b = Math.max(q.b, cleared); saveProg(); }
   stats.matches++; stats.kills += S.kills; stats.waves += cleared; stats.bestWave = Math.max(stats.bestWave, cleared); stats.xp += S.xp; stats.time += S.t;
   try { localStorage.setItem('vp-stats', JSON.stringify(stats)); } catch (e) {}
   queueSync();
@@ -9183,7 +9279,7 @@ function renderProfile() {
   rows.sort((a, b) => a[0] - b[0]);
   $('pRewards').innerHTML = rows.map(([l, n, d]) => `<div class="${prog.level >= l ? 'got' : ''}"><em>Lv ${l}</em><span><b>${n}</b><br><small>${d}</small></span><em>${prog.level >= l ? 'Unlocked' : 'Locked'}</em></div>`).join('');
 }
-function showOnly(id) { if (arguments[0] === 'playMenu' || arguments[0] === 'lobby') setTimeout(renderThreat); for (const k of ['menu', 'loadout', 'pause', 'over', 'lobby', 'playMenu', 'profile', 'board', 'hubMenu']) $(k).hidden = k !== id; $('score').hidden = true; $('settings').hidden = true; scoreSticky = false; }
+function showOnly(id) { if (arguments[0] === 'playMenu' || arguments[0] === 'lobby') setTimeout(renderThreat); for (const k of ['menu', 'loadout', 'pause', 'over', 'lobby', 'playMenu', 'profile', 'board', 'hubMenu', 'starmap']) $(k).hidden = k !== id; $('score').hidden = true; $('settings').hidden = true; scoreSticky = false; }
 function refreshRank() {
   const rk = rankOf(prog.level);
   $('mBadge').innerHTML = badgeSVG(prog.level, 72);
@@ -9201,7 +9297,8 @@ function renderThreat() {
     for (const b of e.querySelectorAll('button')) b.addEventListener('click', () => { prog.tsel = t + +b.dataset.t; saveProg(); SFX.tick(); renderThreat(); });
   }
 }
-function start(tod, seed, wx, thr = 0) {
+function start(tod, seed, wx, thr = 0, wid = '') {
+  runWorld = worldOf(wid || course().w); if (runWorld.map !== MAP) runWorld = worldFor(MAP); if (tod === undefined && runWorld.tod !== undefined) tod = runWorld.tod;
   leaveHub(); runThr = thr | 0;
   initAudio(); syncLoadout(); applySuit(); S.running = false;
   if (wx === undefined || MAP !== 'dune') wx = 'clear';   // missions start with clear skies; the weather can turn later
@@ -9225,13 +9322,13 @@ function start(tod, seed, wx, thr = 0) {
     for (const p of NET.peers.values()) if (p.model) p.model.g.visible = true;
   }
   if (!isTouch && navigator.userActivation && navigator.userActivation.isActive) lockPointer();   // lock now, while the click still counts as a user gesture
-  if (MAP === 'dune') startTravel('approach', 'Holdout: Dunebreak', 'Ashara Reach · Kessa system', () => {
+  if (MAP === 'dune') startTravel('approach', 'Holdout: Dunebreak', `${runWorld.n} · ${SECT[runWorld.s].n}`, () => {
     mode = 'game'; lastHud = ''; S.calmT = 3; $('hud').hidden = false;
     const P = S.p; P.x = NET.on ? P.x : 0; P.y = 0; P.z = 44; P.yaw = 0; P.pitch = 0;
     banner('Dunebreak', 'Hold the garrison · buy gates to push into the town', 3); omen('The sun is merciless. Something stirs in the streets..');
     if (!isTouch && lookMode === 'lock' && document.pointerLockElement !== cv) openPause('Click Resume to take control');
   });
-  else startTravel('approach', 'Holdout: Vesper Point', 'Kessa-4 · Kessa system', () => {
+  else startTravel('approach', 'Holdout: Vesper Point', `${runWorld.n} · ${SECT[runWorld.s].n}`, () => {
     mode = 'game'; lastHud = '';
     startIntro();
   });
