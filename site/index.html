@@ -1083,7 +1083,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.31.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.31.2 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -2984,7 +2984,7 @@ function bleedHost(dt, D, C, L) { const o = bleedOf(C, D); if (!o) return; const
 function cellHost(D) { const H_ = S.dl.cb || (S.dl.cb = {}); for (const k in H_) { const [w, t] = H_[k], me = w === duneMe(), p = me ? S.p : NET.peers.get(w); if (S.t - t < 1.2) continue; if (p && (me ? S.p.cell === +k + 1 && !p.dead : p.a)) continue; delete H_[k]; D.got &= ~(1 << +k); heistSay('A power cell was dropped..'); } }
 // the key walks about on somebody's belt
 const KEY_NID = 6660400;
-function markForeman(e) { e.keyman = 1; e.nm = HOL ? 'The Gatekeeper' : 'The Foreman'; e.hp *= HOL ? 2 : 4; e.max *= HOL ? 2 : 4; e.g.scale.multiplyScalar(1.18); addHalo(e, 0xffd24a); }
+function markForeman(e) { e.keyman = 1; e.nm = HOL ? 'The Gatekeeper' : 'The Foreman'; e.hp *= HOL ? 2 : 7.2; e.max *= HOL ? 2 : 7.2; e.g.scale.multiplyScalar(1.18); addHalo(e, 0xffd24a); }
 function foremanHost(dt, D, C) { const o = C.it.find(q => q.kind === 'fkey'); if (!o || duneBit(o.id)) return; if (enemies.some(e => e.nid === KEY_NID && !e.dead)) { S.dl.fm = 1; return; } if (S.dl.fm === 1) { S.dl.fm = 2; duneAct(o.id, 0, S.dl.ck || duneMe()); return; } if (S.dl.fm) return; const e = makeEnemy(HOL ? 'brute' : 'captain', o.x, o.z, KEY_NID); e.y = Math.max(0, groundAt(o.x, o.z, 1)); e.idle = true; for (let i = 0; i < 2 + Math.round(DC() / 2); i++) { const q = nearSpot({ x: o.x, y: 0, z: o.z }, 2, 6); if (q) { const m = dunePace(makeEnemy(duneKind(D.c), q[0], q[1])); m.y = q[2]; m.idle = true; } } S.dl.fm = 1; }
 // ================= twists and side jobs: why the same place is never quite the same twice =================
 const TWIST = [
@@ -3238,7 +3238,7 @@ function liftTick(dt, C, D) {
 function liftHost(dt, D, C) { if (D.run !== 4) return; D.gp = Math.min(1, D.gp + dt / (62 + DC() * 3)); const d = S.dl; d.lt = (d.lt ?? 14) - dt; if (d.lt <= 0) { d.lt = 17 - DC() * 0.6; dunePack(7 + DC() * 2); heistSay(['Enemies are boarding the lift..', 'Enemies boarding from both sides..', 'More enemies coming up the shaft..'][Math.random() * 3 | 0]); } if (D.gp >= 1) { D.run = 0; duneGo(D.c, 2); } }
 // ---- three lieutenants, each with a hill to hold
 const LIEU_NID = 6660700, LIEU = [['Second Best', 'captain'], ['Long Tom', 'sniper'], ['The Baker', 'heavy']];
-function markLieut(e) { const i = e.nid - LIEU_NID; e.lieu = i; e.nm = LIEU[i][0]; const k = [4, 9, 2.4][i]; e.hp *= k; e.max *= k; e.g.scale.multiplyScalar(1.15); addHalo(e, 0xffa040); }
+function markLieut(e) { const i = e.nid - LIEU_NID; e.lieu = i; e.nm = LIEU[i][0]; const k = [7.2, 9, 2.4][i]; e.hp *= k; e.max *= k; e.g.scale.multiplyScalar(1.15); addHalo(e, 0xffa040); }
 function lieutHost(D, C) { for (const [i, o] of C.it.filter(q => q.kind === 'lieu').entries()) { if (duneBit(o.id)) continue; const L = S.dl.lu || (S.dl.lu = {}); if (enemies.some(e => e.nid === LIEU_NID + i && !e.dead)) { L[i] = 1; continue; } if (L[i]) { duneAct(o.id, 0, duneMe()); continue; } L[i] = 1; const e = makeEnemy(LIEU[i][1], o.x, o.z, LIEU_NID + i); e.y = o.y; e.g.position.y = o.y; e.idle = true; for (let q = 0; q < 3 + Math.round(DC() / 2); q++) { const s = nearSpot({ x: o.x, y: o.y, z: o.z }, 2, 7); if (s) { const m = dunePace(makeEnemy(duneKind(D.c), s[0], s[1])); m.y = s[2]; m.g.position.y = s[2]; m.idle = true; } } } }
 // ---- the other train: charges on, get off, and mind your eyebrows
 function rivalTick(dt, C, D, P) {
@@ -5145,7 +5145,7 @@ const FOE_MARK = 0.25;   // opaque materials don't blend, so this only tells the
 // the dead go back to being scenery, and their lights go out
 const unmark = g => g.traverse(o => { const m = o.material; if (!o.isMesh || !m || m.transparent || m.opacity !== FOE_MARK) return; if (m.isMeshBasicMaterial) { o.visible = false; return; } if (!m.userData.dead) { m.userData.dead = m.clone(); m.userData.dead.opacity = 1; } o.material = m.userData.dead; });
 // how much more there is to shoot through than the table says. Bosses are set by hand and opt out of it
-const TOUGH = D => D === ENEMY.walker ? 1.9 : D === ENEMY.turret ? 2.6 : D.hp < 200 ? 5.4 : 3.2, CROWD = 0.65, WORTH = 1.5;   // CROWD: how many of them come. WORTH: what each one pays and drops, to match
+const TOUGH = D => D === ENEMY.walker ? 1.9 : D === ENEMY.turret ? 2.6 : D === ENEMY.captain ? 3 : D === ENEMY.spitter ? 3.2 : D.hp < 200 ? 5.4 : 3.2, CROWD = 0.65, WORTH = 1.5;   // CROWD: how many of them come. WORTH: what each one pays and drops, to match
 function makeEnemy(type, x, z, nid) {
   const D = ENEMY[type], mult = waveHp() * TOUGH(D) * (D.zombie && D.hp < 200 ? 0.6 : RUN ? 0.95 : 1) * (type === 'walker' ? 0.6 + 0.4 * (NET.on ? liveN() : 0) : 1);
   const e = { nid: nid || ++enemySeq, type, body: D.geo || type, act: 0, actT: 0, D, g: new T.Group(), hit: [], hp: D.hp * mult, max: D.hp * mult, x, z, y: 0, vy: 0, kx: 0, kz: 0, cd: rnd(1, 2.5), burst: 0, phase: Math.random() * 6,
@@ -5326,7 +5326,7 @@ function rangedMove(e, P, dist, ux, uz, a, b, k = 0.75) { if (e.los && dist >= a
 const BRAIN = {
   trooper(e, P, dist, ux, uz, dt) {
     const cap = e.type === 'captain';
-    if (cap && isAuth() && !S.last && !(e.ward > 0) && S.t - (e.lastHurt || -9) > 5 && S.t > 2) giveWard(e, e.max * 0.55);
+    if (cap && isAuth() && !S.last && !(e.ward > 0) && S.t - (e.lastHurt || -9) > 5 && S.t > 2) giveWard(e, e.max * 0.35);
     if (e.act === ACT.wind) { if (e.actT > (cap ? 0.42 : 0.55)) { setAct(e, 0); e.burst = cap ? 5 : 3; e.bt = 0; } return free_; }
     if (e.burst > 0) { e.bt -= dt; if (e.bt <= 0) { fireBolt(e, false, P); e.burst--; e.bt = 0.13; } if (e.burst === 0) { e.plant = 1; e.mvE = S.t + rnd(0.5, 0.9); if (Math.random() < 0.3) e.cov = findCover(e, P); } return [0, 0, 0, 1]; }
     if (e.act === ACT.dash) { if (e.actT > 0.3) setAct(e, 0); return [e.dvx, e.dvz, 7, 1]; }
