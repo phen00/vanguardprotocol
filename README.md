@@ -1,10 +1,10 @@
 # Vanguard Protocol
 
-A pixel-art sci-fi co-op horde shooter that runs in the browser. Version 0.12: you play a crew of mercenaries, with clients, fees, deposits, wanted targets and licences for harder work. Rare effects on loot, XP that comes from the money you earn, enemies that split up and flank, a 126-node talent tree with sockets for cores, missions rolled by the server, high alerts, standing with each world, a shared hub deck (the Aster Vale) to walk around between missions, and every run is about the haul. Credits, crates, randomly rolled gear, a workbench, contracts and surprise events. Maps: **Vesper Point (Kessa-4)** and **Dunebreak**. Sound and music credits are in CREDITS.md.
+A pixel-art sci-fi co-op horde shooter that runs in the browser. Version 0.13: you play a crew of mercenaries, with clients, fees, deposits, wanted targets and licences for harder work. Rare effects on loot, XP that comes from the money you earn, enemies that split up and flank, a 126-node talent tree with sockets for cores, missions rolled by the server, high alerts, standing with each world, a shared hub deck (the Aster Vale) to walk around between missions, and every run is about the haul. Credits, crates, randomly rolled gear, a workbench, contracts and surprise events. Maps: **Vesper Point (Kessa-4)**, a holdout, and **Dunebreak**, a run across a dead desert city: five quarters drawn from ten, a different gate job in each (pay, lever, key, cells, valves), safehouses between them and an airfield at the end. Sound and music credits are in CREDITS.md.
 
 ## Play
 
-Open https://vanguard-protocol.retrohome.workers.dev in Chrome or Edge, or open `site/index.html` directly.
+Open https://vanguard-protocol.pages.dev in Chrome or Edge, or open `site/index.html` directly.
 
 | Key | Action |
 | --- | --- |
