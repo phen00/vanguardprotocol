@@ -541,6 +541,7 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
 .objhud .otime.warn { color: #ff6a5a; animation: lowp .5s ease-in-out infinite alternate; }
 .objhud .obar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; }
 .objhud .obar i { display: block; height: 100%; border-radius: 4px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #d98a1c, var(--amber)); box-shadow: 0 0 8px rgba(255,181,71,.6); }
+.sidej { position: absolute; top: 88px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; pointer-events: none; white-space: nowrap; padding: 6px 12px; background: rgba(8,12,22,.62); font: 700 12px var(--display); text-shadow: 0 1px 2px #000; } .sidej[hidden] { display: none; } .sidej i { width: 7px; height: 7px; background: var(--amber); transform: rotate(45deg); } .sidej span { font: 11px var(--mono); color: var(--muted); } .sidej em, .sidej u { font: 700 12px var(--mono); font-style: normal; text-decoration: none; color: var(--amber); } .sidej u { color: #cfeeff; } @media (max-width: 760px) { .sidej { top: 76px; font-size: 11px; padding: 5px 9px; } .sidej span { display: none; } }
 .objhud .osub { font: 11px var(--mono); color: var(--muted); }
 .omk { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; pointer-events: none; text-shadow: 0 1px 2px #000; }
 .omk i { width: 20px; height: 20px; transform: rotate(45deg); border: 2px solid var(--amber); border-radius: 4px; background: rgba(255,181,71,.18); box-shadow: 0 0 10px rgba(255,181,71,.5); display: grid; place-items: center; font: 700 10px var(--display); font-style: normal; color: #fff; }
@@ -997,6 +998,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="edge nameplate"><div class="np"><span class="npb" id="npBadge"></span><div class="npt"><div class="npn" id="npName"></div><div class="npr" id="npRank"></div><div class="nps" id="npStatus"><i></i><span></span></div></div></div><div class="party" id="party"></div></div>
   <div class="edge radar"><canvas id="radar" width="120" height="120"></canvas></div>
   <div class="objhud" id="objHud" hidden><div class="ot"><span class="ol">Objective</span><b id="objTitle"></b><span class="otime" id="objTime">5:00</span></div><div class="obar"><i id="objFill"></i></div><div class="osub" id="objSub"></div></div>
+  <div class="sidej" id="sideJ" hidden></div>
   <div class="picknote" id="pickNote"></div>
   <div class="interhud" id="interHud" hidden></div>
   <div class="interhud mhud" id="missionHud" hidden></div>
@@ -1073,7 +1075,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.22.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.23.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -2936,6 +2938,47 @@ function cellHost(D) { const H_ = S.dl.cb || (S.dl.cb = {}); for (const k in H_)
 const KEY_NID = 6660400;
 function markForeman(e) { e.keyman = 1; e.nm = HOL ? 'The Gatekeeper' : 'The Foreman'; e.hp *= HOL ? 2 : 6; e.max *= HOL ? 2 : 6; e.g.scale.multiplyScalar(1.18); addHalo(e, 0xffd24a); }
 function foremanHost(dt, D, C) { const o = C.it.find(q => q.kind === 'fkey'); if (!o || duneBit(o.id)) return; if (enemies.some(e => e.nid === KEY_NID && !e.dead)) { S.dl.fm = 1; return; } if (S.dl.fm === 1) { S.dl.fm = 2; duneAct(o.id, 0, S.dl.ck || duneMe()); return; } if (S.dl.fm) return; const e = makeEnemy(HOL ? 'brute' : 'captain', o.x, o.z, KEY_NID); e.y = Math.max(0, groundAt(o.x, o.z, 1)); e.idle = true; for (let i = 0; i < 2 + Math.round(DC() / 2); i++) { const q = nearSpot({ x: o.x, y: 0, z: o.z }, 2, 6); if (q) { const m = dunePace(makeEnemy(duneKind(D.c), q[0], q[1])); m.y = q[2]; m.idle = true; } } S.dl.fm = 1; }
+// ================= twists and side jobs: why the same place is never quite the same twice =================
+const TWIST = [
+  { n: 'Thick air', d: 'You will hear them before you see them.', pay: 1.35, mist: 1 }, { n: 'Rush hour', d: 'They move a third faster.', pay: 1.5, fast: 1.35 }, { n: 'Glass', d: 'You hit twice as hard. So do they.', pay: 1.4, dmg: 2, hurt: 2 }, { n: 'Bare skin', d: 'No shields.', pay: 1.8, noShield: 1 }, { n: 'Heavy plant', d: 'Half as many, all of them huge.', pay: 1.3, big: 1 },
+  { n: 'Quick feet', d: 'Nothing but the fast ones, and more of them.', pay: 1.35, stalk: 1 }, { n: 'Gold rush', d: 'Gold targets everywhere. The rest pay half.', pay: 0.5, gold: 5 }, { n: 'Veterans', d: 'A quarter of them have done this before.', pay: 1.35, elite: 1 }, { n: 'Full house', d: 'Half as many again.', pay: 1.15, crowd2: 1 }, { n: 'On the clock', d: 'Get the gate opening inside two and a half minutes for a bonus.', pay: 1.1, clock: 150 }, { n: 'Loose change', d: 'Half pay, but they are full of materials.', pay: 0.5, mats: 7 }
+];
+function twistMod(c) { if (c < 1 || LAND.dive) return null; const R = duneRng(DUNE.seed * 131 + c * 577); if (R() > 0.62 || (DUNE.ch[c] || {}).job === 'boss') return null; const L = HOL ? TWIST : TWIST, q = L[R() * L.length | 0]; return { ...q, fl: c, k: 1 }; }
+const clockCr = () => Math.round(3500 * wavePay() / 100) * 100;
+function clockTick(dt) { const n = dealV('clock', 0); if (!n || !S.dn) { S.clkT = 0; return; } if (S.dn.ph === 1) { S.clkT = (S.clkT || 0) + dt; S.clkO = 0; } else if (S.dn.ph > 1 && !S.clkO) { S.clkO = 1; if (S.clkT > 0 && S.clkT <= n) { cnt('beat'); earn(clockCr(), 'event', { tag: 'Beat the clock', gold: 1 }); play('cash.big', { bus: 'ui', g: 0.8 }); } S.clkT = 0; } }
+// ---- side jobs. The host picks one; anybody can do the work; everybody gets paid
+const NEST_NID = 6660600, SIDE = {
+  cache: { n: 'Lost cargo', d: 'Get to all three', goal: 3, t: 55, c: 0xffd060 }, ring: { n: 'Hold the circle', d: 'Kills from inside it', goal: 10, t: 50, c: 0xff8a5a }, head: { n: 'Clean shooting', d: 'Headshots', goal: 8, t: 45, c: 0x7fe8ff }, clean: { n: 'Not a scratch', d: 'Nobody loses health', goal: 30, t: 32, c: 0x5dff96 }, nest: { n: 'Kill the beacon', d: 'It keeps calling them in', goal: 1, t: 70, c: 0xff5a4a }, rescue: { n: 'One of ours is down', d: 'Stay with them until they can stand', goal: 5, t: 60, c: 0x9fd6ff }, close: { n: 'Up close', d: 'Kills within eight metres', goal: 8, t: 45, c: 0xffb547 }
+}, sideCr = () => Math.round(1400 * wavePay() / 100) * 100;
+function sideKill(e, head, cause) { const J = S.sj; if (!J || J.end || !e) return; const P = S.p; if (J.k === 'head' && head && !cause || J.k === 'close' && Math.hypot(e.x - P.x, e.z - P.z) < 8 || J.k === 'ring' && Math.hypot(P.x - J.p[0][0], P.z - J.p[0][1]) < 5.2) sideAdd(1); }
+function sideAdd(n, i = -1) { if (isAuth()) sideHost(n, i); else netSend({ t: 'sjp', to: NET.hostId, n, i }); }
+function sideHost(n, i) { const J = S && S.sj; if (!J || J.end) return; if (n < 0) { sideEnd(0); return; } if (i >= 0) { if (!J.p[i] || J.p[i][3]) return; J.p[i][3] = 1; n = 1; } J.n = Math.min(J.D.goal, J.n + n); if (NET.on) netSend({ t: 'sju', n: r2(J.n), i }); sideSeen(i); if (J.n >= J.D.goal) sideEnd(1); }
+function sideSeen(i) { const J = S.sj; if (!J) return; if (i >= 0) { const q = J.p[i]; if (q) { q[3] = 1; if (J.g[i]) { scene.remove(J.g[i]); J.g[i] = null; } play('crate', { at: { x: q[0], y: 1, z: q[1] }, g: 0.8 }); spark(q[0], q[2] + 0.8, q[1], 0xffd060, 20, 3, 4); } } else SFX.tick(); }
+function sideStart(k, p) {
+  sideClear(); const D = SIDE[k]; if (!D || !S || !S.running) return; const J = S.sj = { k, D, n: 0, t: D.t, p: p.map(q => [q[0], q[1], q[2], 0]), g: [] }, M = (g, m, x = 0, y = 0, z = 0) => { const q = new T.Mesh(g, m); q.position.set(x, y, z); q.castShadow = true; return q; }, mt = c => new T.MeshLambertMaterial({ color: c });
+  for (const q of J.p) { let g = null; if (k === 'cache') { g = new T.Group(); g.add(M(geoC('Box', 0.9, 0.5, 0.6), mt(0x8a5c3a), 0, 0.25), M(geoC('Box', 0.96, 0.1, 0.66), mt(0xd9a240), 0, 0.5), M(geoC('Box', 0.2, 0.2, 0.7), mt(0xd9a240), 0, 0.34)); evBeam(g, D.c, 8); } if (k === 'ring') { g = new T.Group(); const r = flatRing(D.c, 5); r.position.y = 0.1; g.add(r); evBeam(g, D.c, 6); }
+    if (k === 'rescue') { const A = makeAlly(null, Math.random() * 2 | 0, '111'); g = new T.Group(); if (A.gun) A.gun.visible = false; standIdle(A, 1, 1, 1, 4); A.arms.forEach(armSolve); A.g.rotation.x = -1.5; A.g.position.y = 0.28; g.add(A.g); J.A = A; evBeam(g, D.c, 6); } if (g) { g.position.set(q[0], q[2], q[1]); scene.add(g); } J.g.push(g); }
+  if (k === 'nest' && isAuth()) { const q = J.p[0], e = makeEnemy('turret', q[0], q[1], NEST_NID); e.y = q[2]; e.g.position.y = q[2]; e.idle = false; J.sp = 6; } S.hurt0 = S.hurtN || 0; J.cr = sideCr(); play('objective', { bus: 'ui', g: 0.6, rate: 1.2 }); omen(`Side job: ${D.n}. ${CR(J.cr)}..`);
+}
+function sideEnd(ok) { const J = S.sj; if (!J || J.end) return; if (isAuth() && NET.on) netSend({ t: 'sje', ok: ok ? 1 : 0 }); J.end = 1; if (ok) { cnt('sidej'); cnt('sj_' + J.k); earn(J.cr, 'event', { tag: J.D.n, gold: 1 }); play('cash.big', { bus: 'ui', g: 0.7 }); addMat(1, 1); if (J.A) { J.A.g.rotation.x = 0; J.A.g.position.y = 0; } } else { pickNote(`${J.D.n} · missed`); if (J.k === 'nest' && isAuth()) for (const e of enemies) if (e.nid === NEST_NID && !e.dead) { e.dead = true; blinkFx(e); scene.remove(e.g); } } J.et = ok && J.A ? 2.4 : 0.6; }
+function sideClear() { if (!S || !S.sj) return; for (const g of S.sj.g) if (g) scene.remove(g); for (const m of S.sj.m || []) m.remove(); S.sj = null; }
+const sideFit = () => S.running && !S.exfil && !S.sweep && !S.ev && !S.missile && (S.dn ? S.dn.ph === 1 && DUNE.ch[S.dn.c] && !['boss', 'radio'].includes(DUNE.ch[S.dn.c].job) && !(DUNE.ch[S.dn.c].vault && S.dn.run) : S.wave > 1 && !(S.intermission > 0) && !S.obj && S.queue.length + enemies.length > 6);
+function sidePick() {
+  const O = ['cache', 'ring', 'head', 'clean', 'nest', 'rescue', 'close'].filter(k => k !== S.sjL && !(k === 'nest' && HOL)), k = O[Math.random() * O.length | 0], L = duneLive().filter(p => !p.dead && !p.downed), P = L[Math.random() * L.length | 0]; if (!P) return; const n = { cache: 3, ring: 1, nest: 1, rescue: 1 }[k] || 0, p = [];
+  for (let i = 0; i < n * 30 && p.length < n; i++) { const s = nearSpot(P, k === 'ring' ? 6 : 14, k === 'ring' ? 14 : 34); if (s && !p.some(q => Math.hypot(q[0] - s[0], q[1] - s[1]) < 9) && !(S.dn && DUNE.melt.some(m => s[0] > m.x0 - 2 && s[0] < m.x1 + 2 && s[1] > m.z0 - 2 && s[1] < m.z1 + 2))) p.push([r2(s[0]), r2(s[1]), r2(s[2])]); } if (p.length < n) return; S.sjL = k; if (NET.on) netSend({ t: 'sj', k, p }); sideStart(k, p);
+}
+function sideTick(dt) {
+  clockTick(dt); const J = S.sj, P = S.p; if (isAuth()) { if (!J && sideFit()) { S.sjT = (S.sjT ?? rnd(16, 34)) - dt; if (S.sjT <= 0) { S.sjT = rnd(55, 95); if (Math.random() < 0.8) sidePick(); } } }
+  if (J) { sideMark(J); if (J.end) { J.et -= dt; if (J.et <= 0) { if (J.A) blinkFx({ x: J.p[0][0], y: J.p[0][2], z: J.p[0][1] }); sideClear(); } } else {
+    J.t -= dt; for (const g of J.g) if (g && J.k === 'cache') g.rotation.y += dt; const up = !P.dead && !P.downed; if (J.k === 'cache' && up) J.p.forEach((q, i) => { if (!q[3] && !q[4] && Math.hypot(P.x - q[0], P.z - q[1]) < 1.9 && Math.abs(P.y - q[2]) < 1.6) { q[4] = 1; sideAdd(0, i); } });
+    if (J.k === 'rescue' && up && Math.hypot(P.x - J.p[0][0], P.z - J.p[0][1]) < 2.6) { J.ac = (J.ac || 0) + dt; if (J.ac > 0.5) { J.ac = 0; sideAdd(0.5); } } if (isAuth()) { if (J.k === 'clean') { J.ac = (J.ac || 0) + dt; if (J.ac >= 1) { J.ac = 0; sideHost(1, -1); } } if (J.k === 'nest' && !J.end) { if (!enemies.some(e => e.nid === NEST_NID && !e.dead)) sideHost(1, -1); else { J.sp -= dt; if (J.sp <= 0) { J.sp = 9; if (!podDrop([0, 1, 2].map(() => RUN ? duneKind(S.dn.c) : Math.random() < 0.3 ? 'stalker' : 'trooper')) && S.dn) dunePack(3); } } } }
+    if (J.k === 'clean' && (S.hurtN || 0) !== S.hurt0 && !J.end) { S.hurt0 = S.hurtN; if (isAuth()) sideEnd(0); else netSend({ t: 'sjp', to: NET.hostId, n: -1, i: -1 }); } if (isAuth() && !J.end && (J.t <= 0 || S.dn && S.dn.ph !== 1 && S.dn.ph !== 2 || S.exfil)) sideEnd(J.k === 'clean' && J.t <= 0 ? 1 : 0); } }
+  const el = sideTick.el || (sideTick.el = $('sideJ')), ck = dealV('clock', 0) && S.dn && S.dn.ph === 1 ? Math.max(0, dealV('clock', 0) - (S.clkT || 0)) : 0, show = S.sj && !S.sj.end || ck > 0; if (el.hidden === !!show) el.hidden = !show; if (!show) return;
+  const j = S.sj && !S.sj.end ? S.sj : null, s = j ? `${j.D.n}|${j.k === 'rescue' ? Math.round(j.n / j.D.goal * 100) + '%' : j.k === 'nest' ? '' : `${Math.floor(j.n)}/${j.D.goal}`}|${Math.ceil(Math.max(0, j.t))}s` : `Beat the clock||${Math.ceil(ck)}s`; if (sideTick.s !== s) { sideTick.s = s; const q = s.split('|'); el.innerHTML = `<i></i><b>${q[0]}</b><span>${j ? j.D.d : 'Get the gate opening'}</span>${q[1] ? `<em>${q[1]}</em>` : ''}<u>${q[2]}</u>`; }
+}
+function sideMark(J) {   // where to go, on any map
+  const box = $('tags'), P = S.p; J.m = J.m || []; J.p.forEach((q, i) => { let m = J.m[i]; if (!m) { m = J.m[i] = document.createElement('div'); m.className = 'omk emk dmk'; m.innerHTML = '<i>◆</i><span></span>'; m.style.setProperty('--ec', '#' + J.D.c.toString(16).padStart(6, '0')); box.append(m); } if (q[3] || J.end || S.missile) { m.hidden = true; return; } _ta.set(q[0], q[2] + (J.k === 'nest' ? 3.4 : 1.9), q[1]).project(cam); const bh = _ta.z > 1, u = Math.max(0.04, Math.min(0.96, _ta.x * 0.5 + 0.5)), v = Math.max(0.16, Math.min(0.86, -_ta.y * 0.5 + 0.5)); m.hidden = false; m.style.left = (bh ? (u < 0.5 ? 0.96 : 0.04) : u) * 100 + '%'; m.style.top = (bh ? 0.5 : v) * 100 + '%'; const t = `${{ cache: 'Cargo', ring: 'Circle', nest: 'Beacon', rescue: 'Freelancer' }[J.k] || ''} · ${Math.round(Math.hypot(q[0] - P.x, q[1] - P.z))}m`; if (m.lastChild.textContent !== t) m.lastChild.textContent = t; });
+}
 const duneRig = C => C.A.drill ? 'drill' : LAND.rig || 'pump', duneRigT = C => { const q = duneRig(C); return q[0].toUpperCase() + q.slice(1); }, duneHold = C => C.A.drill ? 20 : DTM[C.job];
 function landMats(T_) { const L = LAND; for (const k in L.tex || {}) if (DM[k]) DM[k].map = T_[L.tex[k]]; for (const k in L.mats || {}) { const v = L.mats[k]; if (k === 'cloth' || k === 'rug') DM[k].forEach((m, i) => m.color.setHex(v[i])); else if (k === 'glow') { DM.glow.color.setHex(v); if (GFX) DM.glow.color.multiplyScalar(1.9); } else if (DM[k]) DM[k].color.setHex(v); } }
 function vaultDoor(c, x, z) {
@@ -2993,7 +3036,7 @@ function dunePlan(seed) {
   void last; return out;
 }
 const duneDrop = c => { for (const o of [c.g, ...(c.dyn || [])]) if (o) { scene.remove(o); o.traverse(q => { if (q.geometry && !q.geometry.userData.keep) q.geometry.dispose(); }); } };
-function duneClear() { landClear(); marksClear(); trainClear(); for (const c of [...DUNE.ch, ...(DUNE.sf || [])]) if (c) duneDrop(c); DUNE.ch = []; DUNE.sf = []; }
+function duneClear() { sideClear(); landClear(); marksClear(); trainClear(); for (const c of [...DUNE.ch, ...(DUNE.sf || [])]) if (c) duneDrop(c); DUNE.ch = []; DUNE.sf = []; }
 function diveTidy(c) { for (let i = Math.max(0, c - 4); i < c - 1; i++) { const q = DUNE.ch[i], f = DUNE.sf[i]; if (q && q.K) { duneDrop(q); q.K = q.g = q.gate = null; q.dyn = []; } if (f) { duneDrop(f); DUNE.sf[i] = null; } } }   // floors you will never see again
 const diveCage = i => { for (const j of [i, i + 1]) if (!DUNE.sf[j]) DUNE.sf[j] = duneMakeSafe(j, DUNE.ch[j].oz, DUNE.ch[j].A); };
 function duneRoute(seed) {
@@ -3077,10 +3120,10 @@ const duneReady = () => { const D = S.dn, j = DUNE.ch[D.c].job; return j === 'pa
 function duneGo(c, ph, quiet) {
   const D = S.dn, C = DUNE.ch[c], P = S.p, A = C.A; duneMake(c); if (c !== D.c) { D.got = 0; D.paid = 0; D.need = duneCost(c); D.run = D.gp = D.gx = D.gz = 0; D.gh = 1; S.dl.as = undefined; S.dl.push = false; S.dl.jam = 0; const q = (C.it || []).find(o => o.kind === 'cart'); if (q) { D.gx = q.x0; D.gz = q.z0; } } D.c = c; D.ph = ph; P.cell = 0; Object.assign(S.dl, { cf: null, ct: null, fm: 0, cb: null, bw: 0 }); S.dl.t = 0; S.dl.hint = 0; S.dl.kp = 0; S.dl.surge = LAND.train ? 26 : 42; S.dl.pack = []; S.dl.skf = [];
   if (ph === 0) {
-    if (!quiet) { waveCleared(); if (c) cnt('dsafe'); if (c && LAND.dive) { cnt('floors'); cntTop('depth', c); S.floor = c; earn(floorPay(c), 'floor', { tag: `Floor ${c} cleared` }); } } if (LAND.dive) { S.mod = floorMod(c); diveTidy(c); if (c && !quiet) { addShake(0.35); play('exfil', { bus: 'ui', g: 0.5, rate: 0.4 }); } } duneShow(c); if (dealV('black', 0)) for (let i = LAMPS.length - 1; i >= 0; i--) if (LAMPS[i].z < C.oz) LAMPS.splice(i, 1); duneDoor(DUNE.sf[c].in, 0); for (const e of enemies) if (!e.dead) { e.dead = true; scene.remove(e.g); if (e.beam) scene.remove(e.beam, e.beamDot); } enemies = enemies.filter(e => !e.dead); S.queue = [];
-    if (!(P.z < C.oz + 11.6 && P.z > C.oz && Math.abs(P.x) < 6.4)) { P.x = P.lx = rnd(-1.5, 1.5); P.z = P.lz = C.oz + 9.5; P.y = 0; } if (LAND.dive) duneCard(c ? `Floor ${c + 1}${S.mod && S.mod.k < 3 ? ` · ${S.mod.n}` : ''}` : 'The top cage', S.mod ? `${S.mod.k > 2 ? S.mod.n + '.' : S.mod.d} Kills pay ×${S.mod.pay}` : 'Restock, then open the far door'); else duneCard(`Safehouse ${c} of ${NC - 1}`, 'Restock, then open the far door'); SFX.level(); setTimeout(() => duneMake(c + 1), 2500); if (c && !quiet && isAuth() && !(LAND.dive && c % 3)) { const m = S; setTimeout(() => { if (S === m && S.running && S.dn.ph === 0 && S.dn.c === c && !S.ev) startEvent('offer'); }, 4200); }
+    if (!quiet) { waveCleared(); if (c) cnt('dsafe'); if (c && LAND.dive) { cnt('floors'); cntTop('depth', c); S.floor = c; earn(floorPay(c), 'floor', { tag: `Floor ${c} cleared` }); } } if (!LAND.dive) S.mod = twistMod(c); else { S.mod = floorMod(c); diveTidy(c); if (c && !quiet) { addShake(0.35); play('exfil', { bus: 'ui', g: 0.5, rate: 0.4 }); } } duneShow(c); if (dealV('black', 0)) for (let i = LAMPS.length - 1; i >= 0; i--) if (LAMPS[i].z < C.oz) LAMPS.splice(i, 1); duneDoor(DUNE.sf[c].in, 0); for (const e of enemies) if (!e.dead) { e.dead = true; scene.remove(e.g); if (e.beam) scene.remove(e.beam, e.beamDot); } enemies = enemies.filter(e => !e.dead); S.queue = [];
+    if (!(P.z < C.oz + 11.6 && P.z > C.oz && Math.abs(P.x) < 6.4)) { P.x = P.lx = rnd(-1.5, 1.5); P.z = P.lz = C.oz + 9.5; P.y = 0; } if (LAND.dive) duneCard(c ? `Floor ${c + 1}${S.mod && S.mod.k < 3 ? ` · ${S.mod.n}` : ''}` : 'The top cage', S.mod ? `${S.mod.k > 2 ? S.mod.n + '.' : S.mod.d} Kills pay ×${S.mod.pay}` : 'Restock, then open the far door'); else duneCard(`Safehouse ${c} of ${NC - 1}`, S.mod && S.mod.fl === c ? `Ahead: ${S.mod.n}. ${S.mod.d}` : 'Restock, then open the far door'); SFX.level(); setTimeout(() => duneMake(c + 1), 2500); if (c && !quiet && isAuth() && !(LAND.dive && c % 3)) { const m = S; setTimeout(() => { if (S === m && S.running && S.dn.ph === 0 && S.dn.c === c && !S.ev) startEvent('offer'); }, 4200); }
   }
-  if (ph === 1) { S.wave = 2 * c + 1; duneDoor(DUNE.sf[c].out, 1); duneTod(A.tod); duneCard(A.n, S.mod && LAND.dive ? S.mod.n : A.s); if (!quiet) { SFX.wave(); setTimeout(() => S && S.running && S.dn && S.dn.c === c && omen(c > (LAND.dive ? 9 : 0) && LAND.dive ? `Floor ${c + 1}. Nobody came back to tell us about this one..` : c ? A.why : LAND.go), 2600); } if (isAuth() && !quiet) duneSeed(); }
+  if (ph === 1) { S.wave = 2 * c + 1; duneDoor(DUNE.sf[c].out, 1); duneTod(A.tod); duneCard(A.n, S.mod && S.mod.fl === c ? `${S.mod.n} · ${S.mod.d} Kills pay ×${S.mod.pay}` : A.s); S.sjT = undefined; S.clkT = 0; S.clkO = 0; if (!quiet) { SFX.wave(); setTimeout(() => S && S.running && S.dn && S.dn.c === c && omen(c > (LAND.dive ? 9 : 0) && LAND.dive ? `Floor ${c + 1}. Nobody came back to tell us about this one..` : c ? A.why : LAND.go), 2600); } if (isAuth() && !quiet) duneSeed(); }
   if (ph > 1) D.run = 0; if (ph === 2) { if (isAuth()) dunePack(5 + DC() * 2); if (C.vault) duneDoor(C.vault, 1); if (c === NC - 1) { if (!quiet) waveCleared(); S.wave = NC * 2; } else { D.tm = duneHold(C); } if (!quiet) { play('exfil', { bus: 'ui', g: 0.8, rate: 0.55 }); play(CRY, { bus: 'amb', g: 0.8, rate: 0.5, rev: 0.8 }); addShake(0.4); banner(c === NC - 1 ? LAND.radio[0] : 'The gate is opening', c === NC - 1 ? LAND.radio[1] : 'So is everything else. Hold on', 2.8); omen(LAND.heard, true); } }
   if (ph === 3) { if (!quiet) { waveCleared(); cnt('g_' + C.job); cnt('q_' + C.k); } S.wave = 2 * c + 2; duneDoor(C.gate, 1); duneDoor(DUNE.sf[c + 1].in, 1); if (!quiet) { banner('Go!', 'Run for the safehouse', 2.6); SFX.wave(); } }
 }
@@ -3123,8 +3166,8 @@ function duneNet(a) {   // the host's state, ten times a second; a client catche
 function duneSpawnAt() { const D = S.dn, C = DUNE.ch[D.c], p = NET.on && [...NET.peers.values()].find(q => q.a && !q.dn); return D.ph === 0 ? [rnd(-1.5, 1.5), C.oz + 8] : p ? [p.x, p.z] : [rnd(-1, 1), D.ph === 3 ? C.oz - C.L + 3 : C.oz + 6]; }
 // ---- the dead
 const DCAP = isTouch ? 18 : 28;
-function duneKind(c) { if (!HOL) return landKind(c); const r = Math.random(), k = c + Math.min(4, runThr); if (c >= 1 && r < 0.035 + k * 0.006) return 'spitter'; if (c >= 1 && r < 0.06 + k * 0.012) return 'howler'; if (c >= 2 && r < 0.07 + k * 0.018) return 'brute'; return Math.random() < 0.18 + k * 0.08 ? 'lurcher' : 'shambler'; }
-const fkM = () => FK * (dealV('big', 0) ? 0.5 : dealV('stalk', 0) ? 1.3 : 1);
+function duneKind(c) { if (!HOL) return landKind(c); if (dealV('big', 0)) return 'brute'; if (dealV('stalk', 0)) return 'lurcher'; const r = Math.random(), k = c + Math.min(4, runThr); if (c >= 1 && r < 0.035 + k * 0.006) return 'spitter'; if (c >= 1 && r < 0.06 + k * 0.012) return 'howler'; if (c >= 2 && r < 0.07 + k * 0.018) return 'brute'; return Math.random() < 0.18 + k * 0.08 ? 'lurcher' : 'shambler'; }
+const fkM = () => FK * (dealV('big', 0) ? 0.5 : dealV('stalk', 0) ? 1.3 : dealV('crowd2', 0) ? 1.5 : 1);
 function dunePack(n, at) { n = Math.ceil(n * fkM()); for (let i = 0; i < n; i++) S.dl.pack.push([duneKind(S.dn.c), at]); }
 const duneSeen = (x, z, y = 1.3) => duneLive().some(p => Math.hypot(p.x - x, p.z - z) < 48 && lineOfSight(p.x, p.y + 1.5, p.z, x, y, z));
 function duneSpot() {   // somewhere they can walk to you from: near enough to matter, out of sight if there is such a place
@@ -3158,7 +3201,7 @@ function duneHost(dt) {
   if (D.ph === 0) return; if (D.ph === 2 && D.c < NC - 1) { D.tm -= dt; if (D.tm <= 0) { D.tm = 0; duneGo(D.c, 3); return; } }
   if (C.job === 'boss' && D.ph === 1) lairHost(dt, D, C, L); else if (D.run === 7 && D.ph === 1) bleedHost(dt, D, C, L); else if (D.run && D.ph === 1) duneWork(dt, D, C, L); if (D.ph === 1) { if (C.job === 'cells') cellHost(D); if (C.job === 'cores') coreHost(dt, D, C); if (C.job === 'fkey') foremanHost(dt, D, C); }
   if (D.ph !== 1 && D.run) return;
-  for (const e of enemies) if (!e.dead && !e.idle && !e.climb && !e.mark && !e.boss && e.core === undefined && !e.keyman && L.every(p => Math.hypot(p.x - e.x, p.z - e.z) > 58)) { e.dead = true; scene.remove(e.g); }
+  for (const e of enemies) if (!e.dead && !e.idle && !e.climb && !e.mark && !e.boss && e.core === undefined && !e.keyman && e.nid !== NEST_NID && !e.mag && L.every(p => Math.hypot(p.x - e.x, p.z - e.z) > 58)) { e.dead = true; scene.remove(e.g); }
   let up = 0; for (const e of enemies) if (!e.dead && !e.idle) up++; const co = NET.on ? liveN() : 0, cap = Math.round((DCAP + co * 4) * FK), hard = 1 + 0.35 * co;
   const want = Math.min(cap, (C.job === 'boss' && D.ph === 1 ? (D.run === 1 ? 5 + 3 * ((theBoss() || { boss: { ph: 0 } }).boss.ph) : 0) : C.vault && D.ph === 1 && D.run ? (d.push ? 20 : 4) : D.ph === 1 ? D.run ? 10 + DC() * 3 : 3 + DC() * 1.5 + Math.min(7, d.t / 25) : D.c === NC - 1 ? (LAND.train ? 14 : HOL ? 19 : 15) : D.ph === 2 ? 13 + DC() * 3 : 12 + DC() * 3) * hard * fkM());
   // the longer you take, the more often the whole quarter comes at once
@@ -3215,7 +3258,7 @@ function duneHud() {   // the panel at the top: what the gate wants, how far alo
   if (D.ph === 1 && C.job === 'lever') { const n = duneCount('brk'); T_(n < 2 ? 'Power the lever' : 'Pull the lever', n < 2 ? `${n} of 2 breakers reset` : 'It opens the gate slowly, and loudly', n / 2, q); return true; }
   if (C.job === 'boss' && D.ph === 1 && D.run) { const B = BOSS[C.bk], b = theBoss(), hp = Math.max(0, 1 - D.gp); T_(B.n, D.gz === 1 ? 'Shielded. Kill the Menders' : b && b.act === ACT.vent ? 'Down. Hit it now' : B.tip, hp, `${Math.ceil(hp * 100)}%`); return true; }
   if (C.vault && D.ph === 1) { const s = heistStep(C, D), np = heistParts(C), bad = s === 2 && (!(D.gh > 0) || D.gz === 1); T_(['Find the drill', 'Set the drill', D.gz === 1 ? 'Reset the breaker' : bad ? 'The drill has jammed' : 'Hold out', duneReady() ? 'Leave, or go back for more' : 'Bag the gold'][s], [`${np} of 2 parts`, 'At the vault door', bad ? 'It is not cutting' : `Drill ${Math.floor(D.gp * 100)}% · condition ${Math.round(D.gh * 100)}%`, `${D.gx} of ${BAGS} on the hoist · need ${bagNeed()}`][s], [np / 2, 1, D.gp, D.gx / bagNeed()][s], s === 2 ? `${Math.floor(D.gp * 100)}%` : `${s + 1} / 4`); $('objTime').classList.toggle('warn', bad); return true; }
-  if (D.ph === 0) T_('Safehouse', S.mod && LAND.dive ? S.mod.n : D.c ? `Next: ${C.A.n}` : LAND.goal, 0, q);
+  if (D.ph === 0) T_('Safehouse', S.mod && S.mod.fl === D.c ? `${LAND.dive ? '' : C.A.n + ' · '}${S.mod.n}` : D.c ? `Next: ${C.A.n}` : LAND.goal, 0, q);
   else if (D.ph === 1 && D.run) { const bad = !(D.gh > 0), gd = C.job === 'guard'; T_(gd ? (bad ? `The ${duneRig(C)} has stopped` : `Defend the ${duneRig(C)}`) : bad ? 'Clear the cart' : 'Move the charge', gd ? (bad ? 'Get back to it' : `${C.A.drill ? 'Through' : 'Pressure'} ${Math.floor(D.gp * 100)}% · ${duneRig(C)} ${Math.round(D.gh * 100)}%`) : bad ? 'They are in the way' : 'It rolls while you walk with it', D.gp, `${Math.floor(D.gp * 100)}%`); $('objTime').classList.toggle('warn', bad); }
   else if (D.ph === 1) { const n = C.job === 'pay' ? D.paid / D.need : C.job === 'cells' ? D.paid / 3 : C.job === 'valves' ? duneCount('valve') / 3 : C.job === 'key' || C.job === 'fkey' ? (duneReady() ? 1 : 0) : C.job === 'track' ? clueN(C) / 4 : 0; T_(duneReady() ? 'Back to the gate' : j.t, C.job === 'pay' ? `${CR(D.paid)} of ${CR(D.need)}` : C.job === 'cells' ? (P_cell() ? 'Carry it to the gate' : `${D.paid} of 3 cells fitted`) : C.job === 'valves' ? `${duneCount('valve')} of 3 valves` : C.job === 'track' ? `${clueN(C)} of 4 clues` : j.d, n, q); }
   else if (D.ph === 2) T_('Hold on', C.vault && D.gx < BAGS ? `Last chance for gold · ${D.gx} of ${BAGS}` : 'The gate is opening', 1 - D.tm / duneHold(C), Math.ceil(D.tm) + 's'); else T_('Run', 'Get to the safehouse and shut the door', 1, q); return true;
@@ -4727,7 +4770,7 @@ function makeEnemy(type, x, z, nid) {
   const D = ENEMY[type], mult = waveHp() * (HOL && D.hp < 200 ? 0.62 : RUN && !HOL ? 0.85 : 1) * (type === 'walker' ? 0.6 + 0.4 * (NET.on ? liveN() : 0) : 1);
   const e = { nid: nid || ++enemySeq, type, body: D.geo || type, act: 0, actT: 0, D, g: new T.Group(), hit: [], hp: D.hp * mult, max: D.hp * mult, x, z, y: 0, vy: 0, kx: 0, kz: 0, cd: rnd(1, 2.5), burst: 0, phase: Math.random() * 6,
     strafe: Math.random() < .5 ? 1 : -1, los: false, losT: 0, stuckT: 0, detour: 0, dx: 0, dz: 0, lastX: x, lastZ: z, flash: 0, mats: [], charge: 0 };
-  const o_ = type === 'turret' || type === 'walker' ? buildEmplaced(e, D, x, z) : buildFoe(e, D, x, z); for (const m of e.mats) m.opacity = FOE_MARK; foeLit(D).opacity = FOE_MARK; const ek_ = eliteKind(e.nid, type); if (e.nid >= BOSS_NID && e.nid < BMEND_NID + 90) { const B = bossOf(e.nid); if (B) markBoss(e, B); else if (e.nid < BMEND_NID) markBoss(e, BOSS[1], 1); } else if (e.nid === KEY_NID) markForeman(e); else if (e.nid >= CORE_NID && e.nid < CORE_NID + 3) markCore(e); else if (e.nid === MAG_NID) markMagpie(e); else if (e.nid === MARK_NID && runMis.mark) markWanted(e); else if (ek_) markElite(e, ek_); else if (isBounty(e.nid, type)) { e.hp *= 1.6; e.max *= 1.6; markBounty(e); } return o_;
+  const o_ = type === 'turret' || type === 'walker' ? buildEmplaced(e, D, x, z) : buildFoe(e, D, x, z); for (const m of e.mats) m.opacity = FOE_MARK; foeLit(D).opacity = FOE_MARK; const ek_ = eliteKind(e.nid, type); if (e.nid >= BOSS_NID && e.nid < BMEND_NID + 90) { const B = bossOf(e.nid); if (B) markBoss(e, B); else if (e.nid < BMEND_NID) markBoss(e, BOSS[1], 1); } else if (e.nid === KEY_NID) markForeman(e); else if (e.nid === NEST_NID) { e.nm = 'Signal beacon'; e.hp *= 5; e.max *= 5; addHalo(e, 0xff5a4a); } else if (e.nid >= CORE_NID && e.nid < CORE_NID + 3) markCore(e); else if (e.nid === MAG_NID) markMagpie(e); else if (e.nid === MARK_NID && runMis.mark) markWanted(e); else if (ek_) markElite(e, ek_); else if (isBounty(e.nid, type)) { e.hp *= 1.6; e.max *= 1.6; markBounty(e); } return o_;
 }
 const ENAMES = { trooper: 'Synth Trooper', stalker: 'Synth Stalker', heavy: 'Synth Heavy', walker: 'Crab Walker', turret: 'Broken Sentry', shambler: 'Hollow', lurcher: 'Hollow Lurcher', brute: 'Hollow Brute', captain: 'Synth Captain', bulwark: 'Synth Bulwark', sniper: 'Synth Longeye', mender: 'Mender', spitter: 'Hollow Bloat', howler: 'Hollow Howler' };
 let dnums = [];
@@ -4769,7 +4812,7 @@ function creditKill(type, headshot, cause, e) {
     S.streak++;
   } else S.streak = 1;
   S.lastKill = S.t; if (headshot && !cause) headChain();
-  killCash(e, type, headshot, cause); if (S.streak === 3) tally('multi', 1);
+  sideKill(e, headshot, cause); killCash(e, type, headshot, cause); if (S.streak === 3) tally('multi', 1);
   SFX.kill();
 }
 // by: the id of the player who scored the kill (undefined = this player)
@@ -5319,6 +5362,7 @@ function splash(p, r, dmg) {
 let S = null;
 let best = 0; try { best = +localStorage.getItem('kessa-fps-best') || 0; } catch (e) {}
 function newGame() {
+  sideClear();
   clearFoeFx();
   for (const e of enemies) scene.remove(e.g);
   for (const b of bolts) scene.remove(b.m);
@@ -5376,7 +5420,7 @@ function damagePlayer(d, fromX, fromZ) {
   if (s > 0 && P.shield <= 0 && hasT('s4') && !(P.swCd > 0)) { P.swT = 2; P.swCd = 20; d *= 0.5; }
   hitReaction(P, s, d, fromX, fromZ); fxHurt(s, d, fromX, fromZ);
   if (s > 0) SFX.shieldHit();
-  if (d > 0) S.hullHit = 1; if (s > 0 && P.shield <= 0 && PK.leg.nova) burst(P.x, P.y + 0.9, P.z, 7, 140 * abil());
+  if (d > 0) { S.hullHit = 1; S.hurtN = (S.hurtN || 0) + 1; } if (s > 0 && P.shield <= 0 && PK.leg.nova) burst(P.x, P.y + 0.9, P.z, 7, 140 * abil());
   if (s > 0 && P.shield <= 0) { if (P.hp > 0) acc('brk', 1); SFX.shieldBreak(); P.beepT = 0.5; const v = $('vitals'); v.classList.remove('broken'); void v.offsetWidth; v.classList.add('broken'); }
   addShake(Math.min(1, 0.25 + d / 25));
   if (d > 0) { P.lagT = 0.45; P.hp -= d; P.hurt = Math.min(1, P.hurt + d / 25); SFX.hurt(); }
@@ -5945,7 +5989,7 @@ function update(dt) {
     NAV.t -= dt;
     if (NAV.t <= 0) { NAV.t = isTouch ? 0.16 : 0.11; const tg = []; if (!P.dead && !P.downed) tg.push([P.x, P.z, P.y]); if (NET.on) for (const p of NET.peers.values()) if (p.a && !p.dn) tg.push([p.x, p.z, p.y]); if (tg.length) (RUN ? navFlow : knavFlow)(tg); }
   }
-  if (isAuth()) { markTick(dt); magTick(dt); } updateEnemies(dt); updateFoeFx(dt);
+  sideTick(dt); if (isAuth()) { markTick(dt); magTick(dt); } updateEnemies(dt); updateFoeFx(dt);
   updateBolts(dt);
   updateNades(dt);
   updateBooms(dt);
@@ -6897,7 +6941,7 @@ const deal = () => (S && S.mod && (S.mod.fl !== undefined ? S.dn && S.mod.fl ===
 const payMul = () => (S.push || 1) * dealV('pay');
 // ---- elites
 const ELITE = { ward: ['Warded', 0x55b8ff], volatile: ['Volatile', 0xff6a2a], blink: ['Blinking', 0xb060ff] };
-const eliteKind = (nid, type) => S && S.elite && S.elite === S.wave && ['trooper', 'stalker', 'heavy', 'shambler', 'lurcher', 'brute'].includes(type) && ((nid * 40503 + 977) >>> 0) % 100 < 24 ? ['ward', 'volatile', 'blink'][((nid * 7919) >>> 0) % 3] : null;
+const eliteKind = (nid, type) => S && (S.elite && S.elite === S.wave || dealV('elite', 0)) && ['trooper', 'stalker', 'heavy', 'shambler', 'lurcher', 'brute'].includes(type) && ((nid * 40503 + 977) >>> 0) % 100 < 24 ? ['ward', 'volatile', 'blink'][((nid * 7919) >>> 0) % 3] : null;
 let haloTex = null;
 function markElite(e, k) {
   if (!haloTex) haloTex = pxTex(24, 24, g => { for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) { const r = Math.hypot(x - 11.5, y - 11.5) / 11.5, a = r > 1 ? 0 : r > 0.86 ? 0.95 : r > 0.76 ? 0.28 : 0.1; if (a) { g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(x, y, 1, 1); } } });
@@ -8477,6 +8521,10 @@ function onNet(m) {
       if (!NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) killEnemy(e, !!m.h, m.c, m.by); else if (m.by === NET.id) creditKill(ETYPES[m.ty] || 'trooper', !!m.h, m.c); else if (S && S.running) squadCash(ETYPES[m.ty] || 'trooper', !!m.h, isBounty(m.n, ETYPES[m.ty])); }
       break;
     case 'fx': fxIn(m); break;
+    case 'sj': if (S && S.running && !NET.host && SIDE[m.k] && Array.isArray(m.p)) sideStart(m.k, m.p.slice(0, 4).map(q => [+q[0] || 0, +q[1] || 0, +q[2] || 0])); break;
+    case 'sjp': if (NET.host && S && S.running) sideHost(Math.min(1, +m.n || 0), Math.min(3, m.i ?? -1)); break;
+    case 'sju': if (S && S.sj && !NET.host) { S.sj.n = +m.n || 0; sideSeen(m.i ?? -1); } break;
+    case 'sje': if (S && S.sj && !NET.host) sideEnd(m.ok); break;
     case 'skf': if (S && S.running && !NET.host && LAND.train) skiff(m.s > 0 ? 1 : -1, +m.z || 0, Math.min(13, +m.w || TW)); break;
     case 'bx': if (S && S.running && !NET.host) bossMark(+m.x || 0, +m.z || 0, Math.min(20, +m.r || 1), +m.w || 1, Math.min(90, +m.d || 0), m.k | 0, 1); break;
     case 'mag': if (S && S.running && !NET.host) { const e = enemies.find(q => q.nid === MAG_NID); if (e) { e.dead = true; scene.remove(e.g); } magGone({ x: +m.x || 0, y: +m.y || 0, z: +m.z || 0 }); } break;
@@ -9311,7 +9359,7 @@ function updateWeather(dt) {
   const [A, B, f] = todBlend(S.clock);
   lerpHex(A.fog, B.fog, f, scene.fog.color).lerp(env.fogCol, env.fogAmt * 0.75);
   const near = A.near + (B.near - A.near) * f, far = A.far + (B.far - A.far) * f;
-  scene.fog.near = near * env.fogMul * (GFX ? 1.5 : 1); scene.fog.far = far * env.fogMul * (GFX ? 1.8 : 1);
+  scene.fog.near = near * env.fogMul * (GFX ? 1.5 : 1); scene.fog.far = far * env.fogMul * (GFX ? 1.8 : 1); if (RUN && S && S.dn && S.dn.ph && dealV('mist', 0)) { scene.fog.near = 3; scene.fog.far = Math.min(scene.fog.far, 38); }
   lerpHex(A.sky, B.sky, f, sky.material.color).multiply(env.sky);
   const fl = env.flash;
   lerpHex(A.hs, B.hs, f, hemi.color); lerpHex(A.hg, B.hg, f, hemi.groundColor);
@@ -10697,7 +10745,7 @@ const CCAT = [], CHL = [], CHK = new Map();
   cat('Orrin Vale', 'Names, trails and bad endings.', [['clue', 'Clues found', 5, 6000], ['hunts', 'Hunts finished', 1, 400, { w: 1.5 }], ...Object.keys(WAREA).filter(k => k !== 'lair').map(k => ['q_' + k, `${WAREA[k].n} crossed`, 1, 300, { w: 0.8 }])]);
   cat('Tallis Deep', 'How far down does it go? You tell us.', [['floors', 'Floors cleared', 3, 6000], ['depth', 'Deepest floor in one dive', 3, 40, { w: 2 }], ['dives', 'Dives you came back from', 1, 400, { w: 1.5 }], ...Object.keys(MAREA).map(k => ['q_' + k, `${MAREA[k].n} crossed`, 1, 400, { w: 0.8 }])]);
   cat('Cinder Ark', 'Three halls in, one vault, and a long walk back.', [['wv_ark', 'Stages cleared', 4, 5000], ['bag', 'Bags sent up the hoist', 4, 4000], ['pour', 'Counterweights poured', 3, 2500], ['gold', 'Bags of gold carried out', 1, 500, { w: 1.5 }], ['heist', 'Heists finished', 1, 400, { w: 1.5 }], ...Object.keys(LAREA).map(k => ['q_' + k, `${LAREA[k].n} crossed`, 1, 300, { w: 0.8 }])]);
-  cat('Operations', 'Work for people who can pay.', [['job', 'Jobs finished', 1, 1500], ['hot', 'High alert goals met', 1, 600], ['mark', 'Wanted targets brought in', 1, 250, { w: 1.5 }], ['dep', 'Deposits earned back', 1, 800], ['mag', 'Times you caught the Magpie', 1, 150, { w: 1.5 }], ['push', 'Times you pushed on', 3, 2500], ['lift', 'Lifts taken home', 1, 1000], ['thw', 'Waves or stages at Threat I or higher', 5, 5000], ['thw5', 'Waves or stages at Threat V or higher', 5, 3000, { w: 1.5 }], ['rep', 'Standing earned across all worlds', 500, 250000], ...WORLDS.map(w => ['p_' + w.id, `Waves or stages on ${w.n}`, 5, 2000])]);
+  cat('Operations', 'Work for people who can pay.', [['job', 'Jobs finished', 1, 1500], ['hot', 'High alert goals met', 1, 600], ['mark', 'Wanted targets brought in', 1, 250, { w: 1.5 }], ['dep', 'Deposits earned back', 1, 800], ['sidej', 'Side jobs finished', 3, 4000], ['beat', 'Times you beat the clock', 1, 300], ['mag', 'Times you caught the Magpie', 1, 150, { w: 1.5 }], ['push', 'Times you pushed on', 3, 2500], ['lift', 'Lifts taken home', 1, 1000], ['thw', 'Waves or stages at Threat I or higher', 5, 5000], ['thw5', 'Waves or stages at Threat V or higher', 5, 3000, { w: 1.5 }], ['rep', 'Standing earned across all worlds', 500, 250000], ...WORLDS.map(w => ['p_' + w.id, `Waves or stages on ${w.n}`, 5, 2000])]);
   cat('Squad', 'Nobody has to do this alone.', [['rev', 'Squadmates brought back up', 3, 3000], ['corun', 'Runs with a squad', 2, 1500], ['cokill', 'Squad kills, whoever pulled the trigger', 200, 500000], ['cowave', 'Waves or stages cleared with a squad', 5, 6000], ['coex', 'Exfils with a squad', 1, 400], ['cocash', 'Credits earned with a squad', 50000, 150000000, { u: 'Ȼ' }]]);
   cat('Fortune', 'What it is all for.', [['cash', 'Credits earned', 50000, 400000000, { u: 'Ȼ' }], ['h50', 'Runs that paid 50,000Ȼ', 1, 1500], ['h250', 'Runs that paid 250,000Ȼ', 1, 600], ['h1m', 'Runs that paid 1,000,000Ȼ', 1, 200, { w: 1.5 }], ['chit', 'Credit chits collected', 50, 100000], ['spend', 'Credits spent on the Aster Vale', 50000, 300000000, { u: 'Ȼ' }], ['crate', 'Crates opened', 2, 1000], ['black', 'Black crates opened', 1, 150], ['gear', 'Gear found in the field', 10, 10000], ['r1', 'Uncommon gear found', 3, 3000], ['r2', 'Rare gear found', 1, 600], ['r3', 'Epic gear found', 1, 60, { w: 1.5 }], ['r4', 'Legendary gear found', 1, 12, { w: 2 }], ['sold', 'Gear sold or broken down', 10, 10000], ['bench', 'Upgrades made at the bench', 2, 2000], ['m0', 'Salvage collected', 50, 60000], ['m1', 'Flux collected', 5, 8000], ['m2', 'Prism cores collected', 1, 400], ['core', 'Talent cores found', 1, 200], ['safe', 'Times you opened the old safe', 1, 60, { w: 1.5 }]]);
   cat('Effects', 'Kills while the effect is on your gun or your gear.', Object.keys(EFX).map(k => ['x_' + k, EFX[k][2] + ' kills', 25, 25000, { w: 0.8 }]));
@@ -10737,7 +10785,7 @@ function cntWave() { cnt('wv_' + MAP); cnt('p_' + runWorld.id); if (runThr >= 1)
 const DW_CR = [10000, 60000], DW_ALL = [20000, 150000], DWP = [
   [['kill', 'Kills', 250, 2500], ['head', 'Headshot kills', 80, 700], ['near', 'Kills within 8 metres', 80, 700], ['far', 'Kills from beyond 40 metres', 20, 150], ['multi', 'Triple kills', 12, 90], ['side', 'Sidearm kills', 40, 300]],
   [['big', 'Heavies, Brutes and Crab Walkers', 8, 60], ['elite', 'Elites killed', 5, 35], ['bounty', 'Gold targets', 3, 20], ['nade', 'Launcher kills', 20, 160], ['pb', 'Kills within 3 metres', 30, 200], ['k_howler', 'Hollow Howlers put down', 4, 30], ['k_captain', 'Synth Captains destroyed', 4, 30]],
-  [['wv_kessa', 'Waves held at Vesper Point', 8, 50], ['wv_dune', 'Stages cleared in Dunebreak', 6, 40], ['wv_ark', 'Stages cleared in Cinder Ark', 6, 40], ['floors', 'Floors cleared in Tallis Deep', 4, 28], ['clue', 'Clues found in Orrin Vale', 5, 30], ['wv_convoy', 'Stages cleared on the Last Train', 6, 40], ['clean', 'Waves or stages without losing health', 3, 18], ['obj', 'Objectives at Vesper Point', 2, 12], ['dsafe', 'Safehouses reached in Dunebreak', 3, 20], ['cache', 'Caches opened in Dunebreak', 6, 40]],
+  [['wv_kessa', 'Waves held at Vesper Point', 8, 50], ['wv_dune', 'Stages cleared in Dunebreak', 6, 40], ['wv_ark', 'Stages cleared in Cinder Ark', 6, 40], ['floors', 'Floors cleared in Tallis Deep', 4, 28], ['sidej', 'Side jobs finished', 3, 18], ['clue', 'Clues found in Orrin Vale', 5, 30], ['wv_convoy', 'Stages cleared on the Last Train', 6, 40], ['clean', 'Waves or stages without losing health', 3, 18], ['obj', 'Objectives at Vesper Point', 2, 12], ['dsafe', 'Safehouses reached in Dunebreak', 3, 20], ['cache', 'Caches opened in Dunebreak', 6, 40]],
   [['cash', 'Credits earned', 100000, 900000], ['gear', 'Gear found', 5, 35], ['m0', 'Salvage collected', 30, 250], ['h50', 'Runs that pay 50,000Ȼ', 1, 7], ['job', 'Jobs finished', 1, 6], ['chit', 'Credit chits collected', 60, 450]]];
 let dwC = null; const dayN = () => Math.floor(srvNow() / 864e5), weekN = () => Math.floor((dayN() + 3) / 7);
 function dw() {
@@ -10781,7 +10829,7 @@ function renderBoard() {
 // Turns up at most once a run, never fights, only runs. Bring it down and the hoard is yours; let it get away and it comes back richer
 const MAG_NID = 8888888, magHoard = () => Math.round(12000 * wavePay() * (1 + 0.35 * runThr) * 1.5 ** Math.min(6, prog.mag | 0) / 500) * 500;
 function magTick(dt) {
-  if (RUN || S.sweep || S.wave < 3 || S.intermission > 0 || S.obj || S.magW === undefined && (S.magW = Math.random() < 0.55 ? 3 + (Math.random() * 5 | 0) : 0, false) || S.magOn || !S.magW || S.wave < S.magW) return;
+  if (RUN && !(S.dn && S.dn.ph === 1 && !LAND.train && !LAND.air && DUNE.ch[S.dn.c].job !== 'boss') || S.sweep || S.wave < 3 || S.intermission > 0 || S.obj || S.magW === undefined && (S.magW = Math.random() < 0.55 ? 3 + (Math.random() * 5 | 0) : 0, false) || S.magOn || !S.magW || S.wave < S.magW) return;
   S.magT = (S.magT || 0) + dt; if (S.magT < 9) return; const s = nearSpot(S.p, 12, 24); if (!s) return; S.magOn = 1; const e = makeEnemy('stalker', s[0], s[1], MAG_NID); e.y = s[2]; e.idle = false;
 }
 function markMagpie(e) {
