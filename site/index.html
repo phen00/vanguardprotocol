@@ -1063,7 +1063,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.12.5 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.12.6 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -4709,7 +4709,7 @@ function tryFire() {
   cam.updateMatrixWorld();
   const targets = [].concat(...enemies.map(e => e.hit));
   gun.updateMatrixWorld(true); const start = gunModel ? gunModel.localToWorld(new T.Vector3(0, 0.01, gunModel.userData.muzzle)).applyQuaternion(cam.quaternion).add(cam.position) : new T.Vector3(0.18, -0.16, -0.7).applyQuaternion(cam.quaternion).add(cam.position);
-  const hitsOn = new Map(), shOn = new Map();
+  P.mz = start; const hitsOn = new Map(), shOn = new Map();
   const tw = has('twin') && Math.random() < 0.2 ? GS.pellets : 0, full = GS.pellets + tw, nx = GS.fx === 'split' ? (GS.pellets > 1 ? 4 : 2) : 0, lk = has('omen2') && Math.random() < 0.05 ? 8 : 1; let wall = null; if (tw) setTimeout(() => S && S.running && SFX.shot(1.15), 70);
   for (let i = 0; i < full + nx; i++) {
     const xm = (i < full ? 1 : 0.4) * lk, a = Math.random() * Math.PI * 2, r = (i < full ? cone : Math.max(cone, 0.05)) * (GS.pellets > 1 || i >= full ? Math.sqrt(Math.random()) : Math.random());
@@ -5697,9 +5697,6 @@ function strike(e, d, chill) {
 }
 function burst(x, y, z, r, d, skip) { FX.boom({ x, y, z }, Math.min(1, r / 6)); play('boom', { at: { x, y, z }, g: 0.7, rate: 1.35, ref: 10, max: 90, bus: 'world', cap: 3 }); for (const e of enemies.slice()) if (!e.dead && e !== skip) { const q = Math.hypot(e.x - x, e.y + 1 - y, e.z - z) - e.D.r; if (q < r) strike(e, d * (1 - 0.6 * Math.max(0, q) / r)); } }
 const nearFoes = (e, r, n) => enemies.filter(o => o !== e && !o.dead && Math.hypot(o.x - e.x, o.z - e.z) < r).sort((a, b) => Math.hypot(a.x - e.x, a.z - e.z) - Math.hypot(b.x - e.x, b.z - e.z)).slice(0, n);
-const arc = (e, o) => { const a = mid(e), b = mid(o); jag(a, b); fxNet('z', [a.x, a.y, a.z, b.x, b.y, b.z]); play('sh.hit', { at: b, g: 0.45, rate: 1.7, ref: 9, max: 60, cap: 3 }); };
-// nobody close enough to jump to: it crackles over the one you hit, so you can see the round did something
-const crackle = e => { const a = mid(e), q = a.clone(); for (let i = 0; i < 2; i++) { const b = a.clone().add(new T.Vector3(rnd(-0.7, 0.7), rnd(-0.9, 0.9), rnd(-0.7, 0.7))); jag(q, b); q.copy(b); } };
 // ================= effects: the odd things a find can do on top of its numbers =================
 // Rolled once when an item drops and kept through every re-roll, so the only way to get one is to find it.
 // [slot, name in front of the item, what it is called, what it does, colour]
@@ -5735,25 +5732,55 @@ const has = id => PK.fx && PK.fx[id];
 const lavas = [], wells = [], sparks_ = [], later = []; let droneM = null;
 const lavaTex = pxTex(24, 24, g => { const R = mulb(77); for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) { const d = Math.hypot(x - 11.5, y - 11.5) / 11.5, w = d + (R() - 0.5) * 0.22; if (w > 0.94) continue; g.fillStyle = w > 0.8 ? '#5a1a12' : w > 0.66 ? '#a8321a' : R() < 0.24 ? '#ffe07a' : R() < 0.5 ? '#ffa03a' : '#f0641e'; g.fillRect(x, y, 1, 1); } });
 const fxNet = (k, p) => { if (NET.on) netSend({ t: 'fx', k, p: p.map(r2) }); };
-function jag(a, b, c = 0x9be4ff) {   // lightning: one crooked line, wide and coloured underneath, thin and white on top
-  const P_ = [a]; for (let i = 1; i < 8; i++) { const q = a.clone().lerp(b, i / 8); q.x += rnd(-0.34, 0.34); q.y += rnd(-0.34, 0.34); q.z += rnd(-0.34, 0.34); P_.push(q); } P_.push(b);
-  for (const [w, col] of [[0.075, c], [0.026, 0xffffff]]) {
-    const V = []; for (let i = 0; i < 8; i++) { const p = P_[i], q = P_[i + 1], n = q.clone().sub(p).cross(cam.position.clone().sub(p)).normalize().multiplyScalar(w * (1 + p.distanceTo(cam.position) * 0.05)); for (const [o, k] of [[p, -1], [p, 1], [q, -1], [q, -1], [p, 1], [q, 1]]) V.push(o.x + n.x * k, o.y + n.y * k, o.z + n.z * k); }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(V, 3)); const l = new T.Mesh(g, new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 1, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })); scene.add(l); tracers.push({ l, life: 0.24, full: 0.12 });
-  }
-  spark(b.x, b.y, b.z, c, 5, 3, 2);
+// A living bolt: it hangs in the air for half a second, writhing and throwing off forks, while a leader runs down it to the target.
+// Skins on one mesh, painted rather than added so it stays blue against a bright sky: a soft glow, a deep blue body, a pale sleeve, a white core.
+const ZSK = [[0.3, 0.07, 0.12, 1.3, 0.26], [0.145, 0.07, 0.18, 1.5, 0.78], [0.056, 0.25, 0.8, 1.7, 0.95], [0.02, 1.5, 1.7, 2, 1]], zaps = [], halos = [], ZN = 16, ZF = 2, ZS = 4, ZQ = (ZN + ZF * ZS) * 4, zv = Array.from({ length: 4 }, () => new T.Vector3());
+function jag(a, b, c = 0x2f4bff, A, B) {   // A, B: enemies the ends hold on to
+  if (zaps.length > 22) { const o = zaps.shift(); scene.remove(o.m); o.m.geometry.dispose(); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(ZQ * 18), 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(ZQ * 24), 4)); const m = new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false, toneMapped: false })); m.frustumCulled = false; m.renderOrder = 4; scene.add(m);
+  zaps.push({ m, a: a.clone(), b: b.clone(), A, B, t: 0, k: 0, c: new T.Color(c) }); flashLight(b.x, b.y, b.z, c, 5, 0.3); spark(b.x, b.y, b.z, 0xbfe4ff, 9, 4.5, 3);
+  if (B) halo_(B, c);
+}
+function zapDraw(z) {
+  const { a, b } = z, L = a.distanceTo(b), P = z.m.geometry.attributes.position, C = z.m.geometry.attributes.color, reach = Math.min(1, z.t / 0.07), fade = z.t < 0.3 ? 1 : Math.max(0, 1 - (z.t - 0.3) / 0.22), amp = z.A ? Math.min(0.9, 0.12 + L * 0.1) : Math.min(0.5, L * 0.05); let q = 0;
+  const path = (p0, p1, N, w) => { const R = [p0.clone(), p1.clone()]; let d = w; while (R.length <= N) { for (let i = R.length - 1; i > 0; i--) { const m = R[i].clone().add(R[i - 1]).multiplyScalar(0.5); m.x += rnd(-d, d); m.y += rnd(-d, d); m.z += rnd(-d, d); R.splice(i, 0, m); } d *= 0.56; } return R; };
+  const quad = (p, r, w0, w1, R, G, B_, A_) => { const e = zv[0].copy(r).sub(p), n = zv[1].copy(cam.position).sub(p).cross(e).normalize(), v = [[p, w0, -1], [p, w0, 1], [r, w1, -1], [r, w1, -1], [p, w0, 1], [r, w1, 1]]; for (const [o, w, s] of v) { P.setXYZ(q, o.x + n.x * w * s, o.y + n.y * w * s, o.z + n.z * w * s); C.setXYZW(q, R, G, B_, A_); q++; } };
+  const wide = p => Math.min(2.6, 0.06 + p.distanceTo(cam.position) * 0.13), segs = [], skin = (p, r, k0, k1, dim) => segs.push([p, r, k0, k1, dim]);
+  const M = path(a, b, ZN, amp), end = Math.ceil(ZN * reach); for (let i = 0; i < end; i++) skin(M[i], M[i + 1], 1, 1, 1);
+  if (reach >= 1) for (let i = 0; i < ZF; i++) { const s0 = M[2 + (Math.random() * (ZN - 4) | 0)], dir = zv[2].copy(b).sub(a).normalize(), l = Math.min(1.5, 0.35 + L * 0.2) * rnd(0.5, 1.1), t = s0.clone().addScaledVector(dir, l * 0.6); t.x += rnd(-l, l) * 0.8; t.y += rnd(-l, l) * 0.8; t.z += rnd(-l, l) * 0.8; const F = path(s0, t, 4, l * 0.22); for (let j = 0; j < Math.min(ZS, F.length - 1); j++) skin(F[j], F[j + 1], 0.55 * (1 - j / ZS), 0.55 * (1 - (j + 1) / ZS), 0.7); }
+  for (const [w, R, G, B_, A_] of ZSK) for (const [p, r, k0, k1, dim] of segs) quad(p, r, w * wide(p) * k0, w * wide(r) * k1, R, G, B_, A_ * fade * dim);   // skin by skin, so no glow ever lands on top of the core
+  z.m.geometry.setDrawRange(0, q); P.needsUpdate = C.needsUpdate = true;
+}
+// whoever it hits is wrapped in blue light for a moment, with sparks drifting off
+let haloT2 = null;
+function halo_(e, c) {
+  let h = halos.find(q => q.e === e); if (h) { h.t = 0; return; }
+  if (!haloT2) haloT2 = pxTex(32, 32, g => { for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const r = Math.hypot(x - 15.5, y - 15.5) / 15.5; if (r >= 1) continue; const a = Math.round((1 - r) ** 0.95 * 9) / 9; if (a > 0) { g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(x, y, 1, 1); } } });
+  const mk = (col, o) => { const s = new T.Sprite(new T.SpriteMaterial({ map: haloT2, color: col, transparent: true, opacity: o, depthWrite: false, fog: false })); s.renderOrder = 3; scene.add(s); return s; };
+  if (halos.length > 14) { const o = halos.shift(); scene.remove(o.m, o.n); } halos.push({ e, m: mk(c, 0.9), n: mk(0x8fc8ff, 0.8), t: 0 });
+}
+function updateZaps(dt) {
+  for (let i = halos.length - 1; i >= 0; i--) { const h = halos[i], e = h.e; h.t += dt; if (h.t > 0.6) { scene.remove(h.m, h.n); halos.splice(i, 1); continue; } const k = 1 - h.t / 0.6, w = e.D.scale, y = e.y + 1.05 * w, f = 0.88 + Math.random() * 0.24; h.m.position.set(e.x, y, e.z); h.n.position.set(e.x, y + 0.1, e.z); h.m.scale.set(3.5 * w * f, 4 * w * f, 1); h.n.scale.set(1.8 * w * f, 2.3 * w * f, 1); h.m.material.opacity = 0.85 * Math.min(1, k * 1.7); h.n.material.opacity = 0.7 * k * k; if (Math.random() < dt * 34) spark(e.x + rnd(-0.8, 0.8) * w, y + rnd(-0.8, 1) * w, e.z + rnd(-0.8, 0.8) * w, Math.random() < 0.5 ? 0x4a5cff : 0x9fd0ff, 1, 0.7, 1.2); }
+  for (let i = zaps.length - 1; i >= 0; i--) { const z = zaps[i]; z.t += dt; if (z.o) z.a.copy(z.o).applyMatrix4(cam.matrixWorld); if (z.t > 0.52) { scene.remove(z.m); z.m.geometry.dispose(); z.m.material.dispose(); zaps.splice(i, 1); continue; } for (const [e, p] of [[z.A, z.a], [z.B, z.b]]) if (e && !e.dead) p.set(e.x, e.y + 1.2 * e.D.scale, e.z); if ((z.k -= dt) <= 0) { z.k = 0.045; zapDraw(z); } }
 }
 const mid = e => new T.Vector3(e.x, e.y + 1.2 * e.D.scale, e.z);
-function zap(a, e, d, c) { const b = mid(e); jag(a, b, c); fxNet('z', [a.x, a.y, a.z, b.x, b.y, b.z]); play('sh.hit', { at: b, g: 0.45, rate: 1.7, ref: 9, max: 60, cap: 3 }); strike(e, d); }
-function chain(e, d, n) { let from = e; const seen = new Set([e]); for (let i = 0; i < n; i++) { const o = enemies.filter(q => !q.dead && !seen.has(q) && Math.hypot(q.x - from.x, q.z - from.z) < 10).sort((p, q) => Math.hypot(p.x - from.x, p.z - from.z) - Math.hypot(q.x - from.x, q.z - from.z))[0]; if (!o) { if (!i) crackle(e); break; } const a = mid(from); seen.add(o); zap(a, o, d); d *= 0.88; from = o; } }
+function zap(a, e, d, c) { const b = mid(e); jag(a, b, c, null, e); fxNet('z', [a.x, a.y, a.z, b.x, b.y, b.z]); play('sh.hit', { at: b, g: 0.45, rate: 1.7, ref: 9, max: 60, cap: 3 }); strike(e, d); }
+function chain(e, d, n, r = 10, keep = 0.88) {   // from one to the next, a beat apart, never the same one twice
+  let from = e; const seen = new Set([e]); if (S.p.mz) { const b = mid(e); jag(S.p.mz, b, undefined, null, e); cam.updateMatrixWorld(); zaps[zaps.length - 1].o = cam.worldToLocal(S.p.mz.clone()); fxNet('z', [S.p.mz.x, S.p.mz.y, S.p.mz.z, b.x, b.y, b.z]); }
+  for (let i = 0; i < n; i++) {
+    const o = enemies.filter(q => !q.dead && !seen.has(q) && Math.hypot(q.x - from.x, q.z - from.z) < r).sort((p, q) => Math.hypot(p.x - from.x, p.z - from.z) - Math.hypot(q.x - from.x, q.z - from.z))[0]; if (!o) break;
+    seen.add(o); const F = from, a = mid(from), dm = d; d *= keep; from = o; const hop = () => { const p = F.dead ? a : mid(F), b = mid(o); jag(p, b, undefined, F, o); fxNet('z', [p.x, p.y, p.z, b.x, b.y, b.z]); play('sh.hit', { at: b, g: 0.6, rate: 1.45 + i * 0.12, ref: 10, max: 70, cap: 4 }); strike(o, dm); };
+    later.push({ t: 0.07 + i * 0.1, fn: hop });
+  }
+}
 // d: damage a second. Only the pool's owner deals it; everybody else just sees the pool
 function addLava(x, y, z, d, r = 1.5, life = 4) {
   const m = new T.Mesh(geoC('Plane', 2, 2), new T.MeshBasicMaterial({ map: lavaTex, transparent: true, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })); m.rotation.x = -Math.PI / 2; m.rotation.z = Math.random() * 6; m.position.set(x, y + 0.05 + Math.random() * 0.02, z); m.scale.setScalar(0.1); scene.add(m);
   lavas.push({ m, x, y, z, d, r, t: life, k: 0 }); const mine = lavas.filter(q => q.d > 0); if (mine.length > 9) mine[0].t = Math.min(mine[0].t, 0.2); if (d > 0) fxNet('l', [x, y, z, r, life]); play('ignite', { at: { x, y, z }, g: 0.3, ref: 6, max: 40, cap: 2 });
 }
 function addWell(x, y, z) { const m = flatRing(0xb48bff, 1); m.position.set(x, y + 0.1, z); scene.add(m); wells.push({ m, x, y, z, t: 1.8 }); }
-function fxIn(m) { const p = (Array.isArray(m.p) ? m.p : []).map(v => +v || 0); if (!S || !S.running) return; if (m.k === 'l') addLava(p[0], p[1], p[2], 0, Math.min(3, p[3] || 1.5), Math.min(5, p[4] || 4)); else if (m.k === 'z') jag(new T.Vector3(p[0], p[1], p[2]), new T.Vector3(p[3], p[4], p[5])); else if (m.k === 'w') addWell(p[0], p[1], p[2]); }
-function clearFx2() { for (const L of [lavas, wells, sparks_]) { for (const q of L) scene.remove(q.m); L.length = 0; } later.length = 0; if (droneM) { scene.remove(droneM); droneM = null; } }
+function fxIn(m) { const p = (Array.isArray(m.p) ? m.p : []).map(v => +v || 0); if (!S || !S.running) return; if (m.k === 'l') addLava(p[0], p[1], p[2], 0, Math.min(3, p[3] || 1.5), Math.min(5, p[4] || 4)); else if (m.k === 'z') jag(new T.Vector3(p[0], p[1], p[2]), new T.Vector3(p[3], p[4], p[5]), undefined, null, enemies.find(e => !e.dead && Math.hypot(e.x - p[3], e.z - p[5]) < 1.4)); else if (m.k === 'w') addWell(p[0], p[1], p[2]); }
+function clearFx2() { for (const L of [lavas, wells, sparks_, zaps]) { for (const q of L) scene.remove(q.m); L.length = 0; } for (const h of halos) scene.remove(h.m, h.n); halos.length = 0; later.length = 0; if (droneM) { scene.remove(droneM); droneM = null; } }
 // called for every shot, with where it landed first and whom it hit
 function fxShot(hits, wall, emptied) {
   const P = S.p, f = GS.fx, D_ = GS.dmg * GS.pellets * gearHitMul(false), first = hits.keys().next().value;
@@ -5780,6 +5807,7 @@ function fxHurt(toShield, toHull, fx, fz) {
   if (toHull > 0 && has('sblood') && S.t - (P.sbT || -9) > 2) { P.sbT = S.t; addLava(P.x, groundAt(P.x, P.z, P.y + 0.3), P.z, 60 * abil(), 2.2, 4); }
 }
 function updateFx2(dt) {
+  updateZaps(dt);
   const P = S.p, ok = S.running && !P.dead && !P.downed && !P.aboard && mode === 'game';
   for (let i = lavas.length - 1; i >= 0; i--) {
     const q = lavas[i]; q.t -= dt; q.k -= dt; q.m.scale.setScalar(Math.max(0.05, q.r * Math.min(1, (q.g = (q.g || 0) + dt) / 0.18))); q.m.material.opacity = Math.min(1, q.t * 1.6) * (0.88 + 0.12 * Math.sin(S.t * 6 + i));
@@ -5798,7 +5826,7 @@ function updateFx2(dt) {
     p.x += q.vx * dt; p.y += q.vy * dt; p.z += q.vz * dt; q.m.rotation.x += dt * 9; if (q.t < 9 && Math.random() < dt * 30) spark(p.x, p.y, p.z, 0xff9a2a, 1, 0.4, 0.2);
     if (q.t > 3.5) { scene.remove(q.m); sparks_.splice(i, 1); }
   }
-  for (let i = later.length - 1; i >= 0; i--) { const q = later[i]; q.t -= dt; if (q.t > 0) continue; later.splice(i, 1); if (q.b) burst(q.b[0], q.b[1], q.b[2], 4, q.d); else if (!q.e.dead) { strike(q.e, q.d); spark(q.e.x, q.e.y + 1.2, q.e.z, 0xc9a8ff, 5, 3, 2); } }
+  for (let i = later.length - 1; i >= 0; i--) { const q = later[i]; q.t -= dt; if (q.t > 0) continue; later.splice(i, 1); if (q.fn) q.fn(); else if (q.b) burst(q.b[0], q.b[1], q.b[2], 4, q.d); else if (!q.e.dead) { strike(q.e, q.d); spark(q.e.x, q.e.y + 1.2, q.e.z, 0xc9a8ff, 5, 3, 2); } }
   // things you wear
   const near = (r, y = 3) => { let b = null, bd = r; for (const e of enemies) if (!e.dead) { const d = Math.hypot(e.x - P.x, e.z - P.z); if (d < bd && Math.abs(e.y - P.y) < y) { bd = d; b = e; } } return b; };
   if (ok && has('veil') && P.shield > 0 && (P.vlT = (P.vlT || 0) - dt) <= 0) { const o = near(9); P.vlT = o ? 2 : 0.3; if (o) zap(new T.Vector3(P.x, P.y + 0.9, P.z), o, 55 * abil()); }
@@ -5815,9 +5843,9 @@ function gearHits(hits) {
   const P = S.p; let head = false; for (const r of hits.values()) head = head || r.head; if (GS.leg === 'ramp') P.ramp = head ? (P.ramp || 0) + 1 : 0; if (head && PK.h4) P.mag = Math.min(GS.mag, P.mag + 1);
   for (const [e, r] of hits) {
     if (GS.leg === 'leech') P.shield = Math.min(P.shMax, P.shield + 10);
-    if (GS.leg === 'chain') for (const o of nearFoes(e, 9, 3)) { arc(e, o); strike(o, r.d * 0.5); }
+    if (GS.leg === 'chain') chain(e, r.d * 0.5, 3, 10, 1);
     if (GS.leg === 'sun') { P.sun = (P.sun || 0) + 1; if (P.sun % 6 === 0) burst(e.x, e.y + 1.1, e.z, 3.6, GS.dmg * 3); }
-    if (GS.el === 'shock') { P.arcN = (P.arcN || 0) + 1; if (P.arcN % (GS.pellets > 1 || GS.semi ? 2 : 4) === 0) { const L = nearFoes(e, 9, 2); if (!L.length) crackle(e); for (const o of L) { arc(e, o); strike(o, r.d * 0.6); } } }
+    if (GS.el === 'shock') { P.arcN = (P.arcN || 0) + 1; if (P.arcN % (GS.pellets > 1 || GS.semi ? 2 : 4) === 0) chain(e, r.d * 0.6, 2, 9, 1); }
     if (GS.el === 'burn') e.brn = { t: 2.6, k: 0, d: Math.max(e.brn ? e.brn.d : 0, r.d * 0.16) };
     if (GS.el === 'chill') { if (isAuth()) e.chill = 2; else if (!(e.chT > S.t)) { e.chT = S.t + 0.5; strike(e, 0, 1); } }
   }
