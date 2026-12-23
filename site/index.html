@@ -1084,7 +1084,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.31.4 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.31.5 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -6069,7 +6069,8 @@ function magnet(o, dir, tol) {
   } return best;
 }
 function bendShot(o, dir, sh, targets, far, tol) {   // sh: what the straight shot hit. Returns a better one, or the same
-  const on = sh && sh.object && sh.object.userData.enemy; if (on && (sh.object.userData.head || sh.object.userData.shield)) return sh; const q = magnet(o, dir, tol); if (!q || on && (q.e !== on || !q.head)) return sh; _mg.copy(q.p).sub(o).normalize(); const h = shotHit(o, _mg, far, targets); if (!h || !h.object.userData.enemy || h.object.userData.enemy !== q.e || h.object.userData.shield && on) return sh; dir.copy(_mg); return h;
+  const on = sh && sh.object && sh.object.userData.enemy; if (on && (sh.object.userData.head || sh.object.userData.shield)) return sh; const q = magnet(o, dir, tol); if (!q || on && (q.e !== on || !q.head)) return sh; _mg.copy(q.p).sub(o).normalize(); let h = shotHit(o, _mg, far, targets); if (!q.head && !(h && h.object.userData.enemy === q.e)) { _mg.set(q.e.x, q.e.y + (q.e.D.fly ? 0 : 1.25 * q.e.D.scale), q.e.z).sub(o).normalize(); h = shotHit(o, _mg, far, targets); }   // between the legs: take the chest
+  if (!h || !h.object.userData.enemy || h.object.userData.enemy !== q.e || h.object.userData.shield && on) return sh; dir.copy(_mg); return h;
 }
 // the crosshair says so when a shot from here would land
 function crossTick(dt) { const P = S.p; if (P.dead || S.missile) return; crossTick.t = (crossTick.t || 0) - dt; if (crossTick.t > 0) return; crossTick.t = 0.06; cam.updateMatrixWorld(); cam.getWorldDirection(_mb); const q = magnet(cam.position, _mb, magTol()), ok = q && lineOfSight(cam.position.x, cam.position.y, cam.position.z, q.p.x, q.p.y, q.p.z), c = $('cross'), k = ok ? q.head ? 'hd' : 'on' : ''; if (crossTick.k !== k) { crossTick.k = k; c.classList.toggle('lk', k === 'on'); c.classList.toggle('lh', k === 'hd'); } }
