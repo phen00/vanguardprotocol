@@ -1058,7 +1058,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.14.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.14.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -4133,7 +4133,7 @@ const FOE = {
     return b;
   }
 };
-function warmFoes() { if (warmFoes.on) return; warmFoes.on = 1; const L = []; for (const t of MAP === 'dune' ? ['shambler', 'lurcher', 'brute'] : ['trooper', 'stalker', 'heavy', 'turret', 'walker']) for (let v = 0; v < (ENEMY[t].zombie ? 3 : 1); v++) L.push([t, v]); const go = () => { const n = L.shift(); if (!n) { if (NET.on && !ALLY_GEO.has('')) ALLY_GEO.set('', allyGeo()); return; } foeGeo(...n); setTimeout(go, 60); }; setTimeout(go, 300); }
+function warmFoes() { if (warmFoes.on) return; warmFoes.on = 1; const L = []; for (const t of MAP === 'dune' ? ['shambler', 'lurcher', 'brute'] : ['trooper', 'stalker', 'heavy', 'turret', 'walker']) for (let v = 0; v < (ENEMY[t].zombie ? 3 : 1); v++) L.push([t, v]); const go = () => { const n = L.shift(); if (!n) { if (NET.on) for (const p of NET.peers.values()) { const M = makeAlly(palOf(p.su || 'std'), p.fc | 0, p.tg || '000000'); scene.remove(M.g); } return; } foeGeo(...n); setTimeout(go, 60); }; setTimeout(go, 300); }
 function foeGeo(type_, vv) {
   const type = ENEMY[type_].geo || type_;
   const Z = ENEMY[type].zombie, v = vv !== undefined ? vv : Z ? (Math.random() * 3) | 0 : 0, key = type + v; if (!FOE_GEO[key]) { const B = Z ? FOE.hollow(Z, v) : FOE[type](), o = {}; for (const k in B) { if (/^(leg.|hip)/.test(k) && type !== 'walker') { for (const q of B[k].lit) q[1] = new T.Color(ENEMY[type].visor); B[k].solid.push(...B[k].lit); B[k].lit = []; } o[k] = B[k].bake(!!Z); } FOE_GEO[key] = o; } return FOE_GEO[key];
@@ -7798,7 +7798,7 @@ function onNet(m) {
     case 'p': {
       let p = NET.peers.get(m.from); if (!p) { addPeer({ id: m.from, name: m.n || 'Freelancer', lvl: m.l }); p = NET.peers.get(m.from); if (!p) break; }
       p.live = true; p.seen = performance.now(); p.w = m.w || 'vk9';
-      if (m.su && (m.su !== p.su || (m.fc | 0) !== (p.fc | 0) || (m.tg || '') !== (p.tg || ''))) { p.su = m.su; p.fc = m.fc | 0; p.tg = /^[0-3]{6}$/.test(m.tg) ? m.tg : '000000'; if (p.model) { scene.remove(p.model.g); p.model = null; } } p.gl = m.gl | 0; p.ap = +m.ap || 1; Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, yw: m.yw, pt: m.pt, a: m.a, f: m.f, ab: m.ab, hp: m.hp ?? 100, sh: m.sh ?? 100, hl: m.hl, dn: m.dn || 0, c: m.dn ? 1 : m.c || 0, kills: m.k || 0, xpRun: m.xr || 0 });
+      if ((m.su || 'std') !== p.su || (m.fc | 0) !== p.fc || (m.tg || '000000') !== p.tg) { p.su = m.su || 'std'; p.fc = m.fc | 0; p.tg = /^[0-3]{6}$/.test(m.tg) ? m.tg : '000000'; if (p.model) { scene.remove(p.model.g); p.model = null; } } p.gl = m.gl | 0; p.ap = +m.ap || 1; Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, yw: m.yw, pt: m.pt, a: m.a, f: m.f, ab: m.ab, hp: m.hp ?? 100, sh: m.sh ?? 100, hl: m.hl, dn: m.dn || 0, c: m.dn ? 1 : m.c || 0, kills: m.k || 0, xpRun: m.xr || 0 });
       if (m.n) p.name = m.n;
       if (m.l) p.lvl = m.l;
       break;
