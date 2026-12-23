@@ -113,7 +113,7 @@ canvas#cv { display: block; width: 100%; height: 100%; image-rendering: pixelate
 .xp .track.tal { height: 4px; }
 .xp .track i { border-radius: 5px; }
 .xp .track.tal i { background: linear-gradient(90deg, #2a7fd9, #5cc8ff); box-shadow: 0 0 6px rgba(92,200,255,.7); }
-.xp .val { display: none; }
+.xp .val { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; } #xpAdd { min-width: 62px; text-align: right; font-style: normal; color: var(--gold); opacity: 0; transition: opacity .5s; } #xpAdd.on { opacity: 1; transition: none; } #game .xp #xpRun { background: #fff1c4; box-shadow: none; transform: none; transition: left .35s ease-out, right .35s ease-out; right: auto; } #game .xp .val { font: 16px/1 var(--mono); color: var(--k6); } @media (max-width: 900px) { .xp .val { display: none; } }
 .xp .tpchip { font: 700 9px var(--display); letter-spacing: .14em; text-transform: uppercase; color: #7fd0ff; white-space: nowrap; text-shadow: 0 0 8px rgba(92,200,255,.6); }
 .xp .track i { position: absolute; inset: 0; background: linear-gradient(90deg, #d98a1c, var(--amber)); transform-origin: left; transition: transform .35s ease-out; box-shadow: 0 0 6px rgba(255,181,71,.7); }
 .xp .val { font-size: 10px; color: var(--muted); letter-spacing: .06em; }
@@ -1037,7 +1037,7 @@ body, button, input { font-weight: 400 !important; }
   <div id="finds" data-act="finds" hidden></div>
   <div id="evBox" hidden></div>
   <div class="feed" id="feed"></div>
-  <div class="edge xp"><span class="xpb" id="xpBadge"></span><span class="xprank" id="xpRank"></span><div class="bars"><div class="track"><i id="xpFill"></i></div></div><span class="val"><span id="xpVal"></span></span><span class="tpchip" id="tChip" hidden></span></div>
+  <div class="edge xp"><span class="xpb" id="xpBadge"></span><span class="xprank" id="xpRank"></span><div class="bars"><div class="track"><i id="xpFill"></i><i id="xpRun"></i></div></div><span class="val"><em id="xpAdd"></em><span id="xpVal"></span></span><span class="tpchip" id="tChip" hidden></span></div>
 
   <div class="banner" id="banner"></div>
   <div class="prompt" id="prompt" hidden></div>
@@ -1063,7 +1063,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.12.2 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.12.3 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -6289,6 +6289,9 @@ let badgeLvl = 0;
 function updateXpBar() {
   const max = prog.level >= MAX_LEVEL;
   $('xpFill').style.transform = `scaleX(${max ? 1 : Math.min(1, prog.xp / xpNeed(prog.level))})`;
+  {   // the bright end of the bar is what this run has earned you
+    const live = S && S.running && !max, to = Math.min(1, prog.xp / xpNeed(prog.level)), from = live ? prog.level > S.lv0 ? 0 : Math.min(to, S.xp0 / xpNeed(prog.level)) : to, r = $('xpRun').style; r.left = (from * 100).toFixed(3) + '%'; r.right = 'auto'; r.width = live && to > from ? `max(3px, ${((to - from) * 100).toFixed(3)}%)` : '0';
+  }
   $('xpVal').textContent = max ? 'Max level' : `${prog.xp.toLocaleString()} / ${xpNeed(prog.level).toLocaleString()} XP`;
   if (badgeLvl !== prog.level) {
     badgeLvl = prog.level; const rk = rankOf(prog.level);
@@ -6298,9 +6301,10 @@ function updateXpBar() {
     $('npRank').textContent = `Lv ${prog.level} · ${rk.title}`;
   }
 }
+let xpAcc = 0, xpAccT = -1e9, xpAccO = 0;
 function gainXP(amount) {
   amount = Math.round(amount * (1 + (PK.xp || 0)));
-  S.xp += amount; prog.xp += amount;
+  S.xp += amount; prog.xp += amount; { const el = $('xpAdd'), t = performance.now(); xpAcc = t - xpAccT < 1600 ? xpAcc + amount : amount; xpAccT = t; el.textContent = '+' + xpAcc.toLocaleString('en-GB'); el.classList.add('on'); clearTimeout(xpAccO); xpAccO = setTimeout(() => el.classList.remove('on'), 1500); }
   while (prog.level < MAX_LEVEL && prog.xp >= xpNeed(prog.level)) {
     prog.xp -= xpNeed(prog.level); prog.level++;
     const lv = prog.level, rk = rankOf(lv);
@@ -9712,7 +9716,7 @@ function start(tod, seed, wx, thr = 0, wid = '', late = 0) {
   try { $('hbGun').src = thumb(curW); } catch (e) {}
   curW = loadout.primary !== 'none' ? loadout.primary : loadout.sidearm; applyLoadout();
   $('npName').textContent = callsign;
-  newGame(); lastHud = ''; S.rep = 0; { const had = (prog.gd && prog.gd[runMis.k]) || []; S.goals = runMis.goals.map((c, i) => ({ ...c, v: 0, done: had.includes(i) ? 1 : 0, old: had.includes(i) })); } $('obMapName').textContent = $('sbMapName').textContent = runMis.n; $('obMapName').classList.toggle('ha', runMis.hot); depTake(late); S.tod = tod; S.seed = seed;
+  newGame(); lastHud = ''; S.rep = 0; { const had = (prog.gd && prog.gd[runMis.k]) || []; S.goals = runMis.goals.map((c, i) => ({ ...c, v: 0, done: had.includes(i) ? 1 : 0, old: had.includes(i) })); } $('obMapName').textContent = $('sbMapName').textContent = runMis.n; $('obMapName').classList.toggle('ha', runMis.hot); depTake(late); updateXpBar(); S.tod = tod; S.seed = seed;
   setWeather(wx, true); env.nextChange = MAP === 'dune' ? 1e9 : rnd(150, 240); env.flash = 0;
   if (MAP === 'dune') { S.sweep = 0; S.intermission = 9; }
   NET.lastW = 0; NET.lastI = 0;
