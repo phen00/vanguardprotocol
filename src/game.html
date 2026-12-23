@@ -909,6 +909,12 @@ body, button, input { font-weight: 400 !important; }
 .smthr { display: grid; gap: 8px; border-top: 2px solid #232839; padding-top: 9px; } .smthr > div { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; } .smthr button { pointer-events: auto; cursor: pointer; border: 0; background: #2a3044; color: var(--bone); font: 16px/1 var(--display); padding: 10px 0; } .smthr button.on { background: var(--ember); color: #14101c; } .smthr button:disabled:not(.on) { opacity: .32; cursor: default; } #game #smGo { font-size: 24px; padding: 15px; margin-top: auto; flex: none; } #smGo:disabled { opacity: .5; pointer-events: none; }
 @media (max-width: 900px) { .smcols { grid-template-columns: minmax(0, 1fr) 290px; } .pin { font-size: 15px; } .pin.on { font-size: 17px; } .sec { font-size: 14px; } } @media (min-width: 901px) and (max-height: 820px) { #smBall { max-height: 128px; } #smInfo { font-size: 17px; gap: 6px; } #smInfo h3 { font-size: 30px; } .smrow { padding-top: 5px; } } @media (max-height: 520px) { #smBall { max-height: 60px; } #game #smGo { font-size: 18px; padding: 9px; } .smside { padding-bottom: 10px; gap: 8px; } .smhead { padding: 7px 14px; } #game .smhead h2 { font-size: 24px; } .smhead small { display: none; } #smInfo { font-size: 16px; } #smInfo h3 { font-size: 26px; } }
 @media (max-aspect-ratio: 1/1) { .smcols { grid-template-columns: minmax(0, 1fr); grid-template-rows: 40% minmax(0, 1fr); } .smside { border-left: 0; border-top: 3px solid #22283a; } #smBall { display: none; } .smside { padding-top: 14px; } .smfit { width: 100cqw; } .pin { font-size: 13px; } .pin.on { font-size: 14px; } .pin i { width: 40px; } .sec { display: none; } }
+.bdtabs { display: flex; gap: 6px; margin: 4px 0 20px; } .bdtabs button { pointer-events: auto; cursor: pointer; border: 0; background: #232839; color: var(--k6); font: 19px/1 var(--display); padding: 12px 18px; } .bdtabs button.on { background: var(--ember); color: #14101c; } #board button:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+.bdh { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .bdh span + span { color: var(--k6); } .bdall { margin: -12px 0 26px; font: 17px/1.2 var(--mono); color: var(--k6); } .bdall.ok { color: #8be07a; } #lootLog .chl { color: var(--bone); } #lootLog .chl b { color: var(--gold); font-weight: 400; }
+.bdcols { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 24px; align-items: start; } #bdCats { display: grid; gap: 4px; position: sticky; top: 0; } #bdCats button { pointer-events: auto; cursor: pointer; position: relative; border: 0; background: #1a1d2a; color: var(--k6); font: 18px/1 var(--mono); padding: 10px 12px 12px; display: flex; justify-content: space-between; gap: 10px; text-align: left; } #bdCats button.on { background: #2f364c; color: var(--bone); box-shadow: inset 4px 0 0 var(--ember); } #bdCats small { font-size: 15px; color: var(--k6); white-space: nowrap; } #board :is(.cc, .chr) .track { display: block; overflow: hidden; position: relative; } #board :is(.cc, .chr) .track i { display: block; height: 100%; transform-origin: 0 0; } #board .lpanel { max-width: 1120px; } #bdDW .cgrid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); } #board .cc.got { opacity: .72; } #bdCats i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold); transform-origin: 0 0; }
+.bdsum { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 14px; font: 18px/1.2 var(--mono); color: var(--k6); } .bdsum p { margin: 0; } .bdsum div { display: flex; align-items: baseline; gap: 10px; } .bdsum b { font: 34px/.9 var(--display); color: var(--gold); }
+.chg { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 11px; } .chr { background: var(--k2); box-shadow: var(--frame); padding: 13px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-content: space-between; font: 16px/1.1 var(--mono); color: var(--k6); } .chr b { font: 19px/1.1 var(--display); color: var(--bone); } .chr em { font: 19px/1.1 var(--display); color: var(--gold); text-align: right; justify-self: end; } .chr .track { grid-column: 1 / -1; order: 1; text-decoration: none; } .chr > span { order: 2; } .chr small { order: 3; font-size: 16px; text-align: right; } .chr .pips { grid-column: 1 / -1; order: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; } .pips s { height: 6px; background: #2a3044; } .pips .on { background: var(--gold); } .pips .at { background: #6a5a34; } .chr.max b, .chr.max em { color: #8be07a; } .chr.max .pips .on { background: #8be07a; }
+@media (max-width: 860px) { .bdcols { grid-template-columns: minmax(0, 1fr); gap: 14px; } #bdCats { position: static; display: flex; overflow-x: auto; padding-bottom: 6px; pointer-events: auto; touch-action: pan-x; } #bdCats button { flex: none; } .chg { grid-template-columns: minmax(0, 1fr); } .bdtabs button { flex: 1; font-size: 16px; padding: 12px 8px; } }
 .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 13px; margin: 10px 0 24px; } .cc { background: var(--k2); box-shadow: var(--frame); border-top: 4px solid var(--c); padding: 13px 14px 14px; display: grid; gap: 8px; align-content: start; font: 17px/1.15 var(--mono); color: var(--k6); } .cc.k0 { --c: #6cc05a; } .cc.k1 { --c: #4f9be0; } .cc.k2 { --c: #f59a2c; } .cc i:not(.track i) { font-style: normal; font-size: 15px; color: var(--c); } .cc i.bty { color: #ff6a58 !important; } .cc b { font: 21px/1.1 var(--display); color: var(--bone); min-height: 2.2em; } .cc em { font-style: normal; color: var(--gold); } .cc.none { --c: #343c50; place-items: center; min-height: 118px; align-content: center; } .cc.got { opacity: .5; } .cc button { justify-self: start; margin-top: 3px; } .cc button:disabled { opacity: .5; pointer-events: none; }
 @media (pointer: coarse) { #hhTouch { display: block; pointer-events: auto; } #hhMis { width: 210px; font-size: 15px; right: max(12px, env(safe-area-inset-right, 0px)); top: 10px; } #hhMe { left: max(12px, env(safe-area-inset-left, 0px)); top: 10px; } #hhMe small { font-size: 14px; } #hhUse { left: auto; right: max(20px, env(safe-area-inset-right, 0px)); transform: none; bottom: 26px; } #hhMenu { left: max(14px, env(safe-area-inset-left, 0px)); bottom: 14px; } }
 @media (max-width: 620px) { #hhMis { display: none; } #hhUse { bottom: 92px; } }
@@ -1058,7 +1064,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.14.2 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.15.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1083,8 +1089,9 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay" id="starmap" hidden><div class="smhead"><div><small id="smSub">Frigate Aster Vale · War table</small><h2 id="smTitle">Kessa front</h2></div><button class="ghost" id="smBack" type="button">Close</button></div>
     <div class="smcols"><div class="smview"><div class="smfit"><canvas id="smMap"></canvas><div id="smPins"></div></div></div><aside class="smside"><div id="smInfo"></div><button class="go" id="smGo" type="button">Set course</button></aside></div></div>
   <div class="overlay loadout" id="board" hidden><div class="lpanel"><div class="eyebrow">Frigate Aster Vale · Contracts</div><h2>Contracts</h2>
-    <p class="pnote">Carry up to three. They keep their progress from run to run, and new work goes up after every mission.</p>
-    <div class="attlbl">Wanted</div><div class="wgr" id="bdWant"></div><div class="attlbl">With you</div><div class="cgrid" id="bdMine"></div><div class="attlbl">On the board</div><div class="cgrid" id="bdOff"></div>
+    <div class="bdtabs" id="bdTabs"><button type="button">Dailies and weeklies</button><button type="button">Challenges</button></div>
+    <div id="bdDay"><div id="bdDW"></div><div class="attlbl">Wanted</div><div class="wgr" id="bdWant"></div></div>
+    <div id="bdCh" hidden><div class="bdcols"><nav id="bdCats" aria-label="Challenge categories"></nav><div id="bdRows"></div></div></div>
     <div class="lbtns"><button class="ghost" id="boardBack" type="button">Back</button></div></div></div>
   <div class="overlay loadout" id="playMenu" hidden>
     <div class="lpanel">
@@ -2566,12 +2573,12 @@ const duneReady = () => { const D = S.dn, j = DUNE.ch[D.c].job; return j === 'pa
 function duneGo(c, ph, quiet) {
   const D = S.dn, C = DUNE.ch[c], P = S.p, A = C.A; duneMake(c); if (c !== D.c) { D.got = 0; D.paid = 0; D.need = duneCost(c); D.run = D.gp = 0; D.gh = 1; const q = (C.it || []).find(o => o.kind === 'cart'); if (q) { D.gx = q.x0; D.gz = q.z0; } } D.c = c; D.ph = ph; S.dl.t = 0; S.dl.hint = 0; S.dl.kp = 0; S.dl.surge = 42; S.dl.pack = [];
   if (ph === 0) {
-    if (!quiet) waveCleared(); duneShow(c); duneDoor(DUNE.sf[c].in, 0); for (const e of enemies) if (!e.dead) { e.dead = true; scene.remove(e.g); if (e.beam) scene.remove(e.beam, e.beamDot); } enemies = enemies.filter(e => !e.dead); S.queue = [];
+    if (!quiet) { waveCleared(); if (c) cnt('dsafe'); } duneShow(c); duneDoor(DUNE.sf[c].in, 0); for (const e of enemies) if (!e.dead) { e.dead = true; scene.remove(e.g); if (e.beam) scene.remove(e.beam, e.beamDot); } enemies = enemies.filter(e => !e.dead); S.queue = [];
     if (!(P.z < C.oz + 11.6 && P.z > C.oz && Math.abs(P.x) < 6.4)) { P.x = P.lx = rnd(-1.5, 1.5); P.z = P.lz = C.oz + 9.5; P.y = 0; } duneCard(`Safehouse ${c} of 4`, 'Restock, then open the far door'); SFX.level(); setTimeout(() => duneMake(c + 1), 2500);
   }
   if (ph === 1) { S.wave = 2 * c + 1; duneDoor(DUNE.sf[c].out, 1); duneTod(A.tod); duneCard(A.n, A.s); if (!quiet) { SFX.wave(); setTimeout(() => S && S.running && S.dn && S.dn.c === c && omen(c ? A.why : 'Five quarters between here and the airfield. Stay together..'), 2600); } if (isAuth() && !quiet) duneSeed(); }
   if (ph > 1) D.run = 0; if (ph === 2) { if (isAuth()) dunePack(5 + c * 2); if (c === 4) { if (!quiet) waveCleared(); S.wave = 10; } else { D.tm = DTM[C.job]; } if (!quiet) { play('exfil', { bus: 'ui', g: 0.8, rate: 0.55 }); play('howler.attack', { bus: 'amb', g: 0.8, rate: 0.5, rev: 0.8 }); addShake(0.4); banner(c === 4 ? 'They heard the radio' : 'The gate is opening', c === 4 ? 'Hold the field until the dropship lands' : 'So is everything else. Hold on', 2.8); omen('Every one of them heard that..', true); } }
-  if (ph === 3) { if (!quiet) waveCleared(); S.wave = 2 * c + 2; duneDoor(C.gate, 1); duneDoor(DUNE.sf[c + 1].in, 1); if (!quiet) { banner('Go!', 'Run for the safehouse', 2.6); SFX.wave(); } }
+  if (ph === 3) { if (!quiet) { waveCleared(); cnt('g_' + C.job); cnt('q_' + C.k); } S.wave = 2 * c + 2; duneDoor(C.gate, 1); duneDoor(DUNE.sf[c + 1].in, 1); if (!quiet) { banner('Go!', 'Run for the safehouse', 2.6); SFX.wave(); } }
 }
 // a request from any player; the host decides
 function duneAct(id, v, who) {
@@ -2589,7 +2596,7 @@ function duneAct(id, v, who) {
 const duneMe = () => NET.on ? NET.id : 'me';
 function duneGot(o, who) {   // what everybody sees and hears when something is taken or turned
   const mine = who === duneMe(), n = mine ? 'You' : ((NET.peers.get(who) || {}).name || 'A squadmate'), at = { x: o.x, y: 1, z: o.z };
-  if (o.kind === 'cache') { play('crate', { at, g: 0.8 }); SFX.pickup(); burstCoin(o); earn(400 * wavePay() * (mine ? 1 : 0.5), 'event', { tag: 'Cache' }); if (mine) { S.p.reserve = Math.min(GS.maxRes, S.p.reserve + Math.ceil(GS.maxRes * 0.25)); if (Math.random() < 0.25) dropGear(mkItem(rollR(PK.luck || 0), { run: 1 }), o.x, 0, o.z + 1); } }
+  if (o.kind === 'cache') { cnt('cache'); play('crate', { at, g: 0.8 }); SFX.pickup(); burstCoin(o); earn(400 * wavePay() * (mine ? 1 : 0.5), 'event', { tag: 'Cache' }); if (mine) { S.p.reserve = Math.min(GS.maxRes, S.p.reserve + Math.ceil(GS.maxRes * 0.25)); if (Math.random() < 0.25) dropGear(mkItem(rollR(PK.luck || 0), { run: 1 }), o.x, 0, o.z + 1); } }
   if (o.kind === 'lock') { SFX.door(at); if (o.key) { SFX.level(); banner('Gate key found', `${n} found it. Back to the gate`, 2.6); } else pickNote(o.trap ? 'Nothing but teeth' : 'Empty'); }
   if (o.kind === 'cell') { SFX.pickup(); banner(`Cell ${duneCount('cell')} of 3`, duneCount('cell') >= 3 ? 'Take them to the gate' : `${n} picked one up`, 2); }
   if (o.kind === 'gen') { play('exfil', { at, g: 0.7, rate: 0.5 }); banner('The pump is running', 'Keep them off it, and stay close', 2.6); } if (o.kind === 'cart') { SFX.door(at); banner('The brake is off', 'It rolls while you walk with it', 2.6); }
@@ -4799,7 +4806,7 @@ function newGame() {
   enemies = []; bolts = []; debris = []; pickups = [];
   for (const st of stations) { st.cd = 0; st.active = false; }
   S = {
-    running: true, t: 0, wave: 0, score: 0, kills: 0, xp: 0, streak: 0, lastKill: -9, queue: [], spawnCd: 0, intermission: 0, sweep: 1, led: {}, tr: {}, mats: [0, 0, 0], loot: [], con: prog.con.slice(), conShow: 14, conDirty: 1, gl0: bestLvl(), supNext: 2, claim: { ammo: -1, heal: -1 }, lv0: prog.level, xp0: prog.xp,
+    running: true, t: 0, wave: 0, score: 0, kills: 0, xp: 0, streak: 0, lastKill: -9, queue: [], spawnCd: 0, intermission: 0, sweep: 1, led: {}, tr: {}, mats: [0, 0, 0], loot: [], conShow: 14, conDirty: 1, gl0: bestLvl(), supNext: 2, claim: { ammo: -1, heal: -1 }, lv0: prog.level, xp0: prog.xp,
     p: { dead: false, x: 0, y: MAP === 'dune' ? 0 : 6.1, z: MAP === 'dune' ? 7 : INS_Z - 3, vy: 0, r: 0.4, yaw: 0, pitch: 0, onGround: true, hp: 100, lagHp: 100, lagT: 0, shield: 100, recharging: false, beepT: 0, sinceHit: 9,
          mag: GS.mag, reserve: GS.reserve, pumped: false, reloadT: 0, fireCd: 0, pulseCd: 0, recoil: 0, ads: 0, bob: 0, hurt: 0, shake: 0, ch: 0, shFlash: 0, punchP: 0, punchY: 0, nadeCd: 0, glT: -1, glFired: false }
   };
@@ -4833,13 +4840,13 @@ function damagePlayer(d, fromX, fromZ) {
   if (hasT('s3')) d *= 0.8;
   d *= PK.m.hurt; if (P.visT > 0 && hasT('kw1')) d *= 0.4;
   d *= (1 - Math.min(0.5, PK.dr || 0)) * (PK.leg.guard && P.hp < 40 ? 0.5 : 1) * (PK.leg.light && P.sprinting ? 0.67 : 1) * dealV('hurt') * waveDm() / (PK.tou || 1);   // the wave's strength against what you are wearing
-  if (P.swT > 0) d *= 0.5;
+  if (P.swT > 0) d *= 0.5; acc('soak', d);
   const s = Math.min(P.shield, d); P.shield -= s; d -= s;
   if (s > 0 && P.shield <= 0 && hasT('s4') && !(P.swCd > 0)) { P.swT = 2; P.swCd = 20; d *= 0.5; }
   hitReaction(P, s, d, fromX, fromZ); fxHurt(s, d, fromX, fromZ);
   if (s > 0) SFX.shieldHit();
   if (d > 0) S.hullHit = 1; if (s > 0 && P.shield <= 0 && PK.leg.nova) burst(P.x, P.y + 0.9, P.z, 7, 140 * abil());
-  if (s > 0 && P.shield <= 0) { SFX.shieldBreak(); P.beepT = 0.5; const v = $('vitals'); v.classList.remove('broken'); void v.offsetWidth; v.classList.add('broken'); }
+  if (s > 0 && P.shield <= 0) { if (P.hp > 0) acc('brk', 1); SFX.shieldBreak(); P.beepT = 0.5; const v = $('vitals'); v.classList.remove('broken'); void v.offsetWidth; v.classList.add('broken'); }
   addShake(Math.min(1, 0.25 + d / 25));
   if (d > 0) { P.lagT = 0.45; P.hp -= d; P.hurt = Math.min(1, P.hurt + d / 25); SFX.hurt(); }
   if (P.hp <= 0 && hasT('s5') && S.lastStand !== S.wave) { S.lastStand = S.wave; P.hp = 1; P.lagHp = Math.max(P.lagHp, 1); P.shield = P.shMax; banner('Last Stand', 'Shields restored', 1.8); SFX.recharge(); return; }
@@ -4879,7 +4886,7 @@ function updateDowned(dt) {
   const held = S.revPeer && (input.keys.x || input.useHeld);
   S.revHold = held ? (S.revHold || 0) + dt : 0;
   if (held) { S.revNt = (S.revNt || 0) - dt; if (S.revNt <= 0) { S.revNt = 0.2; netSend({ t: 'revp', to: S.revPeer.id, p: r2(S.revHold / revT()) }); } }
-  if (held && S.revHold >= revT()) { netSend({ t: 'rev', to: S.revPeer.id, n: callsign }); S.revHold = 0; earn(300 * wavePay(), 'squad', { tag: 'Squadmate back up' }); }
+  if (held && S.revHold >= revT()) { netSend({ t: 'rev', to: S.revPeer.id, n: callsign }); S.revHold = 0; cnt('rev'); earn(300 * wavePay(), 'squad', { tag: 'Squadmate back up' }); }
 }
 function playerDown() {
   const P = S.p; P.dead = true; P.hp = 0; P.lagHp = 0; input.fire = false; P.ads = 0;
@@ -4916,7 +4923,7 @@ function tryFire() {
   if (P.dead || P.downed || P.reloadT > 0 || P.fireCd > 0) return;
   if (P.mag <= 0) { P.fireCd = 0.25; SFX.empty(); if (P.reserve > 0) startReload(); return; }
   S.noise = { x: P.x, z: P.z, t: S.t };
-  P.fireCd = GS.rate * (P.odT > 0 ? 0.7 : 1) * (PK.leg.hot ? 1 - 0.04 * (P.hot || 0) : 1); if (!(P.odT > 0) && !(P.visT > 0)) P.mag--; P.pumped = false; P.trigT = 0.08;
+  acc('shots', 1); P.fireCd = GS.rate * (P.odT > 0 ? 0.7 : 1) * (PK.leg.hot ? 1 - 0.04 * (P.hot || 0) : 1); if (!(P.odT > 0) && !(P.visT > 0)) P.mag--; P.pumped = false; P.trigT = 0.08;
   // recoil moves your aim: part of the climb stays (pull down to compensate), part springs back
   let climb = GS.recoil * (1 - 0.35 * P.ads) * (1 - 0.25 * P.ch);
   // the view kicks as hard as the gun does, so the crosshair jumps with the muzzle
@@ -5017,7 +5024,7 @@ function switchWeapon() {
 function startReload() {
   const P = S.p;
   if (P.reloadT > 0 || P.mag >= GS.mag || P.reserve <= 0 || P.swapT > 0) return;
-  if (GS.fx === 'dump' && P.mag === 0) { ringFx(P.x, P.y, P.z, 7, 0x7fe0ff, 0.35); burst(P.x, P.y + 0.9, P.z, 7, GS.dmg * GS.pellets * (GS.bolt ? 3 : GS.pellets > 1 ? 4 : 9)); }
+  acc('reload', 1); if (GS.fx === 'dump' && P.mag === 0) { ringFx(P.x, P.y, P.z, 7, 0x7fe0ff, 0.35); burst(P.x, P.y + 0.9, P.z, 7, GS.dmg * GS.pellets * (GS.bolt ? 3 : GS.pellets > 1 ? 4 : 9)); }
   if (GS.shell) { P.reloadT = GS.shell; SFX.shell(); }
   else { P.rlTac = P.mag > 0 && !!RLF[curW]; P.rlDur = P.reloadT = GS.reload * (P.rlTac ? 0.84 : 1); P.rsnd = null; }
 }
@@ -5033,7 +5040,7 @@ const domeGeo = new T.IcosahedronGeometry(1, 2);
 function useBubble() {
   const P = S.p;
   if (!hasT('s1') || !S.running || P.dead || P.bubCd > 0) return;
-  P.bubCd = P.bubMax = bubCd(); const kit = domeKit();
+  cnt('dome'); P.bubCd = P.bubMax = bubCd(); const kit = domeKit();
   spawnDome(P.x, P.y, P.z, kit);
   if (NET.on) netSend({ t: 'dome', ...kit, x: r2(P.x), y: r2(P.y), z: r2(P.z) });
 }
@@ -5078,7 +5085,7 @@ function domeBlocks(x0, y0, z0, x1, y1, z1) {
 const VIS_CD = 120, VIS_DUR = 6, VIS_RANGE = 40;   // the optic only resolves targets within 40 m
 function useVisor() {
   const P = S && S.p; if (!P || !S.running || P.dead || S.missile || P.visCd > 0 || P.visT > 0 || P.visArm > 0) return;
-  P.visArm = 0.55; P.reloadT = 0;
+  cnt('visor'); P.visArm = 0.55; P.reloadT = 0;
   SFX.visor();
 }
 // centre mass of an enemy, used by touch aim assist
@@ -5146,7 +5153,7 @@ function useOverdrive() {
 function fireNade() {
   const P = S.p;
   if (!S.running || P.dead || P.nadeCd > 0 || P.glT >= 0) return;
-  P.nadeCd = P.nadeMax = nadeCd(); P.glT = 0; P.glFired = false;
+  cnt('nadeF'); P.nadeCd = P.nadeMax = nadeCd(); P.glT = 0; P.glFired = false;
   SFX.unfold();
 }
 function launchNade(again) {
@@ -5287,10 +5294,10 @@ function update(dt) {
   const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (P.runT > 0 ? 1.3 : 1) * (P.slipT > 0 ? 1.3 : 1) * (P.visT > 0 && hasT('kw1') ? 1.25 : 1) * (GS.move || 1) * (P.carry ? 0.76 : 1);
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   const air = P.launch ? 0.25 : 1;
-  P.x += (fx * iy + rx * ix) * speed * dt * air; P.z += (fz * iy + rz * ix) * speed * dt * air;
+  const ox_ = P.x, oz_ = P.z; P.x += (fx * iy + rx * ix) * speed * dt * air; P.z += (fz * iy + rz * ix) * speed * dt * air;
   if (P.launch) { P.x += P.launch.vx * dt; P.z += P.launch.vz * dt; P.launch.t += dt; }
-  collide(P, P.r, P.y, 1.75 - 0.55 * P.ch);
-  if (input.jump && P.onGround && !P.dead && !P.downed) { P.vy = 6.6; P.onGround = false; play('jump', { bus: 'foley', g: 0.6 }); }
+  collide(P, P.r, P.y, 1.75 - 0.55 * P.ch); { const m = Math.hypot(P.x - ox_, P.z - oz_); if (m < 2) acc('dist', m); }
+  if (input.jump && P.onGround && !P.dead && !P.downed) { acc('jump', 1); P.vy = 6.6; P.onGround = false; play('jump', { bus: 'foley', g: 0.6 }); }
   input.jump = false;
   // climbing: facing a ladder and pushing forward (or standing on it) moves you up or down
   P.climbing = false;
@@ -5703,7 +5710,7 @@ function treeStats(add) {
 }
 function rollCore(p, sure) {
   if (!S || !S.running || (Math.random() >= p && !(sure && !prog.c1))) return; const K = Object.keys(CORES), c = { i: prog.cn = (prog.cn || 0) + 1, k: K[Math.random() * K.length | 0], v: Math.round(100 * Math.random() ** 1.6) };
-  prog.c1 = 1; if (prog.cores.length >= CORE_MAX) { addMat(1, 3); banner('Core broken down', 'You are carrying 40 already · 3 flux', 2.4); saveProg(); return; }
+  prog.c1 = 1; cnt('core'); if (prog.cores.length >= CORE_MAX) { addMat(1, 3); banner('Core broken down', 'You are carrying 40 already · 3 flux', 2.4); saveProg(); return; }
   c.nw = 1; prog.cores.push(c); (S.cores = S.cores || []).push(c); saveProg(); setTimeout(() => { banner(CORES[c.k].n, 'Core found · it goes in a socket on your talent tree', 3.4); play('loot.rare', { bus: 'ui', g: 0.9 }); }, 2600);
 }
 const nadeCd = () => Math.max(1.5, NADE_CD * (1 - (PK.nade || 0)) * PK.m.ncd), bubCd = () => BUB_CD * PK.m.dcd * Math.max(.3, 1 - (PK.dcd || 0)), visCd = () => (hasT('kw2') ? 50 : VIS_CD) * PK.m.vcd * Math.max(.35, 1 - (PK.vcd || 0));
@@ -5720,7 +5727,7 @@ function profInit() {
   if (!(prog.cr >= 0)) prog.cr = 0;
   if (!prog.gear || !Array.isArray(prog.gear.it)) prog.gear = { n: 1, it: [], eq: {}, shop: (Math.random() * 1e9) | 0, sold: [] };
   if (!prog.gear.gl) { prog.gear.gl = 1; for (const it of prog.gear.it) it.l = 8 + Math.min(12, Math.round((it.l || 1) / 2)) + [0, 1, 3, 6, 10][it.r | 0]; prog.gear.slv = 0; }   // from the days when items carried your rank
-  if (!Array.isArray(prog.con)) prog.con = []; if (!prog.mas) prog.mas = {}; if (!(prog.tmax >= 0)) prog.tmax = 0; if (!(prog.lq >= 0)) prog.lq = prog.tmax;
+  delete prog.con; delete prog.offer; if (!prog.lt) prog.lt = {}; if (!prog.mas) prog.mas = {}; if (!(prog.tmax >= 0)) prog.tmax = 0; if (!(prog.lq >= 0)) prog.lq = prog.tmax;
   if (!prog.own) prog.own = [];
   if (!prog.rep) { prog.rep = {}; for (const [k, q] of Object.entries(prog.ws || {})) if (q && q.w > 0) prog.rep[k] = q.w * 35; delete prog.ws; }   // waves held before standing existed count towards it
   if (!prog.mat) prog.mat = [0, 0, 0];
@@ -5749,7 +5756,7 @@ function earn(n, src, o = {}) {
   S.score += n; S.earned = (S.earned || 0) + n; S.led[src] = (S.led[src] || 0) + n;
   if (!o.quiet) cashPop(n, o);
   if (src !== 'sold') gainXP(n);   // money is experience: whatever a job pays also moves you up
-  tally('cash', n); return n;
+  tally('cash', n); if (NET.on && NET.peers.size) cnt('cocash', n); if (src === 'event' && MAP !== 'dune') cnt('ev'); return n;
 }
 // the payout jumps up beside the crosshair, then flies into the counter and the counter rolls up
 function cashPop(n, o = {}) {
@@ -5776,13 +5783,13 @@ const isBounty = (nid, type) => S && S.wave >= 2 && type !== 'walker' && type !=
 const duneTake = () => { if (!S || !S.dn) return 1; const D = S.dn, n = S.dl.kp, m = D.ph === 1 ? 34 + D.c * 8 : 60; return 0.55 * (n < m ? 1 : n < m * 1.6 ? 0.4 : 0.08); };
 const killPay = (type, head, gold, elite) => (elite ? 4 : 1) * payMul() * ENEMY[type].pts * wavePay() * duneTake() * (head ? 1.25 : 1) * (S.obj && type !== 'walker' ? 0.35 : 1) * (gold ? 8 : 1);
 // a squadmate's kill pays you the same; it only shows in the counter, without the pop-up
-const squadCash = (type, head, gold, elite) => { earn(killPay(type, head, gold, elite), 'squad', { quiet: 1 }); if (gold) tally('bounty', 1); };
+const squadCash = (type, head, gold, elite) => { earn(killPay(type, head, gold, elite), 'squad', { quiet: 1 }); if (gold) tally('bounty', 1); if (S && S.running) cntKill(null, type, head, '', 99, 1); };
 function killCash(e, type, head, cause) {
   const gold = e && e.bty, P_ = S.p; let k = 1; if (PK.leg.tab) { P_.tabN = (P_.tabN || 0) + 1; if (P_.tabN % 10 === 0) k = 5; } if (GS.fx === 'cash' && head && !cause) k *= 3;
   const elk = e && e.elk; earn(killPay(type, head, gold, elk) * k, gold ? 'bounty' : 'kill', gold ? { tag: 'Bounty', gold: 1 } : elk ? { tag: ELITE[elk][0] + ' elite', gold: 1 } : type === 'walker' ? { tag: 'Crab Walker', gold: 1 } : k > 1 ? { tag: k === 3 ? 'Blood money · ×3' : 'On the tab · ×' + k, gold: 1 } : {});
   const P = S.p, d = e ? Math.hypot(e.x - P.x, e.z - P.z) : 20;
   tally('k_' + type, 1); if (head) tally('head', 1); if (cause === 'nade') tally('nade', 1); if (d < 8 && !cause) tally('near', 1); if (type === 'heavy' || type === 'brute' || type === 'walker') tally('big', 1); if (gold) tally('bounty', 1); if (!cause && curW === sideW()) tally('side', 1);
-  gearKill(e, head, cause);
+  cntKill(e, type, head, cause, d); gearKill(e, head, cause);
 }
 let btyTex = null;
 function markBounty(e) {
@@ -5790,30 +5797,14 @@ function markBounty(e) {
   e.bty = 1; const s = new T.Sprite(new T.SpriteMaterial({ map: btyTex, color: 0xf8b83c, transparent: true, alphaTest: 0.5, depthTest: false })); s.scale.set(0.5, 0.6, 1); s.position.y = 2.45 * e.D.scale; s.renderOrder = 5; e.g.add(s); e.btyS = s;
   const b = new T.Mesh(new T.PlaneGeometry(0.5, 9), new T.MeshBasicMaterial({ map: beamTex, color: 0xf8b83c, transparent: true, opacity: 0.5, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); b.position.y = 6.4; b.userData.noFit = true; e.g.add(b); e.btyB = b;
 }
-// ================= contracts: three per run, one of each size =================
-const CONS = [
-  { m: 'head', t: 'Headshot kills', n: [12, 30, 60] }, { m: 'multi', t: 'Triple kills', n: [2, 6, 14] }, { m: 'nade', t: 'Launcher kills', n: [4, 12, 25] }, { m: 'near', t: 'Kills within 8 metres', n: [8, 25, 50] },
-  { m: 'big', t: 'Heavies brought down', n: [2, 6, 14] }, { m: 'wave', t: 'Waves held', n: [3, 6, 10] }, { m: 'clean', t: 'Waves without hull damage', n: [1, 3, 5] }, { m: 'cash', t: 'Credits earned', n: [10000, 60000, 200000] },
-  { m: 'bounty', t: 'Gold targets collected', n: [1, 3, 6] }, { m: 'gear', t: 'Gear found', n: [1, 3, 6] }, { m: 'side', t: 'Sidearm kills', n: [8, 20, 45] }
-], CON_CR = [4000, 15000, 40000];
-const BTY = [['captain', 'Synth Captains brought down', 'kessa', [3, 9, 24]], ['bulwark', 'Bulwarks broken', 'kessa', [4, 12, 30]], ['sniper', 'Synth marksmen silenced', 'kessa', [3, 8, 20]], ['heavy', 'Heavies brought down', 'kessa', [3, 9, 22]], ['mender', 'Menders shot down', 'kessa', [2, 6, 15]], ['howler', 'Howlers silenced', 'dune', [3, 8, 20]], ['spitter', 'Spitters burst', 'dune', [4, 12, 30]], ['brute', 'Brutes put down', 'dune', [3, 8, 20]], ['walker', 'Crab Walkers destroyed', 'kessa', [1, 2, 4]]];
-// what is pinned up today: two of each size, a third of them bounties. New ones go up after every run
-function offers() {
-  if (Array.isArray(prog.offer) && prog.offer.length) return prog.offer; const a = CONS.filter(c => !prog.con.some(q => q.m === c.m)), b = BTY.filter(c => !prog.con.some(q => q.m === 'k_' + c[0])), out = [], pick = l => l.splice(Math.random() * l.length | 0, 1)[0];
-  for (let i = 0; i < 6; i++) { const k = i % 3; if (i === 1 || i === 3 || i === 5 && Math.random() < 0.5) { const c = pick(b); out.push({ m: 'k_' + c[0], t: c[1], n: c[3][k], k, b: 1, mp: c[2] }); } else { const c = pick(a); out.push({ m: c.m, t: c.t, n: Math.ceil(c.n[k] * [1.5, 2.5, 4][k]), k }); } }
-  prog.offer = out.sort((x, y) => x.k - y.k); saveProg(); return prog.offer;
-}
+// this run's own tally; the lifetime one lives with the challenges
 function tally(m, n, top) {
-  if (!S || !S.tr || !S.running) return; S.tr[m] = top ? Math.max(S.tr[m] || 0, n) : (S.tr[m] || 0) + n; goalTally(m, n); if (m === 'wave' && S.tr.wave >= 5) depBack();
-  for (const c of S.con) if (c.m === m && !c.done) {
-    c.v = Math.min(c.n, (c.v || 0) + n); S.conDirty = 1;
-    if (c.v >= c.n) { c.done = 1; S.conShow = 6; earn(CON_CR[c.k], 'con', { tag: 'Contract complete', gold: 1 }); if (c.k) dropGear(mkItem(c.k, { run: 1, add: 1 }), S.p.x + 1, S.p.y, S.p.z); else addMat(0, 5); play('objective', { bus: 'ui', g: 0.8 }); }
-  }
+  if (!S || !S.tr || !S.running) return; S.tr[m] = top ? Math.max(S.tr[m] || 0, n) : (S.tr[m] || 0) + n; goalTally(m, n); if (m === 'wave' && S.tr.wave >= 5) depBack(); if (m === 'wave') cntWave(); if (!m.startsWith('k_')) cnt(m, n);
 }
-const conRow = c => `<div class="con${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? CR(CON_CR[c.k]) : c.v.toLocaleString('en-GB') + ' / ' + c.n.toLocaleString('en-GB')}</em><u><s style="transform:scaleX(${(c.v / c.n).toFixed(3)})"></s></u></div>`;
 function conHud(dt) {
-  S.conShow = Math.max(0, (S.conShow || 0) - dt); const on = S.running && !S.missile && !(isTouch && S.nearGear) && $('evBox').hidden && S.conShow > 0 && (S.con.length > 0 || (S.goals || []).length > 0), el = $('conHud'); el.style.translate = !isTouch && NET.on ? `0 ${liveN() * 66}px` : '';
-  if (el.hidden === on) { el.hidden = !on; S.conDirty = 1; } if (on && S.conDirty) { S.conDirty = 0; el.innerHTML = ((S.goals || []).length ? `<b class="${runMis.hot ? 'ha' : ''}">${runMis.hot ? 'High alert' : 'The job'}</b>` + S.goals.map(goalRow).join('') : '') + (S.con.length ? '<b>Contracts</b>' + S.con.map(conRow).join('') : ''); }
+  if (S.running && !paused) { S.accT = (S.accT || 0) + dt; acc('time', dt / 60); if (S.accT > 8) { S.accT = 0; accOut(); } }
+  S.conShow = Math.max(0, (S.conShow || 0) - dt); const on = S.running && !S.missile && !(isTouch && S.nearGear) && $('evBox').hidden && S.conShow > 0, el = $('conHud'); el.style.translate = !isTouch && NET.on ? `0 ${liveN() * 66}px` : '';
+  if (el.hidden === on) { el.hidden = !on; S.conDirty = 1; } if (on && S.conDirty) { S.conDirty = 0; el.innerHTML = ((S.goals || []).length ? `<b class="${runMis.hot ? 'ha' : ''}">${runMis.hot ? 'High alert' : 'The job'}</b>` + S.goals.map(goalRow).join('') : '') + '<b>Dailies</b>' + dw().D.map(conRow).join(''); }
 }
 // ================= gear =================
 // An item is stored as a few numbers (kind, base, rarity, level, seed, upgrades); everything else is worked out from the seed.
@@ -6120,8 +6111,8 @@ function rollExtras(e) {   // chits and materials: they fly to you from wherever
   ODDS.mats.forEach((p, i) => { if (e.type === 'walker' ? i < 2 || Math.random() < 0.15 : Math.random() < p * big * farm * dealV('mats')) put('m' + i, i ? 1 : 1 + (Math.random() * 3 | 0)); });
 }
 function takeVal(l) {
-  if (l.id === 'chit') { earn(l.v, 'chit', { quiet: 1 }); play('coin', { bus: 'ui', g: 0.3, rate: 1.1, cap: 2 }); return; }
-  const i = +l.id[1]; addMat(i, l.v); play(i ? 'loot.rare' : 'pickup', { bus: 'ui', g: 0.6, rate: i ? 1.1 : 1.2 }); const h = $('lootLog'), d = document.createElement('div'); d.textContent = `+${l.v} ${MATN[i]}`; d.style.color = MATC[i]; h.prepend(d); while (h.children.length > 4) h.lastChild.remove(); setTimeout(() => d.remove(), 2200);
+  if (l.id === 'chit') { cnt('chit'); earn(l.v, 'chit', { quiet: 1 }); play('coin', { bus: 'ui', g: 0.3, rate: 1.1, cap: 2 }); return; }
+  const i = +l.id[1]; addMat(i, l.v); cnt('m' + i, l.v); play(i ? 'loot.rare' : 'pickup', { bus: 'ui', g: 0.6, rate: i ? 1.1 : 1.2 }); const h = $('lootLog'), d = document.createElement('div'); d.textContent = `+${l.v} ${MATN[i]}`; d.style.color = MATC[i]; h.prepend(d); while (h.children.length > 4) h.lastChild.remove(); setTimeout(() => d.remove(), 2200);
 }
 function dropGear(it, x, y, z) {
   const g = gearOf(it), sp = gSprite(KINDS[it.k], it.r), G = new T.Group(), s = new T.Sprite(new T.SpriteMaterial({ map: sp.t, transparent: true, alphaTest: 0.5 })), hgt = [2.2, 3, 5, 8, 14][it.r];
@@ -6139,7 +6130,7 @@ function makeRoom(it) {
 }
 // into the stash; when it is full the weakest common or uncommon thing makes way, and failing that the find is sold on the spot
 function keepItem(it) {
-  if (it.i) return it; it.i = prog.gear.n++; S.loot.push(it); tally('gear', 1);
+  if (it.i) return it; it.i = prog.gear.n++; S.loot.push(it); tally('gear', 1); if (it.r) cnt('r' + it.r);
   makeRoom(it); if (prog.gear.it.length >= STASH_MAX) { it.sold = 1; const v = gVal(it); earn(v, 'sold', { tag: 'Stash full · sold' }); return it; }
   it.nw = 1; prog.gear.it.push(it); saveProg(); return it;
 }
@@ -6226,11 +6217,11 @@ let stSel = null, stMul = null, stArm = 0;   // stMul: the set of ticked items w
 // sell or break down a pile at once; anything equipped is never in it
 function stashBulk(ids, how) {
   const G = prog.gear, list = G.it.filter(i => ids.has(i.i) && !isEq(i) && !i.fv); if (!list.length) return;
-  if (how === 'sell') bankAdd(list.reduce((a, i) => a + gVal(i), 0)); else { const m = [0, 0, 0]; for (const i of list) gScrap(i).forEach((n, k) => m[k] += n); m.forEach((n, k) => n && addMat(k, n)); }
+  cnt('sold', list.length); if (how === 'sell') bankAdd(list.reduce((a, i) => a + gVal(i), 0)); else { const m = [0, 0, 0]; for (const i of list) gScrap(i).forEach((n, k) => m[k] += n); m.forEach((n, k) => n && addMat(k, n)); }
   const gone = new Set(list); G.it = G.it.filter(i => !gone.has(i)); if (gone.has(itemById(stSel)) || !itemById(stSel)) stSel = null; saveProg(); play(how === 'sell' ? 'cash.big' : 'scrap', { bus: 'ui', g: 0.75 });
 }
 const wallet = () => { for (const e of document.querySelectorAll('.wallet')) e.textContent = CR(prog.cr); for (const e of document.querySelectorAll('.mats')) e.innerHTML = [0, 1, 2].map(i => matTxt(i, prog.mat[i] || 0)).join(''); };
-function pay(n) { if (prog.cr < n) { SFX.deny(); for (const e of document.querySelectorAll('.wallet')) { e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); } return false; } bankAdd(-n); wallet(); play('coin', { bus: 'ui', g: 0.5, rate: 0.8 }); return true; }
+function pay(n) { if (prog.cr < n) { SFX.deny(); for (const e of document.querySelectorAll('.wallet')) { e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); } return false; } bankAdd(-n); cnt('spend', n); wallet(); play('coin', { bus: 'ui', g: 0.5, rate: 0.8 }); return true; }
 const fx1 = v => v >= 10 ? Math.round(v) : v.toFixed(1);
 // the highest item for every slot that would raise it
 const bestItems = () => GSLOTS.map(sl => { const c = eqItem(sl), b = prog.gear.it.filter(i => gearOf(i).slot === sl).sort((x, y) => glv(y) - glv(x) || y.r - x.r)[0]; return b && b !== c && glv(b) > (c ? glv(c) : 0) ? b : null; }).filter(Boolean);
@@ -6265,7 +6256,7 @@ function renderStash() {
   on('stEq', () => { equipItem(sel); SFX.level(); }); on('stOff', () => { delete G.eq[gearOf(sel).slot]; syncLoadout(); saveProg(); });
   { const b = $('stUp'); if (b) b.addEventListener('click', () => openBench(sel)); }
   on('stBrk', () => { gScrap(sel).forEach((n, i) => n && addMat(i, n)); G.it.splice(G.it.indexOf(sel), 1); stSel = null; saveProg(); play('scrap', { bus: 'ui', g: 0.7 }); });
-  on('stSell', () => { bankAdd(gVal(sel)); G.it.splice(G.it.indexOf(sel), 1); stSel = null; saveProg(); play('cash.big', { bus: 'ui', g: 0.6 }); });
+  on('stSell', () => { cnt('sold'); bankAdd(gVal(sel)); G.it.splice(G.it.indexOf(sel), 1); stSel = null; saveProg(); play('cash.big', { bus: 'ui', g: 0.6 }); });
   on('stJBrk', () => stashBulk(new Set(junk.map(i => i.i)), 'brk')); on('stJunk', () => stashBulk(new Set(junk.map(i => i.i)), 'sell'));
 }
 // ---- workbench: rare materials turn a gun into something else
@@ -6288,7 +6279,7 @@ function renderBench(done) {
   $('gsOpts').innerHTML = itemCard(it, {}) ; const b = $('benchAct'); b.innerHTML = FORGE.filter(f => f.id === 'temper' || f.id === 'infuse' || f.id === 'ascend' || f.ok(it)).map(f => { const ok = f.ok(it), m = f.m(it), can = ok && prog.cr >= f.cr(it) && m.every((n, i) => (prog.mat[i] || 0) >= n); return `<button type="button" class="fg${can ? ' can' : ''}" data-f="${f.id}"${ok ? '' : ' disabled'}><b>${f.n}</b><span>${f.d(it)}</span><em>${ok ? CR(f.cr(it)) + m.map((n, i) => n ? `<u class="${(prog.mat[i] || 0) < n ? 'no' : ''}">${matTxt(i, n)}</u>` : '').join('') : f.id === 'infuse' ? '' : 'Done'}</em></button>`; }).join('');
   for (const e of b.querySelectorAll('.fg')) e.addEventListener('click', () => {
     const f = FORGE.find(q => q.id === e.dataset.f), m = f.m(it); if (!f.ok(it)) return; if (m.some((n, i) => (prog.mat[i] || 0) < n)) { SFX.deny(); toast_('Not enough materials. Break down gear you don\'t need, or bring more home.'); return; } if (!pay(f.cr(it))) { toast_('Not enough credits.'); return; }
-    m.forEach((n, i) => prog.mat[i] -= n); f.go(it); saveProg(); play(f.id === 'ascend' ? 'loot.rare' : 'objective', { bus: 'ui', g: 0.8 }); play('vk9.seat', { bus: 'ui', g: 0.6 }); if (isEq(it)) applyLoadout(); renderBench(true);
+    m.forEach((n, i) => prog.mat[i] -= n); cnt('bench'); f.go(it); saveProg(); play(f.id === 'ascend' ? 'loot.rare' : 'objective', { bus: 'ui', g: 0.8 }); play('vk9.seat', { bus: 'ui', g: 0.6 }); if (isEq(it)) applyLoadout(); renderBench(true);
   });
 }
 // ---- crates: paid for with credits earned in the game. They hint; they don't tell
@@ -6323,7 +6314,7 @@ function toast_(t) { let e = $('mtoast'); if (!e) { e = document.createElement('
 // the lid rattles while the light climbs through the rarities and stops at the best thing inside, then each piece turns over
 let crateT = [];
 function openCrate(c) {
-  if (!stashRoom(c.w.length) || (c.free ? prog.freed : !pay(c.p))) return; if (c.free) prog.freed = 1;
+  if (!stashRoom(c.w.length) || (c.free ? prog.freed : !pay(c.p))) return; if (c.free) prog.freed = 1; cnt('crate'); if (c.id === 'black') cnt('black');
   const mats = c.m.map((v, i) => { const q = v * rnd(0.7, 1.3); return Math.floor(q) + (Math.random() < q % 1 ? 1 : 0); }); mats.forEach((n, i) => { prog.mat[i] = (prog.mat[i] || 0) + n; });
   const its = c.w.map((w, i) => mkItem(rollR(0, 0, w), c.first ? (i ? { k: 2, l: LV0 } : { k: 0, b: Math.random() * 3 | 0, l: LV0 }) : { g: 0.45, add: c.add || 0 })).sort((a, b) => a.r - b.r); for (const it of its) { it.i = prog.gear.n++; it.nw = 1; prog.gear.it.push(it); } if (c.first) equipItem(its.find(i => i.k === 0)); saveProg();   // yours before the show starts
   const o = $('crate'), top = its[its.length - 1].r, at = (ms, f) => crateT.push(setTimeout(f, ms)); crateT.forEach(clearTimeout); crateT = [];
@@ -6385,7 +6376,7 @@ function markWanted(e) {
   omen(`Wanted: ${m.n}. ${CR(m.cr)} for whoever brings them down..`); play('sh.warn', { bus: 'ui', g: 0.7 });
 }
 function markTick(dt) { const m = runMis && runMis.mark; if (!m || S.mkOn || S.wave < m.w || S.intermission > 0 || S.sweep || !markDue(runMis)) return; S.mkT = (S.mkT || 0) + dt; if (S.mkT < 5) return; const s = nearSpot(S.p, 18, 32); if (!s) return; S.mkOn = 1; const e = makeEnemy(m.ty, s[0], s[1], MARK_NID); e.y = s[2]; e.idle = false; }
-function markPaid(e) { S.mkOn = 1; if (!markDue(runMis)) return; const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(9); earn(e.mark.cr, 'mark', { tag: e.mark.n + ' · paid', gold: 1 }); banner(e.mark.n, 'Wanted, and now paid for', 2.6); play('cash.big', { bus: 'ui', g: 0.8 }); addMat(1, 1); }
+function markPaid(e) { S.mkOn = 1; if (!markDue(runMis)) return; const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(9); cnt('mark'); earn(e.mark.cr, 'mark', { tag: e.mark.n + ' · paid', gold: 1 }); banner(e.mark.n, 'Wanted, and now paid for', 2.6); play('cash.big', { bus: 'ui', g: 0.8 }); addMat(1, 1); }
 function wardBreak(e, remote) { e.ward = 0; if (e.halo && e.elk === 'ward') e.halo.visible = false; spark(e.x, e.y + 1.2, e.z, 0x9bdcff, 26, 6, 4); play('sh.break', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.9, ref: 8, max: 60 }); if (!remote && NET.on && NET.host) netSend({ t: 'evb', n: e.nid }); }
 function eliteDeath(e) {
   if (e.elk !== 'volatile') return; const x = e.x, y = e.y + 0.8, z = e.z; play('beep', { at: { x, y, z }, g: 1, ref: 8, max: 50, rate: 1.4 }); fxPuff('fire', x, y, z, { s: 0.6, s1: 2, life: 0.6, vy: 0.4 });
@@ -6518,9 +6509,9 @@ function evWaveStart(q) {   // the wave the host is about to send, bent by a dea
 }
 function evWaveClear() { if (S.mod && S.mod.w <= S.wave) S.mod = null; if (S.elite && S.elite <= S.wave) S.elite = 0; if (isAuth()) { if (S.ev && !S.ev.opts && S.wave >= S.ev.until) evEnd(0); setTimeout(() => S && S.running && S.intermission > 0 && rollEvent(), 3200); } }
 // ================= end of a run =================
-function bankRun() { if (!S || S.banked) return; S.banked = 1; if (S.dep > 0) { if (S.wave < 1) bankAdd(S.dep); else S.led.depl = S.dep; } prog.con = prog.con.filter(c => !c.done); prog.offer = null; for (const l of loot) if (l.v) { if (l.id === 'chit') { S.score += l.v; S.led.chit = (S.led.chit || 0) + l.v; } else { const i = +l.id[1]; prog.mat[i] = (prog.mat[i] || 0) + l.v; if (S.mats) S.mats[i] += l.v; } } for (const l of loot) scene.remove(l.g); loot.length = 0; sweepGear0(); clearEv(); if (S.risk && S.exResult !== 'out') { const l = Math.round(S.score * S.risk); S.score -= l; S.led.lost = l; } S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.contracts = (stats.contracts || 0) + S.con.filter(c => c.done).length; stats.gear = (stats.gear || 0) + S.loot.length; saveProg(); }
-function sweepGear0() { for (const d of gDrops.slice()) { const it = d.it; it.i = prog.gear.n++; S.loot.push(it); makeRoom(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); } else { it.sold = 1; S.score += gVal(it); S.led.sold = (S.led.sold || 0) + gVal(it); } } clearGear(); }
-const LEDN = [['fee', 'Job fee'], ['mark', 'Wanted'], ['dep', 'Deposit bonus'], ['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['goal', 'High alert goals'], ['sold', 'Gear sold'], ['event', 'Side jobs'], ['exfil', 'Got out alive'], ['lost', 'Lost when you fell'], ['spent', 'Spent in the field'], ['depl', 'Deposit forfeited']], LEDX = ['spent', 'lost', 'depl'];
+function bankRun() { if (!S || S.banked) return; S.banked = 1; if (S.dep > 0) { if (S.wave < 1) bankAdd(S.dep); else S.led.depl = S.dep; } for (const l of loot) if (l.v) { if (l.id === 'chit') { S.score += l.v; S.led.chit = (S.led.chit || 0) + l.v; } else { const i = +l.id[1]; prog.mat[i] = (prog.mat[i] || 0) + l.v; if (S.mats) S.mats[i] += l.v; } } for (const l of loot) scene.remove(l.g); loot.length = 0; sweepGear0(); clearEv(); if (S.risk && S.exResult !== 'out') { const l = Math.round(S.score * S.risk); S.score -= l; S.led.lost = l; } S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.gear = (stats.gear || 0) + S.loot.length; accOut(); if (S.wave > 0) { cnt('run'); if (NET.on && NET.peers.size) cnt('corun'); for (const [k, n] of [['h50', 5e4], ['h250', 2.5e5], ['h1m', 1e6]]) if (S.net >= n) cnt(k); } cntCareer(); saveProg(); }
+function sweepGear0() { for (const d of gDrops.slice()) { const it = d.it; it.i = prog.gear.n++; S.loot.push(it); cnt('gear'); if (it.r) cnt('r' + it.r); makeRoom(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); } else { it.sold = 1; S.score += gVal(it); S.led.sold = (S.led.sold || 0) + gVal(it); } } clearGear(); }
+const LEDN = [['fee', 'Job fee'], ['mark', 'Wanted'], ['dep', 'Deposit bonus'], ['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['goal', 'High alert goals'], ['sold', 'Gear sold'], ['event', 'Side jobs'], ['exfil', 'Got out alive'], ['lost', 'Lost when you fell'], ['spent', 'Spent in the field'], ['depl', 'Deposit forfeited']], LEDX = ['spent', 'lost', 'depl'];
 // Two pages, so the first one stays calm: what you banked, what you found, and how far everything moved. The rest is a button away.
 function renderOver() {
   const m = Math.floor(S.t / 60), sec = String(Math.floor(S.t % 60)).padStart(2, '0'), waves = S.exResult ? S.wave : Math.max(0, S.wave - 1), rec = S.net > 0 && S.net >= (stats.bestHaul || 0), L = S.loot.slice().sort((a, b) => b.r - a.r), C = S.cores || [], max = prog.level >= MAX_LEVEL;
@@ -6531,10 +6522,10 @@ function renderOver() {
     ${L.length + C.length ? `<div class="olrow"><div class="oloot">${C.map(c => `<button type="button" class="gt cr" style="--rc:${CORES[c.k].c};--rb:#241c30">${gem(CORES[c.k].c, 52)}<span>${CORES[c.k].n}</span></button>`).join('')}${L.map((i, j) => { const f = j >= fold ? 'off' : ''; return hid.has(i) ? `<button type="button" class="gt it r${i.r} ${f}" aria-label="${sealName(i)}, unidentified">${sealIcon(i)}<span>${sealName(i)}</span></button>` : tile(i, 'it ' + f, i.sold ? '<em>Sold</em>' : ''); }).join('')}${fold < L.length ? `<button type="button" class="gt omore" id="oMore"><b>+${L.length - fold}</b><span>more</span></button>` : ''}</div><div class="ocard" id="oCard" hidden></div></div>` : ''}
     <div class="ocells">${cell(`Level ${prog.level}`, `+${S.xp.toLocaleString('en-GB')} XP`, won || max ? 0 : S.xp0 / xpNeed(S.lv0), won ? `Up ${won} · ${won} talent ${won > 1 ? 'points' : 'point'}` : '', 'id="oXpF"')}
     ${S.repR ? cell(worldOf(S.repR.id).n, `+${S.repR.n.toLocaleString('en-GB')} standing`, repK(S.repR.b), S.repR.up.map(r => `${REPN[r]}: ${REPR[r]}`).join('<br>')) : ''}
-    ${(S.goals || []).length ? cell(runMis.hot ? 'High alert' : 'The job', `${done(S.goals)} of ${S.goals.length}`, done(S.goals) / S.goals.length) : ''}${S.con.length ? cell('Contracts', `${done(S.con)} of ${S.con.length}`, done(S.con) / S.con.length) : ''}</div></div>
+    ${(S.goals || []).length ? cell(runMis.hot ? 'High alert' : 'The job', `${done(S.goals)} of ${S.goals.length}`, done(S.goals) / S.goals.length) : ''}${cell('Dailies', `${done(dw().D)} of 4`, done(dw().D) / 4)}${S.bd ? cell('Challenges', '+' + CR(S.bd), 1, `${S.chs.length} paid out, straight to your account`) : ''}</div></div>
     <div id="oFull" hidden><div><h3>Invoice</h3><div class="oled"><div><span>Client</span><b>${FOLK[runMis.w]}</b></div>${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${LEDX.includes(k) ? ' class="neg"' : ''}><span>${n}</span><b>${LEDX.includes(k) ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || '<div><span>Nothing earned this time</span></div>'}<div class="owal"><span>You now have</span><b>${CR(prog.cr)}</b></div></div></div>
     <div><h3>The fight</h3><div class="oled">${[[MAP === 'dune' ? 'Stages cleared' : 'Waves held', waves], ['Kills', S.kills], ['Headshots', S.tr.head || 0], ['Gold targets', S.tr.bounty || 0], ['Time', `${m}:${sec}`]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div></div>
-    <div>${(S.goals || []).length ? `<h3>${runMis.hot ? 'High alert' : 'The job'}</h3>${S.goals.map(goalRow).join('')}` : ''}<h3>Contracts</h3>${S.con.map(conRow).join('') || '<p class="stnone">You had none with you. The board on the Aster Vale always has work.</p>'}</div></div>`;
+    <div>${(S.goals || []).length ? `<h3>${runMis.hot ? 'High alert' : 'The job'}</h3>${S.goals.map(goalRow).join('')}` : ''}<h3>Dailies</h3>${dw().D.map(conRow).join('')}${S.chs ? `<h3>Paid by the board</h3><div class="oled">${S.chs.slice().sort((a, b) => b[1] - a[1]).slice(0, 14).map(([a, b]) => `<div><span>${a}</span><b>${CR(b)}</b></div>`).join('')}${S.chs.length > 14 ? `<div><span>and ${S.chs.length - 14} more</span></div>` : ''}</div>` : ''}</div></div>`;
   $('overLine').textContent = [runMis && runMis.n, MAP === 'dune' ? `${waves} of 10 stages` : `${waves} ${waves === 1 ? 'wave' : 'waves'} held`, `${S.kills} ${S.kills === 1 ? 'kill' : 'kills'}`, `${m}:${sec}`].filter(Boolean).join(' · ');
   const tab = $('overFullBtn'); tab.textContent = 'Full report'; tab.onclick = () => { const f = $('oFull').hidden; $('oFull').hidden = !f; $('oMain').hidden = f; tab.textContent = f ? 'Back to summary' : 'Full report'; SFX.tick(); };
   { const b = $('oBest'); if (b) b.addEventListener('click', () => { for (const it of bestItems()) equipItem(it); calcGear(); SFX.level(); b.disabled = true; b.textContent = 'All on'; }); }
@@ -6574,7 +6565,7 @@ function updateXpBar() {
 let xpAcc = 0, xpAccT = -1e9, xpAccO = 0;
 function gainXP(amount) {
   amount = Math.round(amount * (1 + (PK.xp || 0)));
-  S.xp += amount; prog.xp += amount; { const el = $('xpAdd'), t = performance.now(); xpAcc = t - xpAccT < 1600 ? xpAcc + amount : amount; xpAccT = t; el.textContent = '+' + xpAcc.toLocaleString('en-GB'); el.classList.add('on'); clearTimeout(xpAccO); xpAccO = setTimeout(() => el.classList.remove('on'), 1500); }
+  if (S) S.xp += amount; prog.xp += amount; { const el = $('xpAdd'), t = performance.now(); xpAcc = t - xpAccT < 1600 ? xpAcc + amount : amount; xpAccT = t; el.textContent = '+' + xpAcc.toLocaleString('en-GB'); el.classList.add('on'); clearTimeout(xpAccO); xpAccO = setTimeout(() => el.classList.remove('on'), 1500); }
   while (prog.level < MAX_LEVEL && prog.xp >= xpNeed(prog.level)) {
     prog.xp -= xpNeed(prog.level); prog.level++;
     const lv = prog.level, rk = rankOf(lv);
@@ -6994,7 +6985,7 @@ document.addEventListener('pointerlockchange', () => {
   if (!S || !S.running || isTouch || mode !== 'game') return;
   if (lookMode === 'lock' && !paused) openPause();
 });
-function openPause(note) { if (S && S.con) $('pauseCon').innerHTML = ((S.goals || []).length ? '<small>High alert</small>' + S.goals.map(goalRow).join('') : '') + (S.con.length ? '<small>Contracts</small>' : '') + S.con.map(conRow).join('');
+function openPause(note) { if (S) $('pauseCon').innerHTML = ((S.goals || []).length ? `<small>${runMis.hot ? 'High alert' : 'The job'}</small>` + S.goals.map(goalRow).join('') : '') + '<small>Dailies</small>' + dw().D.map(conRow).join('');
   paused = true; input.fire = false; input.ads = false;
   $('pauseNote').textContent = note || (NET.on ? 'Menu · the squad keeps fighting while you are here' : 'Paused');
   $('pause').hidden = false;
@@ -8790,7 +8781,7 @@ function finishObjective(ok) {
 function objResult(ok) {
   const o = S.obj; S.obj = null; clearObjFx(); renderObjHud(true);
   if (ok) {
-    const bonus = 2500 + 250 * S.wave;
+    cnt('obj'); if (o) cnt('o_' + o.ty); const bonus = 2500 + 250 * S.wave;
     const paid = earn(bonus * 2, 'obj', { tag: 'Objective', gold: 1 }); addMat(1, 2); S.objDone = (S.objDone || 0) + 1; runRep(60);
     banner('Objective complete', `Paid ${CR(paid)}`, 3); SFX.level();
   } else {
@@ -8984,7 +8975,7 @@ function bigBoom(x, y, z) {
 function launchPredator() {
   const P = S.p;
   // straight down from high above the outpost, top-down view
-  S.missile = { x: P.x * 0.6, y: 150, z: P.z * 0.6 + 6, yaw: 0, pitch: -1.48, v: 24, t: 0 };
+  cnt('msl'); S.missile = { x: P.x * 0.6, y: 150, z: P.z * 0.6 + 6, yaw: 0, pitch: -1.48, v: 24, t: 0 };
   input.fire = false; input.ads = false;
   $('game').classList.add('predator'); $('pred').hidden = false;
   SFX.missile();
@@ -9553,7 +9544,7 @@ function licBuy() { const t = prog.tmax + 1; if (t > 9 || !licNeeds().every(q =>
 // Money down on the hard ones. Finish the job (hold 5 waves) and it comes back with half as much again; fall short and it is gone.
 const depOf = (t, hot) => 500 * Math.round((5000 * t * (1 + t * 0.3) + (hot ? 10000 : 0)) / 500);
 function depTake(late) { const d = late ? 0 : Math.min(prog.cr, depOf(runThr, runMis.hot)); S.dep = d; if (d > 0) { bankAdd(-d); saveProg(); } }
-function depBack() { if (!(S.dep > 0)) return; const d = S.dep; S.dep = 0; S.depOk = d; bankAdd(d); earn(d * 0.5 / (1 + 0.35 * runThr), 'dep', { tag: 'Deposit back · half as much again', gold: 1 }); saveProg(); }
+function depBack() { if (!(S.dep > 0)) return; const d = S.dep; S.dep = 0; S.depOk = d; bankAdd(d); cnt('dep'); earn(d * 0.5 / (1 + 0.35 * runThr), 'dep', { tag: 'Deposit back · half as much again', gold: 1 }); saveProg(); }
 function misAt(wid, s, e, hot) {
   const key = `${wid}:${s}:${e}:${hot ? 1 : 0}`; if (misCache.has(key)) return misCache.get(key); const wi = WORLDS.findIndex(w => w.id === wid); if (wi < 0 || !(s >= 0 && s < MIS_N) || !Number.isInteger(e)) return null; const w = WORLDS[wi], r = mulb((wi + 1) * 7919 ^ (s + 1) * 104729 ^ Math.imul(e, 2654435)); for (let i = 0; i < 5; i++) r();
   const x = HOT_X[r() * HOT_X.length | 0], p = MIS_AT[s], m = { k: key, w: wid, s, e, n: `Operation ${MIS_A[r() * MIS_A.length | 0]} ${MIS_B[r() * MIS_B.length | 0]}`, x: p[0] + (r() - 0.5) * 0.14, y: p[1] + (r() - 0.5) * 0.14, hot: !!hot, tod: w.map === 'dune' ? 4 : w.tod !== undefined ? w.tod : r() * 4 | 0, mods: [], end: 0 };
@@ -9583,7 +9574,7 @@ function repGain(id, n) {
 const runRep = n => { if (S && S.running && n > 0) S.rep = (S.rep || 0) + Math.round(n * (1 + 0.2 * runThr)); };
 const goalRow = c => `<div class="con hg${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? (c.old ? 'Paid' : CR(c.cr)) : c.v + ' / ' + c.n}</em><u><s style="transform:scaleX(${(c.done ? 1 : c.v / c.n).toFixed(3)})"></s></u></div>`;
 function goalTally(m, n) {
-  for (const [i, c] of (S.goals || []).entries()) if (c.m === m && !c.done) { c.v = Math.min(c.n, c.v + n); S.conDirty = 1; if (c.v < c.n) continue; c.done = 1; S.conShow = 6; earn(c.cr, c.job ? 'fee' : 'goal', { tag: c.job ? 'Job done · fee paid' : 'High alert', gold: 1 }); runRep(c.rep); if (c.flux) { addMat(1, c.flux); rollCore(ODDS.core.alert, 1); } play('objective', { bus: 'ui', g: 0.8 }); const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(i); const ks = Object.keys(g); if (ks.length > 40) delete g[ks[0]]; saveProg(); }
+  for (const [i, c] of (S.goals || []).entries()) if (c.m === m && !c.done) { c.v = Math.min(c.n, c.v + n); S.conDirty = 1; if (c.v < c.n) continue; c.done = 1; S.conShow = 6; cnt(c.job ? 'job' : 'hot'); earn(c.cr, c.job ? 'fee' : 'goal', { tag: c.job ? 'Job done · fee paid' : 'High alert', gold: 1 }); runRep(c.rep); if (c.flux) { addMat(1, c.flux); rollCore(ODDS.core.alert, 1); } play('objective', { bus: 'ui', g: 0.8 }); const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(i); const ks = Object.keys(g); if (ks.length > 40) delete g[ks[0]]; saveProg(); }
 }
 // your own course, or the host's when you fly with somebody else. A mission you picked stays yours until you have flown it
 function course() {
@@ -9811,7 +9802,7 @@ function buildHub() {
   hub.stations = [
     { id: 'gear', x: -12, z: 9, r: 3.4, n: 'Armoury', hot: () => bestItems().length > 0, why: () => `${bestItems().length} better ${bestItems().length > 1 ? 'items' : 'item'} to put on` },
     { id: 'crates', x: -12, z: -4, r: 3.2, n: 'Quartermaster', hot: () => !prog.freed || giftDue(), why: () => prog.freed ? 'A free gun is waiting' : 'A free crate is waiting' },
-    { id: 'board', x: 12.4, z: 9, r: 3.2, n: 'Contracts', hot: () => prog.con.length < 3, why: () => `${3 - prog.con.length} free ${prog.con.length === 2 ? 'slot' : 'slots'}` },
+    { id: 'board', x: 12.4, z: 9, r: 3.2, n: 'Contracts', hot: () => dw() && prog.dw.seen !== dayN(), why: () => 'New dailies' },
     { id: 'squad', x: 12, z: -4, r: 3.2, n: 'Squad comms', why: () => NET.on ? `Room ${NET.room} · ${NET.peers.size + 1} of 4` : '' },
     { id: 'mission', x: 0, z: 2.5, r: 3.6, n: 'Mission table', why: () => course().m.n },
     { id: 'suit', x: -7, z: 17, r: 2.9, n: 'Suit locker' }, { id: 'class', x: 7.4, z: 16.6, r: 2.8, n: 'Training', hot: () => tPoints() > 0, why: () => `${tPoints()} talent ${tPoints() > 1 ? 'points' : 'point'} to spend` },
@@ -9829,7 +9820,7 @@ function enterHub(pos) {
   S.running = false; paused = false; calcGear(); const again = hub.on; hub.on = true; hub.ui = false; hub.boarding = 0; hub.had = false;
   if (!again) { drawSky.length = 0; drawSky.push(menuScene.children.find(o => o.isMesh && o.material.side === T.BackSide), stars, planet, menuAtmo); for (const o of drawSky) hubScene.add(o); }
   if (pos) { hub.x = pos[0]; hub.z = pos[1]; hub.yaw = pos[2]; } else { hub.x = 0; hub.z = 14.5; hub.yaw = 0; } hub.y = hub.vy = 0; hub.pitch = -0.1; hub.face = hub.yaw + Math.PI; hub.sp = 0; hub.look = null;
-  hubDress(); hubBoardTex(); for (const p of NET.peers.values()) if (p.model) p.model.g.visible = false;
+  cntCareer(); hubDress(); hubBoardTex(); for (const p of NET.peers.values()) if (p.model) p.model.g.visible = false;
   $('hud').hidden = true; mode = 'hub'; showOnly(null); hubHudShow(true); hubNetOn(); if (NET.on) sendMeta(true);
   if (!isTouch && navigator.userActivation && navigator.userActivation.isActive) lockPointer();
 }
@@ -9855,9 +9846,9 @@ function hubLaunch() {
 }
 // ---- the pages in the corner
 function hubPanel() {
-  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), course().k, THRN(), prog.con.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
+  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), course().k, THRN(), dw().D.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
   $('hhMe').innerHTML = `<span>${badgeSVG(prog.level, 44)}</span><div><b></b><small>Level ${prog.level} · ${rk.title}</small><small>Gear level <u>${Math.floor(PK.gl || 0)}</u> · <i>${CR(prog.cr)}</i></small></div>`; $('hhMe').querySelector('b').textContent = callsign;
-  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${course().m.n}</span>${course().m.hot ? '<span class="ha">High alert</span>' : ''}<span>${THRN()} · starts at level ${startLv(course())}</span>${depOf(course().t, course().m.hot) ? `<span>Deposit ${CR(depOf(course().t, course().m.hot))}</span>` : ''}${prog.con.length ? '<small>Contracts</small>' + prog.con.map(c => `<div><span>${c.t}</span><em>${c.v.toLocaleString('en-GB')} / ${c.n.toLocaleString('en-GB')}</em></div>`).join('') : ''}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
+  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${course().m.n}</span>${course().m.hot ? '<span class="ha">High alert</span>' : ''}<span>${THRN()} · starts at level ${startLv(course())}</span>${depOf(course().t, course().m.hot) ? `<span>Deposit ${CR(depOf(course().t, course().m.hot))}</span>` : ''}<small>Dailies</small>${dw().D.map(c => `<div><span>${c.t}</span><em>${c.done ? 'Done' : fmt_(c.v) + ' / ' + fmt_(c.n)}</em></div>`).join('')}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
 }
 function hubToast(a, b, f, g) { const e = $('hhAsk'); e.innerHTML = `<b></b><div><button class="go" type="button">${b}${isTouch ? '' : ' · Y'}</button><button class="ghost" type="button">No${isTouch ? '' : ' · N'}</button></div>`; e.querySelector('b').textContent = a; e.hidden = false; hub.ask = [f, g]; const [y, n] = e.querySelectorAll('button'); y.onclick = () => hubAnswer(1); n.onclick = () => hubAnswer(0); clearTimeout(hub.askT); hub.askT = setTimeout(() => hubAnswer(0), 20000); play('objective', { bus: 'ui', g: 0.6 }); }
 function hubAnswer(y) { if (!hub.ask) return; const [f, g] = hub.ask; hub.ask = null; $('hhAsk').hidden = true; clearTimeout(hub.askT); if (y) f(); else if (g) g(); }
@@ -9961,19 +9952,95 @@ addEventListener('keydown', e => {
 $('hhUse').addEventListener('click', hubUse); $('hhMenu').addEventListener('click', () => hubOpen('menu'));
 for (const b of document.querySelectorAll('#hubMenu [data-h]')) b.addEventListener('click', () => { const h = b.dataset.h; if (h === 'back') hubBack(); else if (h === 'set') openSettings(); else if (h === 'title') toMenu(); else hubOpen(h); });
 $('boardBack').addEventListener('click', hubBack); $('lobBack').addEventListener('click', hubBack);
-// ================= the contract board =================
-const conPay = c => [[4000, '5 salvage'], [15000, 'an uncommon find'], [40000, 'a rare find']][c.k];
-function hubBoardTex() { if (!hub.boardTex) return; const g = hub.boardTex.image.getContext('2d'); g.fillStyle = '#12101a'; g.fillRect(0, 0, 192, 128); g.fillStyle = '#c23040'; g.fillRect(0, 0, 192, 16); g.fillStyle = '#f4f0e2'; g.font = '14px "VP Head", sans-serif'; g.textBaseline = 'middle'; g.fillText('CONTRACTS', 6, 9); offers().forEach((c, i) => { const x = 6 + (i % 3) * 62, y = 23 + (i / 3 | 0) * 52; g.fillStyle = c.taken ? '#1f2a24' : '#262232'; g.fillRect(x, y, 56, 46); g.fillStyle = ['#6cc05a', '#4f9be0', '#f59a2c'][c.k]; g.fillRect(x, y, 56, 3); g.fillStyle = '#8a8698'; g.fillRect(x + 5, y + 10, 34, 3); g.fillRect(x + 5, y + 17, 44, 2); g.fillRect(x + 5, y + 22, 26, 2); g.fillStyle = '#f8b83c'; g.fillRect(x + 5, y + 35, 14 + c.k * 9, 4); }); hub.boardTex.needsUpdate = true; }
-function renderBoard() {
-  const W_ = WORLDS.flatMap(w => misNow(w.id)).filter(markDue).sort((a, b) => b.mark.cr - a.mark.cr).slice(0, innerWidth < 760 ? 2 : 3);
-  $('bdWant').innerHTML = W_.map(m => `<div class="want"><small>${ENAMES[m.mark.ty]}</small><b>${m.mark.n}</b><span>${worldOf(m.w).n}, from wave ${m.mark.w}</span><span>Gone in ${clock_(misLeft(m))}</span><em>${CR(m.mark.cr)}</em>${NET.on && !NET.host ? '' : `<button class="ghost" type="button" data-want="${m.k}">Show me</button>`}</div>`).join('') || '<p class="stnone">Nobody with a price on their head right now. Names come and go with the missions.</p>';
-  for (const b of $('bdWant').querySelectorAll('[data-want]')) b.addEventListener('click', () => { const m = misOf(b.dataset.want); if (!m) { renderBoard(); return; } openStarmap(); smWorld(m.w, m.k); });
-  const full = prog.con.length >= 3, tag = c => c.b ? `<i class="bty">Bounty${c.mp ? ' · ' + (c.mp === 'dune' ? 'Dunebreak' : 'Vesper Point') : ''}</i>` : '<i>Contract</i>';
-  $('bdMine').innerHTML = [0, 1, 2].map(i => { const c = prog.con[i]; return c ? `<div class="cc k${c.k}">${tag(c)}<b>${c.t}</b><div class="track"><i style="transform:scaleX(${(c.v / c.n).toFixed(3)})"></i></div><span>${c.v.toLocaleString('en-GB')} / ${c.n.toLocaleString('en-GB')}</span><em>${CR(conPay(c)[0])} · ${conPay(c)[1]}</em><button class="ghost" type="button" data-drop="${i}">Give up</button></div>` : '<div class="cc none"><span>Empty slot</span></div>'; }).join('');
-  $('bdOff').innerHTML = offers().map((c, i) => `<div class="cc k${c.k}${c.taken ? ' got' : ''}">${tag(c)}<b>${c.t}</b><span>${c.n.toLocaleString('en-GB')} to do</span><em>${CR(conPay(c)[0])} · ${conPay(c)[1]}</em><button class="${c.taken ? 'ghost' : 'go'}" type="button" data-take="${i}"${c.taken || full ? ' disabled' : ''}>${c.taken ? 'Taken' : full ? 'No room' : 'Take it'}</button></div>`).join('');
-  for (const b of $('board').querySelectorAll('[data-take]')) b.addEventListener('click', () => { const c = offers()[+b.dataset.take]; if (c.taken || prog.con.length >= 3) return; c.taken = 1; prog.con.push({ m: c.m, t: c.t, n: c.n, k: c.k, v: 0, b: c.b, mp: c.mp }); saveProg(); play('objective', { bus: 'ui', g: 0.6 }); renderBoard(); });
-  for (const b of $('board').querySelectorAll('[data-drop]')) b.addEventListener('click', () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Lose progress?'; return; } prog.con.splice(+b.dataset.drop, 1); saveProg(); renderBoard(); });
+// ================= dailies, weeklies and challenges =================
+// Everything you do is counted under a short name in prog.lt. A challenge watches one of those names and pays at ten marks along the way.
+// The money goes straight to the bank, so dying doesn't lose it, and like all money it is experience.
+const T_CR = [250, 500, 1000, 2500, 5000, 15000, 50000, 120000, 300000, 1000000], fmt_ = n => Math.round(n).toLocaleString('en-GB');
+const CCAT = [], CHL = [], CHK = new Map();
+{
+  const nice = n => { if (n < 16) return Math.max(1, Math.round(n)); const m = 10 ** Math.floor(Math.log10(n)), q = n / m; return Math.round([1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 10].reduce((a, b) => Math.abs(b - q) < Math.abs(a - q) ? b : a) * m); };
+  const ramp = (a, b) => { const L = []; for (let i = 0; i < 10; i++) L.push(i === 0 ? a : i === 9 ? b : nice(a * (b / a) ** (i / 9))); for (let i = 1; i < 9; i++) if (L[i] <= L[i - 1]) L[i] = L[i - 1] + 1; return L; };
+  const cat = (n, d, L) => { CCAT.push([n, d]); for (const [k, t, a, b, o = {}] of L) { const c = { k, t, at: Array.isArray(a) ? a : ramp(a, b), u: o.u || '', c: CCAT.length - 1, w: o.w || 1, i: CHL.length }; CHL.push(c); if (!CHK.has(k)) CHK.set(k, []); CHK.get(k).push(c); } };
+  cat('Combat', 'Anything that shoots back, and some things that don\'t.', [['kill', 'Kills, yours or your squad\'s', 150, 500000], ['head', 'Headshot kills', 50, 150000], ['near', 'Kills within 8 metres', 50, 150000], ['pb', 'Kills within 3 metres', 25, 40000], ['far', 'Kills from beyond 40 metres', 20, 30000], ['air', 'Kills while in the air', 10, 15000], ['low', 'Kills with less than 30 health left', 10, 12000], ['last', 'Kills with the last round in the magazine', 5, 10000], ['multi', 'Triple kills', 10, 40000], ['multi5', 'Five kills in quick succession', 4, 15000], ['multi10', 'Ten kills in quick succession', 1, 2500], ['big', 'Heavies, Brutes and Crab Walkers killed', 10, 30000], ['elite', 'Elites killed', 5, 15000], ['bounty', 'Gold targets collected', 3, 8000]]);
+  cat('Weapons', 'Every gun keeps its own count.', [...['vk9', 'hail', 'breaker', 'lancer', 'longshot', 'wasp'].flatMap(w => [['w_' + w, `${wById(w).name} kills`, 50, 100000], ['wh_' + w, `${wById(w).name} headshot kills`, 20, 40000, { w: 0.8 }]]), ['w60', 'Longshot kills from beyond 60 metres', 3, 6000], ['side', 'Sidearm kills', 25, 50000], ['reload', 'Reloads', 100, 100000, { w: 0.5 }], ['shots', 'Rounds fired', 1500, 3000000, { w: 0.5 }]]);
+  cat('Synths', 'What came out of the foundries.', [['trooper', 100, 200000], ['stalker', 40, 60000], ['captain', 5, 8000], ['bulwark', 5, 8000], ['sniper', 5, 8000], ['mender', 5, 6000], ['heavy', 10, 15000], ['turret', 5, 6000], ['walker', 1, 750]].map(([k, a, b]) => ['k_' + k, `${ENAMES[k].replace(/y$/, 'ie')}s destroyed`, a, b]));
+  cat('The Hollow', 'What is still walking around Dunebreak.', [...[['shambler', 'Hollow', 150, 300000], ['lurcher', 'Hollow Lurchers', 40, 80000], ['spitter', 'Hollow Bloats', 10, 15000], ['howler', 'Hollow Howlers', 5, 10000], ['brute', 'Hollow Brutes', 10, 15000]].map(([k, n, a, b]) => ['k_' + k, n + ' put down', a, b]), ['hhead', 'Hollow killed with a headshot', 50, 100000], ['hboom', 'Hollow killed with explosives', 25, 40000], ['hnear', 'Hollow killed within 3 metres', 25, 40000]]);
+  cat('Abilities', 'The kit you carry besides the gun.', [['nadeF', 'Launcher shots fired', 25, 30000], ['nade', 'Launcher kills', 25, 60000], ['dome', 'Domes deployed', 10, 12000], ['pulse', 'Kills with a dome blast', 5, 12000], ['visor', 'Times Wraith Sight was used', 10, 12000], ['visk', 'Kills during Wraith Sight', 25, 60000], ['msl', 'Predator missiles launched', 1, 2000], ['mslk', 'Kills with the Predator missile', 10, 20000], ['fxk', 'Kills with gear effects', 25, 80000]]);
+  cat('Vesper Point', 'Hold the observatory.', [['wv_kessa', 'Waves held', 5, 6000], ['clean', 'Waves or stages without losing health', 2, 2500], ['obj', 'Objectives completed', 2, 2000], ['o_hold', 'Uplinks held', 1, 500], ['o_capture', 'Relay runs completed', 1, 500], ['o_upload', 'Data drones escorted', 1, 500], ['o_boss', 'Crab Walker objectives completed', 1, 500], ['o_kills', 'Swarms thinned', 1, 500], ['ev', 'Side jobs finished', 1, 1200], ['exk', 'Exfils from Vesper Point', 1, 500]]);
+  cat('Dunebreak', 'Five quarters between you and the airfield.', [['wv_dune', 'Stages cleared', 4, 6000], ['dsafe', 'Safehouses reached', 2, 2500], ['dcross', 'Full crossings', 1, 400, { w: 1.5 }], ['cache', 'Caches opened', 5, 8000], ['g_key', 'Gate keys found', 1, 500], ['g_cells', 'Gates opened with power cells', 1, 500], ['g_valves', 'Gates opened with valves', 1, 400], ['g_lever', 'Gates opened with the lever', 1, 500], ['g_pay', 'Gates paid for', 1, 500], ['g_guard', 'Pumps defended', 1, 600], ['g_haul', 'Carts brought in', 1, 600], ...Object.keys(DAREA).map(k => ['q_' + k, `${DAREA[k].n} crossed`, 1, 300, { w: 0.8 }])]);
+  cat('Operations', 'Work for people who can pay.', [['job', 'Jobs finished', 1, 1500], ['hot', 'High alert goals met', 1, 600], ['mark', 'Wanted targets brought in', 1, 250, { w: 1.5 }], ['dep', 'Deposits earned back', 1, 800], ['thw', 'Waves or stages at Threat I or higher', 5, 5000], ['thw5', 'Waves or stages at Threat V or higher', 5, 3000, { w: 1.5 }], ['rep', 'Standing earned across all worlds', 500, 250000], ...WORLDS.map(w => ['p_' + w.id, `Waves or stages on ${w.n}`, 5, 2000])]);
+  cat('Squad', 'Nobody has to do this alone.', [['rev', 'Squadmates brought back up', 3, 3000], ['corun', 'Runs with a squad', 2, 1500], ['cokill', 'Squad kills, whoever pulled the trigger', 200, 500000], ['cowave', 'Waves or stages cleared with a squad', 5, 6000], ['coex', 'Exfils with a squad', 1, 400], ['cocash', 'Credits earned with a squad', 50000, 150000000, { u: 'Ȼ' }]]);
+  cat('Fortune', 'What it is all for.', [['cash', 'Credits earned', 50000, 400000000, { u: 'Ȼ' }], ['h50', 'Runs that paid 50,000Ȼ', 1, 1500], ['h250', 'Runs that paid 250,000Ȼ', 1, 600], ['h1m', 'Runs that paid 1,000,000Ȼ', 1, 200, { w: 1.5 }], ['chit', 'Credit chits collected', 50, 100000], ['spend', 'Credits spent on the Aster Vale', 50000, 300000000, { u: 'Ȼ' }], ['crate', 'Crates opened', 2, 1000], ['black', 'Black crates opened', 1, 150], ['gear', 'Gear found in the field', 10, 10000], ['r1', 'Uncommon gear found', 3, 3000], ['r2', 'Rare gear found', 1, 600], ['r3', 'Epic gear found', 1, 60, { w: 1.5 }], ['r4', 'Legendary gear found', 1, 12, { w: 2 }], ['sold', 'Gear sold or broken down', 10, 10000], ['bench', 'Upgrades made at the bench', 2, 2000], ['m0', 'Salvage collected', 50, 60000], ['m1', 'Flux collected', 5, 8000], ['m2', 'Prism cores collected', 1, 400], ['core', 'Talent cores found', 1, 200]]);
+  cat('Effects', 'Kills while the effect is on your gun or your gear.', Object.keys(EFX).map(k => ['x_' + k, EFX[k][2] + ' kills', 25, 25000, { w: 0.8 }]));
+  cat('Endurance', 'Time and distance.', [['run', 'Runs finished', 3, 3000], ['time', 'Minutes in the field', 60, 30000], ['dist', 'Metres covered', 5000, 5000000, { u: 'm' }], ['jump', 'Jumps', 100, 100000, { w: 0.5 }], ['soak', 'Damage taken', 3000, 5000000, { w: 0.6 }], ['brk', 'Shields lost and lived through', 10, 20000]]);
+  cat('Career', 'How far you have come.', [['lvl', 'Level reached', [5, 10, 20, 30, 40, 50, 60, 75, 90, 100]], ['gl', 'Gear level reached', [10, 25, 50, 80, 120, 170, 230, 300, 400, 500]], ['mas', 'Weapon mastery, all guns together', [1, 3, 6, 9, 12, 15, 18, 22, 26, 30]], ['day', 'Dailies completed', 4, 1500], ['dall', 'Full sets of dailies', 1, 350], ['wek', 'Weeklies completed', 2, 300], ['tier', 'Challenge tiers completed', 10, 1500, { w: 1.5 }]]);
 }
+const lt_ = k => (prog.lt && prog.lt[k]) || 0, chTier = (c, v = lt_(c.k)) => { let n = 0; while (n < 10 && v >= c.at[n]) n++; return n; }, chPay = (c, t) => Math.round(T_CR[t] * c.w / 50) * 50, chDone = () => CHL.reduce((a, c) => a + chTier(c), 0);
+const ROM10 = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+// money from the board: banked at once, and a line in the log says why
+function boardPay(n, text) {
+  bankAdd(n); if (S && S.running) { S.bd = (S.bd || 0) + n; (S.chs = S.chs || []).push([text, n]); } gainXP(n);
+  if (mode === 'game') { const h = $('lootLog'), d = document.createElement('div'); d.className = 'chl'; d.innerHTML = `${text} <b>+${CR(n)}</b>`; h.prepend(d); while (h.children.length > 5) h.lastChild.remove(); setTimeout(() => d.remove(), 4200); play('objective', { bus: 'ui', g: 0.5, max: 2 }); } else if (hub.on) toast_(`${text} · +${CR(n)}`);
+}
+function chStep(k, a, b) { for (const c of CHK.get(k)) { const t0 = chTier(c, a), t1 = chTier(c, b); if (t1 <= t0) continue; let n = 0; for (let t = t0; t < t1; t++) n += chPay(c, t); boardPay(n, `${c.t} · tier ${ROM10[t1]}`); if (k !== 'tier') cntTop('tier', chDone()); } }
+function cnt(k, n = 1) {
+  if (!(n > 0)) return; if (CHK.has(k)) { const L = prog.lt = prog.lt || {}, a = L[k] || 0, b = L[k] = Math.round(a + n); chStep(k, a, b); }
+  const q = dw(); for (const L of [q.D, q.W]) for (const c of L) if (c.m === k && !c.done) {
+    c.v = Math.min(c.n, Math.round(c.v + n)); prog.dw[c.wk ? 'wv' : 'dv'][c.i] = c.v; if (S) S.conDirty = 1; if (c.v < c.n) continue;
+    c.done = 1; if (S) S.conShow = 6; stats.contracts = (stats.contracts || 0) + 1; boardPay(c.cr, `${c.wk ? 'Weekly' : 'Daily'} done: ${c.t}`); cnt(c.wk ? 'wek' : 'day');
+    if (L.every(o => o.done)) { boardPay(c.wk ? DW_ALL[1] : DW_ALL[0], c.wk ? 'All four weeklies' : 'All four dailies'); if (!c.wk) cnt('dall'); } saveProg(); }
+}
+function cntTop(k, v) { const L = prog.lt = prog.lt || {}, a = L[k] || 0; v = Math.floor(v); if (!(v > a)) return; L[k] = v; chStep(k, a, v); }
+// things that happen many times a second are added up and handed in now and then
+const acc_ = {}, acc = (k, n) => { acc_[k] = (acc_[k] || 0) + n; }, accOut = () => { for (const k in acc_) { const n = Math.floor(acc_[k]); acc_[k] -= n; cnt(k, n); } };
+function cntCareer() { cntTop('lvl', prog.level); cntTop('gl', bestLvl()); cntTop('mas', Object.keys(prog.mas || {}).reduce((a, k) => a + masLvl(k), 0)); cntTop('rep', Object.values(prog.rep || {}).reduce((a, b) => a + b, 0)); }
+// what a kill was. sq: a squadmate's
+function cntKill(e, type, head, cause, d, sq) {
+  cnt('kill'); cnt('k_' + type); if (NET.on && NET.peers.size) cnt('cokill'); if (sq) return; const P = S.p, z = ENEMY[type].zombie, boom_ = cause === 'nade' || cause === 'pulse' || cause === 'missile';
+  if (!cause) { cnt('w_' + curW); if (head) cnt('wh_' + curW); if (d < 3) cnt('pb'); if (d > 40) cnt('far'); if (d > 60 && curW === 'longshot') cnt('w60'); if (!P.onGround) cnt('air'); if (P.mag === 0) cnt('last'); }
+  if (P.hp < 30) cnt('low'); if (e && e.elk) cnt('elite'); if (P.visT > 0) cnt('visk'); if (cause === 'pulse') cnt('pulse'); if (cause === 'missile') cnt('mslk'); if (cause === 'gear') cnt('fxk');
+  if (z) { if (head) cnt('hhead'); if (boom_) cnt('hboom'); if (d < 3) cnt('hnear'); } if (S.streak === 5) cnt('multi5'); if (S.streak === 10) cnt('multi10');
+  if (GS.fx) cnt('x_' + GS.fx); for (const k in PK.fx || {}) if (PK.fx[k] && k !== GS.fx) cnt('x_' + k);
+}
+function cntWave() { cnt('wv_' + MAP); cnt('p_' + runWorld.id); if (runThr >= 1) cnt('thw'); if (runThr >= 5) cnt('thw5'); if (NET.on && NET.peers.size) cnt('cowave'); }
+// ---- four a day, four a week. The date picks them, so everybody has the same ones
+const DW_CR = [10000, 60000], DW_ALL = [20000, 150000], DWP = [
+  [['kill', 'Kills', 250, 2500], ['head', 'Headshot kills', 80, 700], ['near', 'Kills within 8 metres', 80, 700], ['far', 'Kills from beyond 40 metres', 20, 150], ['multi', 'Triple kills', 12, 90], ['side', 'Sidearm kills', 40, 300]],
+  [['big', 'Heavies, Brutes and Crab Walkers', 8, 60], ['elite', 'Elites killed', 5, 35], ['bounty', 'Gold targets', 3, 20], ['nade', 'Launcher kills', 20, 160], ['pb', 'Kills within 3 metres', 30, 200], ['k_howler', 'Hollow Howlers put down', 4, 30], ['k_captain', 'Synth Captains destroyed', 4, 30]],
+  [['wv_kessa', 'Waves held at Vesper Point', 8, 50], ['wv_dune', 'Stages cleared in Dunebreak', 6, 40], ['clean', 'Waves or stages without losing health', 3, 18], ['obj', 'Objectives at Vesper Point', 2, 12], ['dsafe', 'Safehouses reached in Dunebreak', 3, 20], ['cache', 'Caches opened in Dunebreak', 6, 40]],
+  [['cash', 'Credits earned', 100000, 900000], ['gear', 'Gear found', 5, 35], ['m0', 'Salvage collected', 30, 250], ['h50', 'Runs that pay 50,000Ȼ', 1, 7], ['job', 'Jobs finished', 1, 6], ['chit', 'Credit chits collected', 60, 450]]];
+let dwC = null; const dayN = () => Math.floor(srvNow() / 864e5), weekN = () => Math.floor((dayN() + 3) / 7);
+function dw() {
+  const d = dayN(), w = weekN(); let q = prog.dw; if (!q || !Array.isArray(q.dv) || !Array.isArray(q.wv)) q = prog.dw = { d: 0, w: 0, dv: [], wv: [] };
+  if (d > q.d || q.d - d > 1) { q.d = d; q.dv = [0, 0, 0, 0]; dwC = null; } if (w > q.w || q.w - w > 1) { q.w = w; q.wv = [0, 0, 0, 0]; dwC = null; }
+  if (dwC && dwC.q === q) return dwC;
+  const pick = (seed, wk, not = []) => { const R_ = duneRng(seed); R_(); return DWP.map((P, i) => { const L = P.filter(o => !not.includes(o[0])), o = L[R_() * L.length | 0], n = o[wk ? 3 : 2], v = Math.min(n, (wk ? q.wv : q.dv)[i] || 0); return { m: o[0], t: o[1], n, v, i, wk, cr: DW_CR[wk], done: v >= n ? 1 : 0 }; }); };
+  const W = pick(q.w * 7919 + 13, 1); if (S) S.conDirty = 1; return dwC = { q, W, D: pick(q.d * 104729 + 5, 0, W.map(o => o.m)) };
+}
+const dwLeft = wk => { const s = wk ? ((weekN() + 1) * 7 - 3) * 86400 - srvNow() / 1000 : (dayN() + 1) * 86400 - srvNow() / 1000, h = Math.floor(s / 3600); return h >= 24 ? `${Math.floor(h / 24)} d ${h % 24} h` : h ? `${h} h ${Math.floor(s % 3600 / 60)} min` : `${Math.max(1, Math.floor(s / 60))} min`; };
+const conRow = c => `<div class="con${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? CR(c.cr) : fmt_(c.v) + ' / ' + fmt_(c.n)}</em><u><s style="transform:scaleX(${(c.v / c.n).toFixed(3)})"></s></u></div>`;
+function hubBoardTex() { if (!hub.boardTex) return; const g = hub.boardTex.image.getContext('2d'), q = dw(); g.fillStyle = '#12101a'; g.fillRect(0, 0, 192, 128); g.fillStyle = '#c23040'; g.fillRect(0, 0, 192, 16); g.fillStyle = '#f4f0e2'; g.font = '14px "VP Head", sans-serif'; g.textBaseline = 'middle'; g.fillText('CONTRACTS', 6, 9); [...q.D, ...q.W].forEach((c, i) => { const x = 6 + (i % 4) * 46, y = 23 + (i / 4 | 0) * 52; g.fillStyle = c.done ? '#1f2a24' : '#262232'; g.fillRect(x, y, 41, 46); g.fillStyle = c.done ? '#6cc05a' : c.wk ? '#f59a2c' : '#4f9be0'; g.fillRect(x, y, 41, 3); g.fillStyle = '#8a8698'; g.fillRect(x + 5, y + 10, 24, 3); g.fillRect(x + 5, y + 17, 31, 2); g.fillRect(x + 5, y + 22, 18, 2); g.fillStyle = '#343044'; g.fillRect(x + 5, y + 35, 31, 4); g.fillStyle = '#f8b83c'; g.fillRect(x + 5, y + 35, Math.round(31 * c.v / c.n), 4); }); hub.boardTex.needsUpdate = true; }
+const bd = { tab: 0, cat: -1 };
+const chRow = (c, where) => { const v = lt_(c.k), t = chTier(c, v), max = t === 10, a = t ? c.at[t - 1] : 0, b = c.at[Math.min(9, t)], N = n => fmt_(n) + c.u; return `<div class="chr${max ? ' max' : ''}"><b>${c.t}</b><em>${max ? 'Complete' : CR(chPay(c, t))}</em><i class="pips" aria-hidden="true">${c.at.map((_, i) => `<s class="${i < t ? 'on' : i === t ? 'at' : ''}"></s>`).join('')}</i><u class="track"><i style="transform:scaleX(${(max ? 1 : Math.max(0, (v - a) / (b - a))).toFixed(3)})"></i></u><span>${max ? N(v) : `${N(v)} / ${N(b)}`}</span><small>${where ? CCAT[c.c][0] + ' · ' : ''}${max ? 'All ten tiers' : `Tier ${t + 1} of 10`}</small></div>`; };
+function renderBoard() {
+  if (prog.dw) prog.dw.seen = dayN(); const tb = $('bdTabs').querySelectorAll('button'), top_ = $('board').querySelector('.lpanel').scrollTop; tb.forEach((b, i) => { b.classList.toggle('on', i === bd.tab); b.setAttribute('aria-pressed', i === bd.tab); }); $('bdDay').hidden = bd.tab !== 0; $('bdCh').hidden = bd.tab !== 1;
+  if (bd.tab === 0) {
+    const q = dw(), card = c => `<div class="cc ${c.done ? 'k0' : c.wk ? 'k2' : 'k1'}${c.done ? ' got' : ''}"><b>${c.t}</b><div class="track"><i style="transform:scaleX(${(c.v / c.n).toFixed(3)})"></i></div><span>${c.done ? 'Done' : fmt_(c.v) + ' / ' + fmt_(c.n)}</span><em>${c.done ? 'Paid ' : ''}${CR(c.cr)}</em></div>`, sec = (L, wk) => `<div class="attlbl bdh"><span>${wk ? 'This week' : 'Today'}</span><span>${L.filter(c => c.done).length} of 4 · new ones in ${dwLeft(wk)}</span></div><div class="cgrid">${L.map(card).join('')}</div><p class="bdall${L.every(c => c.done) ? ' ok' : ''}">${L.every(c => c.done) ? 'All four done. Bonus paid.' : `All four done: another ${CR(DW_ALL[wk])}`}</p>`;
+    $('bdDW').innerHTML = sec(q.D, 0) + sec(q.W, 1);
+    const W_ = WORLDS.flatMap(w => misNow(w.id)).filter(markDue).sort((a, b) => b.mark.cr - a.mark.cr).slice(0, innerWidth < 760 ? 2 : 3);
+    $('bdWant').innerHTML = W_.map(m => `<div class="want"><small>${ENAMES[m.mark.ty]}</small><b>${m.mark.n}</b><span>${worldOf(m.w).n}, from wave ${m.mark.w}</span><span>Gone in ${clock_(misLeft(m))}</span><em>${CR(m.mark.cr)}</em>${NET.on && !NET.host ? '' : `<button class="ghost" type="button" data-want="${m.k}">Show me</button>`}</div>`).join('') || '<p class="stnone">Nobody with a price on their head right now. Names come and go with the missions.</p>';
+    for (const b of $('bdWant').querySelectorAll('[data-want]')) b.addEventListener('click', () => { const m = misOf(b.dataset.want); if (!m) { renderBoard(); return; } openStarmap(); smWorld(m.w, m.k); });
+  } else {
+    const T_ = CHL.map(c => chTier(c)), all = T_.reduce((a, b) => a + b, 0), of = i => CHL.filter(c => c.c === i), sum = L => L.reduce((a, c) => a + T_[c.i], 0);
+    const btn = (i, n, a, b) => `<button type="button" class="${bd.cat === i ? 'on' : ''}" aria-pressed="${bd.cat === i}" data-c="${i}"><span>${n}</span><small>${b ? `${a} / ${b}` : ''}</small>${b ? `<i style="transform:scaleX(${(a / b).toFixed(3)})"></i>` : ''}</button>`;
+    $('bdCats').innerHTML = btn(-1, 'Closest', 0, 0) + CCAT.map((q, i) => btn(i, q[0], sum(of(i)), of(i).length * 10)).join('');
+    const near = c => { const t = T_[c.i], v = lt_(c.k), a = t ? c.at[t - 1] : 0; return t > 9 ? -1 : (v - a) / (c.at[t] - a); }, L = bd.cat < 0 ? CHL.filter(c => near(c) > 0).sort((a, b) => near(b) - near(a)).slice(0, 16) : of(bd.cat);
+    $('bdRows').innerHTML = `<div class="bdsum"><div><b>${fmt_(all)}</b><span>of ${fmt_(CHL.length * 10)} tiers</span></div><p>${bd.cat < 0 ? 'The ones you are about to finish.' : CCAT[bd.cat][1]}</p></div><div class="chg">${L.map(c => chRow(c, bd.cat < 0)).join('') || '<p class="stnone">Nothing started yet. Everything you do in the field counts towards something.</p>'}</div>`;
+    for (const b of $('bdCats').querySelectorAll('[data-c]')) b.addEventListener('click', () => { bd.cat = +b.dataset.c; SFX.tick(); const x = $('bdCats').scrollLeft; renderBoard(); $('bdCats').scrollLeft = x; const n = $('bdCats').querySelector('.on'); if (n) n.focus({ preventScroll: true }); });
+  }
+  $('board').querySelector('.lpanel').scrollTop = top_;
+}
+$('bdTabs').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { bd.tab = i; SFX.tick(); renderBoard(); }));
 
 
 // ---------------- loop & flow ----------------
@@ -10016,7 +10083,7 @@ function recordRun() {
   if (!S || S.recorded || (!S.kills && S.wave <= 1 && S.t < 20)) return;
   S.recorded = true;
   const cleared = S.exResult ? S.wave : Math.max(0, S.wave - 1);
-  if (S.exResult === 'out') stats.exfils = (stats.exfils || 0) + 1;
+  if (S.exResult === 'out') { stats.exfils = (stats.exfils || 0) + 1; cnt(MAP === 'dune' ? 'dcross' : 'exk'); if (MAP === 'dune' && S.dn && DUNE.ch[S.dn.c]) cnt('q_' + DUNE.ch[S.dn.c].k); if (NET.on && NET.peers.size) cnt('coex'); }
   if (S.rep > 0) S.repR = repGain(runWorld.id, S.rep); { const m = misOf(prog.ms); if (m && misLeft(m) < 0) prog.ms = ''; } saveProg();
   stats.matches++; stats.kills += S.kills; stats.waves += cleared; stats.bestWave = Math.max(stats.bestWave, cleared); stats.xp += S.xp; stats.time += S.t;
   try { localStorage.setItem('vp-stats', JSON.stringify(stats)); } catch (e) {}
@@ -10027,7 +10094,7 @@ function renderProfile() {
   $('pBadge').innerHTML = badgeSVG(prog.level, 84); $('pName').textContent = callsign; $('pRank').textContent = `Level ${prog.level} · ${rk.title}`;
   $('pFill').style.transform = $('mFill').style.transform; $('pXp').textContent = $('mXp').textContent;
   const mins = Math.round(stats.time / 60);
-  $('pStats').innerHTML = [['Matches', stats.matches], ['Kills', stats.kills], ['Best wave', stats.bestWave], ['Waves cleared', stats.waves], ['XP earned', stats.xp.toLocaleString()], ['Credits earned', CR(stats.credits || 0)], ['Best haul', CR(stats.bestHaul || 0)], ['Contracts done', stats.contracts || 0], ['Gear found', stats.gear || 0], ['Time deployed', mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`]]
+  $('pStats').innerHTML = [['Matches', stats.matches], ['Kills', stats.kills], ['Best wave', stats.bestWave], ['Waves cleared', stats.waves], ['XP earned', stats.xp.toLocaleString()], ['Credits earned', CR(stats.credits || 0)], ['Best haul', CR(stats.bestHaul || 0)], ['Dailies and weeklies', stats.contracts || 0], ['Challenge tiers', `${chDone()} / ${CHL.length * 10}`], ['Gear found', stats.gear || 0], ['Time deployed', mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`]]
     .map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
   const BP = ['Emblem: Kessa Dawn', 'Calling card: Dropship', 'VK-9 skin: Jungle', 'Emblem: Synth Skull', 'Badge frame: Bronze', 'Calling card: Aster Vale', 'Breaker-12 skin: Rust', 'Emblem: Vanguard', 'Ship colour: Ember', 'Calling card: Last Light'];
   $('bpTiers').innerHTML = Array.from({ length: 30 }, (_, i) => `<div><span>Tier ${i + 1}</span><i>${i % 5 === 4 ? '★' : '?'}</i><b>${i % 3 === 0 ? BP[(i / 3) | 0] : 'Coming soon'}</b></div>`).join('');
