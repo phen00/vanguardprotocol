@@ -1076,7 +1076,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.29.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.30.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -2696,7 +2696,7 @@ function mineTick(dt, C, P) {
   for (const q of icefall) { q.t += dt; q.r.material.opacity = 0.5 + 0.4 * Math.sin(q.t * 18); if (q.t > 1.1) { q.m.position.y = 9 - 38 * (q.t - 1.1) ** 2 - 4 * (q.t - 1.1); if (q.m.position.y < 1.2) { q.done = 1; spark(q.x, 0.8, q.z, 0xc8f0ff, 22, 5, 3); play('sh.break', { at: { x: q.x, y: 0.5, z: q.z }, g: 0.7, rate: 0.8 }); if (on && Math.hypot(P.x - q.x, P.z - q.z) < 1.5) { damagePlayer(34, q.x, q.z); addShake(0.4); } if (isAuth()) for (const e of enemies) if (!e.dead && Math.hypot(e.x - q.x, e.z - q.z) < 1.6) strike(e, 160 * waveHp()); scene.remove(q.m, q.r); } } } icefall = icefall.filter(q => !q.done);
   if (!K.hz) return; P.wet = Math.max(0, (P.wet || 0) - dt);
   const who = [...(on ? [P] : []), ...(NET.on ? [...NET.peers.values()].filter(p => p.a) : [])];
-  for (const h of K.hz) { if (h.k !== 'ice') continue; const inr = o => o.y < 0.3 && o.x > h.x0 && o.x < h.x1 && o.z > h.z0 && o.z < h.z1; if (h.out > 0) { h.out -= dt; if (h.out <= 0) { h.ld = 0; h.show(); } else { if (on && inr(P)) { if (!(P.wet > 0)) play('climb', { bus: 'ui', g: 0.8, rate: 0.5 }); P.wet = 0.25; P.wT = (P.wT || 0) - dt; if (P.wT <= 0) { P.wT = 0.45; damagePlayer(11, P.x, P.z - 1); spark(P.x, 0.3, P.z, 0x9fdcff, 8, 2, 2); } } if (isAuth()) for (const e of enemies) if (!e.dead && inr(e) && !(e.icT > S.t)) { e.icT = S.t + 0.5; strike(e, 90 * waveHp()); } } continue; }
+  for (const h of K.hz) { if (h.k !== 'ice') continue; const inr = o => o.y < 0.3 && o.x > h.x0 && o.x < h.x1 && o.z > h.z0 && o.z < h.z1; if (h.out > 0) { h.out -= dt; if (h.out <= 0) { h.ld = 0; h.show(); } else { if (on && inr(P)) { if (!(P.wet > 0)) play('climb', { bus: 'ui', g: 0.8, rate: 0.5 }); P.wet = 0.25; P.wT = (P.wT || 0) - dt; if (P.wT <= 0) { P.wT = 0.45; damagePlayer(11, P.x, P.z - 1); spark(P.x, 0.3, P.z, 0x9fdcff, 8, 2, 2); } } if (isAuth()) for (const e of enemies) if (!e.dead && inr(e) && !(e.icT > S.t)) { e.icT = S.t + 0.5; strike(e, 260 * waveHp()); } } continue; }
     let n = 0; for (const p of who) if (inr(p)) n++; for (const e of enemies) if (!e.dead && !e.climb && inr(e)) n += e.D.hp > 300 ? 2 : 0.6; const was = h.ld; h.ld = n ? h.ld + dt * n / 1.5 : Math.max(0, h.ld - dt * 0.25); if (was < 0.25 && h.ld >= 0.25 || was < 0.62 && h.ld >= 0.62) play('climb', { at: { x: h.x, y: 0.2, z: h.z }, g: 0.8, rate: 1.5 }); if (h.ld >= 1) { h.out = 10; for (const e of enemies) e.icT = 0; play('sh.break', { at: { x: h.x, y: 0.2, z: h.z }, g: 0.9, rate: 0.6 }); spark(h.x, 0.3, h.z, 0xd0f4ff, 26, 4, 3); } if (Math.abs(was - h.ld) > 0.001 || h.out > 0) h.show(); }
 }
 function pitFall(P) { damagePlayer(38, P.x, P.z - 1); if (safeAt && !P.dead) { P.x = P.lx = safeAt[0]; P.z = P.lz = safeAt[1]; P.y = 0; } addShake(0.6); play('climb', { bus: 'ui', g: 0.9, rate: 0.6 }); pickNote('You caught the edge'); }
@@ -2710,8 +2710,8 @@ const BOSS = [
 const bossOf = nid => nid >= BOSS_NID && nid < BOSS_NID + 60 ? BOSS[nid - BOSS_NID] : null, theBoss = () => enemies.find(e => e.boss && !e.dead), bossPay = () => Math.round(24000 * (1 + 0.12 * Math.max(0, S.wave - 1)) / 500) * 500;
 function markBoss(e, B, fake) {
   const s = new T.Sprite(new T.SpriteMaterial({ map: (addHalo({ D: { scale: 1 }, g: new T.Group() }, B.c), haloTex), color: B.c, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.75 })); s.scale.setScalar(2.6 * e.D.scale); s.position.y = 1.05; e.g.add(s); e.halo = s; e.g.scale.multiplyScalar(B.sc); e.nm = B.n;
-  if (fake) { e.decoy = 1; e.hp = e.max = Math.max(1, 30 * waveHp()); return; }
-  e.boss = { B, ph: 0, t: 4, say: 0, st: '', T: 0, expo: 0 }; const k = B.hp * 0.95 / TOUGH(e.D) * (NET.on ? 1 + 0.7 * liveN() : 1); e.hp *= k; e.max *= k; const r = flatRing(B.c, 1.5); r.position.y = 0.08; r.material.opacity = 0.7; e.g.add(r); r.scale.multiplyScalar(1 / (e.D.scale * B.sc));
+  if (fake) { e.decoy = 1; e.hp = e.max = Math.max(1, 60 * waveHp()); return; }
+  e.boss = { B, ph: 0, t: 4, say: 0, st: '', T: 0, expo: 0 }; const k = B.hp / TOUGH(e.D) * (NET.on ? 1 + 0.7 * liveN() : 1); e.hp *= k; e.max *= k; const r = flatRing(B.c, 1.5); r.position.y = 0.08; r.material.opacity = 0.7; e.g.add(r); r.scale.multiplyScalar(1 / (e.D.scale * B.sc));
 }
 // a mark on the ground: k 0 falls from above, 1 bursts from below, 2 just the ring
 const marksB = [];
@@ -2958,7 +2958,7 @@ function pourTick(dt, C, D, P) {
 }
 // ---- the machines that make the machines: open one moment, shut the next, and busy until they are dead
 const CORE_NID = 6660500, coreOpen = i => (S.t + i * 3.1) % 10 < 5.6;
-function markCore(e) { e.core = e.nid - CORE_NID; e.nm = 'Fabricator'; e.hp *= 7; e.max *= 7; addHalo(e, 0xffa040); }
+function markCore(e) { e.core = e.nid - CORE_NID; e.nm = 'Fabricator'; e.hp *= 5.2; e.max *= 5.2; addHalo(e, 0xffa040); }
 function coreHost(dt, D, C) {
   const L = C.it.filter(o => o.kind === 'core'); for (const [i, o] of L.entries()) { if (duneBit(o.id)) continue; const q = C.K.fabs[i]; let e = enemies.find(a => a.nid === CORE_NID + i && !a.dead); S.dl.cf = S.dl.cf || {}; if (!e) { if (S.dl.cf[i]) { duneAct(o.id, 0, S.dl.ck || duneMe()); continue; } S.dl.cf[i] = 1; e = makeEnemy('turret', q.x, q.z + C.oz, CORE_NID + i); e.y = 1.92; e.g.position.y = 1.92; e.idle = false; }
     S.dl.ct = S.dl.ct || [3, 6, 9]; S.dl.ct[i] -= dt; if (S.dl.ct[i] <= 0) { S.dl.ct[i] = Math.max(4.5, 8.5 - DC() * 0.5); if (enemies.reduce((n, a) => n + !a.dead, 0) < Math.round(DCAP * FK)) { const m = makeEnemy(duneKind(D.c), q.x - q.s * 3, q.z + C.oz + rnd(-1, 1)); m.y = 0.1; dunePace(m, 1); spark(m.x, 1.4, m.z, 0xffb060, 10, 3, 3); } } }
@@ -2966,7 +2966,7 @@ function coreHost(dt, D, C) {
 // ---- the melt coming up under the Crown
 function riseTick(dt, C, P) {
   const m = C.K.rise; if (!m) return; const D = S.dn; if (D.ph < 2 && D.ph !== 1) { S.ml = -2; } else { const cap = S.exfil ? 4.6 : 0.5, r = S.exfil ? 0.088 : 0.012; if (S.ml === undefined) S.ml = -2; if (S.ml < cap) S.ml = Math.min(cap, S.ml + dt * r); } m.position.y = S.ml; m.visible = S.ml > -0.4; if (S.ml > 0.05 && !S.mlS) { S.mlS = 1; omen('The melt is over the lower deck. Keep climbing..'); }
-  if (P.y < S.ml - 0.05 && !P.dead && !P.downed) { P.burnT = (P.burnT || 0) - dt; if (P.burnT <= 0) { P.burnT = 0.35; damagePlayer(15, P.x, P.z - 1); fxPuff('fire', P.x + rnd(-0.3, 0.3), P.y + 0.6, P.z + rnd(-0.3, 0.3), { s: 0.5, s1: 1.2, life: 0.5, vy: 1.4 }); } } if (isAuth() && S.ml > 0) for (const e of enemies) if (!e.dead && e.y < S.ml - 0.2 && !(e.bnT > S.t)) { e.bnT = S.t + 0.4; strike(e, 90 * waveHp()); }
+  if (P.y < S.ml - 0.05 && !P.dead && !P.downed) { P.burnT = (P.burnT || 0) - dt; if (P.burnT <= 0) { P.burnT = 0.35; damagePlayer(15, P.x, P.z - 1); fxPuff('fire', P.x + rnd(-0.3, 0.3), P.y + 0.6, P.z + rnd(-0.3, 0.3), { s: 0.5, s1: 1.2, life: 0.5, vy: 1.4 }); } } if (isAuth() && S.ml > 0) for (const e of enemies) if (!e.dead && e.y < S.ml - 0.2 && !(e.bnT > S.t)) { e.bnT = S.t + 0.4; strike(e, 260 * waveHp()); }
 }
 // ================= jobs that take more than a button =================
 // something that has to run for a while with somebody beside it: a valve bleeding off, a release winding back. gx holds which one, gp how far
@@ -2976,7 +2976,7 @@ function bleedHost(dt, D, C, L) { const o = bleedOf(C, D); if (!o) return; const
 function cellHost(D) { const H_ = S.dl.cb || (S.dl.cb = {}); for (const k in H_) { const [w, t] = H_[k], me = w === duneMe(), p = me ? S.p : NET.peers.get(w); if (S.t - t < 1.2) continue; if (p && (me ? S.p.cell === +k + 1 && !p.dead : p.a)) continue; delete H_[k]; D.got &= ~(1 << +k); heistSay('A cell was dropped. It is back where it was..'); } }
 // the key walks about on somebody's belt
 const KEY_NID = 6660400;
-function markForeman(e) { e.keyman = 1; e.nm = HOL ? 'The Gatekeeper' : 'The Foreman'; e.hp *= HOL ? 2 : 6; e.max *= HOL ? 2 : 6; e.g.scale.multiplyScalar(1.18); addHalo(e, 0xffd24a); }
+function markForeman(e) { e.keyman = 1; e.nm = HOL ? 'The Gatekeeper' : 'The Foreman'; e.hp *= HOL ? 2 : 4; e.max *= HOL ? 2 : 4; e.g.scale.multiplyScalar(1.18); addHalo(e, 0xffd24a); }
 function foremanHost(dt, D, C) { const o = C.it.find(q => q.kind === 'fkey'); if (!o || duneBit(o.id)) return; if (enemies.some(e => e.nid === KEY_NID && !e.dead)) { S.dl.fm = 1; return; } if (S.dl.fm === 1) { S.dl.fm = 2; duneAct(o.id, 0, S.dl.ck || duneMe()); return; } if (S.dl.fm) return; const e = makeEnemy(HOL ? 'brute' : 'captain', o.x, o.z, KEY_NID); e.y = Math.max(0, groundAt(o.x, o.z, 1)); e.idle = true; for (let i = 0; i < 2 + Math.round(DC() / 2); i++) { const q = nearSpot({ x: o.x, y: 0, z: o.z }, 2, 6); if (q) { const m = dunePace(makeEnemy(duneKind(D.c), q[0], q[1])); m.y = q[2]; m.idle = true; } } S.dl.fm = 1; }
 // ================= twists and side jobs: why the same place is never quite the same twice =================
 const TWIST = [
@@ -2988,7 +2988,7 @@ const clockCr = () => Math.round(3500 * wavePay() / 100) * 100;
 function clockTick(dt) { const n = dealV('clock', 0); if (!n || !S.dn) { S.clkT = 0; return; } if (S.dn.ph === 1) { S.clkT = (S.clkT || 0) + dt; S.clkO = 0; } else if (S.dn.ph > 1 && !S.clkO) { S.clkO = 1; if (S.clkT > 0 && S.clkT <= n) { cnt('beat'); earn(clockCr(), 'event', { tag: 'Beat the clock', gold: 1 }); play('cash.big', { bus: 'ui', g: 0.8 }); } S.clkT = 0; } }
 // ---- side jobs. The host picks one; anybody can do the work; everybody gets paid
 const NEST_NID = 6660600, SIDE = {
-  cache: { n: 'Lost cargo', d: 'Get to all three', goal: 3, t: 55, c: 0xffd060 }, ring: { n: 'Hold the circle', d: 'Kills from inside it', goal: 10, t: 50, c: 0xff8a5a }, head: { n: 'Clean shooting', d: 'Headshots', goal: 8, t: 45, c: 0x7fe8ff }, clean: { n: 'Not a scratch', d: 'Nobody loses health', goal: 30, t: 32, c: 0x5dff96 }, nest: { n: 'Kill the beacon', d: 'It keeps calling them in', goal: 1, t: 70, c: 0xff5a4a }, rescue: { n: 'One of ours is down', d: 'Stay with them until they can stand', goal: 5, t: 60, c: 0x9fd6ff }, close: { n: 'Up close', d: 'Kills within eight metres', goal: 8, t: 45, c: 0xffb547 }
+  cache: { n: 'Lost cargo', d: 'Get to all three', goal: 3, t: 55, c: 0xffd060 }, ring: { n: 'Hold the circle', d: 'Kills from inside it', goal: 6, t: 50, c: 0xff8a5a }, head: { n: 'Clean shooting', d: 'Headshots', goal: 5, t: 45, c: 0x7fe8ff }, clean: { n: 'Not a scratch', d: 'Nobody loses health', goal: 30, t: 32, c: 0x5dff96 }, nest: { n: 'Kill the beacon', d: 'It keeps calling them in', goal: 1, t: 70, c: 0xff5a4a }, rescue: { n: 'One of ours is down', d: 'Stay with them until they can stand', goal: 5, t: 60, c: 0x9fd6ff }, close: { n: 'Up close', d: 'Kills within eight metres', goal: 5, t: 45, c: 0xffb547 }
 }, sideCr = () => Math.round(1400 * wavePay() / 100) * 100;
 function sideKill(e, head, cause) { const J = S.sj; if (!J || J.end || !e) return; const P = S.p; if (J.k === 'head' && head && !cause || J.k === 'close' && Math.hypot(e.x - P.x, e.z - P.z) < 8 || J.k === 'ring' && Math.hypot(P.x - J.p[0][0], P.z - J.p[0][1]) < 5.2) sideAdd(1); }
 function sideAdd(n, i = -1) { if (isAuth()) sideHost(n, i); else netSend({ t: 'sjp', to: NET.hostId, n, i }); }
@@ -3039,7 +3039,7 @@ function padTick(dt) {
 const DRILL_NID = 6660800, VCELL = [[-41.5, 20, 5], [41.5, -22, 5], [30, 46, 0], [-30, 45, 0], [-8, -43, 5], [41.5, 19, 5], [-41.5, -22, 5]], VCOOL = [[[-41.5, -6, 5], [-41.5, 18, 5], [-24, 4, 0]], [[41.5, 6, 5], [41.5, -20, 5], [24, -4, 0]], [[0, -21, 0], [0, 30, 5], [0, -43, 5], [0, 47, 0]]], VDRILL = [[-24, 23], [27, -23], [-10, 46], [35, 47], [-29, -23], [17, 20], [-17, -14]];
 const pickR = L => L[Math.random() * L.length | 0], heatT = () => 58 - Math.min(14, S.wave) - (NET.on ? 7 * Math.min(3, liveN()) : 0);
 function vesPts(ty) { if (ty === 'cool') return VCOOL.map((L, i) => { const q = pickR(L); return [...(q[2] ? q : findOpen(q[0], q[1])).slice(0, 3), 0.1 + i * 0.22]; }); if (ty === 'cells') { const L = VCELL.slice(), up = L.filter(q => q[2]).sort(() => Math.random() - 0.5).slice(0, 2), dn = L.filter(q => !q[2]); return [...up, ...dn].map(q => [...(q[2] ? q : findOpen(q[0], q[1])).slice(0, 3), 0]); } const D = VDRILL.slice().sort(() => Math.random() - 0.5), o = []; for (const q of D) if (o.length < 3 && !o.some(a => Math.hypot(a[0] - q[0], a[1] - q[1]) < 22)) o.push([...findOpen(q[0], q[1]).slice(0, 3), 0]); return o; }
-const markDrill = e => { e.drill = e.nid - DRILL_NID; e.nm = 'Drill rig'; e.hp *= 4.4; e.max *= 4.4; addHalo(e, 0xff7a4a); };
+const markDrill = e => { e.drill = e.nid - DRILL_NID; e.nm = 'Drill rig'; e.hp *= 3.6; e.max *= 3.6; addHalo(e, 0xff7a4a); };
 function drillsUp(o) { o.pts.forEach((p, i) => { const e = makeEnemy('turret', p[0], p[1], DRILL_NID + i); e.y = p[2] + 0.9; e.g.position.y = e.y; e.idle = false; }); o.dt = 5; }
 function oact(k, i, who) {   // host: somebody did something to objective point i
   const o = S && S.obj; if (!o || o.done) return; const p = o.pts[i]; if (!p) return;
@@ -3049,7 +3049,7 @@ const oSay = (k, i) => isAuth() ? oact(k, i, NET.on ? NET.id : 'me') : netSend({
 function vesHost(o, dt) {
   if (o.ty === 'cool') { const T_ = heatT(); o.prog = Math.min(1, o.prog + dt / 110); o.pts.forEach(p => { p[3] += dt / T_; if (p[3] >= 1) { p[3] = 0.35; o.prog = Math.max(0, o.prog - 0.25); if (NET.on) netSend({ t: 'omelt', i: o.pts.indexOf(p) }); vesMelt(p); } }); }
   if (o.ty === 'cells') { o.prog = o.pts.filter(p => p[3] === 1).length / o.pts.length; for (const p of o.pts) if (p[4] && NET.on && p[4] !== String(NET.id) && ![...NET.peers.keys()].map(String).includes(p[4])) { p[3] = 0; p[4] = null; } }
-  if (o.ty === 'drill') { let s = 0; o.pts.forEach((p, i) => { const e = enemies.find(a => a.nid === DRILL_NID + i && !a.dead); p[3] = e ? Math.min(0.99, 1 - e.hp / e.max) : 1; s += p[3]; }); o.prog = s / o.pts.length; o.dt -= dt; if (o.dt <= 0) { o.dt = 8; for (const p of o.pts) if (p[3] < 1 && enemies.length < 26) { const s = nearSpot({ x: p[0], y: p[2], z: p[1] }, 2.5, 5, 1); if (s) { const m = makeEnemy(Math.random() < 0.35 ? 'stalker' : 'trooper', s[0], s[1]); m.y = s[2]; m.g.position.y = s[2]; spark(s[0], s[2] + 1, s[1], 0xffb060, 14, 3, 3); } } } }
+  if (o.ty === 'drill') { let s = 0; o.pts.forEach((p, i) => { const e = enemies.find(a => a.nid === DRILL_NID + i && !a.dead); p[3] = e ? Math.min(0.99, 1 - e.hp / e.max) : 1; s += p[3]; }); o.prog = s / o.pts.length; o.dt -= dt; if (o.dt <= 0) { o.dt = 13; for (const p of o.pts) if (p[3] < 1 && enemies.length < 26) { const s = nearSpot({ x: p[0], y: p[2], z: p[1] }, 2.5, 5, 1); if (s) { const m = makeEnemy(Math.random() < 0.35 ? 'stalker' : 'trooper', s[0], s[1]); m.y = s[2]; m.g.position.y = s[2]; spark(s[0], s[2] + 1, s[1], 0xffb060, 14, 3, 3); } } } }
 }
 function vesMelt(p) { if (!p) return; const P = S.p; SFX.boom({ x: p[0], y: p[2] + 1, z: p[1] }, 0.9); if (Math.hypot(P.x - p[0], P.z - p[1]) < 6 && Math.abs(P.y - p[2]) < 2.5) damagePlayer(40, p[0], p[1]); banner('It blew', 'A quarter of the work, gone', 2.4); addShake(0.5); }
 function vesTick(dt) {   // every player: what your own hands are doing
@@ -3221,7 +3221,7 @@ function roundHost(dt, D, C) {
   if (d.rq.length && d.rt <= 0 && enemies.length < DCAP) { d.rt = 0.7; for (let i = 0; i < 3 && d.rq.length; i++) { const t = d.rq.shift(), s = duneSpot(); if (!s) { d.rq.push(t); break; } const e = duneBorn(t, s, 1); e.rnd = D.gz; } }
   const b = theBoss(); D.gp = b ? 1 - b.hp / b.max : d.rn ? 1 - (d.rq.length + L.length) / d.rn : 0; if (!d.rq.length && !L.length && !b) { D.run = 0; D.gp = 0; heistSay(D.gz >= 3 ? 'The whole theatre is on its feet..' : `${ROUND[D.gz - 1][0]} is yours. Hit the gong when you are ready..`); if (D.gz >= 3) duneGo(D.c, 2); }
 }
-function roundStart(D, C) { const d = S.dl; D.gz = (D.gz | 0) + 1; D.run = 3; const co = NET.on ? 1 + 0.4 * liveN() : 1, n = Math.round((D.gz === 1 ? 18 : 14) * co), h = HOL; d.rq = D.gz === 3 ? [] : Array.from({ length: n }, (_, i) => D.gz === 1 ? (i % 3 ? (h ? 'shambler' : 'trooper') : (h ? 'lurcher' : 'stalker')) : i < 2 + DC() / 2 ? (h ? 'brute' : 'heavy') : i % 2 ? (h ? 'spitter' : 'bulwark') : (h ? 'lurcher' : 'stalker')); d.rn = d.rq.length; d.rt = 1; if (D.gz === 3) { const i = BOSS.findIndex(b => b.id === 'champ'), e = makeEnemy(HOL ? 'brute' : 'heavy', C.K.lair[0], C.K.lair[1] + C.oz, BOSS_NID + i); e.idle = false; e.rnd = 3; } heistSay(`${ROUND[D.gz - 1][0]}. ${ROUND[D.gz - 1][1]}..`); play(CRY, { bus: 'amb', g: 0.9, rate: 0.4, rev: 0.9 }); }
+function roundStart(D, C) { const d = S.dl; D.gz = (D.gz | 0) + 1; D.run = 3; const co = NET.on ? 1 + 0.4 * liveN() : 1, n = Math.round((D.gz === 1 ? 13 : 10) * co), h = HOL; d.rq = D.gz === 3 ? [] : Array.from({ length: n }, (_, i) => D.gz === 1 ? (i % 3 ? (h ? 'shambler' : 'trooper') : (h ? 'lurcher' : 'stalker')) : i < 2 + DC() / 2 ? (h ? 'brute' : 'heavy') : i % 2 ? (h ? 'spitter' : 'bulwark') : (h ? 'lurcher' : 'stalker')); d.rn = d.rq.length; d.rt = 1; if (D.gz === 3) { const i = BOSS.findIndex(b => b.id === 'champ'), e = makeEnemy(HOL ? 'brute' : 'heavy', C.K.lair[0], C.K.lair[1] + C.oz, BOSS_NID + i); e.idle = false; e.rnd = 3; } heistSay(`${ROUND[D.gz - 1][0]}. ${ROUND[D.gz - 1][1]}..`); play(CRY, { bus: 'amb', g: 0.9, rate: 0.4, rev: 0.9 }); }
 // ---- the lift: the room stays where it is and the shaft goes past
 function liftTick(dt, C, D) {
   const K = C.K; if (!K.shaft) return; const on = D.ph === 1 && D.run === 4, v = on ? 7.5 : 0; C.lv = (C.lv || 0) + (v - (C.lv || 0)) * Math.min(1, dt * 0.9); C.lp = (C.lp || 0) + C.lv * dt; if (K.smap) K.smap.offset.y = (C.lp / 90 * 8) % 1; K.shaft.forEach((r, i) => { r.position.y = ((i * 14 + C.lp) % 84 + 84) % 84 - 42; }); if (C.lv > 1 && Math.random() < dt * 3) addShake(0.03);
@@ -3230,7 +3230,7 @@ function liftTick(dt, C, D) {
 function liftHost(dt, D, C) { if (D.run !== 4) return; D.gp = Math.min(1, D.gp + dt / (62 + DC() * 3)); const d = S.dl; d.lt = (d.lt ?? 14) - dt; if (d.lt <= 0) { d.lt = 17 - DC() * 0.6; dunePack(7 + DC() * 2); heistSay(['They are jumping on..', 'Both sides. Watch your back..', 'More of them, from below..'][Math.random() * 3 | 0]); } if (D.gp >= 1) { D.run = 0; duneGo(D.c, 2); } }
 // ---- three lieutenants, each with a hill to hold
 const LIEU_NID = 6660700, LIEU = [['Second Best', 'captain'], ['Long Tom', 'sniper'], ['The Baker', 'heavy']];
-function markLieut(e) { const i = e.nid - LIEU_NID; e.lieu = i; e.nm = LIEU[i][0]; const k = [5, 11, 2.6][i]; e.hp *= k; e.max *= k; e.g.scale.multiplyScalar(1.15); addHalo(e, 0xffa040); }
+function markLieut(e) { const i = e.nid - LIEU_NID; e.lieu = i; e.nm = LIEU[i][0]; const k = [4, 9, 2.4][i]; e.hp *= k; e.max *= k; e.g.scale.multiplyScalar(1.15); addHalo(e, 0xffa040); }
 function lieutHost(D, C) { for (const [i, o] of C.it.filter(q => q.kind === 'lieu').entries()) { if (duneBit(o.id)) continue; const L = S.dl.lu || (S.dl.lu = {}); if (enemies.some(e => e.nid === LIEU_NID + i && !e.dead)) { L[i] = 1; continue; } if (L[i]) { duneAct(o.id, 0, duneMe()); continue; } L[i] = 1; const e = makeEnemy(LIEU[i][1], o.x, o.z, LIEU_NID + i); e.y = o.y; e.g.position.y = o.y; e.idle = true; for (let q = 0; q < 3 + Math.round(DC() / 2); q++) { const s = nearSpot({ x: o.x, y: o.y, z: o.z }, 2, 7); if (s) { const m = dunePace(makeEnemy(duneKind(D.c), s[0], s[1])); m.y = s[2]; m.g.position.y = s[2]; m.idle = true; } } } }
 // ---- the other train: charges on, get off, and mind your eyebrows
 function rivalTick(dt, C, D, P) {
@@ -3270,7 +3270,7 @@ BOSS.push(
 const PYL_NID = 6660900, ROLE = [
   { id: 'brk', n: 'Breaker', c: '#ff8a5a', d: '15% more damage' }, { id: 'med', n: 'Medic', c: '#5dff96', d: 'Heals anyone close. Revives in half the time' }, { id: 'eng', n: 'Engineer', c: '#ffc83a', d: 'Works twice as fast. Plates fill quicker' }, { id: 'spt', n: 'Spotter', c: '#7fc8ff', d: '30% more on headshots. Bosses stay open longer' }
 ], RSPOT = [[-4.7, 7.6], [-4.7, 10], [4.7, 4.4], [4.7, 7]], role = id => LAND.raid && S && S.role === id, crewRole = id => role(id) || [...NET.peers.values()].some(p => p.role === id);
-const markPyl = e => { e.pyl = e.nid - PYL_NID; e.nm = 'Exchange'; e.hp *= 1.9; e.max *= 1.9; addHalo(e, 0x7fb0ff); };
+const markPyl = e => { e.pyl = e.nid - PYL_NID; e.nm = 'Exchange'; e.hp *= 1.3; e.max *= 1.3; addHalo(e, 0x7fb0ff); };
 const roleG = { g: null };
 function roleTick(dt, P) {
   S.nearObj = null; const D = S.dn, s0 = DUNE.sf[0]; if (!s0) return; const on = D.c === 0 && D.ph === 0; if (!roleG.g) { const g = roleG.g = new T.Group(); ROLE.forEach((r, i) => { const c = document.createElement('canvas'); c.width = 160; c.height = 64; const q = c.getContext('2d'); q.fillStyle = '#0c1018'; q.fillRect(0, 0, 160, 64); q.strokeStyle = q.fillStyle = r.c; q.lineWidth = 3; q.strokeRect(3, 3, 154, 58); q.textAlign = 'center'; q.font = '22px "VP Head", monospace'; q.fillText(r.n.toUpperCase(), 80, 40); const t = new T.CanvasTexture(c); t.magFilter = T.NearestFilter; const b = new T.Group(), m = new T.Mesh(new T.PlaneGeometry(1.7, 0.68), new T.MeshBasicMaterial({ map: t, side: T.DoubleSide })), k = new T.Mesh(new T.CylinderGeometry(0.5, 0.6, 0.24, 20), new T.MeshLambertMaterial({ color: 0x2a2c38 })), l = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.05, 20), new T.MeshBasicMaterial({ color: r.c })); m.position.y = 1.75; k.position.y = 0.12; l.position.y = 0.26; b.add(m, k, l); b.position.set(RSPOT[i][0], 0, RSPOT[i][1]); m.rotation.y = RSPOT[i][0] < 0 ? 1.571 : -1.571; b.userData = { l, m }; g.add(b); }); scene.add(g); }
@@ -3521,9 +3521,9 @@ function duneNet(a) {   // the host's state, ten times a second; a client catche
 }
 function duneSpawnAt() { const D = S.dn, C = DUNE.ch[D.c], p = NET.on && [...NET.peers.values()].find(q => q.a && !q.dn); return D.ph === 0 ? [rnd(-1.5, 1.5), C.oz + 8] : p ? [p.x, p.z] : [rnd(-1, 1), D.ph === 3 ? C.oz - C.L + 3 : C.oz + 6]; }
 // ---- the dead
-const DCAP = isTouch ? 18 : 28;
+const DCAP = isTouch ? 15 : 22;
 function duneKind(c) { if (!HOL) return landKind(c); if (LAND.train && !dealV('big', 0) && !dealV('stalk', 0) && Math.random() < 0.2 + Math.min(0.14, c * 0.035)) return guardKind(c); if (dealV('big', 0)) return 'brute'; if (dealV('stalk', 0)) return 'lurcher'; const r = Math.random(), k = c + Math.min(4, runThr); if (c >= 1 && r < 0.035 + k * 0.006) return 'spitter'; if (c >= 1 && r < 0.06 + k * 0.012) return 'howler'; if (c >= 2 && r < 0.07 + k * 0.018) return 'brute'; return Math.random() < 0.18 + k * 0.08 ? 'lurcher' : 'shambler'; }
-const fkM = () => FK * (dealV('big', 0) ? 0.5 : dealV('stalk', 0) ? 1.3 : dealV('crowd2', 0) ? 1.5 : 1);
+const fkM = () => FK * (HOL ? 0.75 : CROWD + 0.07) * (dealV('big', 0) ? 0.5 : dealV('stalk', 0) ? 1.3 : dealV('crowd2', 0) ? 1.5 : 1);
 function dunePack(n, at) { n = Math.ceil(n * fkM()); for (let i = 0; i < n; i++) S.dl.pack.push([duneKind(S.dn.c), at]); }
 const duneSeen = (x, z, y = 1.3) => duneLive().some(p => Math.hypot(p.x - x, p.z - z) < 48 && lineOfSight(p.x, p.y + 1.5, p.z, x, y, z));
 function duneSpot() {   // somewhere they can walk to you from: near enough to matter, out of sight if there is such a place
@@ -3562,7 +3562,7 @@ function duneHost(dt) {
   let up = 0; for (const e of enemies) if (!e.dead && !e.idle) up++; const co = NET.on ? liveN() : 0, cap = Math.round((DCAP + co * 4) * FK), hard = 1 + 0.35 * co;
   const want = Math.min(cap, (C.job === 'rounds' && D.ph === 1 ? (theBoss() ? 5 : D.run ? 0 : 2) : C.job === 'boss' && D.ph === 1 ? (D.run === 1 ? 5 + 3 * ((theBoss() || { boss: { ph: 0 } }).boss.ph) : 0) : C.vault && D.ph === 1 && D.run ? (d.push ? 20 : 4) : D.ph === 1 ? D.run ? 10 + DC() * 3 : 3 + DC() * 1.5 + Math.min(7, d.t / 25) : D.c === NC - 1 ? (LAND.train ? 14 : HOL ? 19 : 15) : D.ph === 2 ? 13 + DC() * 3 : 12 + DC() * 3) * hard * fkM());
   // the longer you take, the more often the whole quarter comes at once
-  if (D.ph === 1 && !['boss', 'rounds', 'lift'].includes(C.job) && !(C.vault && D.run)) { d.surge -= dt; if (d.surge <= 0) { d.surge = Math.max(34, 62 - DC() * 4 - d.t / 40); const nn = Math.round((7 + DC() * 3 + Math.min(8, d.t / 45)) * hard); if (LAND.train) skiffHost(C, Math.min(12, nn)); else if (C.A.air) pushPods(Math.ceil(nn * fkM())); else dunePack(nn); play(CRY, { bus: 'amb', g: 0.7, rate: 0.55, rev: 0.8 }); if (NET.on) netSend({ t: 'omen', s: LAND.surge }); omen(LAND.surge, true); } }
+  if (D.ph === 1 && !['boss', 'rounds', 'lift'].includes(C.job) && !(C.vault && D.run)) { d.surge -= dt; if (d.surge <= 0) { d.surge = Math.max(34, 62 - DC() * 4 - d.t / 40); const nn = Math.round((7 + DC() * 3 + Math.min(8, d.t / 45)) * hard); if (LAND.train) skiffHost(C, Math.min(9, Math.ceil(nn * 0.7))); else if (C.A.air) pushPods(Math.ceil(nn * fkM())); else dunePack(nn); play(CRY, { bus: 'amb', g: 0.7, rate: 0.55, rev: 0.8 }); if (NET.on) netSend({ t: 'omen', s: LAND.surge }); omen(LAND.surge, true); } }
   d.sp -= dt; if (d.sp > 0) return; d.sp = D.ph === 1 ? (d.pack.length ? 0.5 : rnd(1.6, 3) - DC() * 0.15) : Math.max(0.65, 1.1 - DC() * 0.08);
   const all = enemies.reduce((n, e) => n + !e.dead, 0); let n = 0;
   if (d.pack.length) n = Math.min(d.pack.length, 7, cap - all); else if (up < want) n = Math.min(Math.ceil(want - up), (D.ph > 1 || D.run ? 3 : 2) + (Math.random() * 2 | 0), cap - all); if (n <= 0) return;
@@ -4895,7 +4895,7 @@ let hitStop = 0; const freeze = t => { if (!NET.on) hitStop = Math.max(hitStop, 
 // ---- pickups: what the fallen leave behind. Light pours out of it; walk close and it comes to you
 const LOOT = { cache: { c: 0xf8c56c }, chit: { c: 0xf8b83c }, m0: { c: 0xc9a878 }, m1: { c: 0x55b8d0 }, m2: { c: 0xf06ad0 } }, loot = [];
 const lootSpr = { cache: ['11111', '12321', '13331', '12321', '11111'], chit: ['.111.', '12221', '12311', '12221', '.111.'], m0: ['11.11', '12121', '.131.', '12121', '11.11'], m1: ['.111.', '.121.', '12321', '12221', '.111.'], m2: ['..1..', '.131.', '13231', '.121.', '..1..'] }, lootTex = {}, beamTex = pxTex(8, 32, g => { for (let y = 0; y < 32; y++) for (let x = 0; x < 8; x++) { const a = (y / 31) ** 1.4 * (1 - Math.abs(x - 3.5) / 4) ** 1.5; g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(x, y, 1, 1); } });
-function rollLoot(e) { const big = e.type === 'heavy' || e.type === 'brute' ? 3 : e.type === 'walker' ? 9 : e.type === 'turret' ? 2 : Math.random() < 0.55 ? 1 : 0; for (let i = 0; i < big; i++) if (Math.random() < 0.32) dropLoot('cache', e.x, e.y + 1, e.z); }   // ammo is the only thing left on the floor: no health, no shields, no power-ups
+function rollLoot(e) { const big = e.type === 'heavy' || e.type === 'brute' ? 3 : e.type === 'walker' ? 9 : e.type === 'turret' ? 2 : 1; for (let i = 0; i < big; i++) if (Math.random() < 0.46) dropLoot('cache', e.x, e.y + 1, e.z); }   // ammo is the only thing left on the floor: no health, no shields, no power-ups
 function dropLoot(id, x, y, z) { const L = LOOT[id], c = '#' + new T.Color(L.c).convertLinearToSRGB().getHexString(), g = new T.Group(); if (!lootTex[id]) lootTex[id] = pxTex(5, 5, q => lootSpr[id].forEach((r, j) => [...r].forEach((v, i) => { if (v !== '.') { q.fillStyle = v === '1' ? '#0b0a12' : v === '2' ? c : '#ffffff'; q.fillRect(i, j, 1, 1); } }))); const s = new T.Sprite(new T.SpriteMaterial({ map: lootTex[id], transparent: true, alphaTest: 0.5 })); s.material.color.setScalar(GFX ? 0.85 : 1); s.scale.setScalar(id === 'core' ? 0.46 : 0.28); const b = new T.Mesh(new T.PlaneGeometry(id === 'core' ? 0.4 : 0.17, id === 'core' ? 6 : 1.7), new T.MeshBasicMaterial({ map: beamTex, color: L.c, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, opacity: 0.8 })); b.position.y = id === 'core' ? 3 : 0.85; g.add(s, b); g.position.set(x, y, z); scene.add(g); const a = Math.random() * 6.28; loot.push({ id, g, s, b, x, y, z, vx: Math.cos(a) * rnd(1, 3), vy: rnd(3, 5), vz: Math.sin(a) * rnd(1, 3), t: 0 }); play(id === 'core' ? 'loot.rare' : 'loot', { at: { x, y, z }, g: id === 'core' ? 1.2 : 0.5, bus: 'world' }); }
 function takeLoot(l) { const P = S.p; if (l.v) return takeVal(l); if (l.big) { ammoGet(); return; } P.reserve = Math.min(GS.reserve * 1.5, P.reserve + Math.ceil(GS.mag * 0.7)) | 0; play('pickup', { bus: 'ui', g: 0.55, rate: 0.9 }); lootToast(l.id); }
 function lootToast(id) { const h = $('lootLog'); if (!h) return; const d = document.createElement('div'); d.textContent = 'Ammo'; d.style.color = '#' + new T.Color(LOOT[id].c).convertLinearToSRGB().getHexString(); h.prepend(d); while (h.children.length > 4) h.lastChild.remove(); setTimeout(() => d.remove(), 2200); }
@@ -5129,7 +5129,7 @@ const FOE_MARK = 0.25;   // opaque materials don't blend, so this only tells the
 // the dead go back to being scenery, and their lights go out
 const unmark = g => g.traverse(o => { const m = o.material; if (!o.isMesh || !m || m.transparent || m.opacity !== FOE_MARK) return; if (m.isMeshBasicMaterial) { o.visible = false; return; } if (!m.userData.dead) { m.userData.dead = m.clone(); m.userData.dead.opacity = 1; } o.material = m.userData.dead; });
 // how much more there is to shoot through than the table says. Bosses are set by hand and opt out of it
-const TOUGH = D => D === ENEMY.walker ? 1.25 : D.hp < 200 ? 1.8 : 1.4;
+const TOUGH = D => D === ENEMY.walker ? 1.9 : D === ENEMY.turret ? 2.6 : D.hp < 200 ? 6.3 : 3.8, CROWD = 0.65, WORTH = 1.5;   // CROWD: how many of them come. WORTH: what each one pays and drops, to match
 function makeEnemy(type, x, z, nid) {
   const D = ENEMY[type], mult = waveHp() * TOUGH(D) * (D.zombie && D.hp < 200 ? 0.6 : RUN ? 0.95 : 1) * (type === 'walker' ? 0.6 + 0.4 * (NET.on ? liveN() : 0) : 1);
   const e = { nid: nid || ++enemySeq, type, body: D.geo || type, act: 0, actT: 0, D, g: new T.Group(), hit: [], hp: D.hp * mult, max: D.hp * mult, x, z, y: 0, vy: 0, kx: 0, kz: 0, cd: rnd(1, 2.5), burst: 0, phase: Math.random() * 6,
@@ -5265,8 +5265,8 @@ function stagger(e, t = 0.85) {
   if (was === ACT.howl) { for (const o of enemies) if (o !== e && !o.dead && o.D.zombie && Math.hypot(o.x - e.x, o.z - e.z) < 14) { o.stCd = 0; stagger(o, 1.6); } }   // cut a howl short and it turns on them
 }
 function foeHurt(e, d, head, cause) {
-  e.lastHurt = S.t; if (!e.D.po) return; d /= waveHp(); e.po = (e.po || 0) + d * (head ? 1.4 : 1) * (cause === 'nade' || cause === 'pulse' ? 2 : 1); if (cause === 'nade' || cause === 'pulse') shieldHit(e, 160 * waveHp());
-  if (e.act === ACT.vent || e.act === ACT.charge) return; if (e.po > e.D.po * 1.4 * (1 + (S.wave - 1) * 0.05)) { e.po = 0; stagger(e, big_(e) ? 1.1 : 0.85); }
+  e.lastHurt = S.t; if (!e.D.po) return; d /= waveHp(); e.po = (e.po || 0) + d * (head ? 1.4 : 1) * (cause === 'nade' || cause === 'pulse' ? 2 : 1); if (cause === 'nade' || cause === 'pulse') shieldHit(e, 480 * waveHp());
+  if (e.act === ACT.vent || e.act === ACT.charge) return; if (e.po > e.D.po * 2.8 * (1 + (S.wave - 1) * 0.05)) { e.po = 0; stagger(e, big_(e) ? 1.1 : 0.85); }
 }
 const foeMul = (e, head) => e.act === ACT.vent ? (head ? 1.3 : 2.1) : e.act === ACT.stag ? 1.25 : e.act === ACT.panic ? 1.4 : e.type === 'heavy' && !head ? 0.72 : 1;
 // ---- the bulwark's shield: takes everything from the front until it shatters
@@ -5275,7 +5275,7 @@ let shieldGeo = null;
 function addShield(e) {
   const g = new T.Group(), s = new T.Shape([[-0.56, -0.72], [0.56, -0.72], [0.66, -0.3], [0.66, 0.36], [0.4, 0.76], [-0.4, 0.76], [-0.66, 0.36], [-0.66, -0.3]].map(p => new T.Vector2(...p))), m = new T.Mesh(shieldGeo || (shieldGeo = new T.ShapeGeometry(s)), shieldMat.clone());
   m.userData.enemy = e; m.userData.shield = true; g.add(m); e.hit.push(m); const pts = s.getPoints(); for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], L = Math.hypot(b.x - a.x, b.y - a.y); if (L < 0.01) continue; const q = new T.Mesh(geoC('Box', L + 0.03, 0.045, 0.04), shieldRim); q.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, 0); q.rotation.z = Math.atan2(b.y - a.y, b.x - a.x); g.add(q); }
-  g.position.set(0, 1.12, 0.72); e.g.add(g); e.shg = g; e.shm = m; e.shp = e.shx = 240 * waveHp();
+  g.position.set(0, 1.12, 0.72); e.g.add(g); e.shg = g; e.shm = m; e.shp = e.shx = 480 * waveHp();
 }
 function shieldHit(e, d) {
   hunt(e);
@@ -5437,7 +5437,7 @@ function spawnSquad(q) {
   const g = GATES.map(([x, z]) => [x, z, Math.hypot(x - P.x, z - P.z)]).filter(o => o[2] > 16).sort((a, b) => a[2] - b[2]).slice(0, 4), [gx, gz] = g[Math.random() * g.length | 0] || GATES[0]; for (const t of q) makeEnemy(t, gx + rnd(-2.4, 2.4), gz + rnd(-2.4, 2.4));
 }
 function makeWave(n) {
-  const du = RUN, total = Math.round((10 + n * 4) * (NET.on && liveN() ? 1 + 0.45 * liveN() * (isObjWave(n) ? 0.5 : 1) : 1)), sp = [], add = (t, from, every, max) => { if (n >= from) for (let i = Math.min(max, 1 + Math.floor((n - from) / every)); i > 0; i--) sp.push(t); };
+  const du = RUN, total = Math.round((10 + n * 4) * CROWD * (NET.on && liveN() ? 1 + 0.45 * liveN() * (isObjWave(n) ? 0.5 : 1) : 1)), sp = [], add = (t, from, every, max) => { if (n >= from) for (let i = Math.min(max, 1 + Math.floor((n - from) / every)); i > 0; i--) sp.push(t); };
   if (du) { add('spitter', 3, 3, 5); add('howler', 4, 4, 3); add('brute', 5, 2.5, 7); if (n % 5 === 0) sp.push('brute'); } else { add('captain', 2, 4, 4); add('bulwark', 3, 3, 5); add('heavy', 4, 2.5, 7); add('sniper', 5, 4, 3); add('mender', 6, 5, 2); if (n % 5 === 0) sp.push('heavy'); }
   const q = []; for (let i = Math.max(4, total - sp.length); i > 0; i--) q.push(du ? (n >= 2 && Math.random() < Math.min(0.42, 0.14 + n * 0.025) ? 'lurcher' : 'shambler') : (n >= 2 && Math.random() < Math.min(0.34, 0.14 + n * 0.015) ? 'stalker' : 'trooper'));
   sp.sort(() => Math.random() - 0.5); sp.forEach((t, i) => q.splice(Math.min(q.length, 2 + Math.floor((i + Math.random() * 0.6) * q.length / sp.length)), 0, t)); return q;
@@ -6721,7 +6721,7 @@ function cashHud(dt) {
 const wavePay = () => 1 + 0.35 * Math.max(0, S.wave - 1);      // later waves pay more
 const isBounty = (nid, type) => S && S.wave >= 2 && type !== 'walker' && type !== 'turret' && type !== 'mender' && ((nid * 2654435761) >>> 0) % 1000 < ODDS.gold * (S.mod && S.mod.w === S.wave && S.mod.gold || 1);   // from the id, so the whole squad sees the same targets
 const duneTake = () => { if (!S || !S.dn) return 1; const D = S.dn, n = S.dl.kp, m = D.ph === 1 ? 34 + D.c * 8 : 60; return 0.55 * (n < m ? 1 : n < m * 1.6 ? 0.4 : 0.08); };
-const killPay = (type, head, gold, elite) => (elite ? 4 : 1) * payMul() * ENEMY[type].pts * wavePay() * duneTake() * (head ? 1.25 : 1) * (S.obj && type !== 'walker' ? 0.35 : 1) * (gold ? 8 : 1);
+const killPay = (type, head, gold, elite) => WORTH * (elite ? 4 : 1) * payMul() * ENEMY[type].pts * wavePay() * duneTake() * (head ? 1.25 : 1) * (S.obj && type !== 'walker' ? 0.35 : 1) * (gold ? 8 : 1);
 // a squadmate's kill pays you the same; it only shows in the counter, without the pop-up
 const squadCash = (type, head, gold, elite) => { earn(killPay(type, head, gold, elite), 'squad', { quiet: 1 }); if (gold) tally('bounty', 1); if (S && S.running) cntKill(null, type, head, '', 99, 1); };
 function killCash(e, type, head, cause) {
@@ -6754,12 +6754,12 @@ const RAR = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'], RCOL = ['#d3d6d
 const ROMAN_ = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 let runThr = 0;                                                             // threat tier of this run: each one starts the enemies five waves further on
 const LV0 = 10, LV_NONE = 5, EW = () => Math.max(1, S ? S.wave : 1) + runThr * 5 + (runMis && runMis.hot ? HOT_LV : 0) + (RUN && LAND.raid ? RAID_LV : 0), recLvl = () => EW() * 10;
-const lvDmg = l => 1.18 ** ((l - LV0) / 10), lvTou = l => 1.1 ** ((l - LV0) / 10), waveHp = () => 1.18 ** (EW() - 1), waveDm = () => 1.15 * 1.1 ** (EW() - 1);
+const lvDmg = l => 1.18 ** ((l - LV0) / 10), lvTou = l => 1.1 ** ((l - LV0) / 10), waveHp = () => 1.18 ** (EW() - Math.max(1, S ? S.wave : 1)) * 1.1 ** (Math.max(1, S ? S.wave : 1) - 1), waveDm = () => 0.82 * 1.1 ** (EW() - 1);
 const glv = it => it.l + (it.u || 0) * 3;
 const slotLvls = best => GSLOTS.map(sl => { if (!best) { const it = eqItem(sl); return it ? glv(it) : LV_NONE; } let m = LV_NONE; for (const it of prog.gear.it) if (gearOf(it).slot === sl) m = Math.max(m, glv(it)); return m; });
 const avg_ = a => a.reduce((x, y) => x + y, 0) / a.length, gearLvl = () => avg_(slotLvls()), bestLvl = () => avg_(slotLvls(true));
 // how strong your launcher, shockwave and missile are, and how much of a hit gets through
-const abil = () => lvDmg(PK.gl || LV_NONE) * (PK.m4 ? 1.75 : 1) * (1 + (PK.ab || 0)), abilOf = by => !by || by === NET.id ? abil() : ((NET.peers.get(by) || {}).ap || 1);
+const abil = () => 2.2 * lvDmg(PK.gl || LV_NONE) * (PK.m4 ? 1.75 : 1) * (1 + (PK.ab || 0)), abilOf = by => !by || by === NET.id ? abil() : ((NET.peers.get(by) || {}).ap || 1);
 // what a find is worth: around the best you own, a little more when you are fighting above your level, never far past the wave it fell on
 const LV_ROLL = [[-10, 0.9], [-7, 1.4], [-3, 2.6], [0, 4], [2, 7]];   // a slow climb on purpose: roughly a hundred runs to level 85
 function rollLvl(r, o) { if (o.l) return o.l; const b = Math.max(LV0, bestLvl()), [a, c] = LV_ROLL[r]; let l = b + a + Math.random() * (c - a) + (o.add || 0); if (o.run) l = Math.min(recLvl() + 10 + (o.add || 0) * 2, l + Math.max(0, Math.min(1.5, (recLvl() - b) * 0.015))); return Math.max(1, Math.round(l)); }
@@ -7036,7 +7036,7 @@ function gSprite(kind, r) { const key = kind + r; if (gTex[key]) return gTex[key
   const t = new T.CanvasTexture(c); t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; if (GFX) t.encoding = T.sRGBEncoding; return gTex[key] = { t, url: c.toDataURL(), w, h }; }
 function rollGear(e) {
   const c = ODDS.drop[e.type] ?? ODDS.drop.any; S.dry = (S.dry || 0) + 1;
-  if (e.type !== 'walker' && Math.random() > (c + Math.min(0.04, S.dry * ODDS.dry)) * (e.bty ? 7 : e.elk ? 5 : 1) * dealV('gear') * (PK.n4 ? 2 : 1) * (homeRank() >= 3 ? 1.15 : 1) * (S.obj ? 0.4 : 1) * duneTake()) return; 
+  if (e.type !== 'walker' && Math.random() > WORTH * (c + Math.min(0.04, S.dry * ODDS.dry)) * (e.bty ? 7 : e.elk ? 5 : 1) * dealV('gear') * (PK.n4 ? 2 : 1) * (homeRank() >= 3 ? 1.15 : 1) * (S.obj ? 0.4 : 1) * duneTake()) return; 
   S.dry = 0; const luck = (PK.luck || 0) + S.wave * 0.02 + runThr * 0.15; for (let i = e.type === 'walker' ? 2 : 1; i > 0; i--) dropGear(mkItem(rollR(luck, 0, e.type === 'walker' ? ODDS.boss : ODDS.kill), { run: 1, add: e.type === 'walker' ? 1 : 0 }), e.x + rnd(-0.6, 0.6), e.y, e.z + rnd(-0.6, 0.6));
 }
 // ---- crafting materials
@@ -7047,8 +7047,8 @@ const matTxt = (i, n) => `<span class="mt" title="${MATN[i]}"><img alt="${MATN[i
 function addMat(i, n) { prog.mat[i] = (prog.mat[i] || 0) + n; if (S && S.running && S.mats) S.mats[i] += n; }
 function rollExtras(e) {   // chits and materials: they fly to you from wherever they fell
   const big = e.D.hp > 300 ? 4 : 1, farm = S.dn ? duneTake() : S.obj && e.type !== 'walker' ? 0.35 : 1, at = [e.x, e.y + 1, e.z], put = (id, v) => { dropLoot(id, ...at); loot[loot.length - 1].v = v; };
-  if (PK.leg.midas || Math.random() < ODDS.chit * (big > 1 ? 3 : 1) * farm) { const n = big > 1 ? 4 : 1; for (let i = 0; i < n; i++) put('chit', Math.round(e.D.pts * 0.5 * wavePay() / n * rnd(0.8, 1.3))); }
-  ODDS.mats.forEach((p, i) => { if (e.type === 'walker' ? i < 2 || Math.random() < 0.15 : Math.random() < p * big * farm * dealV('mats')) put('m' + i, i ? 1 : 1 + (Math.random() * 3 | 0)); });
+  if (PK.leg.midas || Math.random() < WORTH * ODDS.chit * (big > 1 ? 3 : 1) * farm) { const n = big > 1 ? 4 : 1; for (let i = 0; i < n; i++) put('chit', Math.round(e.D.pts * 0.5 * wavePay() / n * rnd(0.8, 1.3))); }
+  ODDS.mats.forEach((p, i) => { if (e.type === 'walker' ? i < 2 || Math.random() < 0.15 : Math.random() < WORTH * p * big * farm * dealV('mats')) put('m' + i, i ? 1 : 1 + (Math.random() * 3 | 0)); });
 }
 function takeVal(l) {
   if (l.id === 'chit') { cnt('chit'); earn(l.v, 'chit', { quiet: 1 }); play('coin', { bus: 'ui', g: 0.3, rate: 1.1, cap: 2 }); return; }
@@ -7313,7 +7313,7 @@ function markElite(e, k) {
   const s = new T.Sprite(new T.SpriteMaterial({ map: haloTex, color: ELITE[k][1], transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.9 })); const q = 2.5 * e.D.scale; s.scale.set(q * (k === 'ward' ? 1 : 0.8), q, 1); s.position.y = 1.05 * e.D.scale; e.g.add(s); e.halo = s;
 }
 function markWanted(e) {
-  const m = runMis.mark, k = e.D.hp > 300 ? 2.6 : 7; e.mark = m; e.hp *= k; e.max *= k; if (!haloTex) addHalo(e, 0xff4a3a); else addHalo(e, 0xff4a3a); const b = new T.Mesh(new T.PlaneGeometry(0.7, 14), new T.MeshBasicMaterial({ map: beamTex, color: 0xff4a3a, transparent: true, opacity: 0.6, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); b.position.y = 9; b.userData.noFit = true; e.g.add(b); e.btyB = b; e.btyS = b.clone(); e.btyS.visible = false; e.g.add(e.btyS);
+  const m = runMis.mark, k = e.D.hp > 300 ? 2.4 : 5; e.mark = m; e.hp *= k; e.max *= k; if (!haloTex) addHalo(e, 0xff4a3a); else addHalo(e, 0xff4a3a); const b = new T.Mesh(new T.PlaneGeometry(0.7, 14), new T.MeshBasicMaterial({ map: beamTex, color: 0xff4a3a, transparent: true, opacity: 0.6, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); b.position.y = 9; b.userData.noFit = true; e.g.add(b); e.btyB = b; e.btyS = b.clone(); e.btyS.visible = false; e.g.add(e.btyS);
   omen(`Wanted: ${m.n}. ${CR(m.cr)} for whoever brings them down..`); play('sh.warn', { bus: 'ui', g: 0.7 });
 }
 function markTick(dt) { const m = runMis && runMis.mark; if (!m || S.mkOn || S.wave < m.w || S.intermission > 0 || S.sweep || !markDue(runMis)) return; S.mkT = (S.mkT || 0) + dt; if (S.mkT < 5) return; const s = nearSpot(S.p, 18, 32); if (!s) return; S.mkOn = 1; const e = makeEnemy(m.ty, s[0], s[1], MARK_NID); e.y = s[2]; e.idle = false; }
@@ -7321,7 +7321,7 @@ function markPaid(e) { S.mkOn = 1; if (!markDue(runMis)) return; const g = prog.
 function wardBreak(e, remote) { e.ward = 0; if (e.halo && e.elk === 'ward') e.halo.visible = false; spark(e.x, e.y + 1.2, e.z, 0x9bdcff, 26, 6, 4); play('sh.break', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.9, ref: 8, max: 60 }); if (!remote && NET.on && NET.host) netSend({ t: 'evb', n: e.nid }); }
 function eliteDeath(e) {
   if (e.elk !== 'volatile') return; const x = e.x, y = e.y + 0.8, z = e.z; play('beep', { at: { x, y, z }, g: 1, ref: 8, max: 50, rate: 1.4 }); fxPuff('fire', x, y, z, { s: 0.6, s1: 2, life: 0.6, vy: 0.4 });
-  setTimeout(() => { if (S && S.running) { burst(x, y, z, 4.5, 60 * waveHp(), e); splash({ x, y, z }, 4.8, 55); addShake(0.35); } }, 650);
+  setTimeout(() => { if (S && S.running) { burst(x, y, z, 4.5, 170 * waveHp(), e); splash({ x, y, z }, 4.8, 55); addShake(0.35); } }, 650);
 }
 function updateElites(dt) {
   for (const e of enemies) {
@@ -9836,7 +9836,7 @@ function startObjective() {
   let ty = S.forceObj || (S.wave > 10 && Math.random() < 0.15 ? 'boss' : bag[(Math.random() * bag.length) | 0]) || 'hold'; S.forceObj = null; if (ty !== 'boss') had.push(ty);         // the walker is saved for wave 10
   if (S.wave === 10) ty = 'boss';
   S.lastObj = ty;
-  const o = { ty, t: OBJ_TYPES[ty].dur, dur: OBJ_TYPES[ty].dur, prog: 0, pts: [], path: null, s: 0, k: 0, boss: null, need: Math.min(100, 30 + 25 * (NET.on ? liveN() : 0)) };
+  const o = { ty, t: OBJ_TYPES[ty].dur, dur: OBJ_TYPES[ty].dur, prog: 0, pts: [], path: null, s: 0, k: 0, boss: null, need: Math.min(70, 20 + 16 * (NET.on ? liveN() : 0)) };
   if (ty === 'hold') o.pts = [findOpen(...[[0, -21], [-24, 4], [24, -4], [0, 42]][(Math.random() * 4) | 0])];
   if (ty === 'capture') o.pts = [findOpen(-42, -2), findOpen(40, 4), findOpen(-8, -46)];   // one relay in each wing
   if (ty === 'upload') { const pts = []; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; pts.push(findOpen(Math.cos(a) * 19.5, Math.sin(a) * 18.5)); } o.path = pts; }
@@ -10658,7 +10658,7 @@ let runWorld = WORLDS[0]; const LANES = [['kessa', 'ashara'], ['kessa', 'wick'],
 // With no server in reach the front still turns, by the clock. 'mods' is where weather, enemies and objectives will hook in.
 const MIS_N = 5, MIS_P = [1800, 2700, 2100, 3300, 1200], MIS_AT = [[-0.56, -0.36], [0.16, -0.62], [0.62, -0.08], [-0.34, 0.42], [0.34, 0.5]];
 const MIS_A = ['Broken', 'Cold', 'Silent', 'Iron', 'Hollow', 'Long', 'Burning', 'Second', 'Paper', 'Glass', 'Patient', 'Crooked', 'Salt', 'Borrowed', 'Distant', 'Last', 'Amber', 'Quiet', 'Falling', 'Honest'], MIS_B = ['Lantern', 'Harbour', 'Orchard', 'Hammer', 'Choir', 'Winter', 'Ladder', 'Compass', 'Kettle', 'Sparrow', 'Bridge', 'Harvest', 'Anchor', 'Signal', 'Shepherd', 'Mirror', 'Furnace', 'Thread', 'Arrow', 'Morning'];
-const HOT_X = [{ m: 'head', t: 'Headshot kills', n: 40 }, { m: 'multi', t: 'Triple kills', n: 6 }, { m: 'near', t: 'Kills within 8 metres', n: 30 }, { m: 'big', t: 'Heavies brought down', n: 6 }, { m: 'clean', t: 'Waves without hull damage', n: 2 }, { m: 'nade', t: 'Launcher kills', n: 12 }, { m: 'side', t: 'Sidearm kills', n: 15 }];
+const HOT_X = [{ m: 'head', t: 'Headshot kills', n: 26 }, { m: 'multi', t: 'Triple kills', n: 4 }, { m: 'near', t: 'Kills within 8 metres', n: 20 }, { m: 'big', t: 'Heavies brought down', n: 4 }, { m: 'clean', t: 'Waves without hull damage', n: 2 }, { m: 'nade', t: 'Launcher kills', n: 8 }, { m: 'side', t: 'Sidearm kills', n: 10 }];
 const HOT_LV = 2;   // high alert: everything there is two waves stronger, always
 const TODN = ['Dawn', 'Midday', 'Dusk', 'Night', 'Midday'];
 const misOff = (wi, s) => (wi * 397 + s * 811) % MIS_P[s], misCache = new Map(), front = { m: null, skew: 0, at: 0, busy: 0 };
