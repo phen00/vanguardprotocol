@@ -1076,7 +1076,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.27.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.28.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -2813,9 +2813,9 @@ function huntFar(K) { treeMats(); const sg = i => i % 2 ? 1 : -1; for (let i = 0
 // ================= Morrow's Rest: a land train, and a desert going past it =================
 // The train stands still and the world moves. The deck is at 0 and the ground is far enough below to matter
 const TDEEP = -3.6, TSPD = 25, TW = 6.5;
-const kDeck = (K, L, hw = TW, gaps = []) => {   // plates, a kerb, girders under it, and nothing at all to either side
-  let z = 0; for (const g of [...gaps, L]) { const n = Math.min(g, L) - z; if (n > 0) { K.floor(-hw, -z - n, hw, -z, DM.dfloor); K.box(0, -z - n / 2, hw * 2, n, 0.5, -0.52, DM.metal, 0); for (const s of [-1, 1]) { K.box(s * (hw - 0.12), -z - n / 2, 0.24, n, 0.2, 0, DM.accent, 0); K.box(s * (hw - 1), -z - n / 2, 0.8, n, 1.1, -1.6, DM.black, 0); for (let q = 3; q < n; q += 6.2) { K.cyl(s * (hw - 0.6), -z - q, 1.5, 1.5, 0.9, -2.55, DM.black, 0, 20, [0, 0, 1.571]); K.cyl(s * (hw - 0.55), -z - q, 0.7, 0.7, 0.96, -2.58, DM.metal, 0, 12, [0, 0, 1.571]); } } } z = g + 2.6; }
-  for (const s of [-1, 1]) kPit(K, s > 0 ? hw + 0.2 : -20, s > 0 ? 20 : -hw - 0.2, -L, 0); for (const g of gaps) { const c = -g - 1.3; for (const s of [-1, 1]) { kPit(K, s > 0 ? 2.4 : -hw, s > 0 ? hw : -2.4, c - 1.05, c + 1.05); K.box(s * 2.3, c, 0.12, 3.2, 0.1, 0.9, DM.accent, 0); for (const q of [-1.4, 1.4]) K.box(s * 2.3, c + q, 0.1, 0.1, 0.9, 0, DM.accent, 0); } K.box(0, c, 4.6, 3.4, 0.14, -0.06, DM.metal, 0); K.cyl(0, c, 0.3, 0.3, 3, -2.4, DM.black, 0, 10, [1.571, 0, 0]); K.keep.push([-2.8, 2.8, c - 3, c + 3]); }
+const kDeck = (K, L, hw = TW, gaps = [], from = 0) => {   // plates, a kerb, girders under it, and nothing at all to either side
+  let z = from; for (const g of [...gaps, L]) { const n = Math.min(g, L) - z; if (n > 0) { K.floor(-hw, -z - n, hw, -z, DM.dfloor); K.box(0, -z - n / 2, hw * 2, n, 0.5, -0.52, DM.metal, 0); for (const s of [-1, 1]) { K.box(s * (hw - 0.12), -z - n / 2, 0.24, n, 0.2, 0, DM.accent, 0); K.box(s * (hw - 1), -z - n / 2, 0.8, n, 1.1, -1.6, DM.black, 0); for (let q = 3; q < n; q += 6.2) { K.cyl(s * (hw - 0.6), -z - q, 1.5, 1.5, 0.9, -2.55, DM.black, 0, 20, [0, 0, 1.571]); K.cyl(s * (hw - 0.55), -z - q, 0.7, 0.7, 0.96, -2.58, DM.metal, 0, 12, [0, 0, 1.571]); } } } z = g + 2.6; }
+  for (const s of [-1, 1]) kPit(K, s > 0 ? hw + 0.2 : -20, s > 0 ? 20 : -hw - 0.2, -L, -from); for (const g of gaps) { const c = -g - 1.3; for (const s of [-1, 1]) { kPit(K, s > 0 ? 2.4 : -hw, s > 0 ? hw : -2.4, c - 1.05, c + 1.05); K.box(s * 2.3, c, 0.12, 3.2, 0.1, 0.9, DM.accent, 0); for (const q of [-1.4, 1.4]) K.box(s * 2.3, c + q, 0.1, 0.1, 0.9, 0, DM.accent, 0); } K.box(0, c, 4.6, 3.4, 0.14, -0.06, DM.metal, 0); K.cyl(0, c, 0.3, 0.3, 3, -2.4, DM.black, 0, 10, [1.571, 0, 0]); K.keep.push([-2.8, 2.8, c - 3, c + 3]); }
 };
 const kBoxcar = (K, x, z, a, m, h = 2.7) => { const w = a ? 6 : 2.5, d = a ? 2.5 : 6; K.box(x, z, w, d, h, 0, m); K.box(x, z, w + 0.06, d + 0.06, 0.16, 1.2, DM.black, 0); for (const s of [-1, 1]) a ? K.box(x + s * 2.5, z, 0.12, d + 0.1, h, 0, DM.black, 0) : K.box(x, z + s * 2.5, w + 0.1, 0.12, h, 0, DM.black, 0); K.used.push([x, z, w / 2 + 0.6, d / 2 + 0.6]); };
 function trainRun(K, z, f) {   // between cars: a gangway, crates to break it up, and the wind
@@ -2844,6 +2844,27 @@ const TAREA = {
     for (const s of [-1, 1]) for (const z of [-8, -30, -56, -76]) K.lantern(s * 11, 3, z, s > 0 ? 0 : 1); K.spots.push([f * 4, -10], [-f * 4, -30], [f * 9, -44], [f * 9, -72]); K.set = [[], ['supply', 'drums'], 2]; K.box(0, -84, 24, 1, 2.6, 0, DM.metal); for (const s of [-1, 1]) K.box(s * 6, -86.5, 13, 0.6, 5, -2.8, DM.trim, 0, s * 0.5);
   } }
 };
+// ---- longer cars: every one of them pulls two freight sections, picked at random, with people on them who shoot back
+const FREIGHT = [
+  // a container with a rifle line on top of it; steps up the front
+  (K, a, b, f) => { const c = (a + b) / 2 - 2, x0 = f > 0 ? 1.4 : -6.2, x1 = f > 0 ? 6.2 : -1.4, xm = (x0 + x1) / 2; kTier(K, x0, x1, c + 4, c - 4.6, 1.92, [['s', xm, 2.6]], 0, DM.teal); kCovUp(K, xm - f * 1.5, c + 1.2, 1.92, 'x', 1.7); kCovUp(K, xm + f * 1.5, c + 1.2, 1.92, 'x', 1.7); K.guns.push([xm - f * 1.5, c - 0.6, 1.92], [xm + f * 1.5, c - 0.6, 1.92], [-f * 4, c - 5.6, 0]); K.cover(-f * 4, c - 4, 'x', 2.8); K.cover(-f * 3.6, a - 3.4, 'x', 2.8); K.spots.push([-f * 5, c]); },
+  // two boxcars pulled across the deck, so that you have to go round both
+  (K, a, b, f) => { const c = (a + b) / 2; kBoxcar(K, f * 3.3, c + 4.4, 1, DM.accent); kBoxcar(K, -f * 3.3, c - 3.6, 1, DM.metal); K.cover(-f * 3.8, c + 1.6, 'x', 2.6); K.guns.push([-f * 4.4, c - 6, 0], [f * 4, c - 5, 0], [f * 4.6, c + 1.8, 0]); K.cover(f * 4, c - 7, 'x', 2.6); K.crate(f * 5.4, c + 1, 1.1); K.spots.push([-f * 3.4, c - 6.4], [f * 5, c - 1.6]); },
+  // sandbags, three rows deep
+  (K, a, b, f) => { const c = (a + b) / 2; for (const [x, z, l] of [[-f * 4.2, c + 5.6, 3], [f * 1.4, c + 3.4, 3], [-f * 2, c - 0.6, 3], [f * 4.4, c - 0.6, 3], [-f * 4.4, c - 5, 3], [f * 1.6, c - 5, 3.4]]) K.cover(x, z, 'x', l); K.guns.push([-f * 2, c - 2.2, 0], [f * 4.4, c - 2.2, 0], [f * 1.6, c - 6.6, 0]); K.barrel(f * 5.6, c + 5.4); K.barrel(-f * 5.6, c - 1); K.spots.push([-f * 5, c - 2.6], [f * 5.2, c - 6]); },
+  // a gun on the roof of nothing in particular, and not much to hide behind on the way to it
+  (K, a, b, f) => { const c = (a + b) / 2; K.box(f * 0.4, c - 5.4, 2.6, 2.6, 0.5, 0, DM.black); K.box(f * 0.4, c - 5.4, 2.8, 2.8, 0.12, 0.5, DM.accent, 0); K.used.push([f * 0.4, c - 5.4, 2, 2]); K.guns.push([f * 0.4, c - 5.4, 0.62, 'turret'], [-f * 4.6, c - 5, 0]); K.cover(-f * 4.4, c - 3.6, 'x', 2.8); K.cover(f * 3.8, c + 6, 'x', 3); K.cover(-f * 2.6, c + 3, 'x', 3); K.cover(f * 3.4, c + 0.2, 'x', 3); K.crate(f * 5.3, c - 6, 1.2); K.spots.push([f * 5, c - 3], [-f * 5, c + 5]); },
+  // the long hopper: two narrow ways past, and somebody at the far end of each
+  (K, a, b, f) => { const c = (a + b) / 2; K.oct(0, c + 1, 5, 9, 2.9, 0, DM.trim, 1.1, 0.6); K.col(-2.7, 2.7, c - 3.6, c + 5.6, 0, 2.9); K.mesa(0, c + 1, 2.4, 1.4, 2.3, DM.sand); for (const q of [-2.4, 1, 4.4]) K.box(0, c + q, 5.7, 0.3, 2.7, 0.1, DM.black, 0); K.used.push([0, c + 1, 3, 5]); for (const s of [-1, 1]) { K.cover(s * 4.2, c - 5.6, 'x', 2.6); K.guns.push([s * 4.2, c - 7, 0]); } K.guns.push([0, c - 5.6, 0]); K.crate(f * 5.5, c + 2.4, 1); K.spots.push([f * 4.8, c - 2], [-f * 4.8, c + 5]); }
+];
+const FCAR = 40, longer = k => {
+  const A = TAREA[k], b0 = A.build, L0 = A.L, L1 = L0 + FCAR; A.L = L1;
+  A.build = K => { const end = K.end; K.end = () => {}; K.guns = []; b0(K); const old = K.spots.splice(0); K.end = end; K.L = L1; const q = FREIGHT.slice(), g = [L0, L0 + FCAR / 2]; kDeck(K, L1, TW, g, L0); for (const [i, s] of g.entries()) { const f = K.R() < 0.5 ? 1 : -1; q.splice(K.R() * q.length | 0, 1)[0](K, -s - 2.6, -s - 20 - (i ? -2 : 0), f); K.lantern(-f * 5.6, 3.6, -s - 5, i); K.lantern(f * 5.6, 3.6, -s - 15, 1 - i); } const fr = K.spots.splice(0); while (old.length || fr.length) { if (fr.length) K.spots.push(fr.pop()); if (old.length) K.spots.push(old.shift()); } K.end(-L1, 9, 5.6, DM.metal); };
+};
+for (const k of ['flat', 'bunk', 'stock', 'tanker', 'reactor']) longer(k);
+// The freight company's own Synths never got off. They shoot at the dead, and they shoot at you
+function guardKind(c) { const r = Math.random(), k = c + Math.min(4, runThr) * 0.5; return r < 0.1 ? 'sniper' : c >= 1 && r < 0.16 + k * 0.02 ? 'bulwark' : c >= 1 && r < 0.2 + k * 0.035 ? 'captain' : c >= 2 && r < 0.22 + k * 0.045 ? 'heavy' : 'trooper'; }
+function trainGuards(c) { const C = DUNE.ch[c]; if (!LAND.train || !C.K || !C.K.guns) return; for (const [x, z, y, t] of C.K.guns) { if (enemies.length >= DCAP + 6) break; const k = t && c > 0 ? t : y > 1 && Math.random() < 0.35 ? 'sniper' : t || y > 1 ? 'trooper' : guardKind(c), e = makeEnemy(k, x, z + C.oz); e.y = y; e.g.position.y = y; e.idle = k !== 'turret'; e.g.rotation.y = 0; e.cd = rnd(0.4, 1.2); } }
 Object.assign(DAREA, TAREA);
 // ---- the desert going past
 let trn = null; const skiffs = [];
@@ -2862,7 +2883,7 @@ function trainTick(dt) {
 }
 function skiff(s, z, W) { const K = duneKit(0, duneRng(7)), g = new T.Group(); K.box(0, 0, 3.2, 8, 0.5, 0, DM.wood, 0); for (const q of [-1.5, 1.5]) K.box(q, 0, 0.2, 8, 0.9, 0.3, DM.trim, 0); K.box(0, 3.4, 3, 1.2, 1.6, 0.3, DM.metal, 0); K.cyl(0, 4.4, 0.8, 0.8, 0.8, 0.6, DM.black, 0, 14, [1.571, 0, 0]); K.box(0, -0.6, 0.16, 0.16, 5, 0.4, DM.wood, 0); K.box(0.7, -0.6, 1.5, 0.08, 2.6, 2.4, DM.cloth[0], 0); K.box(0, 3.9, 0.6, 0.5, 0.3, 1.9, DM.red, 0); g.add(duneBake(K)); scene.add(g); skiffs.push({ g, s, z, W, t: 0 }); play('jet', { at: { x: s * 12, y: 0, z }, g: 1, rate: 0.5, ref: 12, max: 90 }); }
 function skiffHost(C, n) { const L = duneLive(), p = L[Math.random() * L.length | 0]; if (!p) return; const s = C.K.edge ? C.K.edge.s : Math.random() < 0.5 ? -1 : 1, W = C.job === 'radio' ? 12 : p.z < C.oz - C.L ? 4 : TW, z = Math.max(C.oz - C.L - 20, Math.min(C.oz - 6, p.z - 3)); if (NET.on) netSend({ t: 'skf', s, z: r2(z), w: W }); skiff(s, z, W); (S.dl.skf = S.dl.skf || []).push({ t: 2.7, n, s, z, W }); }
-const skiffLand = dt => { const L = S.dl.skf; if (!L) return; for (const q of L) { q.t -= dt; if (q.t <= 0 && q.n > 0) { q.t = 0.55; for (let i = 0; i < 2 && q.n > 0; i++) { q.n--; const z = q.z + rnd(-3, 3); duneBorn(duneKind(S.dn.c), { wall: q.s, W: q.W, x: q.s * (q.W - 1.3), z }, 1); } } } S.dl.skf = L.filter(q => q.n > 0); };
+const skiffLand = dt => { const L = S.dl.skf; if (!L) return; for (const q of L) { q.t -= dt; if (q.t <= 0 && q.n > 0) { q.t = 0.55; for (let i = 0; i < 2 && q.n > 0; i++) { q.n--; const z = q.z + rnd(-3, 3); duneBorn(i && Math.random() < 0.75 ? guardKind(S.dn.c) : duneKind(S.dn.c), { wall: q.s, W: q.W, x: q.s * (q.W - 1.3), z }, 1); } } } S.dl.skf = L.filter(q => q.n > 0); };
 function trainClear() { for (const q of skiffs) scene.remove(q.g); skiffs.length = 0; }
 // ================= Cinder Ark, the big rooms =================
 // solid ground above the ground: a block you can stand on, with steps cut into whichever sides ask for them
@@ -3181,6 +3202,7 @@ const SAREA = {
     kBoxcar(K, -f * 4.2, -11, 0, DM.teal); kBoxcar(K, -f * 4.2, -39, 0, DM.metal); K.cover(f * 1, -20); K.cover(-f * 1, -33); K.cover(f * 2, -47.4); kBoxcar(V, o + f * 3.6, -16, 0, DM.accent); kBoxcar(V, o + f * 3.6, -39, 0, DM.trim); V.cover(o - f * 2, -22, 'x', 3); V.cover(o - f * 2, -34, 'x', 3); V.box(o + f * 3, -26.5, 4, 5, 3.4, 0, DM.dark); V.box(o + f * 3, -26.5, 4.3, 5.3, 0.3, 3.4, DM.trim, 0); for (const z of pl) K.keep.push([Math.min(f * 2, f * 16), Math.max(f * 2, f * 16), z - 2.4, z + 2.4]); K.fix = [['charge', o - f * 3.4, -8, f > 0 ? 1.571 : -1.571, 0], ['charge', o + f * 4.6, -32, f > 0 ? -1.571 : 1.571, 0], ['charge', o - f * 3.4, -46.4, f > 0 ? 1.571 : -1.571, 0]]; K.riv = { x0: Math.min(o - f * 6, o + f * 6) - 0.4, x1: Math.max(o - f * 6, o + f * 6) + 0.4, f, pl }; K.edge = { W: TW, lo: TDEEP, s: -f }; for (const z of [-5, -20, -36, -50]) { K.lantern(-f * 5.4, 3.4, z, 1); V.lantern(o + f * 5.2, 3.4, z, 2); } K.spots.push([-f * 1, -13], [-f * 1, -41], [f * 4, -48]); K.set = [[], ['supply'], 1]; K.end(-54, 9, 5.6, DM.metal);
   } }
 };
+TAREA.rival = SAREA.rival; longer('rival'); delete TAREA.rival;
 Object.assign(DAREA, SAREA);
 // ---- the worm
 let worm = null; const wormSay = ['It heard that..', 'Under you. Move..', 'Get on the rock..'];
@@ -3426,7 +3448,7 @@ function duneShow(n) {
   duneMake(n); DUNE.c = n; const on = [DUNE.ch[n], DUNE.sf[n], DUNE.sf[n + 1]].filter(Boolean); boxes.length = 0; levelMeshes.length = 0; if (DUNE.sand) levelMeshes.push(DUNE.sand); LAMPS.length = 0; stations.length = 0; DUNE.melt = on.flatMap(c => (c.K.hz || []).filter(h => h.k === 'melt' || h.k === 'pit')); if (DUNE.sand && LAND.dive) DUNE.sand.position.z = DUNE.ch[n].oz - 40; landClear();
   for (const c of [...DUNE.ch, ...DUNE.sf]) { if (!c) continue; const v = on.includes(c); if (c.g) c.g.visible = v; for (const o of c.dyn || []) o.visible = v; if (!v) continue; for (const b of c.K.bx) if (b.x1 > b.x0) boxes.push(b); for (const m of c.g.children) if (m.isMesh && !m.material.isMeshBasicMaterial) levelMeshes.push(m); for (const l of c.K.lamps) addLamp(...l); }
   for (const c of on) for (const d of [c.gate, c.out, c.in, c.vault]) if (d && !d.open) boxes.push(d.box);
-  duneKitOut(n); NAV.z0 = Math.floor(DUNE.ch[n].oz - (n < NC - 1 ? DUNE.ch[n].L + 40 : 86)); NAV.h = 138; NAV.ok = null; navBuild(); LN.d = null; LN.k = 0;
+  duneKitOut(n); NAV.z0 = Math.floor(DUNE.ch[n].oz - (n < NC - 1 ? DUNE.ch[n].L + 40 : 86)); NAV.h = Math.max(138, DUNE.ch[n].L + 54); NAV.ok = null; navBuild(); LN.d = null; LN.k = 0;
 }
 function duneKitOut(n) {   // ammo, the terminal and the medical post move up with you
   const z = DUNE.ch[n].oz, mv = (o, x, Z) => { if (!o) return; o.g.position.set(x, 0, Z); o.x = x; };
@@ -3455,7 +3477,7 @@ function duneGo(c, ph, quiet) {
     if (!quiet) { waveCleared(); if (c) cnt('dsafe'); if (c && LAND.dive) { cnt('floors'); cntTop('depth', c); S.floor = c; earn(floorPay(c), 'floor', { tag: `Floor ${c} cleared` }); } } if (!LAND.dive) S.mod = twistMod(c); else { S.mod = floorMod(c); diveTidy(c); if (c && !quiet) { addShake(0.35); play('exfil', { bus: 'ui', g: 0.5, rate: 0.4 }); } } duneShow(c); if (dealV('black', 0)) for (let i = LAMPS.length - 1; i >= 0; i--) if (LAMPS[i].z < C.oz) LAMPS.splice(i, 1); duneDoor(DUNE.sf[c].in, 0); for (const e of enemies) if (!e.dead) { e.dead = true; scene.remove(e.g); if (e.beam) scene.remove(e.beam, e.beamDot); } enemies = enemies.filter(e => !e.dead); S.queue = [];
     if (!(P.z < C.oz + 11.6 && P.z > C.oz && Math.abs(P.x) < 6.4)) { P.x = P.lx = rnd(-1.5, 1.5); P.z = P.lz = C.oz + 9.5; P.y = 0; } if (LAND.dive) duneCard(c ? `Floor ${c + 1}${S.mod && S.mod.k < 3 ? ` · ${S.mod.n}` : ''}` : 'The top cage', S.mod ? `${S.mod.k > 2 ? S.mod.n + '.' : S.mod.d} Kills pay ×${S.mod.pay}` : 'Restock, then open the far door'); else duneCard(`Safehouse ${c} of ${NC - 1}`, S.mod && S.mod.fl === c ? `Ahead: ${S.mod.n}. ${S.mod.d}` : 'Restock, then open the far door'); SFX.level(); setTimeout(() => duneMake(c + 1), 2500); if (c && !quiet && isAuth() && !(LAND.dive && c % 3)) { const m = S; setTimeout(() => { if (S === m && S.running && S.dn.ph === 0 && S.dn.c === c && !S.ev) startEvent('offer'); }, 4200); }
   }
-  if (ph === 1) { S.wave = 2 * c + 1; duneDoor(DUNE.sf[c].out, 1); duneTod(A.tod); duneCard(A.n, S.mod && S.mod.fl === c ? `${S.mod.n} · ${S.mod.d} Kills pay ×${S.mod.pay}` : A.s); S.sjT = undefined; S.clkT = 0; S.clkO = 0; if (!quiet) { SFX.wave(); setTimeout(() => S && S.running && S.dn && S.dn.c === c && omen(c > (LAND.dive ? 9 : 0) && LAND.dive ? `Floor ${c + 1}. Nobody came back to tell us about this one..` : c ? A.why : LAND.go), 2600); } if (isAuth() && !quiet) duneSeed(); }
+  if (ph === 1) { S.wave = 2 * c + 1; duneDoor(DUNE.sf[c].out, 1); duneTod(A.tod); duneCard(A.n, S.mod && S.mod.fl === c ? `${S.mod.n} · ${S.mod.d} Kills pay ×${S.mod.pay}` : A.s); S.sjT = undefined; S.clkT = 0; S.clkO = 0; if (!quiet) { SFX.wave(); setTimeout(() => S && S.running && S.dn && S.dn.c === c && omen(c > (LAND.dive ? 9 : 0) && LAND.dive ? `Floor ${c + 1}. Nobody came back to tell us about this one..` : c ? A.why : LAND.go), 2600); } if (isAuth() && !quiet) { trainGuards(c); duneSeed(); } }
   if (ph > 1) D.run = 0; if (ph === 2) { if (isAuth()) dunePack(5 + DC() * 2); if (C.vault) duneDoor(C.vault, 1); if (c === NC - 1) { if (!quiet) waveCleared(); S.wave = NC * 2; } else { D.tm = duneHold(C); } if (!quiet) { play('exfil', { bus: 'ui', g: 0.8, rate: 0.55 }); play(CRY, { bus: 'amb', g: 0.8, rate: 0.5, rev: 0.8 }); addShake(0.4); banner(c === NC - 1 ? LAND.radio[0] : 'The gate is opening', c === NC - 1 ? LAND.radio[1] : 'So is everything else. Hold on', 2.8); omen(LAND.heard, true); } }
   if (ph === 3) { if (!quiet) { waveCleared(); cnt('g_' + C.job); cnt('q_' + C.k); } S.wave = 2 * c + 2; duneDoor(C.gate, 1); duneDoor(DUNE.sf[c + 1].in, 1); if (!quiet) { banner('Go!', 'Run for the safehouse', 2.6); SFX.wave(); } }
 }
@@ -3500,7 +3522,7 @@ function duneNet(a) {   // the host's state, ten times a second; a client catche
 function duneSpawnAt() { const D = S.dn, C = DUNE.ch[D.c], p = NET.on && [...NET.peers.values()].find(q => q.a && !q.dn); return D.ph === 0 ? [rnd(-1.5, 1.5), C.oz + 8] : p ? [p.x, p.z] : [rnd(-1, 1), D.ph === 3 ? C.oz - C.L + 3 : C.oz + 6]; }
 // ---- the dead
 const DCAP = isTouch ? 18 : 28;
-function duneKind(c) { if (!HOL) return landKind(c); if (dealV('big', 0)) return 'brute'; if (dealV('stalk', 0)) return 'lurcher'; const r = Math.random(), k = c + Math.min(4, runThr); if (c >= 1 && r < 0.035 + k * 0.006) return 'spitter'; if (c >= 1 && r < 0.06 + k * 0.012) return 'howler'; if (c >= 2 && r < 0.07 + k * 0.018) return 'brute'; return Math.random() < 0.18 + k * 0.08 ? 'lurcher' : 'shambler'; }
+function duneKind(c) { if (!HOL) return landKind(c); if (LAND.train && !dealV('big', 0) && !dealV('stalk', 0) && Math.random() < 0.2 + Math.min(0.14, c * 0.035)) return guardKind(c); if (dealV('big', 0)) return 'brute'; if (dealV('stalk', 0)) return 'lurcher'; const r = Math.random(), k = c + Math.min(4, runThr); if (c >= 1 && r < 0.035 + k * 0.006) return 'spitter'; if (c >= 1 && r < 0.06 + k * 0.012) return 'howler'; if (c >= 2 && r < 0.07 + k * 0.018) return 'brute'; return Math.random() < 0.18 + k * 0.08 ? 'lurcher' : 'shambler'; }
 const fkM = () => FK * (dealV('big', 0) ? 0.5 : dealV('stalk', 0) ? 1.3 : dealV('crowd2', 0) ? 1.5 : 1);
 function dunePack(n, at) { n = Math.ceil(n * fkM()); for (let i = 0; i < n; i++) S.dl.pack.push([duneKind(S.dn.c), at]); }
 const duneSeen = (x, z, y = 1.3) => duneLive().some(p => Math.hypot(p.x - x, p.z - z) < 48 && lineOfSight(p.x, p.y + 1.5, p.z, x, y, z));
@@ -5051,7 +5073,7 @@ const FOE = {
     return b;
   }
 };
-function warmFoes() { if (warmFoes.on) return; warmFoes.on = 1; const L = []; for (const t of HOL ? ['shambler', 'lurcher', 'brute'] : ['trooper', 'stalker', 'heavy', 'turret', 'walker']) for (let v = 0; v < (ENEMY[t].zombie ? 3 : 1); v++) L.push([t, v]); const go = () => { const n = L.shift(); if (!n) { if (NET.on) for (const p of NET.peers.values()) { const M = makeAlly(palOf(p.su || 'std'), p.fc | 0, p.tg || '000000'); scene.remove(M.g); } return; } foeGeo(...n); setTimeout(go, 60); }; setTimeout(go, 300); }
+function warmFoes() { if (warmFoes.on) return; warmFoes.on = 1; const L = []; for (const t of LAND.train && HOL ? ['shambler', 'lurcher', 'brute', 'trooper', 'heavy', 'turret'] : HOL ? ['shambler', 'lurcher', 'brute'] : ['trooper', 'stalker', 'heavy', 'turret', 'walker']) for (let v = 0; v < (ENEMY[t].zombie ? 3 : 1); v++) L.push([t, v]); const go = () => { const n = L.shift(); if (!n) { if (NET.on) for (const p of NET.peers.values()) { const M = makeAlly(palOf(p.su || 'std'), p.fc | 0, p.tg || '000000'); scene.remove(M.g); } return; } foeGeo(...n); setTimeout(go, 60); }; setTimeout(go, 300); }
 function foeGeo(type_, vv) {
   const type = ENEMY[type_].geo || type_;
   const Z = ENEMY[type].zombie, v = vv !== undefined ? vv : Z ? (Math.random() * 3) | 0 : 0, key = type + v; if (!FOE_GEO[key]) { const B = Z ? FOE.hollow(Z, v) : FOE[type](), o = {}; for (const k in B) { if (/^(leg.|hip)/.test(k) && type !== 'walker') { for (const q of B[k].lit) q[1] = new T.Color(ENEMY[type].visor); B[k].solid.push(...B[k].lit); B[k].lit = []; } o[k] = B[k].bake(!!Z); } FOE_GEO[key] = o; } return FOE_GEO[key];
@@ -5487,7 +5509,7 @@ function updateEnemies(dt) {
     e.losT -= dt;
     if (e.losT <= 0) { e.losT = rnd(0.2, 0.35); e.los = lineOfSight(e.x, e.y + 1.6 * D.scale, e.z, P.x, P.y + 1.5, P.z); }
     if (e.idle) {
-      if ((e.los && dist < (HOL ? 15 : RUN ? 24 : 30)) || e.hp < e.max || heardShots(e)) wakeSweep(e);
+      if ((e.los && dist < (e.D.zombie ? 15 : RUN ? 24 : 30)) || e.hp < e.max || heardShots(e)) wakeSweep(e);
       else { patrol(e, dt); e.g.position.set(e.x, e.y, e.z); continue; }
     }
     if (e.type === 'turret') { turretTick(e, P, dist, dt); continue; }
@@ -10624,7 +10646,7 @@ const WORLDS = [
   { id: 'halden', n: 'Halden Deep', s: 1, x: 0.52, y: 0.34, r: 9, map: 'deep', foe: 'Synths', k: 'Ocean world', t: 'One ocean, no bottom anybody has found, and a single platform with its lights still on.', cond: 'Taking on water', pal: ['#0f2f5a', '#18508a', '#2a7ab0', '#57a8d0'] },
   { id: 'cinder', n: 'Cinder Ark', s: 2, x: 0.70, y: 0.20, r: 12, map: 'ark', foe: 'Synths', k: 'Volcanic world', t: 'The foundries that built the first Synths. They never shut down. They stopped taking orders.', cond: 'Ash falling, fires lit', pal: ['#2a1c22', '#5a2622', '#b0401f', '#ffa040'], hot: 1 },
   { id: 'bells', n: 'Nine Bells', s: 2, x: 0.86, y: 0.37, r: 14, map: 'bells', foe: 'Synths', k: 'Gas giant station', t: 'A ring of stations round a storm. Eight of them have gone quiet.', cond: 'Light gravity, high wind', pal: ['#4a2f6a', '#7a4a8c', '#c07a9a', '#f0c0a8'], band: 1, ring: 1 },
-  { id: 'rest', n: 'Morrow\'s Rest', s: 3, x: 0.70, y: 0.80, r: 9, map: 'convoy', foe: 'The Hollow', k: 'Grave world', t: 'Settled as a cemetery. The residents have started digging the other way.', cond: 'Pale midday', pal: ['#4a4436', '#6f6750', '#968c6a', '#c8bc94'] },
+  { id: 'rest', n: 'Morrow\'s Rest', s: 3, x: 0.70, y: 0.80, r: 9, map: 'convoy', foe: 'The Hollow', k: 'Grave world', t: 'Settled as a cemetery. The residents have started digging the other way, and the freight guards are still on shift.', cond: 'Pale midday', pal: ['#4a4436', '#6f6750', '#968c6a', '#c8bc94'] },
   { id: 'unlit', n: 'Unlit', s: 3, x: 0.89, y: 0.73, r: 8, map: 'raid', foe: 'Synths', k: 'Rogue world', t: 'It has no star. Something down there is keeping it warm.', cond: 'Raid · three bosses', pal: ['#14121c', '#262236', '#3c3654', '#6a5f92'] }
 ];
 const worldOf = id => WORLDS.find(w => w.id === id) || WORLDS[0], worldFor = map => WORLDS.find(w => w.map === map);
