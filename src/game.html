@@ -1057,7 +1057,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.13.2 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.13.3 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -2385,7 +2385,7 @@ function duneHalo() { if (duneHalo.t) return duneHalo.t; const c = document.crea
 // Each one fills its own strip (w wide, L long, entered at the south, gate in the middle of the north wall), leaves a handful
 // of places where something could be hidden, and says which jobs its gate can ask for.
 const DAREA = {
-  road: { n: 'Breaker\'s Road', s: 'The convoy never made it', w: 34, L: 58, tod: 0, jobs: ['pay', 'lever', 'cells'], why: 'The old highway is the only way up to the walls..', build(K) {
+  road: { n: 'Breaker\'s Road', s: 'The convoy never made it', w: 34, L: 58, tod: 0, jobs: ['pay', 'lever', 'cells', 'guard', 'haul'], why: 'The old highway is the only way up to the walls..', build(K) {
     const { rr, R } = K; K.rim(34, 58, 'rock'); K.floor(-4.5, -58, 4.5, 0, DM.road); for (const s of [-1, 1]) K.box(s * 4.5, -29, 0.16, 58, 0.06, 0, DM.white, 0); for (let z = -3; z > -56; z -= 5) K.box(0, z, 0.22, 2.2, 0.05, 0, DM.white, 0);
     const f = R() < 0.5 ? 1 : -1; K.truck(f * 4, -9, 0.35 * f); K.truck(-f * 5.5, -18, 1.3, 1); K.truck(f * 2, -27, -0.5 * f, 2); K.truck(f * 10.5, -33, 0.1, 1); K.truck(-f * 9, -39, -1.2, 3);
     K.cover(-f * 7.4, -26); K.cover(-f * 11.4, -26); K.cover(f * 8.2, -15.5); K.cover(f * 12.2, -15.5);   // wreckage that shuts one side
@@ -2394,7 +2394,7 @@ const DAREA = {
     const x = f * 10.5, z = -46; K.box(x, z, 8, 6, 0.3, 3.7, DM.metal); for (const a of [-3.5, 3.5]) for (const b of [-2.5, 2.5]) K.box(x + a, z + b, 0.4, 0.4, 3.7, 0, DM.metal); for (const a of [-1.6, 1.6]) { K.box(x + a, z, 0.8, 0.6, 1.7, 0, DM.trim); K.box(x + a, z, 0.6, 0.64, 0.3, 1.15, DM.glow, 0); } K.lantern(x, 3.3, z); K.house(-f * 11.5, -49, 7, 7, [['e', 0], ['s', 1]], {});
     K.spots.push([x, z + 1.6], [-f * 13, -21], [f * 13.5, -27], [f * 1.5, -33.5], [-f * 13, -36]); K.set = [['shelf', 'bed', 'supply'], ['supply', 'drums'], 3]; K.setAt('drums', [x + f * 3, z - 1.4, -f * 1.571]); for (const [a, b] of [[-13, -8], [13, -10], [-13, -28], [13, -24], [6.5, -52]]) K.drift(a, b, rr(2, 3.4), rr(0.3, 0.6)); K.palm(-14, -4); K.palm(14, -42); K.end(-58, 34);
   } },
-  hulk: { n: 'The Grounded Star', s: 'A freighter, six years down', w: 52, L: 60, tod: 0, jobs: ['key', 'cells', 'lever'], why: 'The road is out. The wreck is open at both ends..', build(K) {
+  hulk: { n: 'The Grounded Star', s: 'A freighter, six years down', w: 52, L: 60, tod: 0, jobs: ['key', 'cells', 'lever', 'guard'], why: 'The road is out. The wreck is open at both ends..', build(K) {
     const { rr, R } = K, f = R() < 0.5 ? 1 : -1; K.rim(52, 60, 'rock'); for (let i = 0; i < 16; i++) K.drift(rr(-24, 24), rr(-57, -3), rr(3, 6), rr(0.5, 1.1));
     // the hull lies across the way: a long ribbed hall you walk through, holed in different places each time
     const hz = -30, hh = 6; for (const s of [-1, 1]) { const holes = [[f * s * 13 - 1.7, f * s * 13 + 1.7, 3.2], [-f * s * 5 - 1.6, -f * s * 5 + 1.6, 3.2]].map(h => h[0] < h[1] ? h : [h[1], h[0], h[2]]); K.wall('x', hz + s * 6, -26, 26, holes, hh, { mat: DM.metal }); } K.box(0, hz, 52, 12.8, 0.5, hh, DM.metal); K.floor(-26, hz - 6, 26, hz + 6, DM.dfloor); for (let x = -22; x <= 22; x += 5.5) { K.box(x, hz + 5.2, 0.5, 0.8, hh, 0, DM.black, 0); K.box(x, hz - 5.2, 0.5, 0.8, hh, 0, DM.black, 0); K.box(x, hz, 0.5, 12, 0.4, hh - 0.4, DM.black, 0); } for (const x of [-18, -6, 6, 18]) K.lantern(x, 4.8, hz, x % 12 ? 2 : 1);
@@ -2402,7 +2402,7 @@ const DAREA = {
     K.cyl(f * 19, -12, 2.6, 2.2, 9, 0, DM.metal, 0, 14, [1.35, 0.5, 0]); K.col(f * 19 - 2.4, f * 19 + 2.4, -16, -8, 0, 3.6); K.cyl(-f * 18, -47, 3, 1.4, 7, 0, DM.metal, 0, 14, [1.5, -0.7, 0]); K.col(-f * 18 - 3, -f * 18 + 3, -50, -44, 0, 4); K.bones(-f * 9, -14, 6, 1.4, 0.8);
     K.house(f * 17, -51, 8, 7, [['w', 0], ['s', 1.5]], { mat: DM.wall }); K.spots.push([-22, hz], [22, hz + 2], [f * 8, hz - 3.6], [-f * 21, -10], [f * 22, -21], [-f * 9, -42]); K.palm(-23, -40); K.palm(23, -5); K.palm(20, -44); for (let i = 0; i < 7; i++) K.rock(rr(-22, 22), (R() < 0.5 ? rr(-20, -5) : rr(-55, -42)), rr(0.8, 1.6), rr(0.8, 1.8)); K.end(-60, 52);
   } },
-  town: { n: 'Old Town', s: 'Nobody locked their doors', w: 54, L: 60, tod: 1, jobs: ['key', 'pay', 'cells'], why: 'Through the old town, then. Mind the doorways..', build(K) {
+  town: { n: 'Old Town', s: 'Nobody locked their doors', w: 54, L: 60, tod: 1, jobs: ['key', 'pay', 'cells', 'haul'], why: 'Through the old town, then. Mind the doorways..', build(K) {
     const { rr, R, ri } = K; K.rim(54, 60, 'city'); K.floor(-27, -60, 27, 0);
     // a grid of plots. Some are houses you can search, some are shut, one lane out of three is choked with rubble
     const X = [-20.5, -7.2, 7.2, 20.5], Z = [-11, -28, -45], open = new Set(); while (open.size < 7) open.add(ri(12)); let i = 0;
@@ -2411,19 +2411,19 @@ const DAREA = {
     K.cyl(0, -19.5, 1.5, 1.4, 0.95, 0, DM.wall, 1, 12); K.cyl(0, -19.5, 1.15, 1.15, 0.08, 0.86, DM.water, 0, 12); for (const s of [-1.2, 1.2]) K.box(s, -19.5, 0.16, 0.16, 2.6, 0, DM.wood, 0); K.box(0, -19.5, 2.8, 0.2, 0.2, 2.6, DM.wood, 0);
     for (let q = 0; q < 7; q++) { const z = rr(-55, -4); K.awning((R() < 0.5 ? -13.8 : 13.8) * (R() < 0.3 ? 0 : 1), z, 4, 2.4, rr(3.6, 4.4), q, 0, 0); } for (const x of [-13.8, 0, 13.8]) for (const z of [-3, -36.5]) K.lantern(x + 1.6, 3.2, z); K.set = [['shelf', 'bed', 'pots', 'bench', 'sacks'], ['pots', 'bench', 'planter', 'supply'], 9]; K.palm(-26, -36); K.palm(26, -19); K.end(-60, 54, 7);
   } },
-  bazaar: { n: 'The Lantern Bazaar', s: 'Closing time was years ago', w: 40, L: 56, tod: 1, jobs: ['lever', 'pay', 'key'], why: 'The bazaar runs right under the old town. In you go..', build(K) {
+  bazaar: { n: 'The Lantern Bazaar', s: 'Closing time was years ago', w: 40, L: 56, tod: 1, jobs: ['lever', 'pay', 'key', 'guard'], why: 'The bazaar runs right under the old town. In you go..', build(K) {
     const { rr, R, ri } = K; K.rim(40, 56, 'in'); K.floor(-20, -56, 20, 0, DM.tfloor, 0, 4); K.box(0, -30, 41, 46, 0.4, 6, DM.wall); K.wall('x', -7, -20, 20, [[-13, -9.4, 3.6], [-2.4, 2.4, 4], [9.4, 13, 3.6]], 6, { cap: 0 });
     for (const x of [-7, 7]) for (let z = -11; z > -52; z -= 6) K.column(x, z, 6, 0, DM.plaster); for (const x of [-11, 0, 11]) for (let z = -13; z > -52; z -= 9) K.lantern(x, 3.9 + (z % 2 ? 0 : 0.5), z, R() < 0.25 ? 1 : 0);
     const shut = ri(3); for (let r = 0; r < 4; r++) { const z = -15 - r * 10; for (const [i, x] of [-13.5, 0, 13.5].entries()) if (i === (shut + r) % 3) { K.box(x, z, i === 1 ? 12.4 : 12, 1, 3, 0, DM.wall); K.box(x, z, i === 1 ? 12.5 : 12.1, 1.2, 0.2, 3, DM.trim, 0); for (const q of [-3.6, 0, 3.6]) for (const e of [-0.56, 0.56]) K.box(x + q, z + e, 2.2, 0.1, 1.7, 0.7, DM.cloth[(r + i + (q > 0 ? 1 : 0)) % 4], 0); } else { K.stall(x - 2.6, z, (R() < 0.5 ? 0 : Math.PI), r + i); if (i !== 1) K.stall(x + 2.8, z + 3.4, Math.PI / 2, r); } }
     for (const s of [-1, 1]) for (let r = 0; r < 3; r++) { const z = -17 - r * 13; K.box(s * 17.6, z - 3.4, 4.6, 0.5, 4.2, 0, DM.plaster); K.box(s * 17.6, z + 3.4, 4.6, 0.5, 4.2, 0, DM.plaster); K.rug(s * 17.6, z, 3.4, 5, r); K.rooms.push([s > 0 ? 15.3 : -20, s > 0 ? 20 : -15.3, z - 3.1, z + 3.1]); K.spots.push([s * 17, z + rr(-1.5, 1.5)]); } K.set = [['shelf', 'pots', 'sacks'], ['pots', 'sacks', 'bench'], 4]; K.end(-56, 40, 6.6, DM.wall, 4);
   } },
-  salt: { n: 'The Salt Works', s: 'White as far as you can see', w: 56, L: 58, tod: 1, jobs: ['cells', 'lever', 'pay'], why: 'The works are still running. Something is keeping them running..', build(K) {
+  salt: { n: 'The Salt Works', s: 'White as far as you can see', w: 56, L: 58, tod: 1, jobs: ['cells', 'lever', 'pay', 'guard', 'haul'], why: 'The works are still running. Something is keeping them running..', build(K) {
     const { rr, R, ri } = K, f = R() < 0.5 ? 1 : -1; K.rim(56, 58, 'rock'); K.floor(-28, -58, 28, 0, DM.sfloor); K.house(f * 21, -49, 9, 8, [['w', 0], ['s', 0]], { mat: DM.metal, lamp: 1, floor: DM.dfloor, table: 0 }); K.house(-f * 21, -21.5, 9, 7.4, [['e', 1], ['n', 0]], { mat: DM.wall }); K.set = [['shelf', 'supply', 'sacks'], ['sacks', 'supply', 'drums'], 6];
     for (const x of [-17, 0, 17]) for (const z of [-11, -32, -48.5]) { const w = 12, d = 9.6; if (R() < 0.12 || !K.free(x, z, w / 2 + 0.6, d / 2 + 0.6)) continue; for (const [a, b, c, e] of [[0, d / 2, w, 0.6], [0, -d / 2, w, 0.6], [w / 2, 0, 0.6, d], [-w / 2, 0, 0.6, d]]) K.box(x + a, z + b, c, e, 0.45, 0, DM.wall); K.floor(x - 5.6, z - 4.5, x + 5.6, z + 4.5, DM.water, 0.12); const n = ri(3) + 1; for (let i = 0; i < n; i++) { const X = x + rr(-4, 4), Z = z + rr(-2.8, 2.8), r = rr(0.9, 1.5); K.cyl(X, Z, r, 0.1, r * 1.25, 0, DM.salt, 1, 9); } }
     K.cyl(f * 20, -21.5, 3.9, 3.6, 9, 0, DM.metal, 1, 24); K.cyl(f * 20, -21.5, 4.1, 4.1, 0.3, 9, DM.trim, 0, 24); K.cyl(-f * 22, -40.2, 2.5, 2.4, 8, 0, DM.metal, 1, 24); K.cyl(-f * 22, -40.2, 2.7, 2.7, 0.3, 8, DM.trim, 0, 24); for (const [x, z, L, ax] of [[f * 9.3, -21.5, 14, 'x'], [-f * 8.7, -40.2, 22, 'x'], [f * 2.4, -30.8, 18.9, 'z']]) { const m = K.cyl(x, z, 0.4, 0.4, L, 3.1 - L / 2, DM.metal, 0, 10, ax === 'x' ? [0, 0, 1.571] : [1.571, 0, 0]); for (const q of [-0.35, 0.35]) K.box(ax === 'x' ? x + q * L : x, ax === 'x' ? z : z + q * L, 0.3, 0.3, 3, 0, DM.black); }
     K.spots.push([0, -21.2], [f * 25, -38.5], [-f * 25, -8], [f * 14, -4], [-f * 13, -54]); for (const [x, z] of [[-9, -19], [9, -42], [0, -42], [f * 25.5, -12]]) { K.box(x, z, 0.16, 0.16, 4.2, 0, DM.black); K.lantern(x, 4.2, z, 1); } K.end(-58, 56);
   } },
-  cistern: { n: 'The Drowned Cisterns', s: 'Four hundred columns, no lights', w: 48, L: 58, tod: 5, jobs: ['valves', 'key', 'cells'], why: 'Down into the cisterns. Keep a light on your friends..', dark: 1, build(K) {
+  cistern: { n: 'The Drowned Cisterns', s: 'Four hundred columns, no lights', w: 48, L: 58, tod: 5, jobs: ['valves', 'key', 'cells', 'guard'], why: 'Down into the cisterns. Keep a light on your friends..', dark: 1, build(K) {
     const { rr, R, ri } = K; K.lit = 1.9; K.rim(48, 58, 'in'); K.box(0, -29, 50, 60, 0.6, 7, DM.dark); K.floor(-24, -58, 24, 0, DM.dfloor); K.wall('x', -0.6, -24, 24, [[-2.4, 2.4, 4]], 7, { mat: DM.dark, cap: 0 }); for (const s of [-1, 1]) K.box(s * 23.6, -29, 0.8, 58, 7, 0, DM.dark);
     K.pool = K.add(new T.Mesh(new T.PlaneGeometry(47, 57).rotateX(-Math.PI / 2), DM.deep), 0, 0.3, -29); K.G.remove(K.pool);
     for (let x = -20; x <= 20; x += 5.7) for (let z = -6; z > -56; z -= 5.7) { if (Math.abs(x) < 2 || R() < 0.12) continue; K.box(x, z, 1.1, 1.1, 0.5, 0, DM.dark); K.cyl(x, z, 0.44, 0.38, 6, 0.4, DM.dark, 1, 10); K.box(x, z, 1.2, 1.2, 0.6, 6.4, DM.dark, 0); }
@@ -2431,7 +2431,7 @@ const DAREA = {
     for (let i = 0; i < 7; i++) { const x = [-17.2, -11.5, -5.8, 5.8, 11.5, 17.2][ri(6)], z = -9 - i * 6.6; R() < 0.5 ? K.box(x, z, 5, 0.8, rr(2.2, 4), 0, DM.dark) : K.box(x + 2.8, z, 0.8, 5, rr(2.2, 4), 0, DM.dark); }
     for (const [x, z] of [[-20, -10], [20, -16], [-14, -30], [14, -38], [-20, -50], [20, -52], [0, -24], [0, -46]]) { K.lantern(x + rr(-1, 1), 3.4, z, R() < 0.5 ? 1 : 0); K.box(x, z, 0.12, 0.12, 3.2, 0, DM.black); } for (const s of [-1, 1]) for (const z of [-14, -30, -47]) K.spots.push([s * 21, z + rr(-3, 3)]); K.spots.push([rr(-6, 6), -28]); K.set = [[], ['supply', 'drums'], 5]; K.end(-58, 48, 7, DM.dark, 4.4);
   } },
-  tombs: { n: 'The Necropolis', s: 'They were buried facing the city', w: 56, L: 60, tod: 2, jobs: ['key', 'lever', 'valves'], why: 'The hill of the dead is quicker. It is also awake..', build(K) {
+  tombs: { n: 'The Necropolis', s: 'They were buried facing the city', w: 56, L: 60, tod: 2, jobs: ['key', 'lever', 'valves', 'haul'], why: 'The hill of the dead is quicker. It is also awake..', build(K) {
     const { rr, R, ri } = K, f = R() < 0.5 ? 1 : -1; K.rim(56, 60, 'rock'); K.box(0, -30, 5, 60, 0.04, 0, DM.grave, 0); const G_ = DM.grave;
     for (const [x, z] of [[-18, -12], [18, -14], [-19, -31], [19, -33], [-17, -49], [17, -51]]) { K.house(x, z, 8, 7.6, [[x < 0 ? 'e' : 'w', 0, 2]], { mat: G_, table: 0, h: 4.6, lamp: R() < 0.5 ? 1 : 2, dome: DM.grave, floor: DM.dfloor }); K.box(x, z, 2.6, 1.2, 0.8, 0, G_); K.box(x, z, 2.8, 1.4, 0.16, 0.8, G_, 0); for (const s of [-1, 1]) K.column(x < 0 ? x + 5.3 : x - 5.3, z + s * 2, 3.8, 0, G_); }
     // graves in rows, all facing the path; some plots were never filled
@@ -2440,13 +2440,13 @@ const DAREA = {
     K.box(f * 6, -23, 9, 3, 2.6, 0, G_, 1, 0.12); K.cyl(-f * 2.6, -22.4, 1.7, 1.4, 3, 0, G_, 1, 12); K.dome(-f * 2.6, -22.4, 1.4, 3, G_, 1); K.box(-f * 8, -41, 10, 1, 2.8, 0, G_); K.box(f * 7.6, -40.4, 5, 1, 1.6, 0, G_); plots();
     for (const z of [-6, -18, -30, -42, -54]) for (const s of [-3.2, 3.2]) { K.box(s, z, 0.7, 0.7, 1.1, 0, G_); K.lantern(s, 1.45, z, z % 4 ? 0 : 1); } K.bones(-f * 9, -30, 5, 1.2, 1); for (let i = 0; i < 5; i++) K.palm(rr(-25, 25), [-22, -40, -4][i % 3], rr(0.7, 0.9)); K.spots.push([f * 8, -30], [-f * 8, -36]); K.end(-60, 56, 7, G_);
   } },
-  court: { n: 'The Caravanserai', s: 'Rooms by the night', w: 50, L: 58, tod: 3, jobs: ['lever', 'pay', 'key'], why: 'There is an inn on the ridge. Do not expect a room..', build(K) {
+  court: { n: 'The Caravanserai', s: 'Rooms by the night', w: 50, L: 58, tod: 3, jobs: ['lever', 'pay', 'key', 'guard', 'haul'], why: 'There is an inn on the ridge. Do not expect a room..', build(K) {
     const { rr, R, ri } = K; K.rim(50, 58, 'city'); K.floor(-25, -58, 25, 0); K.wall('x', -8, -25, 25, [[-19, -16.4, 3.2], [-2.6, 2.6, 4.2], [16.4, 19, 3.2]], 6.4, { cr: 1 }); const cz = -31;
     for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) { const z = -14.5 - i * 9; K.house(s * 20.6, z, 7.6, 8.2, [[s > 0 ? 'w' : 'e', rr(-1.5, 1.5)]], { mat: DM.plaster, spot: i % 2 === (s > 0 ? 0 : 1) ? 1 : 0 }); } for (let z = -11; z > -50; z -= 4.5) K.column(s * 14.4, z, 4.2); K.box(s * 15.6, cz, 3.2, 40, 0.35, 4.2, DM.trim); }
     K.box(0, cz, 13, 13, 0.3, 0, DM.tile); K.cyl(0, cz, 2.4, 2.4, 0.9, 0.3, DM.tile, 1, 16); K.cyl(0, cz, 2, 2, 0.1, 1.1, DM.water, 0, 16); K.cyl(0, cz, 0.4, 0.3, 2.4, 0.9, DM.plaster, 1, 10); for (const [x, z] of [[-5.4, 5.4], [5.4, 5.4], [-5.4, -5.4], [5.4, -5.4]]) K.palm(x, cz + z, 0.85, 0.3);
     const v = ri(3); if (v === 0) K.truck(-9, -18, 0.8, 1); if (v !== 1) K.truck(8.5, -42, 1.9, 2); if (v === 1) { K.box(-9, -20, 7, 0.8, 2.2, 0, DM.wood); K.box(9, -20, 7, 0.8, 2.2, 0, DM.wood); } K.box(rr(-4, 4), -47, 12, 0.9, 2.4, 0, DM.wall); for (const [x, z] of [[-10, -22.5], [10, -31], [-10, -40], [10, -22.5]]) if (K.free(x, z, 1.7, 1.4)) K.stall(x, z, x < 0 ? 1.571 : -1.571, ri(4)); for (const [x, z] of [[-8, -12], [8, -12], [-8, -50], [8, -50], [-12.6, cz], [12.6, cz]]) K.lantern(x, 3.4, z); K.set = [['shelf', 'bed', 'bench', 'pots'], ['supply', 'sacks', 'bench', 'pots'], 5]; K.spots.push([0, -52], [-11, -36], [11, -24]); K.end(-58, 50, 7);
   } },
-  palace: { n: 'The Hanging Gardens', s: 'The last green thing for a thousand miles', w: 54, L: 60, tod: 3, jobs: ['valves', 'key', 'cells'], why: 'Over the palace wall. The gardens lead straight to the field..', build(K) {
+  palace: { n: 'The Hanging Gardens', s: 'The last green thing for a thousand miles', w: 54, L: 60, tod: 3, jobs: ['valves', 'key', 'cells', 'guard', 'haul'], why: 'Over the palace wall. The gardens lead straight to the field..', build(K) {
     const { rr, R, ri } = K, f = R() < 0.5 ? 1 : -1; K.rim(54, 60, 'city'); K.floor(-27, -60, 27, 0, DM.tfloor, 0, 4);
     K.floor(-3, -52, 3, -8, DM.water, 0.18); for (const s of [-1, 1]) { K.box(s * 3.2, -30, 0.5, 44, 0.45, 0, DM.plaster); } for (const z of [-16, -30, -44]) K.box(0, z, 7, 2.6, 0.45, 0, DM.plaster);
     // terraces: broad steps up to beds of palms on both sides
@@ -2481,7 +2481,7 @@ function duneSafe(K, z, next, last) {   // z to z - 12: a steel room with two do
 // ================= the route =================
 const DJOB = {
   pay: { t: 'Pay the toll', d: 'The gate takes credits. Everybody can put some in' }, lever: { t: 'Find the lever', d: 'It opens the gate slowly, and loudly' },
-  key: { t: 'Find the gate key', d: 'It is in one of the tall lockers' }, cells: { t: 'Power the gate', d: 'Bring three cells back to it' }, valves: { t: 'Open the valves', d: 'Three of them. Every turn is heard' }, radio: { t: 'Call for a lift', d: 'The radio is at the foot of the tower' }
+  key: { t: 'Find the gate key', d: 'It is in one of the tall lockers' }, cells: { t: 'Power the gate', d: 'Bring three cells back to it' }, guard: { t: 'Run the pump', d: 'It builds the pressure for the gate' }, haul: { t: 'Move the charge', d: 'Walk it to the gate' }, valves: { t: 'Open the valves', d: 'Three of them. Every turn is heard' }, radio: { t: 'Call for a lift', d: 'The radio is at the foot of the tower' }
 };
 const duneCost = c => 250 * Math.round((2500 + 3500 * c) * (1 + 0.35 * runThr) / 250);
 function duneFree(K, x, z, r = 0.7) { const Z = z + K.oz; return !K.bx.some(b => x > b.x0 - r && x < b.x1 + r && Z > b.z0 - r && Z < b.z1 + r && b.y1 > 0.3 && b.y0 < 1.9); }
@@ -2491,7 +2491,8 @@ const duneRng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s
 function dunePlan(seed) {
   const R = duneRng(seed * 7919 + 13), used = new Set(), jobs = [], out = []; let z = 0;
   let last = null; try { last = JSON.parse(localStorage.getItem('vp-dune') || 'null'); } catch (e) {}
-  DSLOT.forEach((s, i) => { const k = s[R() * s.length | 0], A = DAREA[k]; let J = A.jobs.filter(j => !jobs.includes(j)); if (!J.length) J = A.jobs; const job = J[R() * J.length | 0]; jobs.push(job); const c = { i, k, A, job, run: DRUNS[R() * 3 | 0], f: R() < 0.5 ? 1 : -1, oz: z, L: A.L, w: A.w, seed: 1 + (R() * 1e6 | 0) }; z -= A.L + (i < 4 ? 38 : 0); used.add(k); out.push(c); });
+  const ks = DSLOT.map(s => s[R() * s.length | 0]), can = (j, not) => { const L = ks.map((k, i) => i).filter(i => i !== not && DAREA[ks[i]].jobs.includes(j)); return L.length ? L[R() * L.length | 0] : -1; }; let hi = can('haul', -1), gi = can('guard', hi); if (gi < 0) { gi = can('guard', -1); hi = can('haul', gi); }
+  ks.forEach((k, i) => { const A = DAREA[k]; let J = A.jobs.filter(j => j !== 'guard' && j !== 'haul' && !jobs.includes(j)); if (!J.length) J = A.jobs.filter(j => j !== 'guard' && j !== 'haul'); const job = i === gi ? 'guard' : i === hi ? 'haul' : J[R() * J.length | 0]; jobs.push(job); const c = { i, k, A, job, run: DRUNS[R() * 3 | 0], f: R() < 0.5 ? 1 : -1, oz: z, L: A.L, w: A.w, seed: 1 + (R() * 1e6 | 0) }; z -= A.L + (i < 4 ? 38 : 0); used.add(k); out.push(c); });
   void last; return out;
 }
 function duneClear() { for (const c of [...DUNE.ch, ...(DUNE.sf || [])]) for (const o of [c.g, ...(c.dyn || [])]) if (o) { scene.remove(o); o.traverse(q => { if (q.geometry && !q.geometry.userData.keep) q.geometry.dispose(); }); } DUNE.ch = []; DUNE.sf = []; }
@@ -2524,6 +2525,8 @@ function duneMake(i) {
   if (c.job === 'lever') { const p = take(), arm = grp(M_(B(0.09, 0.9, 0.09), DM.black, 0, 0.42), M_(new T.SphereGeometry(0.12, 10, 8), DM.red, 0, 0.9)); arm.position.set(0, 1.15, 0.22); arm.rotation.x = 0.5; put('lever', grp(M_(B(0.95, 1.5, 0.22), DM.metal, 0, 1.25, -0.2), M_(B(0.36, 0.95, 0.2), DM.black, 0, 1.25, -0.02), M_(B(1.05, 0.1, 0.3), DM.accent, 0, 2.03, -0.18), M_(B(1.05, 0.1, 0.3), DM.accent, 0, 0.47, -0.18), arm, M_(B(0.09, 1.6, 0.09), DM.black, 0.3, 2.85, -0.28), M_(new T.CylinderGeometry(0.1, 0.32, 0.45, 12, 1, true), DM.red, 0.3, 3.5, 0, [-1.4, 0, 0])), p, { r: 2.3, arm }); solid(p, 0.5, 0.3, 2); }
   if (c.job === 'cells') for (let q = 0; q < 3; q++) { const p = take(1), cell = grp(M_(new T.CylinderGeometry(0.17, 0.17, 0.62, 14), DM.cyan), M_(new T.CylinderGeometry(0.22, 0.22, 0.12, 14), DM.black, 0, 0.34), M_(new T.CylinderGeometry(0.22, 0.22, 0.12, 14), DM.black, 0, -0.34), M_(B(0.3, 0.05, 0.05), DM.black, 0, 0.45)); evBeam(cell, 0x7fe8ff, 5); cell.position.set(0, 1.28, 0.08); put('cell', grp(M_(B(1, 0.82, 0.6), DM.metal, 0, 0.41), M_(B(1.08, 0.1, 0.66), DM.black, 0, 0.86), M_(B(1, 1.3, 0.16), DM.black, 0, 1.5, -0.24), M_(B(0.7, 0.1, 0.05), DM.cyan, 0, 2, -0.15), M_(B(0.1, 0.5, 0.1), DM.accent, -0.34, 1.2, -0.1), M_(B(0.1, 0.5, 0.1), DM.accent, 0.34, 1.2, -0.1), M_(B(0.08, 1.4, 0.08), DM.black, 0.36, 2.8, -0.28), cell), p, { r: 2.1, cell }); solid(p, 0.52, 0.33, 1); }
   if (c.job === 'valves') for (let q = 0; q < 3; q++) { const p = take(1), wh = new T.Mesh(new T.TorusGeometry(0.36, 0.06, 8, 20), DM.red); wh.add(M_(B(0.68, 0.06, 0.06), DM.red), M_(B(0.06, 0.68, 0.06), DM.red)); wh.position.set(0, 1.25, 0.34); const cy = (r, h, x, y, z, rot, m = DM.metal) => M_(new T.CylinderGeometry(r, r, h, 14), m, x, y, z, rot); put('valve', grp(cy(0.2, 3.4, 0, 1.7, -0.1), cy(0.27, 0.14, 0, 0.5, -0.1, null, DM.black), cy(0.27, 0.14, 0, 1.85, -0.1, null, DM.black), cy(0.27, 0.14, 0, 2.9, -0.1, null, DM.black), cy(0.2, 0.9, 0.55, 0.32, -0.1, [0, 0, 1.571]), cy(0.1, 0.42, 0, 1.25, 0.14, [1.571, 0, 0], DM.black), M_(new T.CylinderGeometry(0.14, 0.14, 0.08, 14), DM.white, 0, 2.3, 0.12, [1.571, 0, 0]), wh), p, { r: 2.3, wh }); solid(p, 0.35, 0.35, 2.4); }
+  if (c.job === 'guard') { const p = duneOpen(K, K.rr(-7, 7), -c.L * K.rr(0.45, 0.62), 1.7), cy = (r, h, x, y, z, rot, m = DM.metal) => M_(new T.CylinderGeometry(r, r, h, 18), m, x, y, z, rot), fly = new T.Group(); fly.add(M_(new T.TorusGeometry(0.46, 0.09, 8, 22), DM.accent), M_(B(0.86, 0.09, 0.08), DM.black), M_(B(0.09, 0.86, 0.08), DM.black)); fly.position.set(0, 0.95, 0.74); const bar = M_(B(0.12, 1, 0.12), DM.glow, 0.74, 1.3, 0.42), o = grp(M_(B(2, 0.24, 1.5), DM.black, 0, 0.12), cy(0.52, 1.35, 0, 0.95, 0, [1.571, 0, 0], DM.teal), cy(0.56, 0.1, 0, 0.95, 0.5, [1.571, 0, 0], DM.black), cy(0.56, 0.1, 0, 0.95, -0.5, [1.571, 0, 0], DM.black), cy(0.17, 2.2, -0.74, 1.3, -0.3), cy(0.23, 0.12, -0.74, 2.4, -0.3, null, DM.black), cy(0.1, 0.9, 0, 1.75, 0), cy(0.2, 0.3, 0, 2.25, 0, null, DM.gold), M_(B(0.24, 1.15, 0.24), DM.black, 0.74, 1.3, 0.34), bar, fly); evBeam(o, 0xffb45c, 9); put('gen', o, p, { r: 2.6, fly, bar }); K.col(p[0] - 0.8, p[0] + 0.8, p[1] - 0.65, p[1] + 0.65, 0, 1.6); K.keep.push([p[0] - 5, p[0] + 5, p[1] - 5, p[1] + 5]); }
+  if (c.job === 'haul') { const sd = K.R() < 0.5 ? 1 : -1, p = duneOpen(K, sd * c.w * 0.3, -14, 1.4), wl = [], o = new T.Group(); o.add(M_(B(1.35, 0.16, 2.2), DM.black, 0, 0.5), M_(B(1.45, 0.1, 0.12), DM.accent, 0, 0.6, 1.1), M_(B(1.45, 0.1, 0.12), DM.accent, 0, 0.6, -1.1)); for (const q of [-0.72, 0.72]) for (const e of [-0.72, 0.72]) { const w = grp(M_(new T.CylinderGeometry(0.34, 0.34, 0.16, 16), DM.black, 0, 0, 0, [0, 0, 1.571]), M_(new T.CylinderGeometry(0.16, 0.16, 0.2, 10), DM.metal, 0, 0, 0, [0, 0, 1.571]), M_(B(0.18, 0.5, 0.06), DM.metal)); w.position.set(q, 0.34, e); o.add(w); wl.push(w); } for (const e of [-0.55, 0.15]) o.add(M_(new T.CylinderGeometry(0.42, 0.42, 1.15, 18), DM.accent, 0, 1, e, [0, 0, 1.571]), M_(new T.CylinderGeometry(0.44, 0.44, 0.1, 18), DM.black, 0.35, 1, e, [0, 0, 1.571]), M_(new T.CylinderGeometry(0.44, 0.44, 0.1, 18), DM.black, -0.35, 1, e, [0, 0, 1.571])); o.add(M_(B(0.07, 1, 0.07), DM.metal, -0.5, 1, -1.15), M_(B(0.07, 1, 0.07), DM.metal, 0.5, 1, -1.15), M_(B(1.1, 0.07, 0.07), DM.metal, 0, 1.5, -1.15), M_(B(0.5, 0.36, 0.3), DM.black, 0, 1.55, 0.72), M_(B(0.36, 0.16, 0.04), DM.red, 0, 1.6, 0.88)); evBeam(o, 0xff8a5a, 7); put('cart', o, p, { r: 2.8, wl, x0: p[0], z0: p[1] + c.oz }); K.keep.push([p[0] - 3, p[0] + 3, p[1] - 3, p[1] + 3]); }
   if (i === 4) { const p = duneOpen(K, K.radio[0], K.radio[1], 0.6), o = grp(M_(B(1.5, 0.9, 0.7), DM.wood, 0, 0.45), M_(B(1, 0.55, 0.45), DM.metal, 0, 1.18), M_(B(0.4, 0.26, 0.05), DM.glow, -0.2, 1.2, 0.25), M_(B(0.04, 1.8, 0.04), DM.black, 0.42, 2.2)); evBeam(o, 0xffc070, 12); put('radio', o, p, { r: 2.5 }); solid(p, 0.5); }
   // something left behind, for whoever has the nerve to go and look
   for (let q = 0; q < 2 && sp.length; q++) { const p = take(1), hg = new T.CylinderGeometry(0.28, 0.28, 0.98, 18); hg.rotateZ(Math.PI / 2); const lid = grp(M_(hg, DM.wood, 0, 0, 0.29), ...[-0.34, 0.34].map(e => M_(new T.CylinderGeometry(0.31, 0.31, 0.1, 18), DM.gold, e, 0, 0.29, [0, 0, 1.571]))); lid.position.set(0, 0.5, -0.29); put('cache', grp(M_(B(0.98, 0.48, 0.58), DM.wood, 0, 0.26), M_(B(1.04, 0.07, 0.64), DM.gold, 0, 0.47), M_(B(0.1, 0.5, 0.62), DM.gold, -0.34, 0.26), M_(B(0.1, 0.5, 0.62), DM.gold, 0.34, 0.26), M_(B(0.18, 0.2, 0.06), DM.gold, 0, 0.42, 0.31), lid), p, { r: 2, lid }); solid(p, 0.5, 0.32, 0.8); }
@@ -2552,20 +2555,21 @@ function duneCard(a, b) { const c = $('areaCard'); c.querySelector('b').textCont
 // S.dn is the whole state: chapter, phase, what has been found, time left on the gate, credits paid in.
 // Phases: 0 in the safehouse, 1 looking for a way through, 2 the gate is opening, 3 running for the next door
 function duneBegin() {
-  S.dn = { c: 0, ph: 0, got: 0, tm: 0, paid: 0, need: 0 }; S.dl = { t: 0, sp: 1, surge: 40, pack: [], hint: 0, kp: 0, sh: 0 }; S.sweep = 0; S.intermission = 0; S.wave = 0; DUNE.tod.a = DUNE.tod.b = DUNE.ch[0].A.tod; DUNE.tod.f = 1;
-  for (const c of DUNE.ch) if (c.gate) { c.gate.open = 0; c.gate.k = 0; c.gate.g.position.y = 0; } duneShow(0); S.dn.need = duneCost(0);
+  S.dn = { c: 0, ph: 0, got: 0, tm: 0, paid: 0, need: 0, run: 0, gp: 0, gh: 1, gx: 0, gz: 0 }; S.dl = { t: 0, sp: 1, surge: 40, pack: [], hint: 0, kp: 0, sh: 0 }; S.sweep = 0; S.intermission = 0; S.wave = 0; DUNE.tod.a = DUNE.tod.b = DUNE.ch[0].A.tod; DUNE.tod.f = 1;
+  for (const c of DUNE.ch) if (c.gate) { c.gate.open = 0; c.gate.k = 0; c.gate.g.position.y = 0; } duneShow(0); S.dn.need = duneCost(0); { const q = DUNE.ch[0].it.find(o => o.kind === 'cart'); if (q) { S.dn.gx = q.x0; S.dn.gz = q.z0; } }
 }
+const DTM = { lever: 38, valves: 14, cells: 22, key: 12, pay: 10, guard: 5, haul: 8 };
 const duneBit = i => S.dn.got >> i & 1, duneCount = k => DUNE.ch[S.dn.c].it.filter(o => o.kind === k && duneBit(o.id)).length;
 const duneReady = () => { const D = S.dn, j = DUNE.ch[D.c].job; return j === 'pay' ? D.paid >= D.need : j === 'key' ? DUNE.ch[D.c].it.some(o => o.key && duneBit(o.id)) : j === 'cells' ? duneCount('cell') >= 3 : false; };
 // every machine goes through the same steps in the same order; the host only says when
 function duneGo(c, ph, quiet) {
-  const D = S.dn, C = DUNE.ch[c], P = S.p, A = C.A; if (c !== D.c) { D.got = 0; D.paid = 0; D.need = duneCost(c); } D.c = c; D.ph = ph; S.dl.t = 0; S.dl.hint = 0; S.dl.kp = 0; S.dl.surge = 28; S.dl.pack = [];
+  const D = S.dn, C = DUNE.ch[c], P = S.p, A = C.A; duneMake(c); if (c !== D.c) { D.got = 0; D.paid = 0; D.need = duneCost(c); D.run = D.gp = 0; D.gh = 1; const q = (C.it || []).find(o => o.kind === 'cart'); if (q) { D.gx = q.x0; D.gz = q.z0; } } D.c = c; D.ph = ph; S.dl.t = 0; S.dl.hint = 0; S.dl.kp = 0; S.dl.surge = 42; S.dl.pack = [];
   if (ph === 0) {
     if (!quiet) waveCleared(); duneShow(c); duneDoor(DUNE.sf[c].in, 0); for (const e of enemies) if (!e.dead) { e.dead = true; scene.remove(e.g); if (e.beam) scene.remove(e.beam, e.beamDot); } enemies = enemies.filter(e => !e.dead); S.queue = [];
     if (!(P.z < C.oz + 11.6 && P.z > C.oz && Math.abs(P.x) < 6.4)) { P.x = P.lx = rnd(-1.5, 1.5); P.z = P.lz = C.oz + 9.5; P.y = 0; } duneCard(`Safehouse ${c} of 4`, 'Restock, then open the far door'); SFX.level(); setTimeout(() => duneMake(c + 1), 2500);
   }
   if (ph === 1) { S.wave = 2 * c + 1; duneDoor(DUNE.sf[c].out, 1); duneTod(A.tod); duneCard(A.n, A.s); if (!quiet) { SFX.wave(); setTimeout(() => S && S.running && S.dn && S.dn.c === c && omen(c ? A.why : 'Five quarters between here and the airfield. Stay together..'), 2600); } if (isAuth() && !quiet) duneSeed(); }
-  if (ph === 2) { if (isAuth()) dunePack(10 + c * 3); if (c === 4) { if (!quiet) waveCleared(); S.wave = 10; } else { D.tm = { lever: 38, valves: 14, cells: 22, key: 12, pay: 10 }[C.job]; } if (!quiet) { play('exfil', { bus: 'ui', g: 0.8, rate: 0.55 }); play('howler.attack', { bus: 'amb', g: 0.8, rate: 0.5, rev: 0.8 }); addShake(0.4); banner(c === 4 ? 'They heard the radio' : 'The gate is opening', c === 4 ? 'Hold the field until the dropship lands' : 'So is everything else. Hold on', 2.8); omen('Every one of them heard that..', true); } }
+  if (ph > 1) D.run = 0; if (ph === 2) { if (isAuth()) dunePack(5 + c * 2); if (c === 4) { if (!quiet) waveCleared(); S.wave = 10; } else { D.tm = DTM[C.job]; } if (!quiet) { play('exfil', { bus: 'ui', g: 0.8, rate: 0.55 }); play('howler.attack', { bus: 'amb', g: 0.8, rate: 0.5, rev: 0.8 }); addShake(0.4); banner(c === 4 ? 'They heard the radio' : 'The gate is opening', c === 4 ? 'Hold the field until the dropship lands' : 'So is everything else. Hold on', 2.8); omen('Every one of them heard that..', true); } }
   if (ph === 3) { if (!quiet) waveCleared(); S.wave = 2 * c + 2; duneDoor(C.gate, 1); duneDoor(DUNE.sf[c + 1].in, 1); if (!quiet) { banner('Go!', 'Run for the safehouse', 2.6); SFX.wave(); } }
 }
 // a request from any player; the host decides
@@ -2573,11 +2577,13 @@ function duneAct(id, v, who) {
   const D = S && S.dn; if (!D || !S.running) return; const C = DUNE.ch[D.c];
   if (id === 'out' && D.ph === 0) return duneGo(D.c, 1);
   if (id === 'in' && D.ph === 3 && duneAllIn()) return duneGo(D.c + 1, 0);
+  if (id === 'fix' && D.run && !(D.gh > 0)) { D.gh = 0.6; if (NET.on) netSend({ t: 'omen', s: 'The pump is running again..' }); omen('The pump is running again..', true); return; }
   const o = C.it[id]; if (!o || D.ph !== 1 && !(o.kind === 'cache' && D.ph > 1)) return;
   if (o.kind === 'gate') { if (C.job === 'pay' && v > 0) { D.paid = Math.min(D.need, D.paid + v); if (D.paid >= D.need) duneGo(D.c, 2); } else if (duneReady()) duneGo(D.c, 2); return; }
   if (duneBit(id)) return; D.got |= 1 << id; if (NET.on) netSend({ t: 'dni', i: id, w: who }); duneGot(o, who);
-  if (o.kind === 'lever') duneGo(D.c, 2); if (o.kind === 'radio') { duneGo(4, 2); S.exfil = { ph: 'hold', t: 90, said: {} }; } if (o.kind === 'valve') { dunePack(6 + D.c * 2); if (duneCount('valve') >= 3) duneGo(D.c, 2); }
-  if (o.kind === 'cell') dunePack(4 + D.c); if (o.trap) dunePack(5 + D.c, o);
+  if (o.kind === 'lever') duneGo(D.c, 2); if (o.kind === 'radio') { duneGo(4, 2); S.exfil = { ph: 'hold', t: 75, said: {} }; } if (o.kind === 'valve') { dunePack(4 + D.c * 2); if (duneCount('valve') >= 3) duneGo(D.c, 2); }
+  if (o.kind === 'gen' || o.kind === 'cart') { D.run = 1; D.gh = 1; S.dl.path = null; dunePack(5 + D.c * 2); if (NET.on) netSend({ t: 'omen', s: 'That woke the whole quarter..' }); omen('That woke the whole quarter..', true); }
+  if (o.kind === 'cell') dunePack(3 + D.c); if (o.trap) dunePack(3 + D.c, o);
 }
 const duneMe = () => NET.on ? NET.id : 'me';
 function duneGot(o, who) {   // what everybody sees and hears when something is taken or turned
@@ -2585,6 +2591,7 @@ function duneGot(o, who) {   // what everybody sees and hears when something is 
   if (o.kind === 'cache') { play('crate', { at, g: 0.8 }); SFX.pickup(); burstCoin(o); earn(400 * wavePay() * (mine ? 1 : 0.5), 'event', { tag: 'Cache' }); if (mine) { S.p.reserve = Math.min(GS.maxRes, S.p.reserve + Math.ceil(GS.maxRes * 0.25)); if (Math.random() < 0.25) dropGear(mkItem(rollR(PK.luck || 0), { run: 1 }), o.x, 0, o.z + 1); } }
   if (o.kind === 'lock') { SFX.door(at); if (o.key) { SFX.level(); banner('Gate key found', `${n} found it. Back to the gate`, 2.6); } else pickNote(o.trap ? 'Nothing but teeth' : 'Empty'); }
   if (o.kind === 'cell') { SFX.pickup(); banner(`Cell ${duneCount('cell')} of 3`, duneCount('cell') >= 3 ? 'Take them to the gate' : `${n} picked one up`, 2); }
+  if (o.kind === 'gen') { play('exfil', { at, g: 0.7, rate: 0.5 }); banner('The pump is running', 'Keep them off it, and stay close', 2.6); } if (o.kind === 'cart') { SFX.door(at); banner('The brake is off', 'It rolls while you walk with it', 2.6); }
   if (o.kind === 'valve') { SFX.door(at); banner(`Valve ${duneCount('valve')} of 3`, `${n} got it open`, 2); } if (o.kind === 'lever' || o.kind === 'radio') SFX.door(at);
 }
 const burstCoin = o => spark(o.x, 0.9, o.z, 0xffd060, 22, 3, 4);
@@ -2593,12 +2600,12 @@ const duneLive = () => [...(S.p.dead ? [] : [S.p]), ...(NET.on ? [...NET.peers.v
 function duneNet(a) {   // the host's state, ten times a second; a client catches up step by step
   const D = S.dn; if (!D || !Array.isArray(a)) return; const [c, ph, got, tm, paid] = a, late = !S.dnSeen; S.dnSeen = 1;
   if (late && (c || ph)) { if (c !== D.c) duneGo(c, 0, 1); if (ph) duneGo(c, 1, 1); if (ph === 2) duneGo(c, 2, 1); if (ph === 3) duneGo(c, 3, 1); const p = [...NET.peers.values()].find(q => q.a); if (p && ph) { S.p.x = S.p.lx = p.x; S.p.z = S.p.lz = p.z; } }
-  else if (c !== D.c || ph !== D.ph) duneGo(c, ph); D.got = got; D.tm = tm; D.paid = paid;
+  else if (c !== D.c || ph !== D.ph) duneGo(c, ph); D.got = got; D.tm = tm; D.paid = paid; [D.run, D.gp, D.gh, D.gx, D.gz] = a.slice(5);
 }
 function duneSpawnAt() { const D = S.dn, C = DUNE.ch[D.c], p = NET.on && [...NET.peers.values()].find(q => q.a && !q.dn); return D.ph === 0 ? [rnd(-1.5, 1.5), C.oz + 8] : p ? [p.x, p.z] : [rnd(-1, 1), D.ph === 3 ? C.oz - C.L + 3 : C.oz + 6]; }
 // ---- the dead
-const DCAP = isTouch ? 22 : 38;
-function duneKind(c) { const r = Math.random(), k = c + Math.min(4, runThr); if (c >= 1 && r < 0.035 + k * 0.006) return 'spitter'; if (c >= 1 && r < 0.06 + k * 0.012) return 'howler'; if (c >= 2 && r < 0.07 + k * 0.018) return 'brute'; return Math.random() < 0.3 + k * 0.09 ? 'lurcher' : 'shambler'; }
+const DCAP = isTouch ? 18 : 28;
+function duneKind(c) { const r = Math.random(), k = c + Math.min(4, runThr); if (c >= 1 && r < 0.035 + k * 0.006) return 'spitter'; if (c >= 1 && r < 0.06 + k * 0.012) return 'howler'; if (c >= 2 && r < 0.07 + k * 0.018) return 'brute'; return Math.random() < 0.18 + k * 0.08 ? 'lurcher' : 'shambler'; }
 function dunePack(n, at) { for (let i = 0; i < n; i++) S.dl.pack.push([duneKind(S.dn.c), at]); }
 const duneSeen = (x, z, y = 1.3) => duneLive().some(p => Math.hypot(p.x - x, p.z - z) < 48 && lineOfSight(p.x, p.y + 1.5, p.z, x, y, z));
 function duneSpot() {   // somewhere they can walk to you from: near enough to matter, out of sight if there is such a place
@@ -2610,23 +2617,36 @@ function duneBorn(t, s, rush) {
   if (s.wall) { const o = s.wall * (s.W + 1.4), e = makeEnemy(t, o, s.z), zz = e.D.zombie; e.y = 6; e.g.position.y = 6; e.climb = { t: 0, dur: zz === 3 ? 2 : 1.35, ox: o, oz: s.z, oy: 6, wx: s.wall * (s.W + 0.3), wz: s.z, ix: s.x, iz: s.z, iy: 0, sill: 6 }; e.pace = undefined; return dunePace(e, rush); }
   const e = makeEnemy(t, s.x + rnd(-0.3, 0.3), s.z + rnd(-0.3, 0.3)); e.y = Math.max(0, groundAt(e.x, e.z, 1.2)); if (s.rise) setAct(e, ACT.rise, 1.5); return dunePace(e, rush);
 }
-function dunePace(e, rush) { e.pace = rnd(1.02, 1.34) + S.dn.c * 0.06 + (rush ? 0.16 : 0); if (e.type === 'shambler') e.pace += rush ? 0.34 : 0.12; e.cd = rnd(0.2, 0.8); return e; }
+function dunePace(e, rush) { e.pace = rnd(0.94, 1.24) + S.dn.c * 0.05 + (rush ? 0.1 : 0); if (e.type === 'shambler') e.pace += rush ? 0.18 : 0.06; e.cd = rnd(0.2, 0.8); return e; }
 function duneSeed() {   // the ones already standing around in a quarter when you walk in: groups, facing nowhere, listening
-  const D = S.dn, C = DUNE.ch[D.c], tg = [[0, C.oz - 2]]; for (let i = 0; i < 3; i++) navFlow(tg); const n = 4 + D.c; let left = Math.min(DCAP - 6, 11 + D.c * 4 + (NET.on ? liveN() * 3 : 0));
+  const D = S.dn, C = DUNE.ch[D.c], tg = [[0, C.oz - 2]]; for (let i = 0; i < 3; i++) navFlow(tg); const n = 4 + D.c; let left = Math.min(DCAP - 6, 9 + D.c * 3 + (NET.on ? liveN() * 3 : 0));
   for (let g = 0; g < n && left > 0; g++) for (let q = 0; q < 30; q++) { const x = rnd(-C.w / 2 + 3, C.w / 2 - 3), z = C.oz - rnd(17, C.L - 4), c = navCell(x, z); if (c < 0 || !NAV.ok[c] || NAV.hh[c] > 0.7 || LN.d[0][c] < 12) continue; const m = Math.min(left, 2 + (Math.random() * 3 | 0)); left -= m; for (let i = 0; i < m; i++) { const X = x + rnd(-2, 2), Z = z + rnd(-2, 2), k = navCell(X, Z); if (k < 0 || !NAV.ok[k] || LN.d[0][k] < 12) continue; const e = dunePace(makeEnemy(g === 1 && !i && D.c > 1 ? 'brute' : duneKind(D.c), X, Z)); e.y = Math.max(0, groundAt(X, Z, 1)); e.idle = true; e.g.position.y = e.y; e.g.rotation.y = Math.random() * 6.283; } break; }
+}
+function duneBite(d) { const D = S.dn; if (!D || !(D.gh > 0)) return; D.gh = Math.max(0, D.gh - d / 1500); play('scrap', { at: { x: GEN.x, y: 1, z: GEN.z }, g: 0.6 }); spark(GEN.x + rnd(-0.6, 0.6), 1, GEN.z + rnd(-0.6, 0.6), 0xffc060, 5, 3, 2); if (D.gh <= 0) { if (NET.on) netSend({ t: 'omen', s: 'The pump has stopped. Get it going again..' }); omen('The pump has stopped. Get it going again..', true); } }
+// the pump and the cart, run by the host
+const GEN = { x: 0, y: 0, z: 0, r: 0.95, id: 'gen', gen: 1 };
+function duneWork(dt, D, C, L) {
+  if (C.job === 'guard') { const o = C.it.find(q => q.kind === 'gen'); GEN.x = o.x; GEN.z = o.z; if (D.gh > 0 && L.some(p => !p.downed && !p.dn && Math.hypot(p.x - o.x, p.z - o.z) < 15)) D.gp = Math.min(1, D.gp + dt / (46 + D.c * 4)); if (D.gp >= 1) duneGo(D.c, 2); return; }
+  // the way to the gate, found once and smoothed so that it rolls rather than zig-zags
+  if (!S.dl.path) { const N = NAV, clear = c => { const i = c % N.w, j = c / N.w | 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const q = (j + b) * N.w + i + a; if (!N.ok[q] || N.hh[q] > 0.3) return false; } return true; }, go = wide => { const T0 = navCell(0, C.gate.z + 3.6), D_ = new Int32Array(N.w * N.h).fill(-1), Q = [T0]; D_[T0] = 0; for (let h = 0; h < Q.length; h++) { const c = Q[h], i = c % N.w, j = c / N.w | 0; for (const [a, b] of N8_) { const x = i + a, y = j + b, q = y * N.w + x; if (x < 0 || y < 0 || x >= N.w || y >= N.h || D_[q] >= 0 || !N.ok[q] || N.hh[q] > 0.3 || (wide && !clear(q)) || (a && b && (!N.ok[j * N.w + x] || !N.ok[y * N.w + i]))) continue; D_[q] = D_[c] + 1; Q.push(q); } } let c = navCell(D.gx, D.gz); if (D_[c] < 0) { let b = -1; for (let r = -3; r <= 3; r++) for (let k = -3; k <= 3; k++) { const q = c + r * N.w + k; if (D_[q] >= 0 && (b < 0 || D_[q] < D_[b])) b = q; } if (b < 0) return null; c = b; } const P = []; while (D_[c] > 0) { P.push([N.x0 + c % N.w + 0.5, N.z0 + (c / N.w | 0) + 0.5]); let b = c; for (const [a, e] of N8_) { const q = c + e * N.w + a; if (D_[q] >= 0 && D_[q] < D_[b]) b = q; } if (b === c) break; c = b; } return P; };
+    let P = go(1) || go(0) || [[0, C.gate.z + 3.6]]; P = [[D.gx, D.gz], ...P]; for (let k = 0; k < 6; k++) P = P.map((p, i) => i && i < P.length - 1 ? [(P[i - 1][0] + p[0] * 2 + P[i + 1][0]) / 4, (P[i - 1][1] + p[1] * 2 + P[i + 1][1]) / 4] : p); S.dl.path = P; S.dl.pi = 0; S.dl.pn = P.length; }
+  const with_ = L.filter(p => !p.downed && !p.dn && Math.hypot(p.x - D.gx, p.z - D.gz) < 5).length, jam = enemies.some(e => !e.dead && !e.idle && Math.hypot(e.x - D.gx, e.z - D.gz) < 1.9); D.gh = jam ? 0 : 1; if (!with_ || jam) return;
+  let go = (1.7 + 0.35 * (with_ - 1)) * dt; const P = S.dl.path; while (go > 0 && S.dl.pi < P.length) { const q = P[S.dl.pi], d = Math.hypot(q[0] - D.gx, q[1] - D.gz); if (d <= go) { D.gx = q[0]; D.gz = q[1]; go -= d; S.dl.pi++; } else { D.gx += (q[0] - D.gx) / d * go; D.gz += (q[1] - D.gz) / d * go; go = 0; } } D.gp = S.dl.pi / S.dl.pn; if (S.dl.pi >= P.length) duneGo(D.c, 2);
 }
 function duneHost(dt) {
   const D = S.dn, d = S.dl, C = DUNE.ch[D.c]; d.t += dt; S.queue = d.pack; const L = duneLive(); if (!L.length) return;
   if (S.exfil) { hostExfilTick(dt); if (S.exfil.ph === 'gone') return; }
   if (D.ph === 0) return; if (D.ph === 2 && D.c < 4) { D.tm -= dt; if (D.tm <= 0) { D.tm = 0; duneGo(D.c, 3); return; } }
+  if (D.run && D.ph === 1) duneWork(dt, D, C, L);
+  if (D.ph !== 1 && D.run) return;
   for (const e of enemies) if (!e.dead && !e.idle && !e.climb && !e.mark && L.every(p => Math.hypot(p.x - e.x, p.z - e.z) > 58)) { e.dead = true; scene.remove(e.g); }
   let up = 0; for (const e of enemies) if (!e.dead && !e.idle) up++; const co = NET.on ? liveN() : 0, cap = DCAP + co * 4, hard = 1 + 0.35 * co;
-  const want = Math.min(cap, (D.ph === 1 ? 5 + D.c * 2 + Math.min(12, d.t / 15) : D.c === 4 ? 34 : D.ph === 2 ? 22 + D.c * 4 : 20 + D.c * 4) * hard);
+  const want = Math.min(cap, (D.ph === 1 ? D.run ? 10 + D.c * 3 : 3 + D.c * 1.5 + Math.min(7, d.t / 25) : D.c === 4 ? 19 : D.ph === 2 ? 13 + D.c * 3 : 12 + D.c * 3) * hard);
   // the longer you take, the more often the whole quarter comes at once
-  if (D.ph === 1) { d.surge -= dt; if (d.surge <= 0) { d.surge = Math.max(24, 52 - D.c * 4 - d.t / 30); dunePack(Math.round((12 + D.c * 4 + Math.min(10, d.t / 30)) * hard)); play('howler.attack', { bus: 'amb', g: 0.7, rate: 0.55, rev: 0.8 }); if (NET.on) netSend({ t: 'omen', s: 'Here they come..' }); omen('Here they come..', true); } }
-  d.sp -= dt; if (d.sp > 0) return; d.sp = D.ph === 1 ? (d.pack.length ? 0.5 : rnd(1.6, 3) - D.c * 0.15) : Math.max(0.4, 0.8 - D.c * 0.08);
+  if (D.ph === 1) { d.surge -= dt; if (d.surge <= 0) { d.surge = Math.max(34, 62 - D.c * 4 - d.t / 40); dunePack(Math.round((7 + D.c * 3 + Math.min(8, d.t / 45)) * hard)); play('howler.attack', { bus: 'amb', g: 0.7, rate: 0.55, rev: 0.8 }); if (NET.on) netSend({ t: 'omen', s: 'Here they come..' }); omen('Here they come..', true); } }
+  d.sp -= dt; if (d.sp > 0) return; d.sp = D.ph === 1 ? (d.pack.length ? 0.5 : rnd(1.6, 3) - D.c * 0.15) : Math.max(0.65, 1.1 - D.c * 0.08);
   const all = enemies.reduce((n, e) => n + !e.dead, 0); let n = 0;
-  if (d.pack.length) n = Math.min(d.pack.length, 7, cap - all); else if (up < want) n = Math.min(Math.ceil(want - up), (D.ph > 1 ? 4 : 2) + (Math.random() * 3 | 0), cap - all); if (n <= 0) return;
+  if (d.pack.length) n = Math.min(d.pack.length, 7, cap - all); else if (up < want) n = Math.min(Math.ceil(want - up), (D.ph > 1 || D.run ? 3 : 2) + (Math.random() * 2 | 0), cap - all); if (n <= 0) return;
   let s = null; for (let i = 0; i < n; i++) { const p = d.pack.length ? d.pack.shift() : [duneKind(D.c)]; if (p[1]) { const q = nearSpot({ x: p[1].x, y: 0, z: p[1].z }, 1.5, 5); if (q) { duneBorn(p[0], { x: q[0], z: q[1], rise: 1 }, 1); continue; } } if (!s || i % 2 === 0) s = duneSpot() || s; if (!s) { d.pack.push([p[0]]); break; } duneBorn(p[0], s.wall ? { ...s, z: s.z + (i % 2 ? 1 : 0) } : s, D.ph > 1 || d.pack.length > 0); }
 }
 // ---- on every machine: doors, things to use, markers and the panel
@@ -2634,14 +2654,17 @@ function updateDune(dt) {
   if (MAP !== 'dune' || !S || !S.dn) return; const D = S.dn, C = DUNE.ch[D.c], P = S.p, B = DUNE.tod; if (!C || !C.K) return;
   if (B.f < 1) B.f = Math.min(1, B.f + dt / 5); if (!isAuth() && D.ph === 2 && D.c < 4) D.tm = Math.max(0, D.tm - dt);
   for (const s of [DUNE.sf[D.c], DUNE.sf[D.c + 1]]) for (const d of s ? [s.out, s.in] : []) if (d && d.k !== d.open) { d.k = d.open ? Math.min(1, d.k + dt * 1.4) : Math.max(0, d.k - dt * 2.4); d.g.position.y = d.k * d.k * (d.h - 0.15); }
-  if (C.gate) { const full = { lever: 38, valves: 14, cells: 22, key: 12, pay: 10 }[C.job], k = D.ph >= 3 ? 1 : D.ph === 2 ? Math.max(0, 1 - D.tm / full) * 0.36 : 0; C.gate.k += (k - C.gate.k) * Math.min(1, dt * 3); C.gate.g.position.y = C.gate.k * 4.2; if (D.ph === 2 && Math.random() < dt * 16) fxPuff('dust', rnd(-2.3, 2.3), 0.2, C.gate.z + 0.5, { s: 0.4, s1: 1.5, life: 0.8, vy: 0.5 }); }
+  if (C.gate) { const full = DTM[C.job], k = D.ph >= 3 ? 1 : D.ph === 2 ? Math.max(0, 1 - D.tm / full) * 0.36 : 0; C.gate.k += (k - C.gate.k) * Math.min(1, dt * 3); C.gate.g.position.y = C.gate.k * 4.2; if (D.ph === 2 && Math.random() < dt * 16) fxPuff('dust', rnd(-2.3, 2.3), 0.2, C.gate.z + 0.5, { s: 0.4, s1: 1.5, life: 0.8, vy: 0.5 }); }
   for (const o of C.it) { const g = duneBit(o.id); if (o.lid) o.lid.rotation.x += ((g ? -1.5 : 0) - o.lid.rotation.x) * Math.min(1, dt * 6); if (o.door) { o.door.rotation.y += ((g ? -1.9 : 0) - o.door.rotation.y) * Math.min(1, dt * 5); o.lamp.visible = !g; } if (o.arm) o.arm.rotation.x += ((g ? 2.3 : 0.5) - o.arm.rotation.x) * Math.min(1, dt * 7); if (o.wh && (g ? o.wh.rotation.z < 9 : false)) o.wh.rotation.z += dt * 5; if (o.kind === 'cell') { o.cell.visible = !g; o.cell.rotation.y += dt * 0.8; } if (o.kind === 'radio') o.o.userData.beam.visible = !g; }
+  { const g = C.it.find(o => o.kind === 'gen' || o.kind === 'cart'); if (g && g.kind === 'gen') { const on = D.run && D.gh > 0; g.sp = (g.sp || 0) + ((on ? 11 : 0) - (g.sp || 0)) * Math.min(1, dt * 1.6); g.fly.rotation.z += g.sp * dt; const k = Math.max(0.02, D.ph > 1 ? 1 : D.gp); g.bar.scale.y = k; g.bar.position.y = 0.8 + k * 0.5; g.o.userData.beam.visible = !D.run && D.ph === 1; if (on && Math.random() < dt * 9) fxPuff('smoke', g.x - 0.74, 2.6, g.z - 0.3, { s: 0.3, s1: 1.1, life: 1.2, vy: 1.6 }); g.sn = (g.sn || 0) - dt; if (on && g.sn <= 0) { g.sn = 0.42; play('unfold', { at: { x: g.x, y: 1, z: g.z }, g: 0.3, rate: 0.6, ref: 7, max: 50 }); } }
+    if (g && g.kind === 'cart') { const x = g.o.position.x, z = g.o.position.z, k = Math.min(1, dt * 9), dx = (D.gx - x) * k, dz = (D.gz - z) * k, v = Math.hypot(dx, dz); g.o.position.x += dx; g.o.position.z += dz; g.x = g.o.position.x; g.z = g.o.position.z; if (v > 0.002) { const a = Math.atan2(dx, dz), r = g.o.rotation.y; g.o.rotation.y += Math.atan2(Math.sin(a - r), Math.cos(a - r)) * Math.min(1, dt * 3); g.sn = (g.sn || 0) - dt; if (g.sn <= 0) { g.sn = 0.5; play('scrap', { at: { x: g.x, y: 0.5, z: g.z }, g: 0.28, rate: 0.6, ref: 6, max: 40 }); } } for (const w of g.wl) w.rotation.x += v / 0.34; g.o.userData.beam.visible = !D.run && D.ph === 1; const d = Math.hypot(P.x - g.x, P.z - g.z); if (d < 1.35 && d > 0.01 && P.y < 1) { P.x = g.x + (P.x - g.x) / d * 1.35; P.z = g.z + (P.z - g.z) / d * 1.35; } } }
   // what is in reach
   let near = null, bd = 9; const see = (x, z, r, o) => { const q = Math.hypot(P.x - x, P.z - z); if (q < r && q < bd && P.y < 1.6) { bd = q; near = o; } }, X_ = isTouch ? 'Hold USE' : 'Hold X', sf = DUNE.sf[D.c], sn = DUNE.sf[D.c + 1];
   if (D.ph === 0) see(0, sf.oz + 0.9, 2.3, { id: 'out', hold: 0.8, msg: `${X_} · open the door` }); if (D.ph === 3 && sn && duneInside(P)) { const out = duneLive().filter(p => !p.downed && !p.dn && !duneInside(p)).length; see(0, sn.oz + 11, 3.4, { id: 'in', hold: 0.5, no: out > 0, msg: out ? `Waiting for ${out} more` : `${X_} · shut the door` }); }
+  { const o = C.job === 'guard' && D.run && !(D.gh > 0) && C.it.find(q => q.kind === 'gen'); if (o) see(o.x, o.z, o.r, { id: 'fix', hold: 2.4, msg: `${X_} · get the pump going` }); }
   for (const o of C.it) { if (duneBit(o.id) && o.kind !== 'gate') continue; if (D.ph !== 1 && !(o.kind === 'cache' && D.ph > 1)) continue; const left = D.need - D.paid, j = C.job;
-    see(o.x, o.z, o.r, o.kind === 'gate' ? (j === 'pay' ? { id: o.id, hold: 0.6, pay: 1, no: S.score < 1, msg: `${X_} · pay ${CR(Math.min(left, Math.max(0, Math.floor(S.score))))} of ${CR(left)}` } : duneReady() ? { id: o.id, hold: j === 'cells' ? 1.6 : 0.8, msg: `${X_} · ${j === 'cells' ? 'fit the cells' : 'use the key'}` } : { id: o.id, no: 1, hold: 9, msg: { key: 'Locked. The key is somewhere in here', cells: `No power · ${duneCount('cell')} of 3 cells`, lever: 'No handle. Look for a lever', valves: `Pressure too low · ${duneCount('valve')} of 3 valves` }[j] })
-      : { id: o.id, hold: { valve: 2.2, lock: 1, cache: 0.8, lever: 1, cell: 0.35, radio: 1.6 }[o.kind], msg: `${X_} · ${{ valve: 'turn the valve', lock: 'search the lockers', cache: 'open the cache', lever: 'pull the lever', cell: 'take the cell', radio: 'call the dropship' }[o.kind]}` }); }
+    see(o.x, o.z, o.r, o.kind === 'gate' ? (j === 'pay' ? { id: o.id, hold: 0.6, pay: 1, no: S.score < 1, msg: `${X_} · pay ${CR(Math.min(left, Math.max(0, Math.floor(S.score))))} of ${CR(left)}` } : duneReady() ? { id: o.id, hold: j === 'cells' ? 1.6 : 0.8, msg: `${X_} · ${j === 'cells' ? 'fit the cells' : 'use the key'}` } : { id: o.id, no: 1, hold: 9, msg: { key: 'Locked. The key is somewhere in here', cells: `No power · ${duneCount('cell')} of 3 cells`, guard: 'No pressure. The pump has to run', haul: 'It will not move. It needs the charge', lever: 'No handle. Look for a lever', valves: `Pressure too low · ${duneCount('valve')} of 3 valves` }[j] })
+      : { id: o.id, hold: { valve: 2.2, lock: 1, cache: 0.8, lever: 1, cell: 0.35, radio: 1.6, gen: 1.2, cart: 0.8 }[o.kind], msg: `${X_} · ${{ valve: 'turn the valve', lock: 'search the lockers', cache: 'open the cache', lever: 'pull the lever', cell: 'take the cell', radio: 'call the dropship', gen: 'start the pump', cart: 'let the brake off' }[o.kind]}` }); }
   if (P.dead || P.downed || P.aboard || S.missile) near = null; if (near && S.nearDoor && near.id !== S.nearDoor.id) S.doorHold = 0; S.nearDoor = near;
   const held = near && !near.no && !S.revPeer && (input.keys.x || input.useHeld); if (near && !(S.nearAmmo === 'ready')) input.use = false; S.doorHold = held ? (S.doorHold || 0) + dt : Math.min(0, S.doorHold || 0);
   if (held && Math.floor(S.doorHold * 5) !== Math.floor((S.doorHold - dt) * 5)) play('scrap', { bus: 'ui', g: 0.18, rate: 1 + S.doorHold * 0.4 }); if (near) near.k = Math.max(0, Math.min(1, (S.doorHold || 0) / near.hold));
@@ -2654,7 +2677,7 @@ function updateDune(dt) {
 function duneMarks(C, D, P) {
   const L = [], t = S.dl.t += isAuth() ? 0 : 0.016, near = (o, r, late) => t > late || Math.hypot(o.x - P.x, o.z - P.z) < r, U = (o, y, s, c) => L.push([o.x, y, o.z, s, c]);
   if (D.ph === 0) L.push([0, 2.6, DUNE.sf[D.c].oz, 'Way out', '#7fe8ff']);
-  if (D.ph === 1) { const j = C.job, rdy = duneReady(), g = C.it.find(o => o.kind === 'gate'); for (const o of C.it) { if (duneBit(o.id)) continue; if (o.kind === 'lock' && !rdy && near(o, 17, o.key ? 150 : 1e9)) U(o, 2.8, 'Lockers', '#ffc070'); if (o.kind === 'lever' && near(o, 20, 70)) U(o, 3.6, 'Lever', '#ff8a5a'); if (o.kind === 'cell' && near(o, 26, 45)) U(o, 2.3, 'Cell', '#7fe8ff'); if (o.kind === 'valve' && near(o, 22, 60)) U(o, 2.4, 'Valve', '#ff8a5a'); if (o.kind === 'radio') U(o, 3, 'Radio', '#ffc070'); if (o.kind === 'cache' && Math.hypot(o.x - P.x, o.z - P.z) < 11) U(o, 1.4, 'Cache', '#e0c060'); } if (g && (j === 'pay' || rdy)) U(g, 2.5, 'Gate', '#5dff96'); }
+  if (D.ph === 1) { const j = C.job, rdy = duneReady(), g = C.it.find(o => o.kind === 'gate'); for (const o of C.it) { if (duneBit(o.id)) continue; if (o.kind === 'lock' && !rdy && near(o, 17, o.key ? 150 : 1e9)) U(o, 2.8, 'Lockers', '#ffc070'); if (o.kind === 'lever' && near(o, 20, 70)) U(o, 3.6, 'Lever', '#ff8a5a'); if (o.kind === 'cell' && near(o, 26, 45)) U(o, 2.3, 'Cell', '#7fe8ff'); if (o.kind === 'valve' && near(o, 22, 60)) U(o, 2.4, 'Valve', '#ff8a5a'); if (o.kind === 'radio') U(o, 3, 'Radio', '#ffc070'); if (o.kind === 'gen') U(o, 3.2, 'Pump', '#ffc070'); if (o.kind === 'cart') U(o, 2.4, 'Charge', '#ff8a5a'); if (o.kind === 'cache' && Math.hypot(o.x - P.x, o.z - P.z) < 11) U(o, 1.4, 'Cache', '#e0c060'); } if (g && (j === 'pay' || rdy)) U(g, 2.5, 'Gate', '#5dff96'); if (D.run) { const o = C.it.find(q => q.kind === 'gen' || q.kind === 'cart'), bad = !(D.gh > 0); U(o, o.kind === 'gen' ? 3.2 : 2.4, o.kind === 'gen' ? (bad ? 'Stopped' : `Pump ${Math.round(D.gh * 100)}%`) : bad ? 'Blocked' : 'Charge', bad ? '#ff5a4a' : '#ffc070'); if (o.kind === 'cart') U(g, 2.5, 'Gate', '#5dff96'); } }
   if (D.ph === 2 && C.gate) L.push([0, 3.2, C.gate.z + 1, 'Gate', '#ffb547']); if (D.ph === 3) { const s = DUNE.sf[D.c + 1], C_ = P.z > C.gate.z; L.push(C_ ? [0, 3, C.gate.z, 'Through here', '#5dff96'] : [0, 2.8, s.oz + 12, 'Safehouse', '#5dff96']); }
   const box = $('tags'); while (DUNE.marks.length < L.length) { const m = document.createElement('div'); m.className = 'omk emk dmk'; m.innerHTML = '<i>◆</i><span></span>'; box.append(m); DUNE.marks.push(m); }
   DUNE.marks.forEach((m, i) => { const q = L[i]; if (!q || S.missile || S.exfil && D.c === 4 && D.ph === 2) { m.hidden = true; return; } _ta.set(q[0], q[1], q[2]).project(cam); const bh = _ta.z > 1, u = Math.max(0.04, Math.min(0.96, _ta.x * 0.5 + 0.5)), v = Math.max(0.1, Math.min(0.88, -_ta.y * 0.5 + 0.5)); m.hidden = false; m.style.left = (bh ? (u < 0.5 ? 0.96 : 0.04) : u) * 100 + '%'; m.style.top = (bh ? 0.5 : v) * 100 + '%'; m.style.setProperty('--ec', q[4]); const s = `${q[3]} · ${Math.round(Math.hypot(q[0] - P.x, q[2] - P.z))}m`; if (m.lastChild.textContent !== s) m.lastChild.textContent = s; });
@@ -2663,8 +2686,9 @@ function duneHud() {   // the panel at the top: what the gate wants, how far alo
   const D = S.dn, C = DUNE.ch[D.c], j = DJOB[C.job], T_ = (a, b, k, t) => { $('objTitle').textContent = a; $('objSub').textContent = b; $('objFill').style.transform = `scaleX(${Math.max(0, Math.min(1, k)).toFixed(3)})`; $('objTime').textContent = t; $('objTime').classList.remove('warn'); }, q = `${D.c + 1} / 5`;
   if (S.exfil) return false; $('objHud').hidden = false;
   if (D.ph === 0) T_('Safehouse', D.c ? `Next: ${C.A.n}` : 'Get across the city to the airfield', 0, q);
+  else if (D.ph === 1 && D.run) { const bad = !(D.gh > 0), gd = C.job === 'guard'; T_(gd ? (bad ? 'The pump has stopped' : 'Defend the pump') : bad ? 'Clear the cart' : 'Move the charge', gd ? (bad ? 'Get back to it' : `Pressure ${Math.floor(D.gp * 100)}% · pump ${Math.round(D.gh * 100)}%`) : bad ? 'They are in the way' : 'It rolls while you walk with it', D.gp, `${Math.floor(D.gp * 100)}%`); $('objTime').classList.toggle('warn', bad); }
   else if (D.ph === 1) { const n = C.job === 'pay' ? D.paid / D.need : C.job === 'cells' ? duneCount('cell') / 3 : C.job === 'valves' ? duneCount('valve') / 3 : C.job === 'key' ? (duneReady() ? 1 : 0) : 0; T_(duneReady() ? 'Back to the gate' : j.t, C.job === 'pay' ? `${CR(D.paid)} of ${CR(D.need)}` : C.job === 'cells' ? `${duneCount('cell')} of 3 cells` : C.job === 'valves' ? `${duneCount('valve')} of 3 valves` : j.d, n, q); }
-  else if (D.ph === 2) T_('Hold on', 'The gate is opening', 1 - D.tm / { lever: 38, valves: 14, cells: 22, key: 12, pay: 10 }[C.job], Math.ceil(D.tm) + 's'); else T_('Run', 'Get to the safehouse and shut the door', 1, q); return true;
+  else if (D.ph === 2) T_('Hold on', 'The gate is opening', 1 - D.tm / DTM[C.job], Math.ceil(D.tm) + 's'); else T_('Run', 'Get to the safehouse and shut the door', 1, q); return true;
 }
 function buildDuneWorld() {
   $('waveW').textContent = 'Stage';
@@ -4276,7 +4300,7 @@ const ACT = { none: 0, wind: 1, stag: 2, crouch: 3, leap: 4, vent: 5, slam: 6, r
 const isRanged = t => t === 'trooper' || t === 'captain' || t === 'bulwark', big_ = e => e.type === 'heavy' || e.type === 'brute';
 const LIVE_CAP = isTouch ? 15 : 26, foeCap = () => Math.min(LIVE_CAP, 12 + S.wave * 1.5 | 0) + (NET.on ? liveN() * 4 : 0), tokMax = () => Math.min(8, 3 + (S.wave / 3 | 0) + (NET.on ? liveN() * 2 : 0));
 const free_ = [0, 0, 0, 1], hold_ = [0, 0, 0, 0];
-function hurtTarget(P, d, x, z) { if (P === S.p) damagePlayer(d, x, z); else netSend({ t: 'dmg', to: P.id, d, big: d > 60 ? 1 : 0 }); }
+function hurtTarget(P, d, x, z) { if (P.gen) duneBite(d); else if (P === S.p) damagePlayer(d, x, z); else netSend({ t: 'dmg', to: P.id, d, big: d > 60 ? 1 : 0 }); }
 const bodyAt = (e, h = 1.2) => ({ x: e.x, y: e.y + h * e.D.scale, z: e.z });
 function setAct(e, a, T = 0) { if (e.dead) return; e.act = a; e.actT = 0; e.actD = T; actCue(e, a); }
 // what a change of state sounds and looks like
@@ -4714,6 +4738,7 @@ function turretTick(e, P, dist, dt) {
 }
 function meleeHit(e, dmg, cd, tgt) {
   if (e.cd > 0) return; e.cd = cd; e.lunge = 0.45; SFX.foe(e, SBUF[e.type + '.attack'] ? 'attack' : 'talk', { g: 1.2 }); play('claw', { at: AT(e), g: 1, delay: 0.05, bus: 'world' });
+  if (tgt.gen) return duneBite(dmg);
   if (tgt === S.p) damagePlayer(dmg, e.x, e.z); else netSend({ t: 'dmg', to: tgt.id, d: dmg });
 }
 function spawnBolt(ox, oy, oz, vx, vy, vz, big) {
@@ -4877,6 +4902,13 @@ function waveCleared() {
   if (MAP !== 'dune' && S.wave >= EXFIL_WAVE && !S.exOffered) { S.exOffered = true; setTimeout(() => omen('A dropship is on standby. Call it from the terminal at the LZ..'), 2800); }
 }
 
+// what a big gun does to a crowd besides the holes: a shotgun shoves the front row back, a rifle round knocks over whatever it passes
+function crowdShot(on) {
+  if (!(GS.pellets > 1 || GS.bolt)) return; const o = cam.position, d = cam.getWorldDirection(new T.Vector3()), base = GS.dmg * (GS.pellets > 1 ? GS.pellets : 1) * gearHitMul(false); let n = 0;
+  for (const e of enemies) { if (e.dead || !e.D.zombie || e.climb) continue; const x = e.x - o.x, y = e.y + 1.1 - o.y, z = e.z - o.z, t = x * d.x + y * d.y + z * d.z; if (t < 0.2 || t > (GS.bolt ? 60 : 7)) continue; const off = Math.hypot(x - d.x * t, y - d.y * t, z - d.z * t), big = e.D.hp > 300;
+    if (GS.bolt ? off > 1.5 : off > 0.7 + t * 0.42) continue; if (!on.has(e) && !lineOfSight(o.x, o.y, o.z, e.x, e.y + 1.2, e.z)) continue; const push = big ? 1 : GS.bolt ? 6 : 9 * (1 - t / 12), r = on.get(e); if (r) { r.kb = Math.max(push, big ? 2 : 6); } else on.set(e, { d: base * (GS.bolt ? 0.35 : 0.22), head: false, dir: new T.Vector3(x, 0, z).normalize(), kb: push }); n++; if (isAuth() && !big) { e.stCd = 0; stagger(e, GS.bolt ? 0.9 : 0.7); } }
+  if (GS.bolt && n) { ringFx(o.x + d.x * 3, S.p.y, o.z + d.z * 3, 1.6, 0xffe0a0, 0.25); }
+}
 function tryFire() {
   const P = S.p;
   if (GS.shell && P.reloadT > 0 && P.mag > 0) P.reloadT = 0;   // firing interrupts a shell-by-shell reload
@@ -4910,7 +4942,9 @@ function tryFire() {
     const xm = (i < full ? 1 : 0.4) * lk, a = Math.random() * Math.PI * 2, r = (i < full ? cone : Math.max(cone, 0.05)) * (GS.pellets > 1 || i >= full ? Math.sqrt(Math.random()) : Math.random());
     const dir = new T.Vector3(Math.cos(a) * r, Math.sin(a) * r, -1).normalize().applyQuaternion(cam.quaternion);
     const sh = shotHit(cam.position, dir, 160, targets), hits = sh ? [sh] : [];
-    if (GS.fx === 'nail') for (let n = 0, L = targets; n < 2; n++) { const h = hits[hits.length - 1], en = h && h.object && h.object.userData.enemy; if (!en || h.object.userData.shield) break; L = L.filter(m => m.userData.enemy !== en); const q = shotHit(cam.position, dir, 160, L); if (!q) break; hits.push(q); }
+    // the Hollow wear nothing worth the name: heavy rounds go through them, and a rifle bullet goes through the whole queue
+    const thru = Math.max(GS.fx === 'nail' ? 2 : 0, GS.bolt ? 9 : GS.pellets > 1 ? 3 : GS.heavy ? 3 : 0);
+    if (thru) for (let n = 0, L = targets; n < thru; n++) { const h = hits[hits.length - 1], en = h && h.object && h.object.userData.enemy; if (!en || h.object.userData.shield || (!(GS.fx === 'nail' && n < 2) && (!en.D.zombie || en.D.hp > 300))) break; L = L.filter(m => m.userData.enemy !== en); const q = shotHit(cam.position, dir, 160, L); if (!q) break; hits.push(q); }
     let end;
     if (hits.length) for (const h of hits) {
       end = h.point;
@@ -4920,25 +4954,27 @@ function tryFire() {
         const head = h.object.userData.head;
         // pellets lose power with distance; a single rifle round does not
         const rg = GS.range || 1, fall = GS.pellets > 1 ? (h.distance < 12 * rg ? 1 : h.distance < 26 * rg ? 0.55 : 0.25) : 1;
-        const rec = hitsOn.get(en) || { d: 0, head: false, dir };
-        rec.d += GS.dmg * fall * (GS.pellets > 1 && head ? 1.6 : 1) * dmgMul(h.distance) * gearHitMul(head) * foeMul(en, head) * xm; if (lk > 1) spark(end.x, end.y, end.z, 0xffe04a, 22, 7, 5); rec.head = rec.head || head;
+        const rec = hitsOn.get(en) || { d: 0, head: false, dir }, deep = GS.pellets > 1 && GS.fx !== 'nail' ? [1, 0.75, 0.55, 0.4][Math.min(3, hits.indexOf(h))] : 1;
+        rec.d += GS.dmg * fall * (GS.pellets > 1 && head ? 1.6 : 1) * dmgMul(h.distance) * gearHitMul(head) * foeMul(en, head) * xm * deep; if (lk > 1) spark(end.x, end.y, end.z, 0xffe04a, 22, 7, 5); rec.head = rec.head || head;
         hitsOn.set(en, rec);
         FX.bleed(end.x, end.y, end.z, dir, head ? 4 : 2, !!en.D.zombie); if (!en.D.zombie) spark(end.x, end.y, end.z, head ? 0xffffff : 0xffc070, head ? 8 : 5, 3, 2);
       } else { wall = wall || { x: end.x - dir.x * 0.15, y: end.y - dir.y * 0.15, z: end.z - dir.z * 0.15 }; spark(end.x, end.y, end.z, 0xffd890, GS.pellets > 1 ? 3 : 5, 2.5, 2); if (i < 3) fxPuff('dust', end.x - dir.x * 0.1, end.y, end.z - dir.z * 0.1, { s: 0.12, s1: 0.5, life: 0.35, vy: 0.7, bright: 0.8 }); }
     } else end = dir.clone().multiplyScalar(80).add(cam.position);
     if (i < 4) tracer(start, end);
   }
+  crowdShot(hitsOn);
   let killed = false;
   for (const [en, d] of shOn) { en.shF = 1; play('sh.hit', { at: bodyAt(en), g: 0.6, ref: 9, max: 60, cap: 3 }); if (isAuth()) shieldHit(en, d); else netSend({ t: 'hit', to: NET.hostId, n: en.nid, d: r2(d), h: 0, kx: 0, kz: 0, s: 1 }); }
   for (const [en, rec] of hitsOn) {
     // hurtEnemy multiplies headshots by 2.2; pellet damage already carries its own head bonus
     const d = GS.pellets > 1 && rec.head ? rec.d / 2.2 : rec.d;
-    const kb = (en.type === 'walker' ? 0 : big_(en) || en.type === 'bulwark' ? 0.8 : 2.4) * (GS.pellets > 1 ? 2.5 : 1);
+    const kb = rec.kb !== undefined ? rec.kb : (en.type === 'walker' ? 0 : big_(en) || en.type === 'bulwark' ? 0.8 : 2.4) * (GS.pellets > 1 ? 2.5 : 1);
     if (isAuth()) hurtEnemy(en, d, rec.head);
     else { en.flash = 0.08; en.hurtT = 4; dmgNum(en.x, en.y + 2 * en.D.scale, en.z, d * (rec.head ? 2.2 : 1), rec.head); netSend({ t: 'hit', to: NET.hostId, n: en.nid, d: r2(d), h: rec.head ? 1 : 0, kx: r2(rec.dir.x * kb), kz: r2(rec.dir.z * kb) }); }
     en.kx += rec.dir.x * kb; en.kz += rec.dir.z * kb;
     killed = killed || en.dead;
   }
+  { let q = 0; for (const [e, r] of hitsOn) if (e.D.zombie && (e.dead || (!isAuth() && e.hp <= r.d * (r.head ? 2.2 : 1)))) q++; if (q >= 2 && (GS.bolt || GS.pellets > 1)) { const back = Math.min(q - 1, 3, GS.mag - P.mag); if (back > 0) { P.mag += back; pickNote(`${q} at once · +${back} ${GS.bolt ? 'round' : 'shell'}${back > 1 ? 's' : ''}`); } if (GS.bolt) P.fireCd *= 0.6; } }
   gearHits(hitsOn); fxShot(hitsOn, wall, P.mag === 0);
   if (hitsOn.size) { showHit(killed); if (!killed) SFX.hit([...hitsOn.values()].some(r => r.head)); }
   if (P.mag === 0 && P.reserve > 0) setTimeout(() => S && S.p.mag === 0 && startReload(), GS.pellets > 1 ? 600 : 150);
@@ -7850,6 +7886,7 @@ function updateProxies(dt) {
 }
 // nearest living player for an enemy: the host's own player or a remote peer
 function pickTarget(e) {
+  if (S.dn && S.dn.run && S.dn.gh > 0 && DUNE.ch[S.dn.c].job === 'guard' && (e.gn ?? (e.gn = Math.random() < 0.55 ? 1 : 0)) && !duneLive().some(p => Math.hypot(p.x - e.x, p.z - e.z) < 3.4)) return GEN;
   let best = null, bd = Infinity;
   if (!S.p.dead && !S.p.downed && !S.p.aboard) { best = S.p; bd = Math.hypot(S.p.x - e.x, S.p.z - e.z); }
   if (NET.on) for (const p of NET.peers.values()) {
@@ -7874,7 +7911,7 @@ function netTick(dt) {
     NET.snapT -= dt;
     if (NET.snapT <= 0) {
       NET.snapT = 0.1;
-      netSend({ t: 's', h: runThr, w: S.wave, d: S.dn ? [S.dn.c, S.dn.ph, S.dn.got, r2(S.dn.tm), S.dn.paid] : undefined, i: S.intermission > 0 ? Math.ceil(S.intermission) : 0, vv: S.votes ? S.votes.size : 0, xv: S.exVotes ? S.exVotes.size : 0, x: S.exfil ? [EX_PH.indexOf(S.exfil.ph), Math.ceil(S.exfil.t)] : 0, q: S.queue.length, o: S.obj ? [Math.round(S.obj.t), r2(S.obj.prog), S.obj.k, r2(S.obj.dx || 0), r2(S.obj.dz || 0), r2(S.obj.dy || 0), S.obj.pts.map(p => r2(p[3]))] : 0,
+      netSend({ t: 's', h: runThr, w: S.wave, d: S.dn ? [S.dn.c, S.dn.ph, S.dn.got, r2(S.dn.tm), S.dn.paid, S.dn.run, Math.round(S.dn.gp * 1000) / 1000, r2(S.dn.gh), r2(S.dn.gx), r2(S.dn.gz)] : undefined, i: S.intermission > 0 ? Math.ceil(S.intermission) : 0, vv: S.votes ? S.votes.size : 0, xv: S.exVotes ? S.exVotes.size : 0, x: S.exfil ? [EX_PH.indexOf(S.exfil.ph), Math.ceil(S.exfil.t)] : 0, q: S.queue.length, o: S.obj ? [Math.round(S.obj.t), r2(S.obj.prog), S.obj.k, r2(S.obj.dx || 0), r2(S.obj.dz || 0), r2(S.obj.dy || 0), S.obj.pts.map(p => r2(p[3]))] : 0,
         e: enemies.filter(e => !e.dead).map(e => [e.nid, ETYPES.indexOf(e.type), Math.round(e.x * 100), Math.round(e.y * 100), Math.round(e.z * 100), Math.round(e.g.rotation.y * 100), Math.round(e.hp), Math.round(e.max), e.act | 0]) });
     }
     if (P.dead && [...NET.peers.values()].every(p => !p.a) && !(S.exfil && S.exfil.ph === 'gone')) { netSend({ t: 'over' }); gameOver(); return; }
