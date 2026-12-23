@@ -123,7 +123,7 @@ export class Room {
     m.from = a.id;
     if (m.t === 'meta') {   // the host describes the room for the lobby list
       if (a.id !== this.hostId()) return;
-      const meta = { map: m.map === 'dune' ? 'dune' : 'kessa', st: m.st === 'game' ? 'game' : 'lobby', w: Math.max(0, Math.min(999, m.w | 0)), pub: !!m.pub };
+      const meta = { map: /^[a-z]{2,8}$/.test(m.map) ? m.map : 'kessa', st: m.st === 'game' ? 'game' : 'lobby', w: Math.max(0, Math.min(999, m.w | 0)), pub: !!m.pub };
       if (JSON.stringify(meta) !== JSON.stringify(this.meta)) { this.meta = meta; await this.ctx.storage.put('meta', meta); await this.report(); }
       return;
     }
