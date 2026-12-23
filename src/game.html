@@ -404,17 +404,6 @@ h1 em { font-style: normal; color: var(--hull); }
 .loadout { background: rgba(6,8,16,.8); }
 .lpanel { max-width: 760px; width: 100%; display: grid; gap: 14px; }
 #armoryView { max-width: 1180px; }
-#cPanel:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "cards right" "cab right" "info right" "ctrl right"; grid-template-rows: auto auto auto 1fr; gap: 12px 28px; align-items: start; }
-#cPanel .tright { grid-area: right; display: grid; gap: 8px; align-content: start; }
-#cPanel .ccards { grid-area: cards; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#cPanel .cab { grid-area: cab; }
-#cPanel .tbar { max-width: none; }
-#cPanel .ttree { max-width: none; aspect-ratio: auto; height: clamp(300px, calc(100vh - 300px), 620px); }
-#cPanel .tinfo { grid-area: info; max-width: none; padding: 12px 14px; background: rgba(20,26,42,.55); border-radius: 10px; }
-#cPanel .tn { width: clamp(40px, 4.4vw, 56px); height: clamp(40px, 4.4vw, 56px); }
-#cPanel .tn svg { width: 55%; height: 55%; }
-@media (max-width: 860px) { #cPanel:not([hidden]) { grid-template-columns: 1fr; grid-template-areas: "cards" "cab" "right" "info"; } #cPanel .ttree { height: 420px; } }
-.lpanel h2 { margin: 0; font: 800 clamp(26px, 7vw, 38px) var(--display); line-height: 1; }
 .slotlbl { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
 .wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 8px; }
 .wcard { pointer-events: auto; text-align: left; display: grid; gap: 4px; align-content: start; padding: 0 0 9px; background: rgba(20,26,42,.78); border: 1px solid var(--line); color: var(--ink); cursor: pointer; font-family: var(--mono); min-width: 0; overflow: hidden; }
@@ -468,27 +457,6 @@ h1 em { font-style: normal; color: var(--hull); }
 .cab { display: grid; gap: 4px; padding: 12px 14px; border-left: 2px solid var(--hull); background: rgba(20,26,42,.6); }
 .cab b { font: 700 18px var(--display); }
 .cab p { margin: 0; font-size: 12px; line-height: 1.55; color: var(--muted); max-width: 62ch; }
-.talents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 300px; }
-.tthead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-.tpts { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.tpts b { color: #7fd0ff; font-size: 16px; margin-left: 6px; }
-.tbar { display: grid; gap: 4px; font: 11px var(--mono); color: #7fd0ff; max-width: 420px; }
-.tbar .track { flex: 1; height: 5px; background: rgba(255,255,255,.12); position: relative; overflow: hidden; }
-.tbar .track i { position: absolute; inset: 0; transform-origin: left; background: linear-gradient(90deg, #2a7fd9, #5cc8ff); }
-.ttree { position: relative; width: 100%; max-width: 360px; aspect-ratio: 300 / 330; margin: 4px 0; background: radial-gradient(ellipse at 50% 60%, rgba(40,70,60,.35), rgba(8,12,20,.6)); border: 1px solid var(--line); }
-.ttree .tlines { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tbr { position: absolute; top: 4px; transform: translateX(-50%); font: 700 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.tn { position: absolute; width: 40px; height: 40px; transform: translate(-50%, -50%); display: grid; place-items: center; padding: 0; background: #0e1320; border: 2px solid rgba(160,175,200,.35); color: rgba(200,210,225,.45); cursor: pointer; pointer-events: auto; }
-.tn svg { width: 22px; height: 22px; }
-.tn.ab { border-radius: 50%; }
-.tn b { position: absolute; top: -8px; right: -8px; font: 700 9px var(--mono); background: #0e1320; border: 1px solid currentColor; padding: 0 3px; }
-.tn.can { border-color: #7fd0ff; color: #cfeeff; box-shadow: 0 0 10px rgba(92,200,255,.45); }
-.tn.pick { outline: 2px solid #fff; outline-offset: 3px; }
-.tunlock { margin-top: 8px; padding: 9px 16px; font-size: 13px; }
-.tn.got { border-color: #ffb547; color: #ffd28a; background: #2a2010; box-shadow: 0 0 10px rgba(255,181,71,.45); }
-.tinfo { font: 12px/1.55 var(--mono); color: var(--muted); max-width: 420px; min-height: 58px; }
-.tinfo b { color: var(--ink); font-family: var(--display); font-size: 14px; }
-.tinfo em { font-style: normal; color: #7fd0ff; font-size: 11px; }
 .tnode { aspect-ratio: 1; display: grid; place-items: center; align-content: center; gap: 4px; background: repeating-linear-gradient(45deg, #0f1320 0 8px, #131829 8px 16px); border: 1px solid var(--line); color: #4a5378; font: 700 10px var(--display); letter-spacing: .12em; text-transform: uppercase; text-align: center; }
 .tnode svg { opacity: .7; }
 .tb.nade { width: 52px; height: 52px; right: max(176px, calc(env(safe-area-inset-right, 0px) + 164px)); bottom: max(146px, calc(env(safe-area-inset-bottom, 0px) + 130px)); border-color: var(--amber); color: var(--amber); }
@@ -768,8 +736,7 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
 .eyebrow { letter-spacing: .32em; font-family: var(--display); font-weight: 600; font-size: 11px; color: #b9cbe0; }
 .lpanel h2, .sbhead h2 { font-weight: 300; letter-spacing: .12em; text-transform: uppercase; }
 .go { border-radius: 0; background: #f3f7fb; color: #0a121c; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); transition: background .15s; } .go:hover, .go:focus-visible { background: var(--hull); }
-.ghost, .wcard, .ccard, .stage, .mapc, .field input, .pcard, .acct, .acct input, .pstats div, .rewards div, .bpass, .bptrack div, .ttree, .cab, .lobby .roster > div, .stats > div, .lpanel .attach button, .seg, .gopt, #cPanel .tinfo { border-radius: 0; border-color: rgba(200,222,245,.16); }
-.ghost { font-weight: 600; background: rgba(12,20,32,.5); } .ghost:hover { border-color: rgba(240,138,36,.8); }
+.ghost, .wcard, .ccard, .stage, .mapc, .field input, .pcard, .acct, .acct input, .pstats div, .rewards div, .bpass, .bptrack div, .ttree, .cab, .lobby .roster > div, .stats > div, .lpanel .attach button, .seg, .gopt, .ghost { font-weight: 600; background: rgba(12,20,32,.5); } .ghost:hover { border-color: rgba(240,138,36,.8); }
 .seg button { font-weight: 600; } .seg button[aria-pressed=true] { background: #f3f7fb; color: #0a121c; }
 .wgrid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; }
 .wcard { background: linear-gradient(180deg, rgba(30,44,62,.62), rgba(12,18,28,.78)); transition: border-color .15s, transform .15s; } .wcard:hover { border-color: rgba(200,222,245,.5); transform: translateY(-2px); }
@@ -955,11 +922,28 @@ body, button, input { font-weight: 400 !important; }
 .gi.seal { filter: brightness(0) drop-shadow(2px 0 0 var(--rc)) drop-shadow(-2px 0 0 var(--rc)) drop-shadow(0 2px 0 var(--rc)) drop-shadow(0 -2px 0 var(--rc)); } .oloot .gt.rev { animation: reveal .45s steps(9) !important; } @keyframes reveal { 0% { transform: scaleX(0); filter: brightness(6); } 45% { transform: scale(1.18); filter: brightness(3); } 100% { transform: none; } }
 /* the end of a run */
 #over { background: rgba(8,7,14,.96); } #over h1 { font-size: clamp(34px, 5vw, 60px) !important; margin: 0; } #game #over .eyebrow { margin: 0 0 4px; }
-#over .panel { width: min(1080px, 94vw); max-width: none; max-height: 94vh; overflow: auto; padding: 26px 30px; } #overBody { display: grid; grid-template-columns: minmax(270px, 5fr) 7fr; gap: 30px; margin: 12px 0 16px; } #overBody small { font: 18px/1 var(--mono); color: var(--k6); } .ocash > b { transform-origin: 0 50%; display: block; font: clamp(50px, 6.4vw, 88px)/.9 var(--display); color: var(--gold); text-shadow: 0 5px 0 var(--rust), 0 9px 0 var(--k0); margin: 8px 0 24px; white-space: nowrap; } .ocash > b.done { animation: gain .3s steps(5); } .oled { display: grid; gap: 7px; font: 19px/1 var(--mono); color: var(--bone); } .oled div, .owal { display: flex; justify-content: space-between; gap: 12px; } .oled b { font: inherit; color: var(--gold); } .oled .neg b { color: #f0693f; } .owal { margin-top: 16px; padding-top: 14px; border-top: 3px solid var(--k3); font: 20px/1 var(--mono); color: var(--k6); } .owal b { font: 25px/1 var(--display); color: var(--gold); }
-.oright { display: grid; gap: 14px; align-content: start; min-width: 0; } .oxp > div:first-child { display: flex; align-items: baseline; gap: 12px; margin-bottom: 9px; font: 19px/1 var(--mono); color: var(--bone); } .oxp b { font: 30px/1 var(--display); color: var(--bone); } .oxp span { margin-left: auto; } .oxp em { font-style: normal; color: var(--gold); } #overBody .oxp .track { height: 14px; } #oXpF { display: block; height: 100%; width: 100%; background: var(--gold); transition: transform 1.3s steps(26); transform-origin: 0 0; } .osec { display: grid; gap: 9px; } .oloot { max-height: 212px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 11px; padding: 4px; } .oloot .gt { height: 100px; animation: ccell .26s steps(6) backwards; } .osec .cmats { justify-content: flex-start; } .ocard { max-width: 300px; margin-top: 20px; } .ostat { display: flex; gap: 24px; flex-wrap: wrap; } .ostat b { display: block; font: 27px/1 var(--display); color: var(--bone); } .ostat span { font: 16px/1 var(--mono); color: var(--k6); }
+#armoryView.wide { max-width: 1700px; } #armoryView.wide > :is(.eyebrow, h2, .purse, .ctrl) { display: none; } .tthd { display: flex; align-items: baseline; gap: 12px; font: 18px/1.1 var(--mono); color: var(--k6); } .tthd #tPts { font: 40px/.8 var(--display); color: var(--k5); } .tthd #tPts.hot { color: var(--gold); } .tthd .ghost { margin-left: auto; align-self: center; }
+.tmain { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: stretch; } #tWrap { position: relative; height: max(230px, calc(100vh - 222px)); background: radial-gradient(circle at 50% 50%, #1b1e2c 0, #0e0f18 62%, #0b0a12 100%); box-shadow: var(--frame); overflow: hidden; touch-action: none; cursor: grab; pointer-events: auto; user-select: none; } #tWrap:active { cursor: grabbing; }
+#talents { position: absolute; inset: 0; width: 100%; height: 100%; } #talents text { font: 34px/1 var(--display); opacity: .55; pointer-events: none; } #tE path { fill: none; stroke: #2e3345; stroke-width: 5; } #tE .on { stroke: var(--gold); stroke-width: 7; } #tE .way { stroke: #f4f0e2; stroke-width: 7; } #tE .far { stroke: #8a3b32; stroke-width: 6; }
+.tk { cursor: pointer; outline: none; } .tk .bg { fill: #171a26; stroke: #3f4760; stroke-width: 4; } .tk .ic, .tk .pip { fill: #59627c; } .tk.big .bg, .tk.key .bg { stroke: color-mix(in srgb, var(--c) 42%, #2a2f40); } .tk.big .ic, .tk.key .ic { fill: color-mix(in srgb, var(--c) 58%, #2a2f40); } .tk.key .bg { stroke-width: 6; } .tk.sock .bg { stroke: #7d86a0; stroke-dasharray: 10 6; }
+.tk.can .bg { stroke: #e9ecf2; } .tk.can .pip { fill: #e9ecf2; } .tk.got .bg { fill: color-mix(in srgb, var(--c) 34%, #14151f); stroke: var(--c); stroke-dasharray: none; } .tk.got .ic, .tk.got .pip { fill: #fff6e0; } .tk.root .bg { fill: #321a1b; stroke: var(--gold); } .tk.root .ic { fill: var(--gold); } .tk.way .bg { stroke: #fff; fill: #3a4058; } .tk.far .bg { stroke: #c0503f; } .tk:is(.sel, :hover, :focus-visible) .bg { stroke: #fff; stroke-width: 7; }
+.tzm { position: absolute; right: 14px; top: 14px; display: grid; gap: 8px; } #game .tzm .ghost { width: 44px; height: 44px; padding: 0; font-size: 24px; } #tInfo { position: absolute; left: 14px; bottom: 14px; width: min(350px, calc(100% - 28px)); background: rgba(21,21,31,.95); box-shadow: var(--frame); padding: 14px 16px 15px; display: grid; gap: 7px; font: 18px/1.2 var(--mono); color: var(--bone); cursor: default; } #tInfo p, .core p { margin: 0; } #tInfo > b { font: 25px/1 var(--display); } #tInfo small, #cPanel .hint { color: var(--k6); font-size: 16px; } .tdn { color: #ff8a78; } #tInfo .go { justify-self: start; margin-top: 6px; padding: 10px 14px; font-size: 18px; }
+.tb2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; } #game .tb2 .ghost { font-size: 16px; padding: 7px 11px; } #tSide { display: grid; gap: 11px; align-content: start; max-height: max(230px, calc(100vh - 222px)); overflow-y: auto; padding: 3px; font: 17px/1.2 var(--mono); color: var(--k6); } .tch { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .tch b { font: 22px/1 var(--display); color: var(--bone); } .tch .no { color: #ff8a78; } #tSide .hint { margin: 0; }
+.core { display: grid; grid-template-columns: 39px minmax(0, 1fr); gap: 12px; background: var(--k2); box-shadow: var(--frame); border-left: 5px solid var(--c); padding: 11px 13px 12px; font: 17px/1.2 var(--mono); color: var(--bone); } .core.on { background: #2a2432; } .core b { font: 21px/1.1 var(--display); color: var(--c); } .core i { font: 15px/1 var(--mono); font-style: normal; color: var(--k0); background: var(--ember); padding: 1px 5px; } .tsum { display: grid; gap: 3px; color: var(--bone); }
+@media (max-width: 860px) { .tmain { grid-template-columns: minmax(0, 1fr); } #tWrap { height: max(330px, calc(100vh - 262px)); } #tSide { max-height: none; } #tInfo { font-size: 16px; padding: 11px 13px; } }
+@media (max-height: 520px) { #tWrap, #tSide { height: calc(100vh - 176px); min-height: 190px; max-height: none; } #tInfo { width: min(290px, 60%); } .tmain { grid-template-columns: minmax(0, 1fr) 230px; } }
+#over .panel { width: min(960px, 94vw); max-width: none; max-height: 96vh; overflow: auto; padding: 22px 30px; gap: 0; } #over h1 { font-size: clamp(34px, 4.6vw, 54px); margin: 8px 0 0; } #overLine { margin: 10px 0 0; font: 19px/1.2 var(--mono); color: var(--k6); } #overBody { margin: 22px 0 24px; min-height: min(430px, 52vh); } #overFullBtn { margin-left: auto; }
+.ohero { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; } .ohero b { transform-origin: 0 50%; font: clamp(52px, 7.4vw, 92px)/.9 var(--display); color: var(--gold); text-shadow: 0 5px 0 var(--rust), 0 9px 0 var(--k0); white-space: nowrap; } .ohero b.done { animation: gain .3s steps(5); } .ohero span { font: 20px/1 var(--mono); color: var(--k6); }
+.oltop { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin: 34px 0 12px; min-height: 40px; } .oltop > b { font: 24px/1 var(--display); color: var(--bone); } .oltop .ghost { margin-left: auto; font-size: 17px; padding: 10px 14px; color: var(--gold); } .olrow { display: flex; gap: 20px; align-items: flex-start; } .oloot { flex: 1; min-width: 0; max-height: 250px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; padding: 4px; } .oloot .gt { height: 108px; animation: ccell .26s steps(6) backwards; } .oloot .off { display: none; } .oloot .tl { display: none; } .omore { --rc: var(--k3); --rb: var(--k2); align-content: center; } .omore b { font: 30px/1 var(--display); color: var(--bone); } .olrow { position: relative; } .ocard { position: absolute; right: 0; bottom: 0; width: 290px; z-index: 3; filter: drop-shadow(0 0 0 #08080e) drop-shadow(0 6px 18px #000); } .ocard.lf { right: auto; left: 0; } .omore span { color: var(--k6) !important; } .ocard .hint { color: var(--k6); }
+.ocells { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 30px; margin-top: 30px; } .ocell > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .ocell b { font: 21px/1 var(--display); color: var(--bone); white-space: nowrap; } .ocell span { font: 17px/1 var(--mono); color: var(--k6); text-align: right; } .ocell p { margin: 8px 0 0; font: 17px/1.2 var(--mono); color: var(--gold); } .obar { display: block; height: 10px; margin-top: 9px; padding: 2px; background: var(--k0); box-shadow: 0 0 0 2px var(--k3); } .obar s { display: block; height: 100%; background: var(--gold); transform-origin: 0 0; } #oXpF { transition: transform 1.3s steps(26); }
+#oFull:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; align-items: start; } #oFull h3 { margin: 0 0 14px; font: 24px/1 var(--display); color: var(--bone); } #oFull .con { margin-bottom: 12px; } #oFull .con + h3 { margin-top: 26px; } .oled { display: grid; gap: 10px; font: 19px/1 var(--mono); color: var(--k6); } .oled div { display: flex; justify-content: space-between; gap: 12px; } .oled b { font: inherit; color: var(--bone); } .oled .neg b { color: #f0693f; } .oled .owal { margin-top: 6px; padding-top: 14px; border-top: 3px solid var(--k3); } .oled .owal b { color: var(--gold); }
+@media (max-width: 760px) { .olrow { flex-direction: column; align-items: stretch; } .ocard, .ocard.lf { position: static; width: auto; } .oloot { max-height: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } .oltop { margin-top: 24px; } .oltop .ghost { margin-left: 0; } #oFull:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 26px; } #overFullBtn { margin-left: 0; } }
+@media (max-width: 760px), (max-height: 760px) { #over .panel { padding-bottom: 0 !important; } #over .lbtns { position: sticky; bottom: 0; z-index: 4; background: #08080e; padding: 12px 0 14px; } #overBody { min-height: 0; margin-bottom: 14px; } }
+@media (max-width: 760px) { #game #over .lbtns { flex-wrap: nowrap; gap: 8px; } #game #over .lbtns button { flex: 1 1 auto; padding: 14px 4px; font-size: 14px; white-space: nowrap; } #over .panel { grid-template-columns: minmax(0, 1fr); } }
+@media (max-height: 520px) { #over .eyebrow { display: none; } #overBody { margin-top: 12px; } .oltop { margin-top: 18px; } }
 #mWal { margin-top: 9px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; } #mWal .wallet { font-size: 27px; } .mli .dot { display: inline-block; margin-left: 10px; background: var(--ember); color: var(--k0); font: 15px/1 var(--mono); padding: 3px 7px; vertical-align: middle; }
 @media (max-width: 1020px) { .eqrow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .eqrow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .stmain, #overBody { grid-template-columns: minmax(0, 1fr); } .stside { order: -1; } #over .panel { padding: 18px 14px; } .crc p { min-height: 0; } #armTabs button { padding: 9px 9px; } #conHud { width: 230px; } #gcard { right: 50%; transform: translate(50%, -50%); } .cbox img { width: 170px; height: 130px; } }
+@media (max-width: 760px) { .eqrow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .stmain { grid-template-columns: minmax(0, 1fr); } .stside { order: -1; } #over .panel { padding: 18px 14px; } .crc p { min-height: 0; } #armTabs button { padding: 9px 9px; } #conHud { width: 230px; } #gcard { right: 50%; transform: translate(50%, -50%); } .cbox img { width: 170px; height: 130px; } }
 @media (pointer: coarse) { #gcard { right: auto; left: 50%; top: 46%; transform: translate(-50%, -50%) scale(.82); } #cashPops { left: calc(50% + 40px); } .cashp { font-size: 26px; } .cashp.lots { font-size: 34px; } #conHud { left: max(12px, env(safe-area-inset-left, 0px)); top: 74px; transform: scale(.82); transform-origin: 0 0; } #game #scoreN { font-size: 24px; } }
 
 #hud > .ob-pts { position: absolute; left: 50%; top: max(8px, env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: 170px; background: rgba(21,21,31,.88); box-shadow: var(--frame); padding: 8px 12px 7px; z-index: 2; } #game #hud > .ob-pts > span { font-size: 14px; }
@@ -1043,7 +1027,7 @@ body, button, input { font-weight: 400 !important; }
   <div id="gcard" hidden></div>
   <div id="evBox" hidden></div>
   <div class="feed" id="feed"><div class="total" id="feedTotal"></div></div>
-  <div class="edge xp"><span class="xpb" id="xpBadge"></span><span class="xprank" id="xpRank"></span><div class="bars"><div class="track"><i id="xpFill"></i></div><div class="track tal"><i id="tFill"></i></div></div><span class="val"><span id="xpVal"></span><span id="tVal"></span></span><span class="tpchip" id="tChip" hidden></span></div>
+  <div class="edge xp"><span class="xpb" id="xpBadge"></span><span class="xprank" id="xpRank"></span><div class="bars"><div class="track"><i id="xpFill"></i></div></div><span class="val"><span id="xpVal"></span></span><span class="tpchip" id="tChip" hidden></span></div>
 
   <div class="banner" id="banner"></div>
   <div class="prompt" id="prompt" hidden></div>
@@ -1069,7 +1053,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.9 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.10 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1150,26 +1134,24 @@ body, button, input { font-weight: 400 !important; }
       <div class="eyebrow">Frigate Aster Vale</div>
       <h2>Armoury</h2>
       <div class="purse"><span class="wallet"></span><span class="mats"></span></div>
-      <div class="seg tabs" id="armTabs"><button type="button" data-tab="g" aria-pressed="true">Gear</button><button type="button" data-tab="m" aria-pressed="false">Crates</button><button type="button" data-tab="s" aria-pressed="false">Suit</button><button type="button" data-tab="c" aria-pressed="false">Class</button></div>
+      <div class="seg tabs" id="armTabs"><button type="button" data-tab="g" aria-pressed="true">Gear</button><button type="button" data-tab="m" aria-pressed="false">Crates</button><button type="button" data-tab="s" aria-pressed="false">Suit</button><button type="button" data-tab="c" aria-pressed="false">Talents</button></div>
       <div id="gPanel" class="tabp"></div>
       <div id="mPanel" class="tabp" hidden></div>
       <div id="sPanel" class="tabp" hidden></div>
       <div id="cPanel" class="tabp" hidden>
+        <div class="tthd"><b id="tPts">0</b><span id="tPtsL">points to spend</span><button class="ghost" id="tReset" type="button">Start over</button></div>
+        <div class="tmain">
+          <div id="tWrap"><svg id="talents" aria-label="Talent tree"></svg><div class="tzm"><button type="button" class="ghost" id="tZi" aria-label="Zoom in">+</button><button type="button" class="ghost" id="tZo" aria-label="Zoom out">−</button></div><div id="tInfo"></div></div>
+          <div id="tSide"></div>
+        </div>
+        <details class="ctrl"><summary>Classes</summary>
         <div class="ccards">
           <button type="button" class="ccard sel" aria-pressed="true"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M20 4 L35 11 V21 C35 29 28 34 20 37 C12 34 5 29 5 21 V11 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 19 L20 14 L28 19 V23 L20 18 L12 23 Z" fill="currentColor"/><path d="M12 27 L20 22 L28 27 V30 L20 25 L12 30 Z" fill="currentColor"/></svg><b>Soldier</b><span>Frontline · Shoulder launcher</span></button>
           <div class="ccard soon"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 11 V29 M11 20 H29" stroke="currentColor" stroke-width="3"/></svg><b>Engineer</b><span>Coming soon</span></div>
           <div class="ccard soon"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 12 V28 M12 20 H28" stroke="currentColor" stroke-width="5"/></svg><b>Medic</b><span>Coming soon</span></div>
           <div class="ccard soon"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="3" fill="currentColor"/><path d="M20 3 V11 M20 29 V37 M3 20 H11 M29 20 H37" stroke="currentColor" stroke-width="2.5"/></svg><b>Recon</b><span>Coming soon</span></div>
         </div>
-        <div class="cab">
-          <div class="attlbl">Class ability</div>
-          <b>Shoulder launcher</b>
-          <p>A launcher swings down over your left shoulder and fires a grenade that bounces, then explodes after a short fuse or when it touches an enemy. Press Q, or NADE on touch screens. Recharges in 9 seconds. Ultimate on F: Wraith Sight locks your aim onto heads within 40 m while you hold fire (2 minute cooldown). The Bubble Shield talent adds an E ability.</p>
-        </div>
-        <div class="tright"><div class="tthead"><div class="attlbl">Talents</div><div class="tpts">Points available <b id="tPts">0</b></div><button class="link" id="tReset" type="button">Reset talents</button></div>
-        <div class="tbar"><div class="track"><i id="tFill2"></i></div><span id="tVal2"></span></div>
-        <div class="ttree" id="talents"></div></div>
-        <div class="tinfo" id="tInfo">Hover a talent to read it, click to select it, then press Unlock. Trees start at the bottom; each talent needs one connected talent below it.</div>
+        </details>
       </div>
       <details class="ctrl"><summary>Controls</summary>
         <dl class="controls">
@@ -1268,8 +1250,9 @@ body, button, input { font-weight: 400 !important; }
     <div class="panel">
       <div class="eyebrow">Signal lost</div>
       <h1>Outpost <em>overrun</em></h1>
+      <p id="overLine"></p>
       <div id="overBody"></div>
-      <div class="lbtns"><button class="go" id="againBtn">Redeploy</button><button class="ghost" id="overMenuBtn">Main menu</button></div>
+      <div class="lbtns"><button class="go" id="againBtn">Redeploy</button><button class="ghost" id="overMenuBtn">Main menu</button><button class="ghost" id="overFullBtn" type="button">Full report</button></div>
     </div>
   </div>
 </div>
@@ -4002,6 +3985,10 @@ function creditKill(type, headshot, cause, e) {
     if (hasT('b1')) P.shield = Math.min(P.shMax, P.shield + 10);
     if (hasT('b2')) P.momT = 4;
     if (hasT('b4')) { P.nadeCd = Math.max(0, P.nadeCd - 1.5); P.bubCd = Math.max(0, (P.bubCd || 0) - 1.5); P.odCd = Math.max(0, (P.odCd || 0) - 1.5); }
+    if (hasT('kb1') && P.hp > 0) { P.hp = Math.min(P.hpMax, P.hp + 4); P.lagHp = Math.max(P.lagHp, P.hp); }
+    if (hasT('kb2')) { P.avN = Math.min(10, (P.avN || 0) + 1); P.avT = 5; }
+    if (hasT('l5') && cause === 'nade') P.nadeCd = Math.max(0, P.nadeCd - 1);
+    if (hasT('w3') && P.visT > 0 && (P.visX || 0) < 5) { P.visX = (P.visX || 0) + 0.5; P.visT += 0.5; if (P.odT > 0) P.odT += 0.5; }
     if (hasT('b5') && P.hp < 35) { P.hp = Math.min(P.hpMax, P.hp + 5); P.lagHp = Math.max(P.lagHp, P.hp); } }
   // during an objective the endless spawns are worth only a fraction, so they can't be farmed
   const xm = S.obj && type !== 'walker' ? 0.12 : 1, X = v => Math.max(1, Math.round(v * xm));
@@ -4038,6 +4025,7 @@ function killEnemy(e, headshot, cause, by) {
   if (e.type === 'heavy' || e.type === 'walker' || Math.random() < 0.12) { dropLoot('cache', e.x, e.y + 1, e.z); loot[loot.length - 1].big = 1; }
   if (isAuth() && S.obj && S.obj.ty === 'kills') S.obj.k++;
   if (e.type === 'turret') { spark(e.x, e.y + 1.2, e.z, 0xffa040, 26, 5, 4); SFX.boom(AT(e), 0.8); const w = new T.Mesh(new T.CylinderGeometry(0.6, 0.65, 0.4, 8), MX.char); w.position.set(e.x, e.y + 0.2, e.z); scene.add(w); }
+  if (e.type === 'walker') rollCore(ODDS.core.boss);
   if (e.type === 'walker') { for (let i = 0; i < 4; i++) setTimeout(() => spark(e.x + rnd(-2, 2), rnd(1, 4), e.z + rnd(-2, 2), 0xffa040, 30, 6, 5), i * 180); SFX.bigBoom(AT(e)); }
 }
 const pickGeo = new T.BoxGeometry(0.45, 0.45, 0.45);
@@ -4610,6 +4598,7 @@ function damagePlayer(d, fromX, fromZ) {
   const P = S.p; if (!S.running || P.dead || P.downed || P.aboard || mode !== 'game') return;
   P.sinceHit = 0;
   if (hasT('s3')) d *= 0.8;
+  d *= PK.m.hurt; if (P.visT > 0 && hasT('kw1')) d *= 0.4;
   d *= (1 - Math.min(0.5, PK.dr || 0)) * (PK.leg.guard && P.hp < 40 ? 0.5 : 1) * (PK.leg.light && P.sprinting ? 0.67 : 1) * dealV('hurt') * waveDm() / (PK.tou || 1);   // the wave's strength against what you are wearing
   if (P.swT > 0) d *= 0.5;
   const s = Math.min(P.shield, d); P.shield -= s; d -= s;
@@ -4626,7 +4615,7 @@ function damagePlayer(d, fromX, fromZ) {
 // ---------------- down but not out (co-op) ----------------
 // At zero health you drop to the ground instead of dying: you can crawl but not fight. A squadmate who holds
 // X next to you for a few seconds gets you back up; if nobody reaches you in time you bleed out.
-const DOWN_T = 45, REVIVE_T = 3;
+const DOWN_T = 45, revT = () => hasT('v1') ? 1.5 : 3;
 function goDown() {
   const P = S.p; if (P.downed || P.dead) return;
   P.downed = true; P.downT = DOWN_T; P.revBy = 0; P.hp = 0; P.lagHp = 0; P.shield = 0; input.fire = false; P.ads = 0; P.reloadT = 0;
@@ -4656,8 +4645,8 @@ function updateDowned(dt) {
   for (const p of NET.peers.values()) { if (!p.a || !p.dn) continue; const d = Math.hypot(p.x - P.x, p.z - P.z); if (d < bd && Math.abs(p.y - P.y) < 1.6) { bd = d; S.revPeer = p; } }
   const held = S.revPeer && (input.keys.x || input.useHeld);
   S.revHold = held ? (S.revHold || 0) + dt : 0;
-  if (held) { S.revNt = (S.revNt || 0) - dt; if (S.revNt <= 0) { S.revNt = 0.2; netSend({ t: 'revp', to: S.revPeer.id, p: r2(S.revHold / REVIVE_T) }); } }
-  if (held && S.revHold >= REVIVE_T) { netSend({ t: 'rev', to: S.revPeer.id, n: callsign }); S.revHold = 0; gainXP(100, 'Revive'); }
+  if (held) { S.revNt = (S.revNt || 0) - dt; if (S.revNt <= 0) { S.revNt = 0.2; netSend({ t: 'revp', to: S.revPeer.id, p: r2(S.revHold / revT()) }); } }
+  if (held && S.revHold >= revT()) { netSend({ t: 'rev', to: S.revPeer.id, n: callsign }); S.revHold = 0; gainXP(100, 'Revive'); }
 }
 function playerDown() {
   const P = S.p; P.dead = true; P.hp = 0; P.lagHp = 0; input.fire = false; P.ads = 0;
@@ -4797,32 +4786,40 @@ const domeGeo = new T.IcosahedronGeometry(1, 2);
 function useBubble() {
   const P = S.p;
   if (!hasT('s1') || !S.running || P.dead || P.bubCd > 0) return;
-  P.bubCd = BUB_CD;
-  spawnDome(P.x, P.y, P.z);
-  if (NET.on) netSend({ t: 'dome', x: r2(P.x), y: r2(P.y), z: r2(P.z) });
+  P.bubCd = P.bubMax = bubCd(); const kit = domeKit();
+  spawnDome(P.x, P.y, P.z, kit);
+  if (NET.on) netSend({ t: 'dome', ...kit, x: r2(P.x), y: r2(P.y), z: r2(P.z) });
 }
-function spawnDome(x, y, z) {
+function spawnDome(x, y, z, kit, by) {
   const g = new T.Group(); g.position.set(x, y, z);
   const fm = domeFill.clone(), wm = domeWire.clone();
   g.add(new T.Mesh(domeGeo, fm), new T.Mesh(domeGeo, wm)); g.scale.setScalar(0.01); scene.add(g);
-  domes.push({ g, fm, wm, x, y: y + 0.6, z, t: 0 });
+  domes.push({ g, fm, wm, x, y: y + 0.6, z, t: 0, kit, by });
+  if (kit.f.includes('h')) fm.color.setHex(0x5dff96); else if (kit.f.includes('x')) fm.color.setHex(0xff9a5c);
   SFX.recharge(); play('unfold', { g: 0.5 });
 }
 function updateDomes(dt) {
   for (const d of domes) {
-    d.t += dt;
-    const grow = Math.min(1, d.t / 0.25), fade = Math.max(0, Math.min(1, (BUB_LIFE - d.t) / 0.6));
-    d.g.scale.set(BUB_R * grow, BUB_R * grow * 0.85, BUB_R * grow);
+    d.t += dt; const { r: R, l: L, f: F } = d.kit;
+    if (F.includes('m')) { const q = d.by ? evPeer(d.by) : S.p; if (q) { const j = Math.min(1, dt * 14); d.x += (q.x - d.x) * j; d.z += (q.z - d.z) * j; d.y += (q.y + 0.6 - d.y) * j; d.g.position.set(d.x, d.y - 0.6, d.z); } }
+    const grow = Math.min(1, d.t / 0.25), fade = Math.max(0, Math.min(1, (L - d.t) / 0.6));
+    d.g.scale.set(R * grow, R * grow * 0.85, R * grow);
     d.fm.opacity = 0.16 * fade * (1 + 0.3 * Math.sin(d.t * 5)); d.wm.opacity = 0.3 * fade;
     d.g.rotation.y += dt * 0.15;
-    if (d.t > BUB_LIFE) scene.remove(d.g);
+    if (F.includes('h') && !S.p.dead && !S.p.downed && S.p.hp > 0 && domeHas(d, S.p)) { const P = S.p; P.hp = Math.min(P.hpMax, P.hp + 5 * dt); P.lagHp = Math.max(P.lagHp, P.hp); P.shield = Math.min(P.shMax, P.shield + 15 * dt); }
+    if (F.includes('c') && isAuth()) for (const e of enemies) if (!e.dead && domeHas(d, e)) e.chill = Math.max(e.chill || 0, 0.4);
+    if (d.t > L) {
+      scene.remove(d.g);
+      if (F.includes('x') && S.running) { FX.boom({ x: d.x, y: d.y, z: d.z }, 1.3); play('boom', { at: { x: d.x, y: d.y, z: d.z }, g: 1, ref: 12, max: 90, bus: 'world', cap: 3 }); addShake(Math.max(0, 1 - Math.hypot(S.p.x - d.x, S.p.z - d.z) / 22)); if (isAuth()) applyBlast(d.x, d.y, d.z, d.by, { r: R + 4, k: 2 * d.kit.k, f: '' }); }
+    }
   }
-  domes = domes.filter(d => d.t <= BUB_LIFE);
+  domes = domes.filter(d => d.t <= d.kit.l);
 }
+const domeHas = (d, q) => Math.hypot(q.x - d.x, (q.y + 0.6 - d.y) / 0.85, q.z - d.z) < d.kit.r, inDome = f => domes.some(d => d.kit.f.includes(f) && domeHas(d, S.p));
 // a bolt crossing into a dome from outside is stopped at the surface
 function domeBlocks(x0, y0, z0, x1, y1, z1) {
   for (const d of domes) {
-    const r = BUB_R * Math.min(1, d.t / 0.25);
+    const r = d.kit.r * Math.min(1, d.t / 0.25);
     const i0 = Math.hypot(x0 - d.x, (y0 - d.y) / 0.85, z0 - d.z) < r, i1 = Math.hypot(x1 - d.x, (y1 - d.y) / 0.85, z1 - d.z) < r;
     if (!i0 && i1) { d.fm.opacity = 0.5; return true; }
   }
@@ -4854,7 +4851,7 @@ function assistTarget() {
 function visorTarget() {
   const P = S.p; let best = null, bd = 1e9; cam.updateMatrixWorld();
   for (const e of enemies) {
-    if (e.dead || Math.hypot(e.x - P.x, e.z - P.z) > VIS_RANGE) continue;
+    if (e.dead || Math.hypot(e.x - P.x, e.z - P.z) > visR()) continue;
     const hy = e.y + (e.type === 'walker' ? 4.4 : 1.86 * e.D.scale);
     _ta.set(e.x, hy, e.z).project(cam);
     if (_ta.z > 1 || Math.abs(_ta.x) > 0.95 || Math.abs(_ta.y) > 0.95) continue;
@@ -4866,11 +4863,11 @@ function visorTarget() {
 }
 function updateVisor(dt) {
   const P = S.p;
-  if (P.visArm > 0) { P.visArm -= dt; if (P.visArm <= 0) { P.mag = Math.max(P.mag, 1); P.reloadT = 0; P.visT = VIS_DUR + (hasT('g5') ? 3 : 0); if (hasT('g5')) P.odT = P.visT; $('visor').hidden = false; banner('Wraith Sight', 'Hold fire to lock on', 1.2); play('ui.click', { bus: 'ui', g: 0.6 }); } }
+  if (P.visArm > 0) { P.visArm -= dt; if (P.visArm <= 0) { P.mag = Math.max(P.mag, 1); P.reloadT = 0; P.visT = visDur(); P.visX = 0; if (hasT('g5')) P.odT = P.visT; $('visor').hidden = false; banner('Wraith Sight', 'Hold fire to lock on', 1.2); play('ui.click', { bus: 'ui', g: 0.6 }); } }
   if (P.visCd > 0) P.visCd = Math.max(0, P.visCd - dt);
   if (!(P.visT > 0)) return;
   P.visT -= dt;
-  if (P.visT <= 0 || P.dead) { P.visT = 0; P.visCd = VIS_CD; $('visor').hidden = true; $('vtags').innerHTML = ''; return; }
+  if (P.visT <= 0 || P.dead) { P.visT = 0; P.visCd = P.visMax = visCd(); $('visor').hidden = true; $('vtags').innerHTML = ''; return; }
   // lock the aim onto the best head while fire is held
   const tg = visorTarget(); P.visTarget = tg;
   if (tg) {
@@ -4882,7 +4879,7 @@ function updateVisor(dt) {
   // brackets on every head in view, the locked one in red
   let html = '';
   for (const e of enemies) {
-    if (e.dead || Math.hypot(e.x - P.x, e.z - P.z) > VIS_RANGE) continue;
+    if (e.dead || Math.hypot(e.x - P.x, e.z - P.z) > visR()) continue;
     { const hy = e.y + (e.type === 'walker' ? 4.4 : 1.86 * e.D.scale), by = e.y + (e.type === 'walker' ? 2.4 : 1.1 * e.D.scale);   // only what you can actually see
       if (!seeLOS(cam.position.x, cam.position.y, cam.position.z, e.x, hy, e.z) && !seeLOS(cam.position.x, cam.position.y, cam.position.z, e.x, by, e.z)) continue; }
     _ta.set(e.x, e.y + (e.type === 'walker' ? 4.4 : 1.86 * e.D.scale), e.z).project(cam);
@@ -4902,30 +4899,31 @@ function useOverdrive() {
 function fireNade() {
   const P = S.p;
   if (!S.running || P.dead || P.nadeCd > 0 || P.glT >= 0) return;
-  P.nadeCd = NADE_CD * (1 - (PK.nade || 0)); P.glT = 0; P.glFired = false;
+  P.nadeCd = P.nadeMax = nadeCd(); P.glT = 0; P.glFired = false;
   SFX.unfold();
 }
-function launchNade() {
+function launchNade(again) {
   const P = S.p;
   cam.updateMatrixWorld();
   const o = new T.Vector3(-0.3, 0.12, -0.75).applyQuaternion(cam.quaternion).add(cam.position);
-  const v = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(21).add(new T.Vector3(0, 4.5, 0));
-  spawnNade(o.x, o.y, o.z, v.x, v.y, v.z, null);
-  if (NET.on) netSend({ t: 'gl', o: [r2(o.x), r2(o.y), r2(o.z)], v: [r2(v.x), r2(v.y), r2(v.z)] });
+  const kit = nadeKit(), sg = kit.f.includes('s'), v = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(sg ? 48 : 21).add(new T.Vector3(0, sg ? 1 : 4.5, 0));
+  if (hasT('kl2') && !again) P.tw2 = 0.24;
+  spawnNade(o.x, o.y, o.z, v.x, v.y, v.z, null, kit);
+  if (NET.on) netSend({ t: 'gl', ...kit, o: [r2(o.x), r2(o.y), r2(o.z)], v: [r2(v.x), r2(v.y), r2(v.z)] });
   SFX.thump(); addShake(0.45);
   lFlash.visible = true; lFlash.userData.t = 0.06; lFlash.material.rotation = rnd(0, 6);
 }
-function spawnNade(x, y, z, vx, vy, vz, owner) {
+function spawnNade(x, y, z, vx, vy, vz, owner, kit = { r: 5.5, k: 1, f: '' }, sub = 0) {
   const mat = new T.MeshLambertMaterial({ map: TX.gunmetal, emissive: 0x000000 });
-  const m = new T.Mesh(nadeGeo, mat); m.position.set(x, y, z); scene.add(m);
-  nades.push({ m, mat, vx, vy, vz, t: 0, owner, bounces: 0 });
+  const m = new T.Mesh(nadeGeo, mat); m.position.set(x, y, z); if (sub) m.scale.setScalar(0.65); scene.add(m);
+  nades.push({ m, mat, vx, vy, vz, t: 0, owner, bounces: 0, kit, sub });
 }
 function updateNades(dt) {
   for (const n of nades) {
     if (n.done) continue;
     n.t += dt;
     const p = n.m.position;
-    n.vy -= 18 * dt;
+    const sg = kitHas(n, 's'), gv = kitHas(n, 'g'); n.vy -= (sg ? 5 : 18) * dt;
     const nx = p.x + n.vx * dt, nz = p.z + n.vz * dt;
     if (inSolid(nx, p.y, p.z) || !inWorld(nx, p.z)) { n.vx *= -0.5; bounce(n); } else p.x = nx;
     if (inSolid(p.x, p.y, nz) || !inWorld(p.x, nz)) { n.vz *= -0.5; bounce(n); } else p.z = nz;
@@ -4938,35 +4936,39 @@ function updateNades(dt) {
     n.mat.emissive.setHex(Math.sin(n.t * (10 + n.t * 18)) > 0 ? 0xff7a1a : 0x000000);
     let touch = false;
     for (const e of enemies) if (!e.dead && Math.hypot(e.x - p.x, e.z - p.z) < e.D.r + 0.35 && p.y > e.y && p.y < e.y + 2 * e.D.scale) { touch = true; break; }
-    if (touch || n.t > 1.6) explode(n);
+    if (gv && n.t > 0.25) { if (isAuth()) for (const e of enemies) { if (e.dead || e.type === 'turret' || e.type === 'walker') continue; const dx = p.x - e.x, dz = p.z - e.z, d = Math.hypot(dx, dz); if (d < 8 && d > 0.9) { const f = (e.D.hp > 300 ? 14 : 34) * dt / d; e.kx += dx * f; e.kz += dz * f; } } if (Math.random() < dt * 40) { const a = Math.random() * 6.283; spark(p.x + Math.cos(a) * 2.4, p.y + 0.5, p.z + Math.sin(a) * 2.4, 0xb48bff, 1, 0.3, 0); } }
+    if (gv && !sg) touch = false; if (n.sub && n.t < 0.22) touch = false;
+    if (touch || (sg && n.bounces) || n.t > (n.sub ? 0.55 + n.sub * 0.12 : sg ? 2.4 : 1.6)) explode(n);
   }
   nades = nades.filter(n => !n.done);
 }
+const kitHas = (n, c) => n.kit.f.includes(c);
 function bounce(n) { n.bounces++; SFX.clink(n.m.position); }
 function explode(n) {
   n.done = true; scene.remove(n.m);
   const p = n.m.position;
   for (let i = 0; i < 4; i++) spark(p.x, p.y + 0.2, p.z, [0xffc070, 0xff7a1a, 0xfff2c0, 0x8a8a8a][i], 14, 7, 6);
   const fb = new T.Sprite(new T.SpriteMaterial({ map: boomTex, color: 0xffb060, blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
-  fb.position.copy(p); fb.position.y += 0.4; fb.scale.setScalar(3.5); scene.add(fb); booms.push({ s: fb, t: 0 });
+  fb.position.copy(p); fb.position.y += 0.4; fb.scale.setScalar(3.5 * (n.sub ? 0.7 : n.kit.r / 5.5)); scene.add(fb); booms.push({ s: fb, t: 0 });
   const d = Math.hypot(S.p.x - p.x, S.p.y + 1 - p.y, S.p.z - p.z);
   SFX.boom(p); addShake(Math.max(0, 1 - d / 22) * 1.1);
-  if (isAuth()) applyBlast(p.x, p.y, p.z, n.owner || undefined);
+  if (isAuth()) applyBlast(p.x, p.y, p.z, n.owner || undefined, n.kit);
+  if (kitHas(n, 'c')) for (let i = 0; i < 3; i++) { const a = i * 2.094 + p.x * 3; spawnNade(p.x, p.y + 0.3, p.z, Math.cos(a) * 5.5, 6, Math.sin(a) * 5.5, n.owner, { r: n.kit.r * 0.7, k: n.kit.k * 0.4, f: kitHas(n, 't') ? 't' : '' }, i + 1); }
 }
 let booms = [];
 function updateBooms(dt) {
   for (const b of booms) { b.t += dt; const life = b.life || 0.35; b.s.scale.setScalar((b.grow ? 30 : 3.5) + b.t * (b.grow || 10)); b.s.material.opacity = Math.max(0, 1 - b.t / life); if (b.t > life) scene.remove(b.s); }
   booms = booms.filter(b => b.t <= (b.life || 0.35));
 }
-function applyBlast(x, y, z, by) {
-  const R = 5.5;
+function applyBlast(x, y, z, by, kit = { r: 5.5, k: 1, f: '' }) {
+  const R = kit.r, burn = kit.f.includes('t');
   for (const e of enemies) {
     if (e.dead) continue;
     const dx = e.x - x, dz = e.z - z, d = Math.hypot(dx, (e.y + 1) - y, dz);
     if (d < R) {
       const f = 1 - d / R, k = e.type === 'heavy' ? 6 : 16;
       e.kx += dx / (d || 1) * k * f; e.kz += dz / (d || 1) * k * f; e.vy = (e.type === 'heavy' ? 2 : 6) * f;
-      hurtEnemy(e, (25 + 115 * f) * abilOf(by), false, 'nade', by);
+      const hit = (25 + 115 * f) * abilOf(by) * kit.k; if (burn) e.brn = { t: 3, k: 0.3, d: hit * 0.09, by }; hurtEnemy(e, hit, false, 'nade', by);
     }
   }
 }
@@ -5035,7 +5037,7 @@ function update(dt) {
     P.assistAds = CFG.autoFire !== false && P.adsHold > 0 && !(P.visT > 0);
   }
   const adsOn = input.ads || input.adsToggle || !!P.assistAds;
-  const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (P.runT > 0 ? 1.3 : 1) * (P.slipT > 0 ? 1.3 : 1) * (GS.move || 1) * (P.carry ? 0.76 : 1);
+  const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (P.runT > 0 ? 1.3 : 1) * (P.slipT > 0 ? 1.3 : 1) * (P.visT > 0 && hasT('kw1') ? 1.25 : 1) * (GS.move || 1) * (P.carry ? 0.76 : 1);
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   const air = P.launch ? 0.25 : 1;
   P.x += (fx * iy + rx * ix) * speed * dt * air; P.z += (fz * iy + rz * ix) * speed * dt * air;
@@ -5114,7 +5116,7 @@ function update(dt) {
   if (P.swapT > 0) P.swapT = Math.max(0, P.swapT - dt);
   P.pulseCd = Math.max(0, P.pulseCd - dt);
   P.recoil *= Math.pow(0.012, dt);
-  for (const k of ['bubCd', 'odCd', 'odT', 'swT', 'swCd', 'momT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt);
+  for (const k of ['bubCd', 'odCd', 'odT', 'swT', 'swCd', 'momT', 'avT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt); if (P.avN && !(P.avT > 0)) P.avN = 0; if (P.tw2 > 0 && (P.tw2 -= dt) <= 0 && !P.dead && !P.downed) launchNade(1);
   updateDomes(dt);
   P.bloom = Math.max(0, (P.bloom || 0) - dt * 2.6);
   P.runT = Math.max(0, (P.runT || 0) - dt); P.slipT = Math.max(0, (P.slipT || 0) - dt);
@@ -5125,11 +5127,11 @@ function update(dt) {
 
   // shields
   P.sinceHit += dt; if (dealV('noShield', 0)) { P.shield = 0; P.sinceHit = 0; }
-  if (P.sinceHit > Math.max(0.8, (hasT('s2') ? 2.5 : 3.5) - (PK.shDelay || 0)) && P.shield < P.shMax) {
+  if (P.sinceHit > Math.max(0.8, (hasT('s2') ? 2.5 : 3.5) - (PK.shDelay || 0)) && P.shield < P.shMax && !PK.noSh) {
     if (!P.recharging) { P.recharging = true; SFX.recharge(); }
     P.shield = Math.min(P.shMax, P.shield + (38 + (P.shMax - 100) * 0.3) * (1 + (PK.shRate || 0)) * dt);
   } else P.recharging = false;
-  if (P.shield <= 0.01 && !P.recharging && !dealV('noShield', 0)) { P.beepT -= dt; if (P.beepT <= 0) { SFX.beep(); P.beepT = 0.36; } } else P.beepT = 0;
+  if (P.shield <= 0.01 && !P.recharging && !PK.noSh && !dealV('noShield', 0)) { P.beepT -= dt; if (P.beepT <= 0) { SFX.beep(); P.beepT = 0.36; } } else P.beepT = 0;
   P.hurt = Math.max(0, P.hurt - dt * 1.2);
   if (P.lagHp > P.hp) { P.lagT -= dt; if (P.lagT <= 0) P.lagHp = Math.max(P.hp, P.lagHp - 70 * dt); } else P.lagHp = P.hp;
 
@@ -5353,32 +5355,114 @@ function updateWeaponBar() {
   el.style.transform = 'scaleX(1)'; el.style.background = g ? g.col : ''; $('wName').textContent = g ? g.name : wById(curW).name; $('wName').style.color = g ? g.col : '';
 }
 const xpNeed = l => Math.round(2000 + 600 * (l - 1) + 25 * (l - 1) ** 2);
-// ---------- Soldier talents ----------
-// Three branches climb from the bottom: Gunner (weapon handling), Survivor (shields and cover),
-// Berserker (aggression). Talent points come from a separate, much slower XP track.
-const TALENTS = [
-  { id: 'g1', c: 0, r: 1, name: 'Steady Hands', desc: '15% less recoil.' },
-  { id: 'g2', c: 0, r: 2, name: 'Quick Hands', desc: 'Reloads 20% faster.', req: ['g1'] },
-  { id: 'g3', c: 0, r: 3, name: 'Extended Cells', desc: '25% larger magazine.', req: ['g2'] },
-  { id: 'g4', c: 0, r: 4, name: 'Armour Piercing', desc: '12% more weapon damage.', req: ['g3', 's3'] },
-  { id: 'g5', c: 0, r: 5, name: 'Wraith Overdrive', desc: 'Wraith Sight lasts 3 seconds longer, and while it runs your magazine never empties and you fire 30% faster.', req: ['g4'] },
-  { id: 's1', c: 1, r: 1, name: 'Bubble Shield', desc: 'E ability: drop a dome for 8 seconds that stops enemy fire. You can shoot out of it. 30 second cooldown.', ab: 'E' },
-  { id: 's2', c: 1, r: 2, name: 'Quick Recovery', desc: 'Shields start recharging a second sooner.', req: ['s1'] },
-  { id: 's3', c: 1, r: 3, name: 'Hardened Shields', desc: 'Take 20% less damage.', req: ['s2'] },
-  { id: 's4', c: 1, r: 4, name: 'Second Wind', desc: 'When your shield breaks, take half damage for 2 seconds. Once every 20 seconds.', req: ['s3'] },
-  { id: 's5', c: 1, r: 5, name: 'Last Stand', desc: 'Once per wave, a hit that would down you leaves you on 1 health with full shields.', req: ['s4'] },
-  { id: 'b1', c: 2, r: 1, name: 'Bloodrush', desc: 'Kills restore 10 shield.' },
-  { id: 'b2', c: 2, r: 2, name: 'Momentum', desc: 'Move 12% faster for 4 seconds after a kill.', req: ['b1'] },
-  { id: 'b3', c: 2, r: 3, name: 'Close Quarters', desc: '20% more damage to enemies within 8 metres.', req: ['b2'] },
-  { id: 'b4', c: 2, r: 4, name: 'Frenzy', desc: 'Every kill takes 1.5 seconds off your ability cooldowns.', req: ['b3', 's3'] },
-  { id: 'b5', c: 2, r: 5, name: 'Rampage', desc: 'Below 35 health you deal 35% more damage and kills heal 5 health.', req: ['b4'] }
+// ================= the talent tree =================
+// One point for every level. Six arms grow out of the middle and two rings join them, so any corner can be reached from
+// any other. Small nodes add a little, named ones change how something works, keystones give and take, and sockets hold
+// the cores that bosses and high alerts leave behind.
+const TARM = [
+  { k: 'G', n: 'Gunner', c: '#f8b04c', n5: ['g1', 'g2', 'g3', 'g4', 'g6'], key: ['kg1', 'kg2'], s: [{ dmg: .02 }, { reload: .02 }, { reload: .03 }, { crit: .04 }, { crit: .05 }, { mag: .04 }, { dmg: .02 }, { res: .06 }, { dmg: .03 }] },
+  { k: 'W', n: 'Sight', c: '#c48bff', n5: ['w1', 'w2', 'g5', 'w3', 'w4'], key: ['kw1', 'kw2'], s: [{ crit: .03 }, { vcd: .04 }, { vcd: .04 }, { crit: .04 }, { vcd: .05 }, { crit: .04 }, { vcd: .04 }, { mv: .01 }, { crit: .06 }] },
+  { k: 'B', n: 'Berserker', c: '#ff6a58', n5: ['b1', 'b2', 'b3', 'b4', 'b5'], key: ['kb1', 'kb2'], s: [{ hp: 4 }, { dmg: .02 }, { mv: .01 }, { mv: .015 }, { hp: 6 }, { dmg: .02 }, { dmg: .02 }, { rate: .015 }, { dmg: .03 }] },
+  { k: 'L', n: 'Launcher', c: '#ff9a3c', n5: ['l1', 'l2', 'l3', 'l4', 'l5'], key: ['kl1', 'kl2'], s: [{ nade: .03 }, { ab: .05 }, { ab: .05 }, { nade: .03 }, { ab: .06 }, { nade: .03 }, { ab: .05 }, { nade: .04 }, { ab: .08 }] },
+  { k: 'D', n: 'Dome', c: '#5cc8ff', n5: ['d1', 'd2', 'd3', 'd4', 'd5'], key: ['kd1', 'kd2'], s: [null, { dcd: .04 }, { sh: 5 }, { dcd: .04 }, { sh: 6 }, { dcd: .04 }, { shRate: .05 }, { dcd: .05 }, { sh: 8 }] },
+  { k: 'V', n: 'Survivor', c: '#6fe08a', n5: ['s2', 's3', 's4', 'v1', 's5'], key: ['kv1', 'kv2'], s: [{ hp: 5 }, { sh: 5 }, { dr: .01 }, { hp: 6 }, { dr: .015 }, { shRate: .05 }, { sh: 6 }, { sh: 6 }, { hp: 10 }] }
 ];
-const BRANCHES = ['Gunner', 'Survivor', 'Berserker'];
-if (!prog.tal) prog.tal = { xp: 0, earned: 0, picks: [] };
-const tNeed = n => 15000 + 7500 * n;                       // far slower than levelling
-const hasT = id => prog.tal.picks.includes(id);
-const tPoints = () => prog.tal.earned - prog.tal.picks.length;
-const canPick = t => !hasT(t.id) && tPoints() > 0 && (!t.req || t.req.some(hasT));
+const TDEF = {
+  g1: ['Steady Hands', '15% less recoil.'], g2: ['Quick Hands', 'Reloads 20% faster.'], g3: ['Extended Cells', '25% larger magazine.'], g4: ['Armour Piercing', '12% more weapon damage.'],
+  g6: ['Marksman', 'Headshots deal 25% more damage.', { crit: .25 }],
+  w1: ['Far Sight', 'Wraith Sight locks on out to 65 metres instead of 40.'], w2: ['Cold Read', 'Wraith Sight recharges 20% sooner.', { vcd: .2 }],
+  g5: ['Wraith Overdrive', 'Wraith Sight lasts 3 seconds longer, and while it runs your magazine never empties and you fire 30% faster.'],
+  w3: ['Reaper', 'Every kill during Wraith Sight adds half a second to it, up to 5 seconds.'], w4: ['Marked', 'Shots fired during Wraith Sight deal 30% more damage.'],
+  b1: ['Bloodrush', 'Kills restore 10 shield.'], b2: ['Momentum', 'Move 12% faster for 4 seconds after a kill.'], b3: ['Close Quarters', '20% more damage to enemies within 8 metres.'],
+  b4: ['Frenzy', 'Every kill takes 1.5 seconds off your launcher and dome.'], b5: ['Rampage', 'Below 35 health you deal 35% more damage and kills heal 5 health.'],
+  l1: ['Wide Charge', 'The blast reaches 30% further.'], l2: ['Cluster Charge', 'The blast throws out three smaller charges, each 40% as strong.'], l3: ['Thermite', 'Everything caught in the blast burns for 3 seconds.'],
+  l4: ['Gravity Charge', 'The grenade drags enemies towards it until it goes off. It no longer explodes on touch.'], l5: ['Quick Rack', 'Each enemy the launcher kills takes a second off its recharge.'],
+  s1: ['Bubble Shield', 'E ability: drop a dome for 8 seconds that stops enemy fire. You can shoot out of it. 30 second cooldown.'],
+  d1: ['Wide Dome', 'The dome is 30% larger.'], d2: ['Field Hospital', 'The dome heals everybody inside: 5 health and 15 shield a second.'], d3: ['Long Hold', 'The dome lasts 4 seconds longer.'],
+  d4: ['Charged Air', 'Anybody shooting from inside the dome deals 20% more damage.'], d5: ['Static Field', 'Enemies that walk into the dome are slowed to half speed.'],
+  s2: ['Quick Recovery', 'Shields start recharging a second sooner.'], s3: ['Hardened Shields', 'Take 20% less damage.'], s4: ['Second Wind', 'When your shield breaks, take half damage for 2 seconds. Once every 20 seconds.'],
+  v1: ['Field Medic', 'Revive squadmates in half the time. 20 more shield.', { sh: 20 }], s5: ['Last Stand', 'Once per wave, a hit that would down you leaves you on 1 health with full shields.'],
+  kg1: ['Heavy Loads', 'Weapons deal 35% more damage.', 0, { dmg: 1.35, rate: 1.2 }, 'You fire 20% slower.'], kg2: ['Lead Rain', 'You fire 20% faster.', { recoil: -.4 }, { rate: .8 }, '40% more recoil.'],
+  kw1: ['Ghost Walk', 'While Wraith Sight is up you take 60% less damage and move 25% faster.', 0, 0, 'Wraith Sight lasts 2 seconds less.'], kw2: ['Quick Draw', 'Wraith Sight recharges in 50 seconds instead of 120.', 0, 0, 'It lasts half as long.'],
+  kb1: ['Blood Price', 'Every kill heals 4 health.', 0, { sh: .6 }, 'Your shield is 40% smaller.'], kb2: ['Avalanche', 'Every kill adds 4% weapon damage, up to 40%.', 0, 0, 'It is all lost after 5 seconds without a kill.'],
+  kl1: ['Siege Round', 'The launcher fires flat and fast, explodes on contact and hits twice as hard.', 0, { nd: 2, ncd: 1.6 }, 'It recharges 60% slower.'], kl2: ['Twin Rack', 'The launcher fires two grenades, one after the other.', 0, { nd: .7 }, 'Each hits 30% softer.'],
+  kd1: ['Final Burst', 'The dome explodes when it runs out, about as hard as two grenades.', 0, { dcd: 1.25 }, 'The dome recharges 25% slower.'], kd2: ['Escort Dome', 'The dome moves with you.', 0, 0, 'It is 30% smaller.'],
+  kv1: ['All Shield', 'Your shield is 80% larger.', { hp: -40 }, { sh: 1.8 }, '40 less health.'], kv2: ['Juggernaut', 'Take 30% less damage.', { mv: -.12 }, { hurt: .7 }, 'You move 12% slower.'],
+  h0: ['Steady Eye', '15% more headshot damage and 10% less recoil.', { crit: .15, recoil: .1 }], h1: ['Hunter', 'Move 5% faster and deal 4% more damage.', { mv: .05, dmg: .04 }], h2: ['Demolitionist', 'Ability damage up by 25%.', { ab: .25 }],
+  h3: ['Engineer', 'Launcher and dome recharge 12% sooner.', { nade: .12, dcd: .12 }], h4: ['Bastion', '20 more shield and 15 more health.', { sh: 20, hp: 15 }], h5: ['Deep Pockets', '30% more spare ammo and 10% larger magazines.', { res: .3, mag: .1 }]
+};
+const TSTAT = { dmg: 'weapon damage', crit: 'headshot damage', reload: 'faster reloads', mag: 'magazine size', recoil: 'less recoil', rate: 'fire rate', sh: 'shield', hp: 'health', dr: 'less damage taken', mv: 'move speed', shRate: 'faster shield recharge', nade: 'faster launcher recharge', ab: 'ability damage', dcd: 'faster dome recharge', vcd: 'faster Sight recharge', xp: 'XP', cr: 'credits', res: 'spare ammo' };
+const tStat = (k, v) => k === 'sh' || k === 'hp' ? `${v < 0 ? '−' : '+'}${Math.abs(Math.round(v))} ${TSTAT[k]}` : `${v < 0 ? '−' : ''}${+Math.abs(v * 100).toFixed(1)}% ${/^(faster|less)/.test(TSTAT[k]) ? '' : v < 0 ? '' : 'more '}${TSTAT[k]}`;
+const TREE = {}, TEDGE = [];
+(() => {
+  const put = (id, r, a, o) => { const q = a * Math.PI / 180; TREE[id] = { id, x: Math.cos(q) * r * 68, y: Math.sin(q) * r * 68, to: [], ...o }; return id; };
+  const tie = (...L) => { for (let i = 1; i < L.length; i++) { TEDGE.push([L[i - 1], L[i]]); TREE[L[i - 1]].to.push(L[i]); TREE[L[i]].to.push(L[i - 1]); } };
+  const named = (id, r, a, t, i) => { const d = TDEF[id]; return put(id, r, a, { t, n: d[0], d: d[1], st: d[2] || null, m: d[3] || null, dn: d[4] || '', arm: i }); };
+  put('0', 0, 0, { t: 'root', n: 'Soldier' });
+  TARM.forEach((A, i) => {
+    const a = A.a = -90 + i * 60, S_ = (j, r, o) => put(A.k + j, r, a + o, { t: 'small', st: A.s[j], arm: i });
+    const a0 = A.s[0] ? S_(0, 1.2, 0) : named('s1', 1.2, 0 + a, 'big', i), a1 = S_(1, 2, 0), n = A.n5.map((id, j) => named(id, [2.95, 4.6, 4.6, 5.45, 7.5][j], a + [0, -14, 14, 0, 0][j], 'big', i)), k = A.key.map((id, j) => named(id, 7.8, a + (j ? 15 : -15), 'key', i));
+    tie('0', a0, a1, n[0], S_(2, 3.75, -11), n[1], S_(3, 5.5, -11.5), S_(4, 6.45, -15), k[0]); tie(n[0], S_(5, 3.75, 11), n[2], S_(6, 5.5, 11.5), S_(7, 6.45, 15), k[1]);
+    tie(A.k + 3, n[3], A.k + 6); tie(n[3], S_(8, 6.45, 0), n[4]);
+  });
+  const ring = [{ xp: .01 }, { cr: .01 }, { hp: 4 }, { sh: 4 }], outer = [{ crit: .05 }, { mv: .015 }, { ab: .06 }, { dcd: .05 }, { sh: 8 }, { res: .08 }];
+  TARM.forEach((A, i) => {
+    const B = TARM[(i + 1) % 6], a = A.a;
+    tie(A.n5[0], put('r' + i + 'a', 2.95, a + 20, { t: 'small', st: ring[i % 4], arm: -1 }), put('r' + i + 'b', 2.95, a + 40, { t: 'small', st: ring[(i + 1) % 4], arm: -1 }), B.n5[0]);
+    tie(A.k + 7, put('o' + i, 6.45, a + 30, { t: 'sock', n: 'Core socket', d: 'Holds one core. Cores drop from Crab Walkers and from holding 10 waves on a high alert.', arm: -1 }), B.k + 4);
+    tie('o' + i, put('p' + i, 7.45, a + 30, { t: 'small', st: outer[i], arm: -1 }), named('h' + i, 8.4, a + 30, 'big', -1));
+  });
+  for (const n of Object.values(TREE)) if (n.t === 'small') { const [k, v] = Object.entries(n.st)[0]; n.n = tStat(k, v); n.n = n.n[0].toUpperCase() + n.n.slice(1); n.d = ''; }
+})();
+// Cores: a strong upside that rolls somewhere in its range, and a downside that never changes. One of each kind at a time.
+const pc = x => Math.round(x * 100) + '%';
+const CORES = {
+  glass: { n: 'Glass Heart', c: '#ff5a6a', x: [.5, 1], up: x => `${pc(x)} more weapon damage`, dn: 'Your shield never recharges on its own', f: (a, m, x) => { m.dmg *= 1 + x; PK.noSh = 1; } },
+  spring: { n: 'Hollow Spring', c: '#f8c56c', x: [.3, .5], up: x => `Reloads ${pc(x)} faster`, dn: 'Magazines are 40% smaller', f: (a, m, x) => { a('reload', x); m.mag *= .6; } },
+  titan: { n: 'Titan Marrow', c: '#9ed06a', x: [70, 140], up: x => `${Math.round(x)} more health`, dn: 'You move 18% slower', f: (a, m, x) => { a('hp', x); a('mv', -.18); } },
+  cell: { n: 'Restless Cell', c: '#ffb03a', x: [.35, .55], up: x => `The launcher recharges ${pc(x)} sooner`, dn: 'Its blasts are 35% weaker', f: (a, m, x) => { m.ncd *= 1 - x; m.nd *= .65; } },
+  star: { n: 'Dead Star', c: '#ff7a2c', x: [.7, 1.3], up: x => `Grenades and dome blasts hit ${pc(x)} harder`, dn: 'The launcher recharges 80% slower', f: (a, m, x) => { m.nd *= 1 + x; m.ncd *= 1.8; } },
+  sky: { n: 'Paper Sky', c: '#5cc8ff', x: [.35, .55], up: x => `The dome recharges ${pc(x)} sooner`, dn: 'It lasts half as long', f: (a, m, x) => { m.dcd *= 1 - x; m.dl *= .5; } },
+  watch: { n: 'Long Watch', c: '#c48bff', x: [.3, .5], up: x => `Wraith Sight recharges ${pc(x)} sooner`, dn: 'Weapons deal 12% less damage', f: (a, m, x) => { m.vcd *= 1 - x; m.dmg *= .88; } },
+  breath: { n: 'Last Breath', c: '#d8405a', x: [.4, .8], up: x => `${pc(x)} more weapon damage below half health`, dn: '25 less health', f: (a, m, x) => { PK.lb = x; a('hp', -25); } },
+  bolt: { n: 'Loose Bolt', c: '#8be0d0', x: [.12, .22], up: x => `Move ${pc(x)} faster`, dn: 'You take 25% more damage', f: (a, m, x) => { a('mv', x); m.hurt *= 1.25; } },
+  greed: { n: 'Greedy Eye', c: '#ffe04a', x: [.25, .5], up: x => `${pc(x)} more credits`, dn: 'You take 20% more damage', f: (a, m, x) => { a('cr', x); m.hurt *= 1.2; } },
+  shell: { n: 'Crab Carapace', c: '#e88a5a', x: [60, 120], up: x => `${Math.round(x)} more shield`, dn: 'It starts recharging 2 seconds later', f: (a, m, x) => { a('sh', x); a('shDelay', -2); } },
+  exec: { n: 'Executioner', c: '#f4f0e2', x: [.5, 1], up: x => `Headshots deal ${pc(x)} more damage`, dn: 'Every other shot deals 25% less', f: (a, m, x) => { a('crit', x); PK.body = .25; } }
+};
+const CORE_MAX = 40, coreX = c => { const [a, b] = CORES[c.k].x; return a + (b - a) * c.v / 100; };
+let TS = new Set();
+const hasT = id => TS.has(id);
+const tPoints = () => prog.level + prog.tree.b - prog.tree.n.length;
+// everything still joined to the middle, leaving out one node
+const tJoined = (set, skip) => { const seen = new Set(['0']), q = ['0']; while (q.length) for (const o of TREE[q.pop()].to) if (!seen.has(o) && o !== skip && set.has(o)) { seen.add(o); q.push(o); } seen.delete('0'); return seen; };
+function tPath(id) {   // the cheapest way there from what you own
+  if (hasT(id) || !TREE[id]) return []; const from = {}, q = ['0', ...TS]; for (const o of q) from[o] = 0;
+  for (let i = 0; i < q.length; i++) { if (q[i] === id) break; for (const o of TREE[q[i]].to) if (!(o in from)) { from[o] = q[i]; q.push(o); } }
+  const L = []; for (let c = id; c && !hasT(c) && c !== '0'; c = from[c]) L.unshift(c); return L;
+}
+function treeSync() {
+  if (!prog.tree) { prog.tree = { n: [], s: {}, b: prog.tal ? Math.min(15, prog.tal.earned | 0) : 0 }; if (prog.tal && prog.tal.picks && prog.tal.picks.length) prog.tree.nw = 1; }   // talents used to have their own XP: those points stay yours, unspent
+  delete prog.tal; if (!Array.isArray(prog.cores)) prog.cores = []; prog.cores = prog.cores.filter(c => CORES[c.k]);
+  const T_ = prog.tree; T_.n = [...tJoined(new Set(T_.n.filter(i => TREE[i])))]; if (T_.n.length > prog.level + T_.b) T_.n = [...tJoined(new Set(T_.n.slice(0, prog.level + T_.b)))]; TS = new Set(T_.n);
+  const used = new Set(); for (const s in T_.s) { const c = prog.cores.find(q => q.i === T_.s[s]); if (!c || !hasT(s) || used.has(c.k)) delete T_.s[s]; else used.add(c.k); }
+}
+const PM = () => ({ dmg: 1, hurt: 1, nd: 1, ncd: 1, dcd: 1, dl: 1, vcd: 1, mag: 1, rate: 1, sh: 1 });
+function treeStats(add) {
+  const mul = o => { for (const k in o) PK.m[k] *= o[k]; };
+  for (const id of TS) { const n = TREE[id]; for (const k in n.st || {}) add(k, n.st[k]); if (n.m) mul(n.m); }
+  for (const s in prog.tree.s) { const c = prog.cores.find(q => q.i === prog.tree.s[s]); if (c) CORES[c.k].f(add, PK.m, coreX(c)); }
+}
+function rollCore(p, sure) {
+  if (!S || !S.running || (Math.random() >= p && !(sure && !prog.c1))) return; const K = Object.keys(CORES), c = { i: prog.cn = (prog.cn || 0) + 1, k: K[Math.random() * K.length | 0], v: Math.round(100 * Math.random() ** 1.6) };
+  prog.c1 = 1; if (prog.cores.length >= CORE_MAX) { addMat(1, 3); banner('Core broken down', 'You are carrying 40 already · 3 flux', 2.4); saveProg(); return; }
+  c.nw = 1; prog.cores.push(c); (S.cores = S.cores || []).push(c); saveProg(); setTimeout(() => { banner(CORES[c.k].n, 'Core found · it goes in a socket on your talent tree', 3.4); play('loot.rare', { bus: 'ui', g: 0.9 }); }, 2600);
+}
+const nadeCd = () => Math.max(1.5, NADE_CD * (1 - (PK.nade || 0)) * PK.m.ncd), bubCd = () => BUB_CD * PK.m.dcd * Math.max(.3, 1 - (PK.dcd || 0)), visCd = () => (hasT('kw2') ? 50 : VIS_CD) * PK.m.vcd * Math.max(.35, 1 - (PK.vcd || 0));
+const visDur = () => Math.max(1.5, (VIS_DUR + (hasT('g5') ? 3 : 0) - (hasT('kw1') ? 2 : 0)) * (hasT('kw2') ? .5 : 1)), visR = () => hasT('w1') ? 65 : VIS_RANGE;
+const nadeKit = () => ({ r: r2(5.5 * (hasT('l1') ? 1.3 : 1)), k: r2(PK.m.nd), f: (hasT('l2') ? 'c' : '') + (hasT('l3') ? 't' : '') + (hasT('l4') ? 'g' : '') + (hasT('kl1') ? 's' : '') });
+const domeKit = () => ({ r: r2(BUB_R * (hasT('d1') ? 1.3 : 1) * (hasT('kd2') ? .7 : 1)), l: r2((BUB_LIFE + (hasT('d3') ? 4 : 0)) * PK.m.dl), k: r2(PK.m.nd), f: (hasT('d2') ? 'h' : '') + (hasT('d4') ? 'o' : '') + (hasT('d5') ? 'c' : '') + (hasT('kd1') ? 'x' : '') + (hasT('kd2') ? 'm' : '') });
+const kitIn = (m, r, l) => ({ r: Math.max(1, Math.min(9, +m.r || r)), l: Math.max(1, Math.min(14, +m.l || l || 8)), k: Math.max(.1, Math.min(8, +m.k || 1)), f: String(m.f || '').slice(0, 6) });   // what another player says their talents do, kept within reason
 const saveProg = () => { try { localStorage.setItem('kessa-prog', JSON.stringify(prog)); } catch (e) {} queueSync(); };
 // ================= credits: what every run is about =================
 // S.score is this run's haul. It is banked into prog.cr when the run ends; crates, gear, finishes and suit colours cost it.
@@ -5392,6 +5476,7 @@ function profInit() {
   if (!prog.own) prog.own = [];
   if (!prog.rep) { prog.rep = {}; for (const [k, q] of Object.entries(prog.ws || {})) if (q && q.w > 0) prog.rep[k] = q.w * 35; delete prog.ws; }   // waves held before standing existed count towards it
   if (!prog.mat) prog.mat = [0, 0, 0];
+  treeSync();
 }
 profInit();
 // ================= every chance in the game lives here =================
@@ -5401,10 +5486,11 @@ const ODDS = {
   dry: 0.0012,                                                                               // added for each kill since the last drop
   kill: [80, 17.5, 2.27, 0.2, 0.02], boss: [0, 80, 18.8, 1.1, 0.1], shop: [0, 80, 19.6, 0.4, 0],
   mats: [0.135, 0.018, 0.0012],                                                               // salvage, flux, core per kill (big enemies ×4)
+  core: { boss: 0.07, alert: 0.25 },                                                          // talent cores: a Crab Walker, and the last goal of a high alert (your first one always has a core)
   chit: 0.45, gold: 32,                                                                       // credit chits; gold targets per thousand enemies
   attach: [0.04, 0.18, 0.4, 0.65, 0.9], skin: [0.12, 0.35, 0.65, 0.9, 1], element: [0, 0.08, 0.2, 0.38, 0.6]
 };
-let PK = { leg: {} };                       // what your shield, armour and module add up to
+let PK = { leg: {}, m: PM() };                       // what your shield, armour and module add up to
 const cash = { shown: 0, pend: 0, last: null };
 function bankAdd(n) { prog.cr = Math.max(0, Math.round(prog.cr + n)); }
 function earn(n, src, o = {}) {
@@ -5490,7 +5576,7 @@ const glv = it => it.l + (it.u || 0) * 3;
 const slotLvls = best => GSLOTS.map(sl => { if (!best) { const it = eqItem(sl); return it ? glv(it) : LV_NONE; } let m = LV_NONE; for (const it of prog.gear.it) if (gearOf(it).slot === sl) m = Math.max(m, glv(it)); return m; });
 const avg_ = a => a.reduce((x, y) => x + y, 0) / a.length, gearLvl = () => avg_(slotLvls()), bestLvl = () => avg_(slotLvls(true));
 // how strong your launcher, shockwave and missile are, and how much of a hit gets through
-const abil = () => lvDmg(PK.gl || LV_NONE) * (PK.m4 ? 1.75 : 1), abilOf = by => !by || by === NET.id ? abil() : ((NET.peers.get(by) || {}).ap || 1);
+const abil = () => lvDmg(PK.gl || LV_NONE) * (PK.m4 ? 1.75 : 1) * (1 + (PK.ab || 0)), abilOf = by => !by || by === NET.id ? abil() : ((NET.peers.get(by) || {}).ap || 1);
 // what a find is worth: around the best you own, a little more when you are fighting above your level, never far past the wave it fell on
 const LV_ROLL = [[-10, 0.9], [-7, 1.4], [-3, 2.6], [0, 4], [2, 7]];   // a slow climb on purpose: roughly a hundred runs to level 85
 function rollLvl(r, o) { if (o.l) return o.l; const b = Math.max(LV0, bestLvl()), [a, c] = LV_ROLL[r]; let l = b + a + Math.random() * (c - a) + (o.add || 0); if (o.run) l = Math.min(recLvl() + 10 + (o.add || 0) * 2, l + Math.max(0, Math.min(1.5, (recLvl() - b) * 0.015))); return Math.max(1, Math.round(l)); }
@@ -5567,10 +5653,11 @@ const itemById = id => prog.gear.it.find(i => i.i === id), eqItem = slot => item
 // the gun you are holding is a gear item if one is equipped in that slot
 function gunItem(id) { for (const s of ['primary', 'sidearm']) { const it = eqItem(s); if (it && gearOf(it).gun === id) return it; } return null; }
 function calcGear() {
-  PK = { leg: {} }; for (const s of GSLOTS) { if (s === 'primary' || s === 'sidearm') continue; const it = eqItem(s); if (!it) continue; const g = gearOf(it); for (const k in g.st) PK[k] = (PK[k] || 0) + g.st[k]; if (g.leg) PK.leg[g.leg] = 1; }
+  PK = { leg: {}, m: PM() }; for (const s of GSLOTS) { if (s === 'primary' || s === 'sidearm') continue; const it = eqItem(s); if (!it) continue; const g = gearOf(it); for (const k in g.st) PK[k] = (PK[k] || 0) + g.st[k]; if (g.leg) PK.leg[g.leg] = 1; }
   const add = (k, v) => PK[k] = (PK[k] || 0) + v; for (const [q, n] of setCount()) { const i = SETS.indexOf(q); if (n >= 2) [() => add('crit', 0.15), () => add('nade', 0.2), () => add('sh', 25), () => add('mv', 0.06), () => add('cr', 0.1)][i](); if (n >= 4) { PK['hmktn'[i] + '4'] = 1; if (i === 2) { add('shDelay', 1); add('shRate', 0.5); } } }
+  treeStats(add);
   const L = slotLvls(); PK.gl = avg_(L); PK.tl = avg_(L.slice(2)); PK.tou = lvTou(PK.tl); PK.nade = Math.min(0.75, PK.nade || 0);
-  if (S && S.p) { const P = S.p; P.hpMax = 100 + (PK.hp || 0); P.shMax = 100 + (PK.sh || 0); P.hp = Math.min(P.hp, P.hpMax); P.shield = Math.min(P.shield, P.shMax); }
+  if (S && S.p) { const P = S.p; P.hpMax = Math.max(20, 100 + (PK.hp || 0)); P.shMax = Math.round((100 + (PK.sh || 0)) * PK.m.sh); P.hp = Math.min(P.hp, P.hpMax); P.shield = Math.min(P.shield, P.shMax); }
 }
 function gearGun() {
   calcGear(); const it = gunItem(curW), g = it && gearOf(it); GS.gear = g; GS.crit = PK.crit || 0; GS.el = GS.leg = null;
@@ -5578,10 +5665,11 @@ function gearGun() {
   else GS.dmg *= lvDmg(LV_NONE);
   { const n = masLvl(curW); GS.dmg *= 1 + n * 0.03; GS.reload *= 1 - n * 0.02; if (GS.shell) GS.shell *= 1 - n * 0.02; }
   if (PK.mag) GS.mag = Math.round(GS.mag * (1 + PK.mag)); if (PK.reload) { GS.reload *= 1 - PK.reload; if (GS.shell) GS.shell *= 1 - PK.reload; } if (PK.rate) GS.rate *= 1 - PK.rate; if (PK.recoil) GS.recoil *= 1 - Math.min(0.6, PK.recoil);
+  GS.rate *= PK.m.rate; if (PK.m.mag !== 1) GS.mag = Math.max(1, Math.round(GS.mag * PK.m.mag));
   if (PK.res) { GS.maxRes = Math.round(GS.maxRes * (1 + PK.res)); GS.reserve = Math.round(GS.reserve * (1 + PK.res)); }
   if (PK.mv) GS.move = (GS.move || 1) * (1 + PK.mv);
 }
-const gearHitMul = head => { const P = S.p; return dealV('dmg') * (1 + (PK.dmg || 0)) * (head ? 1 + (GS.crit || 0) : 1) * (PK.leg.full && P.shield >= P.shMax - 0.5 ? 1.25 : 1) * (GS.leg === 'ramp' ? 1 + 0.15 * Math.min(6, P.ramp || 0) : 1) * (PK.leg.cold && P.mag === GS.mag - 1 ? 3 : 1); };
+const gearHitMul = head => { const P = S.p; return dealV('dmg') * PK.m.dmg * (1 + (PK.dmg || 0)) * (head ? 1 + (GS.crit || 0) : 1 - (PK.body || 0)) * (PK.lb && P.hp < P.hpMax / 2 ? 1 + PK.lb : 1) * (PK.leg.full && P.shield >= P.shMax - 0.5 ? 1.25 : 1) * (GS.leg === 'ramp' ? 1 + 0.15 * Math.min(6, P.ramp || 0) : 1) * (PK.leg.cold && P.mag === GS.mag - 1 ? 3 : 1); };
 // damage that isn't a bullet: the host applies it, everyone else asks the host to
 function strike(e, d, chill) {
   if (!e || e.dead) return; if (isAuth()) { if (chill) e.chill = 2; if (d > 0) hurtEnemy(e, d, false, 'gear'); }
@@ -5626,7 +5714,7 @@ function rollGear(e) {
   S.dry = 0; const luck = (PK.luck || 0) + S.wave * 0.02 + runThr * 0.15; for (let i = e.type === 'walker' ? 2 : 1; i > 0; i--) dropGear(mkItem(rollR(luck, 0, e.type === 'walker' ? ODDS.boss : ODDS.kill), { run: 1, add: e.type === 'walker' ? 1 : 0 }), e.x + rnd(-0.6, 0.6), e.y, e.z + rnd(-0.6, 0.6));
 }
 // ---- crafting materials
-const MATN = ['Salvage', 'Flux', 'Prism core'], MATC = ['#c9a878', '#55b8d0', '#f06ad0'];
+const MATN = ['Salvage', 'Flux', 'Prism'], MATC = ['#c9a878', '#55b8d0', '#f06ad0'];
 const matIcon = i => { const k = 'mat' + i; if (gTex[k]) return gTex[k]; const c = document.createElement('canvas'); c.width = c.height = 9; const g = c.getContext('2d'), s = [['.........', '...##.#..', '..#22###.', '.#2####3.', '.##3.###.', '..#..#3#.', '.###.33..', '..##.....', '.........'], ['.........', '...###...', '..#222#..', '...###...', '..#2##3..', '..#2##3..', '..####3..', '...333...', '.........'], ['....#....', '...#2#...', '..#22##..', '.#222###.', '#22######', '.##333##.', '..#33##..', '...#3#...', '....#....']][i];
   const C = new T.Color(MATC[i]), hi = '#' + C.clone().lerp(new T.Color('#fffbe8'), 0.6).getHexString(), lo = '#' + C.clone().multiplyScalar(0.5).getHexString(); s.forEach((r, j) => [...r].forEach((v, x) => { if (v !== '.') { g.fillStyle = v === '2' ? hi : v === '3' ? lo : MATC[i]; g.fillRect(x, j, 1, 1); } })); return gTex[k] = c.toDataURL(); };
 const matTxt = (i, n) => `<span class="mt" title="${MATN[i]}"><img alt="${MATN[i]}" src="${matIcon(i)}">${n.toLocaleString('en-GB')}</span>`;
@@ -5683,7 +5771,7 @@ function updateGear(dt) {
   if (P.mend) { P.hp = Math.min(P.hpMax, P.hp + 45 * dt); P.lagHp = Math.max(P.lagHp, P.hp); if (P.hp >= P.hpMax || P.downed || P.dead) P.mend = 0; }
   if (PK.leg.mend && P.hp > 0 && P.hp < P.hpMax / 2) P.hp = Math.min(P.hpMax / 2, P.hp + 3 * dt);
   for (const e of enemies) {
-    if (e.brn && !e.dead) { const b = e.brn; b.t -= dt; b.k -= dt; if (b.k <= 0) { b.k = 0.4; strike(e, b.d); fxPuff('fire', e.x + rnd(-0.2, 0.2), e.y + rnd(0.6, 1.5) * e.D.scale, e.z + rnd(-0.2, 0.2), { s: 0.35, s1: 0.8, life: 0.4, vy: 1.4 }); } if (b.t <= 0) e.brn = null; }
+    if (e.brn && !e.dead) { const b = e.brn; b.t -= dt; b.k -= dt; if (b.k <= 0) { b.k = 0.4; if (b.by) hurtEnemy(e, b.d, false, 'gear', b.by); else strike(e, b.d); fxPuff('fire', e.x + rnd(-0.2, 0.2), e.y + rnd(0.6, 1.5) * e.D.scale, e.z + rnd(-0.2, 0.2), { s: 0.35, s1: 0.8, life: 0.4, vy: 1.4 }); } if (b.t <= 0) e.brn = null; }
     if (e.chill > 0) { e.chill -= dt; if (Math.random() < dt * 9) spark(e.x + rnd(-0.3, 0.3), e.y + rnd(0.2, 1.6), e.z + rnd(-0.3, 0.3), 0xbfe4ff, 1, 0.6, 0.4); }
     if (e.btyB) { e.btyB.rotation.y = Math.atan2(cam.position.x - e.x, cam.position.z - e.z) - e.g.rotation.y; e.btyS.position.y = 2.45 * e.D.scale + Math.sin(S.t * 4) * 0.08; }
   }
@@ -6013,34 +6101,39 @@ function evWaveClear() { if (S.mod && S.mod.w <= S.wave) S.mod = null; if (S.eli
 function bankRun() { if (!S || S.banked) return; S.banked = 1; prog.con = prog.con.filter(c => !c.done); prog.offer = null; for (const l of loot) if (l.v) { if (l.id === 'chit') { S.score += l.v; S.led.chit = (S.led.chit || 0) + l.v; } else { const i = +l.id[1]; prog.mat[i] = (prog.mat[i] || 0) + l.v; if (S.mats) S.mats[i] += l.v; } } for (const l of loot) scene.remove(l.g); loot.length = 0; sweepGear0(); clearEv(); if (S.risk && S.exResult !== 'out') { const l = Math.round(S.score * S.risk); S.score -= l; S.led.lost = l; } S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.contracts = (stats.contracts || 0) + S.con.filter(c => c.done).length; stats.gear = (stats.gear || 0) + S.loot.length; saveProg(); }
 function sweepGear0() { for (const d of gDrops.slice()) { const it = d.it; it.i = prog.gear.n++; S.loot.push(it); makeRoom(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); } else { it.sold = 1; S.score += gVal(it); S.led.sold = (S.led.sold || 0) + gVal(it); } } clearGear(); }
 const LEDN = [['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['goal', 'High alert goals'], ['sold', 'Gear sold'], ['event', 'Side jobs'], ['exfil', 'Got out alive'], ['lost', 'Lost when you fell'], ['spent', 'Spent in the field']];
+// Two pages, so the first one stays calm: what you banked, what you found, and how far everything moved. The rest is a button away.
 function renderOver() {
-  const m = Math.floor(S.t / 60), sec = String(Math.floor(S.t % 60)).padStart(2, '0'), waves = S.exResult ? S.wave : Math.max(0, S.wave - 1), rec = S.net > 0 && S.net >= (stats.bestHaul || 0), L = S.loot.slice().sort((a, b) => b.r - a.r), max = prog.level >= MAX_LEVEL;
-  const hid = new Set(reduceMotion ? [] : L.filter(sealed));
-  $('overBody').innerHTML = `<div class="ocash"><small>${rec ? 'Best haul yet' : 'Banked'}</small><b id="oCash">0Ȼ</b><div class="oled">${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${k === 'spent' || k === 'lost' ? ' class="neg"' : ''}><span>${n}</span><b>${k === 'spent' || k === 'lost' ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || '<div><span>Nothing earned this time</span></div>'}</div><div class="owal"><span>Your credits</span><b>${CR(prog.cr)}</b></div><div class="ocard" id="oCard"></div></div>
-    <div class="oright"><div class="oxp"><div><small>XP earned</small><b>+${S.xp.toLocaleString('en-GB')}</b><span>Level ${prog.level}${prog.level > S.lv0 ? ` <em>up ${prog.level - S.lv0}</em>` : ''}</span></div><div class="track"><i id="oXpF" style="transform:scaleX(${prog.level > S.lv0 || max ? 0 : (S.xp0 / xpNeed(S.lv0)).toFixed(3)})"></i></div></div>
-    <div class="osec ogl"><small>Best gear level</small><div><b>${Math.floor(bestLvl())}</b>${Math.floor(bestLvl()) > Math.floor(S.gl0 || 0) ? `<em>up ${Math.floor(bestLvl()) - Math.floor(S.gl0 || 0)}</em>` : ''}<span>${bestItems().length ? `${bestItems().length} upgrade${bestItems().length > 1 ? 's' : ''} waiting` : 'Nothing better to put on yet'}</span>${bestItems().length ? '<button class="ghost" id="oBest" type="button">Equip highest</button>' : ''}</div></div>
-    ${S.repR ? `<div class="osec orep"><small>${worldOf(S.repR.id).n} · ${FOLK[S.repR.id]}</small><div><b>${REPN[repRank(S.repR.b)]}</b><em>+${S.repR.n.toLocaleString('en-GB')} standing</em></div><i><s style="width:${(repK(S.repR.b) * 100).toFixed(1)}%"></s></i>${S.repR.up.map(r => `<p>${REPN[r]}: ${REPR[r]}</p>`).join('')}</div>` : ''}${(S.goals || []).length ? `<div class="osec"><small>High alert · ${S.goals.filter(c => c.done).length} of ${S.goals.length} done</small>${S.goals.map(goalRow).join('')}</div>` : ''}
-    <div class="osec"><small>Contracts${S.con.length ? ` · ${S.con.filter(c => c.done).length} of ${S.con.length} completed` : ''}</small>${S.con.map(conRow).join('') || '<p class="stnone">You had none with you. The board on the Aster Vale always has work.</p>'}</div>
-    <div class="osec"><small>Loot collected · ${L.length}</small><div class="oloot">${L.map(i => hid.has(i) ? `<button type="button" class="gt r${i.r}" aria-label="${sealName(i)}, unidentified">${sealIcon(i)}<span>${sealName(i)}</span></button>` : tile(i, '', i.sold ? '<em>Sold</em>' : '')).join('') || '<p class="stnone">No gear dropped this time.</p>'}</div>${S.mats.some(Boolean) ? `<div class="cmats">${S.mats.map((n, i) => n ? matTxt(i, n).replace('</span>', ' ' + MATN[i] + '</span>') : '').join('')}</div>` : ''}</div>
-    <div class="ostat">${[['Waves', waves], ['Kills', S.kills], ['Headshots', S.tr.head || 0], ['Gold targets', S.tr.bounty || 0], ['Time', `${m}:${sec}`]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join('')}</div></div>`;
-  { const b = $('oBest'); if (b) b.addEventListener('click', () => { for (const it of bestItems()) equipItem(it); calcGear(); SFX.level(); b.previousElementSibling.textContent = 'All on'; b.remove(); }); }
+  const m = Math.floor(S.t / 60), sec = String(Math.floor(S.t % 60)).padStart(2, '0'), waves = S.exResult ? S.wave : Math.max(0, S.wave - 1), rec = S.net > 0 && S.net >= (stats.bestHaul || 0), L = S.loot.slice().sort((a, b) => b.r - a.r), C = S.cores || [], max = prog.level >= MAX_LEVEL;
+  const NV = Math.max(4, (innerWidth < 760 ? 6 : 12) - C.length), fold = L.length > NV ? NV - 1 : L.length, hid = new Set(reduceMotion ? [] : L.slice(0, fold).filter(sealed)), up = bestItems().length, gu = Math.floor(bestLvl()) - Math.floor(S.gl0 || 0), won = prog.level - S.lv0, done = a => a.filter(c => c.done).length, some = S.mats.some(Boolean);
+  const cell = (a, b, k, note, id = '') => `<div class="ocell"><div><b>${a}</b><span>${b}</span></div><i class="obar"><s ${id} style="transform:scaleX(${k.toFixed(3)})"></s></i>${note ? `<p>${note}</p>` : ''}</div>`;
+  $('overBody').innerHTML = `<div id="oMain"><div class="ohero"><b id="oCash">0Ȼ</b><span>${rec ? 'Banked · your best haul yet' : 'Banked'}</span></div>
+    <div class="oltop"><b>${L.length + C.length ? 'What you found' : 'No gear this time'}</b>${some ? `<span class="cmats">${S.mats.map((n, i) => n ? matTxt(i, n) : '').join('')}</span>` : ''}${up ? `<button class="ghost" id="oBest" type="button">Equip ${up} upgrade${up > 1 ? 's' : ''}${gu > 0 ? ` · gear level ${Math.floor(bestLvl())}` : ''}</button>` : ''}</div>
+    ${L.length + C.length ? `<div class="olrow"><div class="oloot">${C.map(c => `<button type="button" class="gt cr" style="--rc:${CORES[c.k].c};--rb:#241c30">${gem(CORES[c.k].c, 52)}<span>${CORES[c.k].n}</span></button>`).join('')}${L.map((i, j) => { const f = j >= fold ? 'off' : ''; return hid.has(i) ? `<button type="button" class="gt it r${i.r} ${f}" aria-label="${sealName(i)}, unidentified">${sealIcon(i)}<span>${sealName(i)}</span></button>` : tile(i, 'it ' + f, i.sold ? '<em>Sold</em>' : ''); }).join('')}${fold < L.length ? `<button type="button" class="gt omore" id="oMore"><b>+${L.length - fold}</b><span>more</span></button>` : ''}</div><div class="ocard" id="oCard" hidden></div></div>` : ''}
+    <div class="ocells">${cell(`Level ${prog.level}`, `+${S.xp.toLocaleString('en-GB')} XP`, won || max ? 0 : S.xp0 / xpNeed(S.lv0), won ? `Up ${won} · ${won} talent ${won > 1 ? 'points' : 'point'}` : '', 'id="oXpF"')}
+    ${S.repR ? cell(worldOf(S.repR.id).n, `+${S.repR.n.toLocaleString('en-GB')} standing`, repK(S.repR.b), S.repR.up.map(r => `${REPN[r]}: ${REPR[r]}`).join('<br>')) : ''}
+    ${(S.goals || []).length ? cell('High alert', `${done(S.goals)} of ${S.goals.length}`, done(S.goals) / S.goals.length) : ''}${S.con.length ? cell('Contracts', `${done(S.con)} of ${S.con.length}`, done(S.con) / S.con.length) : ''}</div></div>
+    <div id="oFull" hidden><div><h3>Credits</h3><div class="oled">${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${k === 'spent' || k === 'lost' ? ' class="neg"' : ''}><span>${n}</span><b>${k === 'spent' || k === 'lost' ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || '<div><span>Nothing earned this time</span></div>'}<div class="owal"><span>You now have</span><b>${CR(prog.cr)}</b></div></div></div>
+    <div><h3>The fight</h3><div class="oled">${[['Waves held', waves], ['Kills', S.kills], ['Headshots', S.tr.head || 0], ['Gold targets', S.tr.bounty || 0], ['Time', `${m}:${sec}`]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div></div>
+    <div>${(S.goals || []).length ? `<h3>High alert</h3>${S.goals.map(goalRow).join('')}` : ''}<h3>Contracts</h3>${S.con.map(conRow).join('') || '<p class="stnone">You had none with you. The board on the Aster Vale always has work.</p>'}</div></div>`;
+  $('overLine').textContent = [runMis && runMis.n, `${waves} ${waves === 1 ? 'wave' : 'waves'} held`, `${S.kills} ${S.kills === 1 ? 'kill' : 'kills'}`, `${m}:${sec}`].filter(Boolean).join(' · ');
+  const tab = $('overFullBtn'); tab.textContent = 'Full report'; tab.onclick = () => { const f = $('oFull').hidden; $('oFull').hidden = !f; $('oMain').hidden = f; tab.textContent = f ? 'Back to summary' : 'Full report'; SFX.tick(); };
+  { const b = $('oBest'); if (b) b.addEventListener('click', () => { for (const it of bestItems()) equipItem(it); calcGear(); SFX.level(); b.disabled = true; b.textContent = 'All on'; }); }
+  const q = s => [...$('overBody').querySelectorAll(s)], cells = q('.oloot .it'), crs = q('.oloot .cr'), show = (b, html) => { const same = b.classList.contains('sel'); for (const o of q('.oloot .gt')) o.classList.toggle('sel', o === b && !same); $('oCard').hidden = same; $('oCard').innerHTML = same ? '' : html; $('oCard').classList.toggle('lf', b.offsetLeft + b.offsetWidth / 2 > b.parentNode.offsetWidth / 2); if (!same && innerWidth < 760) $('oCard').scrollIntoView({ block: 'nearest' }); };
   // the outlines are opened one after another, best last
-  const cells = [...$('overBody').querySelectorAll('.oloot .gt')], pick = i => { cells.forEach((o, j) => o.classList.toggle('sel', i === j)); $('oCard').innerHTML = itemCard(L[i], {}); };
-  const reveal = i => { const it = L[i], b = cells[i]; if (!hid.has(it) || !b.isConnected) return; hid.delete(it); b.innerHTML = gIcon(it) + `<span>${gearOf(it).name}</span>` + (it.sold ? '<em>Sold</em>' : ''); b.classList.add('rev'); b.setAttribute('aria-label', gearOf(it).name); play(it.r >= 3 ? 'loot.rare' : 'loot', { bus: 'ui', g: 0.5 + it.r * 0.12 }); if (it.r === 4) { play('level', { bus: 'ui', g: 0.7, rate: 0.84 }); pick(i); } };
-  cells.forEach((b, i) => { b.style.animationDelay = hid.has(L[i]) ? '.3s' : 0.4 + i * 0.07 + 's'; b.addEventListener('click', () => { reveal(i); pick(i); }); });
-  let rt = 1900; for (let i = L.length - 1; i >= 0; i--) if (hid.has(L[i])) { const j = i; setTimeout(() => reveal(j), rt); rt += 380 + L[i].r * 120; }
+  const reveal = i => { const it = L[i], b = cells[i]; if (!hid.has(it) || !b.isConnected) return; hid.delete(it); b.innerHTML = gIcon(it) + `<span>${gearOf(it).name}</span>` + (it.sold ? '<em>Sold</em>' : ''); b.classList.add('rev'); b.setAttribute('aria-label', gearOf(it).name); play(it.r >= 3 ? 'loot.rare' : 'loot', { bus: 'ui', g: 0.5 + it.r * 0.12 }); if (it.r === 4) play('level', { bus: 'ui', g: 0.7, rate: 0.84 }); };
+  cells.forEach((b, i) => { b.style.animationDelay = hid.has(L[i]) ? '.3s' : 0.4 + i * 0.07 + 's'; b.addEventListener('click', () => { reveal(i); show(b, itemCard(L[i], {})); }); });
+  crs.forEach((b, i) => { const c = C[i], K = CORES[c.k]; b.addEventListener('click', () => show(b, `<div class="core" style="--c:${K.c}">${gem(K.c, 39)}<div><b>${K.n}</b><p>${K.up(coreX(c))}</p><p class="tdn">${K.dn}</p><p class="hint">For a socket on your talent tree</p></div></div>`)); });
+  { const b = $('oMore'); if (b) b.addEventListener('click', () => { for (const o of cells) { o.classList.remove('off'); o.style.animation = 'none'; } b.remove(); }); }
+  let rt = 1900; for (let i = fold - 1; i >= 0; i--) if (hid.has(L[i])) { const j = i; setTimeout(() => reveal(j), rt); rt += 380 + L[i].r * 120; }
   const net = S.net, t0 = performance.now(), el = $('oCash'); setTimeout(() => { const f = $('oXpF'); if (f) f.style.transform = `scaleX(${max ? 1 : Math.min(1, prog.xp / xpNeed(prog.level)).toFixed(3)})`; }, 250);
   if (reduceMotion || !net) { el.textContent = CR(net); return; }
   let tick = 0; const iv = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / 1500), e = 1 - (1 - k) ** 3; if (!el.isConnected) return clearInterval(iv); el.textContent = CR(net * e); if (tick++ % 4 === 0 && k < 0.92) play('coin', { bus: 'ui', g: 0.2, rate: 0.9 + k * 0.7 }); if (k >= 1) { clearInterval(iv); el.classList.add('done'); play('cash.big', { bus: 'ui', g: 0.8 }); } }, 33);
 }
 function dmgMul(dist) {
-  return (hasT('g4') ? 1.12 : 1) * (hasT('b3') && dist < 8 ? 1.2 : 1) * (hasT('b5') && S.p.hp < 35 ? 1.35 : 1);
+  return (hasT('g4') ? 1.12 : 1) * (hasT('b3') && dist < 8 ? 1.2 : 1) * (hasT('b5') && S.p.hp < 35 ? 1.35 : 1) * (hasT('w4') && S.p.visT > 0 ? 1.3 : 1) * (1 + 0.04 * (S.p.avN || 0)) * (domes.length && inDome('o') ? 1.2 : 1);
 }
 function updateTalBar() {
-  const T_ = prog.tal, max = T_.earned >= TALENTS.length;
-  $('tFill').style.transform = `scaleX(${max ? 1 : Math.min(1, T_.xp / tNeed(T_.earned))})`;
   const tc = $('tChip'); tc.hidden = tPoints() <= 0; tc.textContent = `${tPoints()} talent point${tPoints() > 1 ? 's' : ''}`;
-  $('tVal').textContent = max ? 'All talents earned' : `Talent ${T_.xp.toLocaleString()} / ${tNeed(T_.earned).toLocaleString()}${tPoints() > 0 ? ` · ${tPoints()} point${tPoints() > 1 ? 's' : ''} to spend` : ''}`;
 }
 let feedTotal = 0, feedTimer;
 let badgeLvl = 0;
@@ -6059,20 +6152,13 @@ function updateXpBar() {
 function gainXP(amount, label, gold, noWeapon) {
   amount = Math.round(amount * (1 + (PK.xp || 0)));
   S.xp += amount; prog.xp += amount;
-  // objective bonuses go to your account level only; weapons level from fighting
-  const tal = prog.tal;
-  if (tal.earned < TALENTS.length) {
-    tal.xp += amount;
-    while (tal.earned < TALENTS.length && tal.xp >= tNeed(tal.earned)) { tal.xp -= tNeed(tal.earned); tal.earned++; setTimeout(() => { banner('Talent point earned', 'Spend it in Loadouts → Class', 2.6); SFX.level(); }, 900); }
-  }
-  updateTalBar();
   while (prog.level < MAX_LEVEL && prog.xp >= xpNeed(prog.level)) {
     prog.xp -= xpNeed(prog.level); prog.level++;
     const lv = prog.level, rk = rankOf(lv);
     setTimeout(() => {
-      banner(rk.g === 1 || lv >= MAX_LEVEL ? `Promoted: ${rk.name}` : rk.title, `Level ${lv}`, 2.6);
+      banner(rk.g === 1 || lv >= MAX_LEVEL ? `Promoted: ${rk.name}` : rk.title, `Level ${lv} · 1 talent point`, 2.6);
       $('banner').insertAdjacentHTML('afterbegin', `<div class="bb">${badgeSVG(lv, 64)}</div>`);
-      SFX.level();
+      SFX.level(); updateTalBar();
     }, 400);
   }
   saveProg();
@@ -6203,7 +6289,7 @@ function hud() {
     if (!el.querySelector('.cd')) el.insertAdjacentHTML('afterbegin', '<i class="cd"></i><b class="t"></b>');
     if (id === 's1') ui.tPulse.hidden = !hasT('s1') || !isTouch;
   }
-  for (const [el, cd, max] of [[ui.ab1, P.nadeCd, NADE_CD], ...(hasT('s1') ? [[ui.ab2, P.bubCd || 0, BUB_CD]] : []), [ui.ab3, P.visT > 0 ? 0 : P.visCd || 0, VIS_CD]]) {
+  for (const [el, cd, max] of [[ui.ab1, P.nadeCd, P.nadeMax || NADE_CD], ...(hasT('s1') ? [[ui.ab2, P.bubCd || 0, P.bubMax || BUB_CD]] : []), [ui.ab3, P.visT > 0 ? 0 : P.visCd || 0, P.visMax || VIS_CD]]) {
     el.classList.toggle('ready', cd <= 0 && !P.dead);
     el.style.setProperty('--p', (cd / max).toFixed(3));
     const t = el.querySelector('.t'), txt = cd > 0 ? String(Math.ceil(cd)) : '';
@@ -6239,13 +6325,13 @@ function hud() {
   if (st && S.running) msg = P.mend ? 'Healing…' : st.cd > 0 ? (dealV('shut', 0) ? 'Shut for this wave' : 'Health pack used · back next wave') : P.hp >= P.hpMax ? 'Health full' : (isTouch ? 'Tap USE · health pack · one a wave' : 'Press X · health pack · one a wave');
   if (S.missile || P.downed) msg = '';
   else if (!msg && S.nearDoor) msg = S.score >= S.nearDoor.cost ? `${isTouch ? 'Hold USE' : 'Hold X'} · open ${S.nearDoor.name} · ${CR(S.nearDoor.cost)}` : `${S.nearDoor.name} · ${CR(S.nearDoor.cost)} (you have ${CR(S.score)})`;
-  else if (!msg && S.revPeer) msg = S.revHold > 0 ? `Reviving ${S.revPeer.name || 'squadmate'}… ${Math.round(S.revHold / REVIVE_T * 100)}%` : `${isTouch ? 'Hold USE' : 'Hold X'} · revive ${S.revPeer.name || 'squadmate'}`;
+  else if (!msg && S.revPeer) msg = S.revHold > 0 ? `Reviving ${S.revPeer.name || 'squadmate'}… ${Math.round(S.revHold / revT() * 100)}%` : `${isTouch ? 'Hold USE' : 'Hold X'} · revive ${S.revPeer.name || 'squadmate'}`;
   else if (!msg && S.nearTerm) msg = supReady() ? (P.streaks && P.streaks.length >= 3 ? 'Support slots full' : `${isTouch ? 'Tap USE' : 'Press X'} · claim a Predator Missile`) : `Support is back after wave ${S.supNext}`;
   if (!msg && !S.missile && S.nearExTerm) msg = exfilReady() ? (S.exHold > 0 ? `Calling the dropship… ${Math.round(S.exHold / EX_HOLD_X * 100)}%` : `${isTouch ? 'Hold USE' : 'Hold X'} · call the dropship · out alive pays +${CR(S.score * 0.5)}`) : S.exfil ? 'Exfil underway' : S.wave < EXFIL_WAVE ? 'Exfil locked · clears after the wave 10 objective' : 'Exfil can be called between waves';
   if (!msg && !S.missile && S.nearAmmo) msg = S.nearAmmo === 'full' ? 'Ammo full' : S.nearAmmo === 'used' ? (dealV('shut', 0) ? 'Shut for this wave' : 'Ammo used · back next wave') : `${isTouch ? 'Tap USE' : 'Press X'} · fill your ammo · one a wave`;
   if (S.nearGear || isScoped()) msg = '';
   if (ui.prompt.textContent !== msg) ui.prompt.textContent = msg;
-  ui.prompt.style.backgroundImage = S.revHold > 0 ? `linear-gradient(90deg, rgba(93,255,150,.35) ${S.revHold / REVIVE_T * 100}%, transparent 0)` : S.exHold > 0 ? `linear-gradient(90deg, rgba(93,255,150,.35) ${S.exHold / EX_HOLD_X * 100}%, transparent 0)` : '';
+  ui.prompt.style.backgroundImage = S.revHold > 0 ? `linear-gradient(90deg, rgba(93,255,150,.35) ${S.revHold / revT() * 100}%, transparent 0)` : S.exHold > 0 ? `linear-gradient(90deg, rgba(93,255,150,.35) ${S.exHold / EX_HOLD_X * 100}%, transparent 0)` : '';
   ui.prompt.hidden = !msg;
   ui.tUse.hidden = !(S.nearGear || S.nearVault || S.nearDoor || (S.nearTerm && supReady()) || (S.nearExTerm && exfilReady()) || S.nearAmmo === 'ready' || (st && S.running && !st.active && st.cd <= 0 && P.hp < P.hpMax));
   const scoped = isScoped(); $('game').classList.toggle('scoping', scoped);
@@ -6778,54 +6864,80 @@ function renderPreview() {
 }
 
 let detailOpen = false;
-function renderTalents() {
-  const box = $('talents'); if (!box) return;
-  const W_ = 300, H_ = 330, col = c => 50 + c * 100, row = r => H_ - 34 - (r - 1) * 64;
-  let lines = '';
-  for (const t of TALENTS) for (const q of t.req || []) {
-    const u = TALENTS.find(x => x.id === q), on = hasT(t.id) && hasT(q);
-    lines += `<line x1="${col(u.c)}" y1="${row(u.r)}" x2="${col(t.c)}" y2="${row(t.r)}" stroke="${on ? '#ffb547' : 'rgba(160,175,200,.35)'}" stroke-width="${on ? 3 : 2}"/>`;
-  }
-  box.innerHTML = `<svg class="tlines" viewBox="0 0 ${W_} ${H_}" preserveAspectRatio="none">${lines}</svg>`
-    + BRANCHES.map((n, c) => `<span class="tbr" style="left:${(col(c) / W_ * 100).toFixed(2)}%">${n}</span>`).join('')
-    + TALENTS.map(t => `<button type="button" class="tn ${hasT(t.id) ? 'got' : canPick(t) ? 'can' : ''} ${t.ab ? 'ab' : ''}" data-id="${t.id}" style="left:${(col(t.c) / W_ * 100).toFixed(2)}%;top:${(row(t.r) / H_ * 100).toFixed(2)}%" aria-label="${t.name}">${t.ab ? `<b>${t.ab}</b>` : ''}${TICON[t.id] || ''}</button>`).join('');
-  $('tPts').textContent = tPoints();
-  const T_ = prog.tal, max = T_.earned >= TALENTS.length;
-  $('tFill2').style.transform = `scaleX(${max ? 1 : Math.min(1, T_.xp / tNeed(T_.earned))})`;
-  $('tVal2').textContent = max ? 'Every talent point earned' : `${T_.xp.toLocaleString()} / ${tNeed(T_.earned).toLocaleString()} talent XP to the next point`;
-  const info = (t, pinned) => {
-    const st = hasT(t.id) ? 'Unlocked' : canPick(t) ? '' : tPoints() <= 0 ? 'Needs a talent point' : 'Unlock a connected talent below first';
-    $('tInfo').innerHTML = `<b>${t.name}</b> <em>${BRANCHES[t.c]}${t.ab ? ' · ' + t.ab + ' ability' : ''}</em><br>${t.desc}<br>` + (st ? `<small>${st}</small>` : pinned ? `<button class="go tunlock" type="button">Unlock · 1 point</button>` : '<small>Click to select it, then confirm</small>');
-    const ub = $('tInfo').querySelector('.tunlock');
-    if (ub) ub.addEventListener('click', () => { if (!canPick(t)) return; prog.tal.picks.push(t.id); saveProg(); applyLoadout(); tSel = t.id; renderTalents(); info(t, true); SFX.level(); });
-  };
-  for (const b of box.querySelectorAll('.tn')) {
-    const t = TALENTS.find(x => x.id === b.dataset.id);
-    if (t.id === tSel) b.classList.add('pick');
-    b.addEventListener('mouseenter', () => info(t, t.id === tSel));
-    b.addEventListener('mouseleave', () => { const s_ = TALENTS.find(x => x.id === tSel); if (s_) info(s_, true); });
-    b.addEventListener('click', () => { tSel = t.id; for (const o of box.querySelectorAll('.tn')) o.classList.toggle('pick', o === b); info(t, true); });
-  }
+// ---------------- the tree on screen ----------------
+const tv = { x: 0, y: 0, z: 0, sel: null, hov: null, pt: new Map(), mv: 0 };
+const gem = (c, s = 26) => `<svg viewBox="0 0 13 13" width="${s}" height="${s}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a12" d="M4 0h5v1h2v2h1v1h1v5h-1v1h-1v2h-2v1h-5v-1h-2v-2h-1v-1h-1v-5h1v-1h1v-2h2z"/><path fill="${c}" d="M4 1h5v1h1v1h1v1h1v5h-1v1h-1v1h-1v1h-5v-1h-1v-1h-1v-1h-1v-5h1v-1h1v-1h1z"/><path fill="#fff" opacity=".55" d="M4 2h3v1h-2v1h-1v2h-1v-3h1z"/><path fill="#0b0a12" opacity=".35" d="M10 5h1v4h-1v1h-1v1h-4v-1h3v-1h1v-1h1z"/><path fill="#fff" opacity=".25" d="M5 5h3v3h-3z"/></svg>`;
+const TGL = { G: 'M4 10h13v3H4zM8 13h4v5H8zM17 9h3v3h-3z', W: 'M3 12l5-5h8l5 5-5 5H8zM10 10v4h4v-4z', B: 'M12 2l5 9a6 6 0 1 1-10 0z', L: 'M12 6a7 7 0 1 0 .1 0zM15 2h5v3h-3v3h-2z', D: 'M3 18a9 9 0 0 1 18 0zM8 18a4 4 0 0 1 8 0z', V: 'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5z' };
+function tBuild() {
+  const E_ = TEDGE.map(([a, b], i) => { const p = TREE[a], q = TREE[b], ra = Math.hypot(p.x, p.y), same = Math.abs(ra - Math.hypot(q.x, q.y)) < 3 && ra > 20; return `<path data-e="${i}" d="M${p.x.toFixed(1)} ${p.y.toFixed(1)}${same ? `A${ra.toFixed(1)} ${ra.toFixed(1)} 0 0 1 ` : 'L'}${q.x.toFixed(1)} ${q.y.toFixed(1)}"/>`; }).join('');
+  const N_ = Object.values(TREE).map(n => {
+    const A = TARM[n.arm], c = A ? A.c : '#d3d6d0', g = n.t === 'root' ? '' : A ? A.k : 'V', ic = (s, k) => `<path class="ic" transform="translate(${-12 * s} ${-12 * s}) scale(${s})" d="${TGL[k]}" fill-rule="evenodd"/>`;
+    const w = { root: 34, small: 11, big: 22, key: 27, sock: 23 }[n.t], sh = n.t === 'key' ? `<path class="bg" d="M0 ${-w * 1.3}L${w * 1.3} 0L0 ${w * 1.3}L${-w * 1.3} 0Z"/>` : n.t === 'sock' ? `<path class="bg" d="M-10 -24H10L24 -10V10L10 24H-10L-24 10V-10Z"/><g class="gm"></g>` : `<rect class="bg" x="${-w}" y="${-w}" width="${w * 2}" height="${w * 2}"/>`;
+    return `<g class="tk ${n.t}" data-n="${n.id}" style="--c:${c}" transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})" ${n.t === 'root' ? '' : `role="button" tabindex="0" aria-label="${n.n}"`}><circle r="${w + 9}" fill="transparent"/>${sh}${n.t === 'small' ? '<rect class="pip" x="-4" y="-4" width="8" height="8"/>' : n.t === 'sock' ? '' : n.t === 'root' ? ic(1.7, 'V') : n.t === 'key' ? ic(1.2, g) : A ? ic(1.05, g) : '<path class="ic" d="M0 -11L4 -4L11 0L4 4L0 11L-4 4L-11 0L-4 -4Z"/>'}</g>`; }).join('');
+  $('talents').innerHTML = `<g id="tG">${TARM.map(A => { const q = A.a * Math.PI / 180, r = A.a % 180 === 90 || A.a === -90 ? 580 : 640; return `<text x="${(Math.cos(q) * r).toFixed(0)}" y="${(Math.sin(q) * r + 10).toFixed(0)}" fill="${A.c}" text-anchor="middle">${A.n}</text>`; }).join('')}<g id="tE">${E_}</g>${N_}</g>`;
+  tv.E = [...$('tE').children]; tv.N = {}; for (const g of $('talents').querySelectorAll('.tk')) { tv.N[g.dataset.n] = g; if (g.dataset.n !== '0') g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tPick(g.dataset.n); } }); }
 }
-let tSel = null;
-const TICON = {
-  g1: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6" stroke="currentColor" stroke-width="2"/></svg>',
-  g2: '<svg viewBox="0 0 24 24"><path d="M6 20c0-4 4-4 4-8s-4-4-4-8M12 20c0-4 4-4 4-8s-4-4-4-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-  g3: '<svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8h4M10 12h4M10 16h4" stroke="currentColor" stroke-width="2"/></svg>',
-  g4: '<svg viewBox="0 0 24 24"><path d="M3 21L14 10M14 10l2-6 4 4-6 2z" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>',
-  g5: '<svg viewBox="0 0 24 24"><path d="M13 2 L5 13 H11 L9 22 L19 9 H13 Z" fill="currentColor"/></svg>',
-  s1: '<svg viewBox="0 0 24 24"><path d="M3 19 A9 9 0 0 1 21 19 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 19 A5 5 0 0 1 17 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg>',
-  s2: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5l3 2" stroke="currentColor" stroke-width="2" fill="none"/></svg>',
-  s3: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="currentColor"/></svg>',
-  s4: '<svg viewBox="0 0 24 24"><path d="M4 12h5l2-5 3 10 2-5h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-  s5: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg>',
-  b1: '<svg viewBox="0 0 24 24"><path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z" fill="currentColor"/></svg>',
-  b2: '<svg viewBox="0 0 24 24"><path d="M4 6l7 6-7 6M12 6l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',
-  b3: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg>',
-  b4: '<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="currentColor"/></svg>',
-  b5: '<svg viewBox="0 0 24 24"><path d="M5 4l5 8-5 8M19 4l-5 8 5 8M12 2v20" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>'
-};
-$('tReset').addEventListener('click', () => { prog.tal.picks = []; saveProg(); applyLoadout(); renderTalents(); $('tInfo').textContent = 'Talents reset. Your points are back to spend.'; });
+function tFit() { const b = $('tWrap').getBoundingClientRect(); if (!b.width) return; tv.min = Math.min(b.width, b.height) / 1240; tv.z = Math.max(tv.min, b.width < 700 ? .56 : 0); tv.y = 0; tv.x = b.width < 700 ? 0 : Math.min(190, Math.max(0, (b.width - 1310 * tv.z) / 2)); tMove(); }
+function tMove() { const b = $('tWrap').getBoundingClientRect(), L = 600 * tv.z; tv.x = Math.max(-L, Math.min(L, tv.x)); tv.y = Math.max(-L, Math.min(L, tv.y)); $('tG').setAttribute('transform', `translate(${(b.width / 2 + tv.x).toFixed(1)} ${(b.height / 2 + tv.y).toFixed(1)}) scale(${tv.z.toFixed(4)})`); }
+function tZoom(k, cx, cy) { const b = $('tWrap').getBoundingClientRect(), z = Math.max(tv.min, Math.min(1.6, tv.z * k)), px = (cx ?? b.left + b.width / 2) - b.left - b.width / 2, py = (cy ?? b.top + b.height / 2) - b.top - b.height / 2; k = z / tv.z; tv.x = px - (px - tv.x) * k; tv.y = py - (py - tv.y) * k; tv.z = z; tMove(); }
+function tPaint() {
+  if (!tv.E) return;
+  const id = tv.hov || tv.sel, way = new Set(id && TREE[id] && !hasT(id) ? tPath(id) : []), pts = tPoints(), ok = way.size <= pts;
+  for (const n in tv.N) { const g = tv.N[n], can = !hasT(n) && pts > 0 && TREE[n].to.some(o => o === '0' || hasT(o)); g.setAttribute('class', `tk ${TREE[n].t}${hasT(n) || n === '0' ? ' got' : ''}${can ? ' can' : ''}${way.has(n) ? ok ? ' way' : ' far' : ''}${tv.sel === n ? ' sel' : ''}`); }
+  TEDGE.forEach(([a, b], i) => { const A = a === '0' || hasT(a), B = hasT(b), W_ = way.has(a) && (way.has(b) || B || b === '0') || way.has(b) && (A || way.has(a)); tv.E[i].setAttribute('class', A && B ? 'on' : W_ ? ok ? 'way' : 'far' : ''); });
+  for (let i = 0; i < 6; i++) { const c = prog.cores.find(q => q.i === prog.tree.s['o' + i]); tv.N['o' + i].querySelector('.gm').innerHTML = c ? `<g transform="translate(-18 -18)">${gem(CORES[c.k].c, 36)}</g>` : ''; }
+  $('tPts').textContent = pts; $('tPtsL').textContent = `${pts === 1 ? 'point' : 'points'} to spend · ${prog.tree.n.length} spent${prog.level < MAX_LEVEL ? ` · next at level ${prog.level + 1}` : ''}`; $('tPts').classList.toggle('hot', pts > 0);
+  tInfoBox();
+}
+function tSee() {   // slide the chosen node out from under its own card
+  const g = tv.sel && tv.N[tv.sel]; if (!g) return; const a = g.getBoundingClientRect(), c = $('tInfo').getBoundingClientRect(), w = $('tWrap').getBoundingClientRect(); if (a.right < c.left || a.left > c.right || a.bottom < c.top || a.top > c.bottom) return;
+  if (c.width > w.width * 0.6) tv.y -= a.bottom - c.top + 14; else tv.x += c.right - a.left + 14; tMove();
+}
+function tInfoBox() {
+  const n = TREE[tv.hov || tv.sel], box = $('tInfo'); box.hidden = false;
+  if (!n || n.id === '0') { box.innerHTML = prog.tree.nw ? '<b>The tree has changed</b><p>Your old talents have been handed back as points, and every level you have gained is worth one more. Spend them as you like.</p>' : isTouch ? '<p>Drag to look around, pinch to zoom. Tap a node to read it.</p>' : '<p>Drag to look around, scroll to zoom. Click a node to read it, double-click to take it.</p>'; return; }
+  const A = TARM[n.arm], got = hasT(n.id), way = got ? [] : tPath(n.id), pts = tPoints(), drop = got && tJoined(TS, n.id).size === TS.size - 1, c = n.t === 'sock' && prog.cores.find(q => q.i === prog.tree.s[n.id]);
+  box.innerHTML = `<b style="color:${c ? CORES[c.k].c : A ? A.c : 'var(--bone)'}">${c ? CORES[c.k].n : n.n}</b><small>${n.t === 'key' ? 'Keystone · ' : ''}${A ? A.n : n.t === 'sock' ? 'Socket' : 'Shared'}</small>${c ? `<p>${CORES[c.k].up(coreX(c))}.</p><p class="tdn">${CORES[c.k].dn}.</p>` : (n.d ? `<p>${n.d}</p>` : '') + (n.dn ? `<p class="tdn">${n.dn}</p>` : '')}`
+    + (n.arm === 4 && n.t !== 'small' && n.id !== 's1' && !hasT('s1') ? '<p class="hint">Does nothing until you also have Bubble Shield.</p>' : '')
+    + (got ? (n.t === 'sock' && !c ? `<p class="hint">${prog.cores.length ? 'Choose a core from your collection.' : 'You have no cores yet.'}</p>` : '') + `<div class="tb2">${c ? '<button type="button" class="ghost" data-t="out">Take the core out</button>' : ''}${drop ? '<button type="button" class="ghost" data-t="drop">Take the point back</button>' : '<small>Other nodes hang on this one</small>'}</div>`
+      : way.length <= pts ? `<button type="button" class="go" data-t="take">${way.length > 1 ? `Take · ${way.length} points` : 'Take · 1 point'}</button>` : `<small>${pts ? `${way.length} points away, you have ${pts}` : `${way.length} ${way.length === 1 ? 'point' : 'points'} away`}</small>`);
+  for (const b of box.querySelectorAll('[data-t]')) b.addEventListener('click', () => ({ take: () => tTake(n.id), drop: () => tDrop(n.id), out: () => coreOut(n.id) })[b.dataset.t]());
+}
+const tDone = snd => { saveProg(); applyLoadout(); updateTalBar(); tSum(); tPaint(); if (snd) snd(); };
+function tTake(id) { const L = tPath(id); if (!L.length || L.length > tPoints()) return; delete prog.tree.nw; for (const n of L) { prog.tree.n.push(n); TS.add(n); } tv.sel = id; tDone(L.length > 1 || TREE[id].t !== 'small' ? SFX.level : SFX.tick); }
+function tDrop(id) { if (!hasT(id) || tJoined(TS, id).size !== TS.size - 1) return; delete prog.tree.s[id]; TS.delete(id); prog.tree.n = prog.tree.n.filter(n => n !== id); tDone(SFX.tick); }
+function tPick(id) { tv.sel = tv.sel === id && !tv.hov ? null : id; tPaint(); SFX.tick(); }
+function coreOut(s) { delete prog.tree.s[s]; tDone(SFX.tick); }
+function coreIn(c) {
+  const T_ = prog.tree, was = Object.keys(T_.s).find(s => T_.s[s] === c.i); if (was) { tv.sel = was; coreOut(was); return; }
+  const same = Object.keys(T_.s).find(s => { const q = prog.cores.find(o => o.i === T_.s[s]); return q && q.k === c.k; });   // one of each kind: a better roll takes its place
+  const open = [0, 1, 2, 3, 4, 5].map(i => 'o' + i).filter(hasT), s = same || (tv.sel && open.includes(tv.sel) ? tv.sel : open.find(o => !T_.s[o])); if (!s) { const h = $('tCoreH'); h.textContent = open.length ? 'Pick the socket to replace first' : 'Open a socket on the tree first'; h.classList.add('no'); play('deny', { bus: 'ui' }); return; }
+  T_.s[s] = c.i; tv.sel = s; tDone(SFX.level);
+}
+function tSum() {
+  const t = {}, T_ = prog.tree; for (const id of TS) for (const k in TREE[id].st || {}) t[k] = (t[k] || 0) + TREE[id].st[k]; const L = Object.entries(t).filter(([, v]) => Math.abs(v) > 1e-6);
+  const cs = prog.cores.slice().sort((a, b) => (Object.values(T_.s).includes(b.i) - Object.values(T_.s).includes(a.i)) || b.i - a.i);
+  $('tSide').innerHTML = `<div class="tch"><b>Cores</b><span id="tCoreH">${cs.length ? `${Object.keys(T_.s).length} in use · ${cs.length} of ${CORE_MAX}` : ''}</span></div>` + (cs.map(c => { const K = CORES[c.k], on = Object.values(T_.s).includes(c.i); return `<div class="core ${on ? 'on' : ''}" style="--c:${K.c}">${gem(K.c, 39)}<div><b>${K.n}${c.nw ? ' <i>New</i>' : ''}</b><p>${K.up(coreX(c))}</p><p class="tdn">${K.dn}</p><div class="tb2"><button type="button" class="ghost" data-c="${c.i}">${on ? 'Take out' : 'Put in'}</button>${on ? '' : `<button type="button" class="link" data-x="${c.i}">Break down · 3 flux</button>`}</div></div></div>`; }).join('') || '<p class="hint">None yet. A Crab Walker sometimes leaves one behind, and so does holding 10 waves on a high alert. Your first high alert always does.</p>')
+    + (L.length ? `<div class="tch"><b>From your small nodes</b></div><div class="tsum">${L.map(([k, v]) => `<span>${tStat(k, v)}</span>`).join('')}</div>` : '');
+  for (const b of $('tSide').querySelectorAll('[data-c]')) b.addEventListener('click', () => { const c = prog.cores.find(q => q.i === +b.dataset.c); if (c) coreIn(c); });
+  for (const b of $('tSide').querySelectorAll('[data-x]')) b.addEventListener('click', () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sure? It is gone for good'; return; } prog.cores = prog.cores.filter(q => q.i !== +b.dataset.x); addMat(1, 3); wallet(); tDone(SFX.tick); });
+}
+function renderTalents() { if (!$('talents')) return; if (!tv.E) tBuild(); tv.hov = null; tFit(); tSum(); tPaint(); if (!$('cPanel').hidden) for (const c of prog.cores) delete c.nw; }
+{
+  const w = $('tWrap'), at = e => { const g = e.target.closest && e.target.closest('.tk'); return g && g.dataset.n !== '0' ? g.dataset.n : null; };
+  w.addEventListener('pointerdown', e => { if (e.target.closest('#tInfo, .tzm')) return; tv.pt.set(e.pointerId, [e.clientX, e.clientY]); if (tv.pt.size === 1) { tv.mv = 0; tv.dn = at(e); } else tv.mv = 99; try { w.setPointerCapture(e.pointerId); } catch (_) {} });
+  w.addEventListener('pointermove', e => {
+    const p = tv.pt.get(e.pointerId); if (!p) { if (e.pointerType === 'mouse') { const h = e.target.closest('#tInfo') ? tv.hov : at(e); if (h !== tv.hov) { tv.hov = h; tPaint(); } } return; }
+    if (tv.pt.size === 2) { const o = [...tv.pt].find(([i]) => i !== e.pointerId)[1], d0 = Math.hypot(p[0] - o[0], p[1] - o[1]), d1 = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (d0 > 5) tZoom(d1 / d0, (e.clientX + o[0]) / 2, (e.clientY + o[1]) / 2); tv.x += (e.clientX - p[0]) / 2; tv.y += (e.clientY - p[1]) / 2; tMove(); }
+    else { tv.mv += Math.hypot(e.clientX - p[0], e.clientY - p[1]); if (tv.mv > 7) { tv.x += e.clientX - p[0]; tv.y += e.clientY - p[1]; tMove(); } }
+    tv.pt.set(e.pointerId, [e.clientX, e.clientY]);
+  });
+  const up = e => { if (!tv.pt.delete(e.pointerId)) return; if (e.type === 'pointerup' && tv.mv <= 7 && !tv.pt.size) { const now = performance.now(); if (tv.dn && tv.dn === tv.last && now - tv.lt < 380 && !hasT(tv.dn)) { tTake(tv.dn); tv.last = null; } else { tv.last = tv.dn; tv.lt = now; tv.sel = tv.dn; if (e.pointerType !== 'mouse') tv.hov = null; tPaint(); if (tv.dn) { tSee(); SFX.tick(); } } } };
+  w.addEventListener('pointerup', up); w.addEventListener('pointercancel', up); w.addEventListener('pointerleave', () => { if (tv.hov) { tv.hov = null; tPaint(); } });
+  w.addEventListener('wheel', e => { if (e.target.closest('#tInfo')) return; e.preventDefault(); tZoom(Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * .0016), e.clientX, e.clientY); }, { passive: false });
+  $('tZi').addEventListener('click', () => tZoom(1.35)); $('tZo').addEventListener('click', () => tZoom(1 / 1.35)); addEventListener('resize', () => { if (tv.E && !$('cPanel').hidden && mode === 'loadout') tFit(); });
+}
+$('tReset').addEventListener('click', () => { const b = $('tReset'); if (!prog.tree.n.length) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sure? Every point comes back'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Start over'; }, 3000); return; } delete b.dataset.sure; b.textContent = 'Start over'; prog.tree.n = []; prog.tree.s = {}; TS = new Set(); tv.sel = null; tDone(SFX.tick); });
 for (const b of document.querySelectorAll('#pTabs button')) b.addEventListener('click', () => {
   for (const o of document.querySelectorAll('#pTabs button')) o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
   for (const t of ['stats', 'unlocks', 'bp']) $('pt-' + t).hidden = t !== b.dataset.tab;
@@ -6842,10 +6954,10 @@ async function api(path, method = 'GET', body) {
   if (!r.ok) { if (r.status === 401 && auth && path === '/profile') { auth = null; try { localStorage.removeItem('vp-auth'); } catch (e) {} } throw new Error(j.error || 'Server unavailable'); }
   return j;
 }
-const progScore = p => p && p.prog ? (p.prog.level || 1) * 1e7 + (p.prog.xp || 0) + ((p.prog.tal && p.prog.tal.earned) || 0) : 0;
+const progScore = p => p && p.prog ? (p.prog.level || 1) * 1e7 + (p.prog.xp || 0) : 0;
 function adoptProfile(p) {
   if (!p) return;
-  if (p.prog) { prog = Object.assign({ level: 1, xp: 0 }, p.prog); if (!prog.tal) prog.tal = { xp: 0, earned: 0, picks: [] }; profInit(); }
+  if (p.prog) { prog = Object.assign({ level: 1, xp: 0 }, p.prog); profInit(); }
   if (p.stats) stats = Object.assign(stats, p.stats);
   if (p.loadout) { loadout = Object.assign(loadout, p.loadout); saveLoadout(); }
   try { localStorage.setItem('kessa-prog', JSON.stringify(prog)); localStorage.setItem('vp-stats', JSON.stringify(stats)); } catch (e) {}
@@ -6888,10 +7000,10 @@ function renderAcct() {
 // on start-up, pull the latest save for a signed-in player
 if (auth && API) api('/profile').then(j => { if (thisSeason(j.profile) && progScore(j.profile) > progScore(profileData())) adoptProfile(j.profile); else queueSync(); }).catch(() => {});
 let armTab = 'g';
-function showTab(t) { armTab = t; for (const o of document.querySelectorAll('#armTabs button')) o.setAttribute('aria-pressed', o.dataset.tab === t ? 'true' : 'false'); for (const k of ['g', 'm', 's', 'c']) $(k + 'Panel').hidden = k !== t; if (t === 'g') renderStash(); if (t === 'm') renderMarket(); if (t === 's') renderStyle(); }
+function showTab(t) { armTab = t; for (const o of document.querySelectorAll('#armTabs button')) o.setAttribute('aria-pressed', o.dataset.tab === t ? 'true' : 'false'); for (const k of ['g', 'm', 's', 'c']) $(k + 'Panel').hidden = k !== t; $('armoryView').classList.toggle('wide', t === 'c'); if (t === 'g') renderStash(); if (t === 'm') renderMarket(); if (t === 's') renderStyle(); if (t === 'c') renderTalents(); }
 for (const b of document.querySelectorAll('#armTabs button')) b.addEventListener('click', () => showTab(b.dataset.tab));
 function renderLoadout() { initPreview(); wallet(); }
-function showArmory() { renderTalents(); bench = null; detailOpen = false; $('detailView').hidden = true; $('armoryView').hidden = false; renderLoadout(); showTab(prog.freed ? armTab : 'm'); }
+function showArmory() { bench = null; detailOpen = false; $('detailView').hidden = true; $('armoryView').hidden = false; renderLoadout(); showTab(prog.freed ? armTab : 'm'); }
 $('detailBack').addEventListener('click', showArmory);
 $('detailDone').addEventListener('click', showArmory);
 
@@ -7280,14 +7392,14 @@ function onNet(m) {
     case 'kill':
       if (!NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) killEnemy(e, !!m.h, m.c, m.by); else if (m.by === NET.id) creditKill(ETYPES[m.ty] || 'trooper', !!m.h, m.c); else if (S && S.running) squadCash(ETYPES[m.ty] || 'trooper', !!m.h, isBounty(m.n, ETYPES[m.ty])); }
       break;
-    case 'dome': if (S && S.running) spawnDome(m.x, m.y, m.z); break;
+    case 'dome': if (S && S.running) spawnDome(m.x, m.y, m.z, kitIn(m, BUB_R, BUB_LIFE), m.from); break;
     case 'vskip': if (NET.host && S && S.running) hostVote(m.from); break;
     case 'vex': if (NET.host && S && S.running) hostExVote(m.from); break;
     case 'exgo': if (S && S.running && !NET.host) resolveExfil(); break;
     case 'msl': if (S && S.running) { placeMissileModel(m.x, m.y, m.z, m.yw, m.pt, true); S.mslSeen = S.t; } break;
     case 'mboom': if (S && S.running) { MSL.visible = false; bigBoom(+m.x, +m.y, +m.z); } break;
     case 'mx': if (NET.host && S && S.running) applyMissile(+m.x, +m.y, +m.z, m.from); break;
-    case 'gl': if (S && S.running) { spawnNade(m.o[0], m.o[1], m.o[2], m.v[0], m.v[1], m.v[2], m.from); SFX.thump({ x: m.o[0], y: m.o[1], z: m.o[2] }); } break;
+    case 'gl': if (S && S.running) { spawnNade(m.o[0], m.o[1], m.o[2], m.v[0], m.v[1], m.v[2], m.from, kitIn(m, 5.5)); SFX.thump({ x: m.o[0], y: m.o[1], z: m.o[2] }); } break;
     case 'pulse': if (NET.host) applyPulse(+m.x, +m.z, m.from); break;
     case 'dmg': if (S && S.running) damagePlayer(Math.min(m.big ? 90 : 60, +m.d || 0)); break;
     case 'lz': if (S && S.running && !NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) { if (m.end) drawLaser(e, null); else { e.lzNet = S.t; drawLaser(e, _tc.set(m.a[0], m.a[1], m.a[2]), !!m.k); } } } break;
@@ -8937,7 +9049,7 @@ function repGain(id, n) {
 const runRep = n => { if (S && S.running && n > 0) S.rep = (S.rep || 0) + Math.round(n * (1 + 0.2 * runThr)); };
 const goalRow = c => `<div class="con hg${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? (c.old ? 'Paid' : CR(c.cr)) : c.v + ' / ' + c.n}</em><u><s style="transform:scaleX(${(c.done ? 1 : c.v / c.n).toFixed(3)})"></s></u></div>`;
 function goalTally(m, n) {
-  for (const [i, c] of (S.goals || []).entries()) if (c.m === m && !c.done) { c.v = Math.min(c.n, c.v + n); S.conDirty = 1; if (c.v < c.n) continue; c.done = 1; S.conShow = 6; earn(c.cr, 'goal', { tag: 'High alert', gold: 1 }); runRep(c.rep); if (c.flux) addMat(1, c.flux); play('objective', { bus: 'ui', g: 0.8 }); const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(i); const ks = Object.keys(g); if (ks.length > 40) delete g[ks[0]]; saveProg(); }
+  for (const [i, c] of (S.goals || []).entries()) if (c.m === m && !c.done) { c.v = Math.min(c.n, c.v + n); S.conDirty = 1; if (c.v < c.n) continue; c.done = 1; S.conShow = 6; earn(c.cr, 'goal', { tag: 'High alert', gold: 1 }); runRep(c.rep); if (c.flux) { addMat(1, c.flux); rollCore(ODDS.core.alert, 1); } play('objective', { bus: 'ui', g: 0.8 }); const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(i); const ks = Object.keys(g); if (ks.length > 40) delete g[ks[0]]; saveProg(); }
 }
 // your own course, or the host's when you fly with somebody else. A mission you picked stays yours until you have flown it
 function course() {
@@ -9133,7 +9245,7 @@ function buildHub() {
   // guns on the armourer's wall
   ['longshot', 'lancer', 'vk9', 'hail', 'breaker'].forEach((w, i) => { const g = makeGun(w, {}); g.scale.setScalar(1.45); g.rotation.y = 0; g.position.set(-17, 1.35 + (i % 4) * 0.85, 9 + (i < 4 ? [1.4, -1.2, 1.6, -1.4][i] : -1.6)); if (i === 4) g.position.y = 1.35 + 2 * 0.85; hubScene.add(g); });
   // signs
-  for (const [a, c, x, z, r, col_] of [['Armoury', 'Gear and workbench', -16.6, 9, Math.PI / 2, '#ffb468'], ['Quartermaster', 'Crates and market', -16.4, -4, Math.PI / 2, '#9be4e6'], ['Contracts', 'Work that pays', 16.8, 9, -Math.PI / 2, '#ff6a58'], ['Squad comms', 'Find your friends', 16.6, -4, -Math.PI / 2, '#5dff96'], ['Suit locker', '', -7, 19.6, Math.PI, '#ffb468'], ['Training', 'Class and talents', 7.4, 19.9, Math.PI, '#7fdcff']]) { const m = hubSign(a, c, col_, 4.4); m.position.set(x, 5.6, z); m.rotation.y = r; hubScene.add(m); }
+  for (const [a, c, x, z, r, col_] of [['Armoury', 'Gear and workbench', -16.6, 9, Math.PI / 2, '#ffb468'], ['Quartermaster', 'Crates and market', -16.4, -4, Math.PI / 2, '#9be4e6'], ['Contracts', 'Work that pays', 16.8, 9, -Math.PI / 2, '#ff6a58'], ['Squad comms', 'Find your friends', 16.6, -4, -Math.PI / 2, '#5dff96'], ['Suit locker', '', -7, 19.6, Math.PI, '#ffb468'], ['Training', 'Talents and cores', 7.4, 19.9, Math.PI, '#7fdcff']]) { const m = hubSign(a, c, col_, 4.4); m.position.set(x, 5.6, z); m.rotation.y = r; hubScene.add(m); }
   { const m = hubSign('Dropship', 'Board to deploy', '#d99a2b', 4.6); m.position.set(0, 7.6, -14); hubScene.add(m); const bk = new T.Mesh(new T.BoxGeometry(4.8, 1.5, 0.2), mat.clone()); bk.material.vertexColors = false; bk.material.color.set(0x343c50); bk.position.set(0, 7.6, -14.14); hubScene.add(bk); }
   // squadron colours between the ribs
   const bt = pxTex(32, 72, q => { q.fillStyle = '#8a2a1c'; q.fillRect(0, 0, 32, 72); q.fillStyle = '#c4551c'; q.fillRect(3, 0, 26, 66); q.fillStyle = '#f4f0e2'; for (let i = 0; i < 12; i++) { q.fillRect(4 + i, 22 + i, 3, 3); q.fillRect(25 - i, 22 + i, 3, 3); q.fillRect(4 + i, 32 + i, 3, 2); q.fillRect(25 - i, 32 + i, 3, 2); } q.fillRect(14, 12, 4, 4); q.clearRect(0, 66, 32, 6); q.fillStyle = '#8a2a1c'; q.fillRect(0, 66, 8, 6); q.fillRect(24, 66, 8, 6); }); if (GFX) bt.encoding = T.sRGBEncoding;
