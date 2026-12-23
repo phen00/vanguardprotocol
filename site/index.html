@@ -1063,7 +1063,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.12.3 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.12.4 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -5369,7 +5369,7 @@ function updateWeaponBar() {
   const it = gunItem(curW), g = it && gearOf(it), el = $('hbWl'); if (!el) return;
   el.style.transform = 'scaleX(1)'; el.style.background = g ? g.col : ''; $('wName').textContent = g ? g.name : wById(curW).name; $('wName').style.color = g ? g.col : '';
 }
-const xpNeed = l => Math.round(20000 + 15000 * (l - 1) + 250 * (l - 1) ** 2);   // in credits earned: a good run is two levels early on and a fraction of one near the top
+const xpFull = l => 20000 + 15000 * (l - 1) + 250 * (l - 1) ** 2, xpNeed = l => Math.round(xpFull(l) * (0.6 + 0.25 * Math.min(1, (l - 1) / 80)) / 250) * 250;   // in credits earned: a good run is two levels early on and a fraction of one near the top
 const xpOld = l => 2000 + 600 * (l - 1) + 25 * (l - 1) ** 2;
 // ================= the talent tree =================
 // One point for every level. Six arms grow out of the middle and two rings join them, so any corner can be reached from
@@ -5492,7 +5492,7 @@ function profInit() {
   if (!prog.own) prog.own = [];
   if (!prog.rep) { prog.rep = {}; for (const [k, q] of Object.entries(prog.ws || {})) if (q && q.w > 0) prog.rep[k] = q.w * 35; delete prog.ws; }   // waves held before standing existed count towards it
   if (!prog.mat) prog.mat = [0, 0, 0];
-  if (!prog.xv) { prog.xv = 1; prog.xp = Math.round(Math.min(1, (prog.xp || 0) / xpOld(prog.level)) * xpNeed(prog.level)); }   // same place on the bar as before XP became money
+  if (prog.xv !== 2) { prog.xp = Math.round(Math.min(1, (prog.xp || 0) / (prog.xv ? xpFull : xpOld)(prog.level)) * xpNeed(prog.level)); prog.xv = 2; }   // same place on the bar as before XP became money
   treeSync();
 }
 profInit();
