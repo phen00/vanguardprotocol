@@ -140,6 +140,7 @@ canvas#cv { display: block; width: 100%; height: 100%; image-rendering: pixelate
 
 .cross { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
 .cross i { position: absolute; background: rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
+.cross.lk i { background: #ff6a5a !important; } .cross.lh i { background: #ffd24a !important; }
 .cross .a { left: -1px; width: 2px; height: 7px; top: calc(-14px - var(--g, 0px)); }
 .cross .b { left: -1px; width: 2px; height: 7px; top: calc(7px + var(--g, 0px)); }
 .cross .c { top: -1px; height: 2px; width: 7px; left: calc(-14px - var(--g, 0px)); }
@@ -1076,7 +1077,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.30.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.31.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1300,39 +1301,39 @@ if (isTouch) $('touchUI').hidden = false;
 // ================= the worlds that are walked through rather than held =================
 // Each one is a set of areas joined by gates and safe rooms, built by the same kit. What differs is all in here
 const LANDS = {
-  dune: { n: 'Dunebreak', hollow: 1, card: ['Dunebreak', 'Five quarters, four safehouses, one runway'], goal: 'Get across the city to the airfield', go: 'Five quarters between here and the airfield. Stay together..', heard: 'Every one of them heard that..', surge: 'Here they come..', radio: ['They heard the radio', 'Hold the field until the dropship lands'], wake: 'That woke the whole quarter..', pad: 'the runway', kind: 'Crossing', slots: [['road', 'hulk'], ['town', 'bazaar', 'salt', 'sands'], ['cistern', 'tombs', 'arena'], ['court', 'palace', 'sands', 'arena'], ['field']], runs: ['alley', 'rubble', 'covered'], cx: 'dcross', surf: 'sand', sub: 'Desert run · a new route every time' },
-  ark: { n: 'Cinder Ark', card: ['Cinder Ark', 'Get in, crack the vault, carry the gold out'], tall: 1, goal: 'Get through the works to the vault', go: 'The vault is three halls in. Nobody has walked out with it yet..', heard: 'Every alarm in the works just went off..', surge: 'The line is sending more..', radio: ['They traced the call', 'Hold the pad until the dropship lands'], wake: 'The whole hall is waking up..', pad: 'the crown pad', kind: 'Heist', slots: [['slag'], ['casting', 'line'], ['vault'], ['casting', 'line'], ['crown']], runs: ['rubble', 'covered', 'covered'], cx: 'heist', surf: 'rock', sub: 'Foundry heist · crack the vault, carry the gold', word: ['drill', 'The vault'],
+  dune: { n: 'Dunebreak', hollow: 1, card: ['Dunebreak', 'Five quarters, four safehouses, one runway'], goal: 'Get across the city to the airfield', go: 'Five quarters between here and the airfield. Stay together..', heard: 'The whole district heard that..', surge: 'A horde is coming..', radio: ['They heard the radio', 'Hold the field until the dropship lands'], wake: 'The noise has woken the Hollow nearby..', pad: 'the runway', kind: 'Crossing', slots: [['road', 'hulk'], ['town', 'bazaar', 'salt', 'sands'], ['cistern', 'tombs', 'arena'], ['court', 'palace', 'sands', 'arena'], ['field']], runs: ['alley', 'rubble', 'covered'], cx: 'dcross', surf: 'sand', sub: 'Desert run · a new route every time' },
+  ark: { n: 'Cinder Ark', card: ['Cinder Ark', 'Get in, crack the vault, carry the gold out'], tall: 1, goal: 'Get through the works to the vault', go: 'The vault is three halls in. Nobody has walked out with it yet..', heard: 'Alarms are going off across the works..', surge: 'Reinforcements from the assembly line..', radio: ['They traced the call', 'Hold the pad until the dropship lands'], wake: 'Enemies alerted..', pad: 'the crown pad', kind: 'Heist', slots: [['slag'], ['casting', 'line'], ['vault'], ['casting', 'line'], ['crown']], runs: ['rubble', 'covered', 'covered'], cx: 'heist', surf: 'rock', sub: 'Foundry heist · crack the vault, carry the gold', word: ['drill', 'The vault'],
     art: ['#5a2420', '#c4562c', "<path d='M0 60 30 44 60 56 96 40 130 58 160 46V90H0Z' fill='#2c1a1e'/><path d='M34 70V26h9v44ZM60 70V34h7v36ZM104 70V20h11v50Z' fill='#1a1216'/><path d='M34 26h9v5h-9ZM104 20h11v5h-11Z' fill='#ffa040'/><path d='M0 72 50 66 90 76 160 68V90H0Z' fill='#ff7a28'/><path d='M0 78 60 74 160 82V90H0Z' fill='#1a1216'/>"],
     sky: [{ name: 'Ashfall', fog: 0xa8887c, sky: 0x5c4a50, hs: 0xd4c8c8, hg: 0x7c6054, hi: 1.8, sc: 0xffd4a8, si: 1.9, sp: [44, 36, 30], near: 46, far: 280 }, { name: 'Ember light', fog: 0xa87058, sky: 0x5a3e44, hs: 0xd8c4bc, hg: 0x86604c, hi: 1.8, sc: 0xffbc88, si: 1.9, sp: [-50, 30, 24], near: 40, far: 260 }, { name: 'Foundry', fog: 0x4a3a38, sky: 0x1c1416, hs: 0xd8ccc4, hg: 0x9a7058, hi: 3.3, sc: 0xffd0a0, si: 0.4, sp: [20, 60, 14], near: 26, far: 140 }, { name: 'Vault', fog: 0x3a4250, sky: 0x14161f, hs: 0xd4dcec, hg: 0x8a7a64, hi: 3.2, sc: 0xffe8c0, si: 0.4, sp: [12, 60, 20], near: 28, far: 150 }, { name: 'Crown fire', fog: 0x7a4a50, sky: 0x382438, hs: 0xc8b0c0, hg: 0x86604c, hi: 1.9, sc: 0xffa478, si: 1.8, sp: [46, 32, 30], near: 40, far: 270 }],
     tex: { wall: 'metal', rock: 'salt', sand: 'salt', plaster: 'metal', flag: 'dark', floor: 'dark' },
     mats: { sand: 0x4c464a, wall: 0x7c7e88, plaster: 0x9a8a80, flag: 0xa89894, tile: 0x9a9494, rock: 0x56494e, metal: 0x86848c, wood: 0x6a6a78, salt: 0x7a7680, dark: 0xa8a4ac, floor: 0xa89c98, dfloor: 0x948c90, road: 0x787078, trim: 0x5c2c22, black: 0x24232a, teal: 0xb24a1c, accent: 0xc88a1c, pot: 0x6a4a3c, gold: 0xd9a240, white: 0x9a9690, leaf: 0x4a4038, leaf2: 0x5a4c40, bark: 0x3a3230, cloth: [0x6a5a54, 0x8a8078, 0xb24a1c, 0x4a4650], rug: [0x4a2a24, 0x3a3a48, 0x8a6a3c, 0x5a3a2c], glow: 0xff9a4a } }
 };
-LANDS.mine = { n: 'Tallis Deep', dive: 1, dark: 1, card: ['Tallis Deep', 'One floor at a time. The lift only stops at every third cage'], goal: 'Go down. Every floor pays more than the last', go: 'Stay in the light, and stay off the clear ice..', heard: 'That carried all the way down the shaft..', surge: 'Something is coming up the tunnels..', radio: ['They traced the call', 'Hold on'], wake: 'The whole floor heard that..', pad: 'the cage', note: ['crystal', 'Wake'], kind: 'Descent', slots: [['gallery', 'lake', 'works', 'bunks', 'shaft', 'lift']], runs: ['covered'], cx: 'dives', surf: 'rock', sub: 'Endless dive · each floor adds a rule',
+LANDS.mine = { n: 'Tallis Deep', dive: 1, dark: 1, card: ['Tallis Deep', 'One floor at a time. The lift only stops at every third cage'], goal: 'Go down. Every floor pays more than the last', go: 'Stay in the light, and stay off the clear ice..', heard: 'Enemies are coming up the tunnels..', surge: 'Something is coming up the tunnels..', radio: ['They traced the call', 'Hold on'], wake: 'Enemies alerted across the floor..', pad: 'the cage', note: ['crystal', 'Wake'], kind: 'Descent', slots: [['gallery', 'lake', 'works', 'bunks', 'shaft', 'lift']], runs: ['covered'], cx: 'dives', surf: 'rock', sub: 'Endless dive · each floor adds a rule',
     art: ['#0c1c2c', '#2a5a7c', "<path d='M0 0H160V20L140 34 128 18 108 30 92 16 70 32 52 18 30 30 14 18 0 28Z' fill='#1a3448'/><path d='M0 90V66L24 58 48 68 70 60 100 70 128 58 160 68V90Z' fill='#3c6c88'/><path d='M34 66 42 38 50 66ZM46 66 52 48 58 66ZM112 66 120 34 128 66ZM104 66 109 50 114 66Z' fill='#8fdcff'/><circle cx='80' cy='50' r='4' fill='#ffc060'/><circle cx='80' cy='50' r='12' fill='#ffc060' opacity='.25'/>"],
     sky: [{ name: 'Lamplight', fog: 0x2c4456, sky: 0x0a141e, hs: 0xb4d0e4, hg: 0x5c7080, hi: 1.8, sc: 0xb8d8f0, si: 0.25, sp: [10, 60, 10], near: 14, far: 88 }, { name: 'Blue room', fog: 0x24587a, sky: 0x0a1c2c, hs: 0xa8dcf8, hg: 0x4c84a4, hi: 2.0, sc: 0xb8e0ff, si: 0.25, sp: [10, 60, 10], near: 16, far: 100 }, { name: 'Drowned', fog: 0x24504e, sky: 0x0a1a1c, hs: 0xacdcd4, hg: 0x4c7c78, hi: 1.8, sc: 0xb8f0e8, si: 0.25, sp: [10, 60, 10], near: 14, far: 88 }, { name: 'Bunkhouse', fog: 0x4a4048, sky: 0x141018, hs: 0xd8c8cc, hg: 0x8a6c5c, hi: 1.8, sc: 0xffd8b0, si: 0.25, sp: [10, 60, 10], near: 14, far: 90 }, { name: 'Shaft', fog: 0x342c58, sky: 0x100c20, hs: 0xc0b8f0, hg: 0x5c5888, hi: 1.9, sc: 0xc8c0ff, si: 0.25, sp: [10, 60, 10], near: 16, far: 104 }],
     tex: { wall: 'wood', sand: 'salt', rock: 'salt', plaster: 'metal', flag: 'dark', floor: 'wood' },
     mats: { sand: 0x7c94a6, sfloor: 0x647c90, wall: 0x7c8484, plaster: 0x8a9098, rock: 0x526c84, metal: 0x7c8890, wood: 0x868078, dark: 0x90a0ac, floor: 0x7c7870, dfloor: 0x8494a0, trim: 0x3c5468, black: 0x1c242c, teal: 0x2c6a8c, accent: 0xd09030, white: 0xa8b4bc, cloth: [0x8a4a38, 0xa8a498, 0x3c6480, 0x707c84], rug: [0x6a3028, 0x2c4860, 0x8a7a54, 0x4c4c58], glow: 0xffb860 } };
-LANDS.hunt = { n: 'Orrin Vale', boss: 1, card: ['Orrin Vale', 'Somebody is in these woods. Follow the trail'], goal: 'Pick up the trail', go: 'Footprints. Follow them, and look at what they left..', heard: 'The whole wood heard that..', surge: 'They are coming through the trees..', radio: ['They saw the flare', 'Hold the field until the dropship lands'], wake: 'Something woke up out there..', pad: 'Swallow Field', kind: 'Bounty hunt', slots: [['glade', 'mill'], ['gorge'], ['pines', 'mill', 'glade'], ['lair'], ['landing']], runs: ['rubble'], cx: 'hunts', surf: 'sand', sub: 'Follow the clues · then the boss',
+LANDS.hunt = { n: 'Orrin Vale', boss: 1, card: ['Orrin Vale', 'Somebody is in these woods. Follow the trail'], goal: 'Pick up the trail', go: 'Footprints. Follow them, and look at what they left..', heard: 'Enemies are closing in through the trees..', surge: 'They are coming through the trees..', radio: ['They saw the flare', 'Hold the field until the dropship lands'], wake: 'Enemies alerted in the woods..', pad: 'Swallow Field', kind: 'Bounty hunt', slots: [['glade', 'mill'], ['gorge'], ['pines', 'mill', 'glade'], ['lair'], ['landing']], runs: ['rubble'], cx: 'hunts', surf: 'sand', sub: 'Follow the clues · then the boss',
     art: ['#8fb0a8', '#dfe8d0', "<path d='M0 60 40 44 80 56 124 40 160 52V90H0Z' fill='#6a8a78'/><path d='M14 78 26 34 38 78ZM44 80 58 22 72 80ZM96 80 108 30 120 80ZM126 78 138 40 150 78Z' fill='#2f5a3a'/><path d='M0 74 160 70V90H0Z' fill='#3f5a30'/><path d='M78 66h6v14h-6Z' fill='#4a3a2a'/>"],
     sky: [{ name: 'First light', fog: 0xb8ccb8, sky: 0x7a9cb0, hs: 0xd8e8e0, hg: 0x5c6a44, hi: 1.7, sc: 0xffe8bc, si: 2.0, sp: [48, 34, 30], near: 34, far: 230 }, { name: 'Morning', fog: 0xc0d4c8, sky: 0x6c9cc0, hs: 0xd4e8ec, hg: 0x5c7048, hi: 1.75, sc: 0xfff0d0, si: 2.2, sp: [-44, 44, 26], near: 40, far: 250 }, { name: 'Deep wood', fog: 0x7c9c8c, sky: 0x4c7080, hs: 0xb8d4c8, hg: 0x485c3c, hi: 1.75, sc: 0xe8f0c8, si: 1.5, sp: [36, 50, 20], near: 24, far: 160 }, { name: 'The Ring', fog: 0x5c7488, sky: 0x2c4458, hs: 0xa8c4dc, hg: 0x445444, hi: 1.7, sc: 0xffd0a0, si: 1.6, sp: [-46, 24, 30], near: 34, far: 190 }, { name: 'Evening', fog: 0xd8a880, sky: 0x5c6c98, hs: 0xd0c4d0, hg: 0x5c5c44, hi: 1.7, sc: 0xffc080, si: 2.0, sp: [52, 24, 26], near: 40, far: 240 }],
     tex: { sand: 'plaster', rock: 'salt', wall: 'dark', plaster: 'plaster' },
     mats: { sand: 0x55663a, rock: 0x6c7468, wall: 0xa8a89c, plaster: 0xb8b0a0, wood: 0xb09880, floor: 0xa89888, trim: 0x5c4030, teal: 0x3c6a5c, accent: 0xc88a3c, metal: 0x8a928c, bark: 0x5c4a3a, cloth: [0x6a7a4a, 0xc8b890, 0x8a4a34, 0x5c6a6c], rug: [0x5a3a2c, 0x3c5040, 0x9a8450, 0x4c4438] } };
-LANDS.convoy = { n: 'The Last Train', train: 1, hollow: 1, rig: 'engine', card: ['The Last Train', 'It does not stop. Fight your way to the front'], goal: 'Get to the front of the train', go: 'The front is five cars up. Keep off the edges..', heard: 'They heard that over the engine..', surge: 'Skiff alongside. They are boarding..', radio: ['They saw the ship coming', 'Hold the prow until it lands'], wake: 'They are coming over the sides..', pad: 'the prow', kind: 'Convoy', slots: [['flat', 'bunk'], ['stock', 'tanker'], ['reactor', 'rival'], ['rival', 'reactor', 'tanker', 'flat', 'bunk', 'stock'], ['head']], runs: ['alley'], cx: 'trains', surf: 'metal', sub: 'Defend a moving train, car by car',
+LANDS.convoy = { n: 'The Last Train', train: 1, hollow: 1, rig: 'engine', card: ['The Last Train', 'It does not stop. Fight your way to the front'], goal: 'Get to the front of the train', go: 'The front is five cars up. Keep off the edges..', heard: 'Enemies are climbing aboard..', surge: 'A skiff is pulling alongside..', radio: ['They saw the ship coming', 'Hold the prow until it lands'], wake: 'Enemies are climbing the sides..', pad: 'the prow', kind: 'Convoy', slots: [['flat', 'bunk'], ['stock', 'tanker'], ['reactor', 'rival'], ['rival', 'reactor', 'tanker', 'flat', 'bunk', 'stock'], ['head']], runs: ['alley'], cx: 'trains', surf: 'metal', sub: 'Defend a moving train, car by car',
     art: ['#c8bc94', '#efe4c4', "<path d='M0 58 34 46 70 54 118 42 160 52V90H0Z' fill='#b8a478'/><path d='M0 74H160V90H0Z' fill='#a08c60'/><path d='M8 56h40v16H8ZM52 60h34v12H52ZM90 52h50l10 20H90Z' fill='#4a5058'/><path d='M96 56h12v6H96ZM14 60h8v5h-8ZM28 60h8v5h-8Z' fill='#ffc060'/><path d='M12 72h8v5h-8ZM34 72h8v5h-8ZM58 72h8v5h-8ZM74 72h8v5h-8ZM96 72h8v5h-8ZM124 72h8v5h-8Z' fill='#22262c'/>"],
     sky: [{ name: 'Pale noon', fog: 0xdccfae, sky: 0x8ca8b8, hs: 0xe4e8e4, hg: 0x988a68, hi: 1.7, sc: 0xfff2d4, si: 2.2, sp: [44, 50, 24], near: 60, far: 330 }, { name: 'Dust', fog: 0xd4b888, sky: 0x9c9878, hs: 0xe4dcc4, hg: 0x947c54, hi: 1.75, sc: 0xffe0a8, si: 1.9, sp: [-50, 40, 20], near: 46, far: 270 }, { name: 'Low sun', fog: 0xe0a474, sky: 0x74789c, hs: 0xd8ccd0, hg: 0x8c6c50, hi: 1.7, sc: 0xffc080, si: 2.2, sp: [52, 26, 30], near: 54, far: 310 }, { name: 'Dusk', fog: 0xb08098, sky: 0x4c4c84, hs: 0xc0b4d8, hg: 0x745c5c, hi: 1.7, sc: 0xffa888, si: 1.7, sp: [-54, 24, 24], near: 50, far: 300 }],
     tex: { floor: 'wood' },
     mats: { sand: 0xc8bca0, rock: 0xb0a898, wall: 0xc4bcac, plaster: 0xc8c0ac, metal: 0x747c84, wood: 0xa8907c, dark: 0x9ca4ac, dfloor: 0x8c949c, floor: 0xa89080, trim: 0x5a4844, black: 0x24282e, teal: 0x4c6870, accent: 0xb87838, white: 0xb8b8ac, cloth: [0x6a3c44, 0xc0b498, 0x3c5058, 0x786a50], rug: [0x5a2c34, 0x3c4450, 0x8c7848, 0x4c3c3c] } };
-LANDS.bells = { n: 'Nine Bells', air: 1, steel: 1, grav: 8.5, card: ['Nine Bells', 'Light gravity, open edges. When the bell tolls, hold on to something'], goal: 'Cross the station to the far platform', go: 'You weigh about half of nothing. Jump the gaps if you dare..', heard: 'That carried round the whole ring..', surge: 'Drop pods..', radio: ['They saw the flare', 'Hold the Eye until the dropship lands'], wake: 'Lights are coming on all round the ring..', pad: 'the Eye', rig: 'dynamo', kind: 'Crossing', slots: [['dock'], ['ring', 'spokes'], ['house'], ['spokes', 'ring'], ['eye']], runs: ['alley'], cx: 'rings', surf: 'metal', sub: 'Low gravity · do not get blown off',
+LANDS.bells = { n: 'Nine Bells', air: 1, steel: 1, grav: 8.5, card: ['Nine Bells', 'Light gravity, open edges. When the bell tolls, hold on to something'], goal: 'Cross the station to the far platform', go: 'You weigh about half of nothing. Jump the gaps if you dare..', heard: 'Enemies are closing in from around the ring..', surge: 'Drop pods incoming..', radio: ['They saw the flare', 'Hold the Eye until the dropship lands'], wake: 'Enemies alerted around the ring..', pad: 'the Eye', rig: 'dynamo', kind: 'Crossing', slots: [['dock'], ['ring', 'spokes'], ['house'], ['spokes', 'ring'], ['eye']], runs: ['alley'], cx: 'rings', surf: 'metal', sub: 'Low gravity · do not get blown off',
     art: ['#3a2450', '#c07a9a', "<circle cx='40' cy='30' r='26' fill='#e8b8a8'/><path d='M15 24h50M14 34h52' stroke='#a4608c' stroke-width='5'/><path d='M0 74 40 68 90 76 160 66V90H0Z' fill='#7a4a8c'/><path d='M60 58h84v6H60ZM70 48h10v10H70ZM96 40h14v18H96ZM126 50h8v8h-8Z' fill='#d8dce8'/><path d='M100 26q0-8 3-8t3 8l3 4h-12Z' fill='#e0a838'/>"],
     sky: [{ name: 'Storm light', fog: 0x9a6c94, sky: 0x4c3468, hs: 0xd8c4e4, hg: 0x7c5880, hi: 1.75, sc: 0xffd8c0, si: 1.9, sp: [-46, 40, 26], near: 60, far: 360 }, { name: 'Violet', fog: 0x7c5c9c, sky: 0x34285c, hs: 0xc8bcec, hg: 0x6c5484, hi: 1.75, sc: 0xffc8dc, si: 1.8, sp: [44, 36, 30], near: 56, far: 340 }, { name: 'Bell dusk', fog: 0xa86c80, sky: 0x44284c, hs: 0xdcc0d4, hg: 0x84586c, hi: 1.75, sc: 0xffb898, si: 2.0, sp: [-50, 26, 28], near: 54, far: 340 }, { name: 'The eye', fog: 0xc0a0c0, sky: 0x6c74ac, hs: 0xe4dcf0, hg: 0x8c7894, hi: 1.8, sc: 0xfff0e0, si: 2.0, sp: [40, 46, 26], near: 70, far: 400 }],
     tex: { floor: 'dark', wall: 'metal' },
     mats: { wall: 0xb4b8c4, plaster: 0xc4c4cc, metal: 0x8c92a0, dark: 0xa8a8b8, dfloor: 0x9498a8, floor: 0x9498a8, trim: 0x5c4470, black: 0x242030, teal: 0x5c5c94, accent: 0xd09a4c, gold: 0xe0a848, white: 0xc8c8d0, wood: 0x9c8c94, cloth: [0x7c4470, 0xc4b8cc, 0x4c5c94, 0x8c7494], rug: [0x5c3458, 0x34406c, 0xa08454, 0x54486c] } };
-LANDS.deep = { n: 'Halden Deep', steel: 1, tall: 1, card: ['Halden Deep', 'The rig is going under. Work fast, and work your way up'], goal: 'Get to the top deck before the water does', go: 'You can hear it coming in. Low jobs first..', heard: 'That went right through the hull..', surge: 'Movement on the lower decks..', radio: ['They heard the call', 'Hold the helideck until the dropship lands'], wake: 'The whole rig felt that..', pad: 'the helideck', kind: 'Evacuation', slots: [['moon'], ['engine'], ['cabins', 'drill'], ['drill', 'cabins'], ['helipad']], runs: ['covered'], cx: 'evacs', surf: 'metal', sub: 'The water rises · keep climbing',
+LANDS.deep = { n: 'Halden Deep', steel: 1, tall: 1, card: ['Halden Deep', 'The rig is going under. Work fast, and work your way up'], goal: 'Get to the top deck before the water does', go: 'You can hear it coming in. Low jobs first..', heard: 'Enemies are coming up from the lower decks..', surge: 'Movement on the lower decks..', radio: ['They heard the call', 'Hold the helideck until the dropship lands'], wake: 'Enemies alerted on the rig..', pad: 'the helideck', kind: 'Evacuation', slots: [['moon'], ['engine'], ['cabins', 'drill'], ['drill', 'cabins'], ['helipad']], runs: ['covered'], cx: 'evacs', surf: 'metal', sub: 'The water rises · keep climbing',
     art: ['#12304c', '#2c6c8c', "<path d='M0 62q20-6 40 0t40 0 40 0 40 0V90H0Z' fill='#1c4c68'/><path d='M44 28h70v10H44ZM50 38h6v34h-6ZM102 38h6v34h-6ZM60 16h22v12H60ZM92 4h4v24h-4Z' fill='#c8d0d8'/><path d='M50 31h8v4h-8ZM64 31h8v4h-8ZM78 31h8v4h-8Z' fill='#ffc060'/><path d='M0 72q20-6 40 0t40 0 40 0 40 0V90H0Z' fill='#0f2f48'/>"],
     sky: [{ name: 'Moon pool', fog: 0x2c5468, sky: 0x0c1c28, hs: 0xc0dce8, hg: 0x5c7c84, hi: 2.7, sc: 0xc8ecff, si: 0.35, sp: [14, 60, 16], near: 26, far: 130 }, { name: 'Machine light', fog: 0x4c5450, sky: 0x141a1c, hs: 0xdce0d4, hg: 0x847c64, hi: 2.7, sc: 0xffe0b0, si: 0.35, sp: [14, 60, 16], near: 26, far: 130 }, { name: 'Emergency light', fog: 0x504450, sky: 0x18141c, hs: 0xdcccd4, hg: 0x84686c, hi: 2.6, sc: 0xffc8b8, si: 0.35, sp: [14, 60, 16], near: 24, far: 120 }, { name: 'Open sea', fog: 0x7c98a8, sky: 0x3c5c78, hs: 0xccdce8, hg: 0x5c7484, hi: 1.8, sc: 0xe8f0f8, si: 1.7, sp: [40, 40, 30], near: 60, far: 340 }],
     tex: { floor: 'dark', wall: 'metal', rock: 'salt', plaster: 'metal' },
     mats: { sand: 0x5c7480, rock: 0x54687c, wall: 0x8c9ca8, plaster: 0xb0b8b8, metal: 0x7c8c98, dark: 0x9cacb4, dfloor: 0x84949c, floor: 0x84949c, trim: 0x34546c, black: 0x1c262e, teal: 0x2c7c8c, accent: 0xe0a030, white: 0xc4ccd0, wood: 0x9c8c7c, cloth: [0x34688c, 0xc4c8c0, 0xb85c34, 0x5c6c74], rug: [0x34506c, 0x6c3830, 0x8c8454, 0x44545c] } };
-LANDS.raid = { n: 'The Warm Below', raid: 1, dark: 1, card: ['The Warm Below', 'Three of them between you and the heart. Pick a role each'], goal: 'Pick a role, then go down', go: 'Three doors. Something is standing behind each of them..', heard: 'It knows where you are now..', surge: 'More of them, out of the walls..', radio: ['The heart has stopped', 'Hold the berth until the dropship lands'], wake: 'The whole place is awake..', pad: 'the last berth', kind: 'Raid', slots: [['works', 'gallery', 'bunks'], ['gatehall'], ['casting', 'line'], ['loom'], ['lift'], ['heart'], ['slip']], runs: ['covered'], cx: 'raids', surf: 'rock', sub: 'Raid · three bosses, four roles',
+LANDS.raid = { n: 'The Warm Below', raid: 1, dark: 1, card: ['The Warm Below', 'Three of them between you and the heart. Pick a role each'], goal: 'Pick a role, then go down', go: 'Three doors. Something is standing behind each of them..', heard: 'Enemies are closing in from all sides..', surge: 'More enemies incoming..', radio: ['The heart has stopped', 'Hold the berth until the dropship lands'], wake: 'Enemies alerted..', pad: 'the last berth', kind: 'Raid', slots: [['works', 'gallery', 'bunks'], ['gatehall'], ['casting', 'line'], ['loom'], ['lift'], ['heart'], ['slip']], runs: ['covered'], cx: 'raids', surf: 'rock', sub: 'Raid · three bosses, four roles',
   art: ['#100c18', '#3a2440', "<path d='M0 60 30 46 62 58 98 44 132 56 160 48V90H0Z' fill='#1a1424'/><circle cx='80' cy='62' r='22' fill='#ff8a4a' opacity='.25'/><circle cx='80' cy='62' r='13' fill='#ffb060'/><path d='M60 90V60h6v30ZM94 90V60h6v30ZM52 56h56v6H52Z' fill='#0c0a12'/>"],
   sky: [{ name: 'Starless', fog: 0x3c3450, sky: 0x0c0a16, hs: 0xc4bcdc, hg: 0x6c5c70, hi: 2.3, sc: 0xd8c8f0, si: 0.5, sp: [20, 60, 20], near: 22, far: 130 }, { name: 'The door', fog: 0x40384c, sky: 0x100c1a, hs: 0xd0c8dc, hg: 0x7c6864, hi: 2.4, sc: 0xffd8b0, si: 0.7, sp: [30, 50, 24], near: 28, far: 150 }, { name: 'Works light', fog: 0x4a3a3c, sky: 0x160e14, hs: 0xd8ccc8, hg: 0x8c6c5c, hi: 2.6, sc: 0xffd0a0, si: 0.5, sp: [20, 60, 14], near: 26, far: 140 }, { name: 'Static', fog: 0x34406c, sky: 0x0a0e1e, hs: 0xb8c8ec, hg: 0x5c6484, hi: 2.4, sc: 0xb8d0ff, si: 0.8, sp: [-30, 50, 24], near: 28, far: 150 }, { name: 'The heart', fog: 0x5a4048, sky: 0x180e16, hs: 0xdcccd0, hg: 0x8c6860, hi: 2.4, sc: 0xffc8a0, si: 0.9, sp: [30, 44, 26], near: 28, far: 150 }],
   tex: { wall: 'metal', rock: 'salt', sand: 'salt', plaster: 'metal', flag: 'dark', floor: 'dark' },
@@ -2619,7 +2620,7 @@ function landKind(c) { if (dealV('big', 0)) return 'heavy'; if (dealV('stalk', 0
 // ---- gold: one bag each, slow to carry, gone if you go down for good
 const GOLD = 25000, goldPay = () => Math.round(GOLD * (1 + 0.35 * runThr));
 function goldTake() { const P = S.p; if (P.gold) return; P.gold = 1; play('cash.big', { bus: 'ui', g: 0.9 }); banner('Bag of gold', `Hoist it for ${CR(BAG_PAY)} now, or carry it all the way out for ${CR(goldPay())}`, 3.4); noteFront(8); }
-const goldLost = () => { if (S && S.p.gold) { S.p.gold = 0; omen('The gold is gone. It fell where you did..'); } };
+const goldLost = () => { if (S && S.p.gold) { S.p.gold = 0; omen('You dropped the gold..'); } };
 const goldOut = () => { if (S && S.p.gold) { S.p.gold = 0; cnt('gold'); earn(GOLD, 'gold', { tag: 'The gold is out', gold: 1 }); } };
 // ================= Tallis: the mine under the ice =================
 function iceMats() {
@@ -2690,7 +2691,7 @@ function mineTick(dt, C, P) {
   const K = C.K, on = !P.dead && !P.downed; if (headL) { headL.position.copy(cam.position); const d = cam.getWorldDirection(_te); headL.target.position.set(cam.position.x + d.x * 10, cam.position.y + d.y * 10 - 0.6, cam.position.z + d.z * 10); headL.target.updateMatrixWorld(); headL.intensity = C.A.dark || dealV('black', 0) ? (GFX ? 1.7 : 1) : 0; }
   if (S.dn.ph > 0 && on) {
     const v = Math.hypot(P.x - (P.sx_ ?? P.x), P.z - (P.sz_ ?? P.z)) / Math.max(dt, 0.001); P.sx_ = P.x; P.sz_ = P.z; P.stl = v > 1 ? Math.max(0, (P.stl || 0) - dt * 3) : (P.stl || 0) + dt;
-    if (dealV('frost', 0) && P.stl > 3) { P.frT = (P.frT || 0) - dt; if (P.frT <= 0) { P.frT = 0.8; damagePlayer(9, P.x, P.z - 1); for (let i = 0; i < 4; i++) fxPuff('mist', P.x + rnd(-0.6, 0.6), P.y + rnd(0.3, 1.4), P.z + rnd(-0.6, 0.6), { s: 0.3, s1: 1, life: 0.7, vy: 0.3 }); if (!(S.frN > S.t)) { S.frN = S.t + 12; omen('Keep moving, or you freeze..'); } } }
+    if (dealV('frost', 0) && P.stl > 3) { P.frT = (P.frT || 0) - dt; if (P.frT <= 0) { P.frT = 0.8; damagePlayer(9, P.x, P.z - 1); for (let i = 0; i < 4; i++) fxPuff('mist', P.x + rnd(-0.6, 0.6), P.y + rnd(0.3, 1.4), P.z + rnd(-0.6, 0.6), { s: 0.3, s1: 1, life: 0.7, vy: 0.3 }); if (!(S.frN > S.t)) { S.frN = S.t + 12; omen('The temperature is dropping fast..'); } } }
     if (dealV('fall', 0)) { S.iceT = (S.iceT === undefined ? 5 : S.iceT) - dt; if (S.iceT <= 0) { S.iceT = rnd(2.4, 4.2); dropIce(P.x + rnd(-0.6, 0.6), P.z + rnd(-0.6, 0.6)); } }
   }
   for (const q of icefall) { q.t += dt; q.r.material.opacity = 0.5 + 0.4 * Math.sin(q.t * 18); if (q.t > 1.1) { q.m.position.y = 9 - 38 * (q.t - 1.1) ** 2 - 4 * (q.t - 1.1); if (q.m.position.y < 1.2) { q.done = 1; spark(q.x, 0.8, q.z, 0xc8f0ff, 22, 5, 3); play('sh.break', { at: { x: q.x, y: 0.5, z: q.z }, g: 0.7, rate: 0.8 }); if (on && Math.hypot(P.x - q.x, P.z - q.z) < 1.5) { damagePlayer(34, q.x, q.z); addShake(0.4); } if (isAuth()) for (const e of enemies) if (!e.dead && Math.hypot(e.x - q.x, e.z - q.z) < 1.6) strike(e, 160 * waveHp()); scene.remove(q.m, q.r); } } } icefall = icefall.filter(q => !q.done);
@@ -2722,7 +2723,7 @@ function marksTick(dt) {
     const P = S.p, q = Math.hypot(P.x - m.x, P.z - m.z); if (q < m.r + 0.3 && P.y < m.y + 1.5 && !P.dead && !P.downed) { damagePlayer(m.d, m.x, m.z); addShake(0.5); } else if (q < 16) addShake(0.2); }
 }
 function marksClear() { for (const m of marksB) { scene.remove(m.a, m.b); if (m.s) scene.remove(m.s); } marksB.length = 0; }
-function bossSay(e, i) { if (e.boss.say > i) return; e.boss.say = i + 1; const s = e.boss.B.say[i]; if (s) { if (NET.on && NET.host) netSend({ t: 'omen', s }); omen(s, true); } }
+function bossSay(e, i) { if (e.boss.say > i) return; e.boss.say = i + 1; const s = i ? `${e.boss.B.n} is calling in reinforcements..` : ''; if (s) { if (NET.on && NET.host) netSend({ t: 'omen', s }); omen(s, true); } }
 // what gets through: nothing under a shield, a lot more while it is on its back
 function bossHurt(e, d) { const b = e.boss, m = b.shield || b.tk ? 0 : b.expo > S.t ? 2.5 : 1; if (!m) { spark(e.x, e.y + 1.4, e.z, 0x8affc0, 5, 3, 2); play('sh.hit', { at: { x: e.x, y: 1, z: e.z }, g: 0.4, cap: 2 }); } return d * m; }
 const bossFar = (e, r0, r1) => { for (let i = 0; i < 30; i++) { const a = Math.random() * 6.283, r = rnd(r0, r1), x = e.x + Math.cos(a) * r, z = e.z + Math.sin(a) * r, c = navCell(x, z), C = DUNE.ch[S.dn.c]; if (c >= 0 && NAV.ok[c] && NAV.hh[c] < 0.5 && z < C.oz - 3 && z > C.oz - C.L + 3 && navDir(x, z)) return [x, z]; } return null; };
@@ -2734,7 +2735,7 @@ function bossBrain(e, P, dist, ux, uz, dt) {
   if ((B.ai || B.id) === 'ram') {
     if (b.st === 'wind') { e.face = Math.atan2(P.x - e.x, P.z - e.z); if (b.t <= 0) { b.st = 'run'; b.t = 2.4; const L = dist || 1; b.dx = (P.x - e.x) / L; b.dz = (P.z - e.z) / L; b.hit = new Set(); b.lx = e.x; b.lz = e.z; b.lt = 0; setAct(e, ACT.charge, 2); play('jet', { at: { x: e.x, y: 1, z: e.z }, g: 1, rate: 0.7 }); } return [0, 0, 0, 1]; }
     if (b.st === 'run') { e.face = Math.atan2(b.dx, b.dz); b.lt += dt; if (Math.random() < dt * 30) fxPuff('dust', e.x, 0.3, e.z, { s: 0.6, s1: 1.8, life: 0.6, vy: 0.6 }); for (const p of live) if (!b.hit.has(p) && Math.hypot(p.x - e.x, p.z - e.z) < 2.1) { b.hit.add(p); hurtTarget(p, 46, e.x, e.z); }
-      if (b.lt > 0.12) { const mv = Math.hypot(e.x - b.lx, e.z - b.lz), ex = 19 * b.lt; b.lx = e.x; b.lz = e.z; b.lt = 0; if (b.T_ && mv < ex * 0.35) { b.st = 'stun'; b.t = 4.2 - b.ph * 0.5; b.expo = S.t + b.t; setAct(e, ACT.vent, b.t); addShake(0.8); play('boom', { at: { x: e.x, y: 1, z: e.z }, g: 1, rate: 0.7 }); spark(e.x, 1.6, e.z, 0xffd060, 34, 6, 5); const s = 'It is down. Hit it now..'; if (NET.on) netSend({ t: 'omen', s }); omen(s, true); return [0, 0, 0, 1]; } b.T_ = 1; }
+      if (b.lt > 0.12) { const mv = Math.hypot(e.x - b.lx, e.z - b.lz), ex = 19 * b.lt; b.lx = e.x; b.lz = e.z; b.lt = 0; if (b.T_ && mv < ex * 0.35) { b.st = 'stun'; b.t = 4.2 - b.ph * 0.5; b.expo = S.t + b.t; setAct(e, ACT.vent, b.t); addShake(0.8); play('boom', { at: { x: e.x, y: 1, z: e.z }, g: 1, rate: 0.7 }); spark(e.x, 1.6, e.z, 0xffd060, 34, 6, 5); const s = 'The boss is stunned..'; if (NET.on) netSend({ t: 'omen', s }); omen(s, true); return [0, 0, 0, 1]; } b.T_ = 1; }
       if (b.t <= 0) { b.st = ''; b.t = 4.5 - b.ph; b.T_ = 0; setAct(e, 0); bossMark(e.x, e.z, 5, 0.7, 26, 1); } return [b.dx, b.dz, 19, 1]; }
     if (b.st === 'stun') { b.T_ = 0; if (b.t <= 0) { b.st = ''; b.t = 3; setAct(e, 0); bossMark(e.x, e.z, 6.5, 0.8, 32, 1); } return [0, 0, 0, 1]; }
     if (b.t <= 0 && dist > 6 && dist < 30 && lineOfSight(e.x, 1.2, e.z, P.x, 1.2, P.z)) { b.st = 'wind'; b.t = 1.05 - b.ph * 0.15; setAct(e, ACT.roar, 1); for (let i = 1; i < 5; i++) bossMark(e.x + ux * i * 4, e.z + uz * i * 4, 1.5, b.t, 0, 2); return [0, 0, 0, 1]; }
@@ -2746,7 +2747,7 @@ function bossBrain(e, P, dist, ux, uz, dt) {
     if (dist < 1.9) { meleeHit(e, 26, 0.7, P); return [0, 0, 0, 0]; } const o = Math.sin(b.T * 2.4) * 0.8; return [ux - uz * o, uz + ux * o, 7 + b.ph * 0.6, 0];
   }
   if ((B.ai || B.id) === 'mortar') {
-    b.shield = enemies.some(o => !o.dead && o.nid >= BMEND_NID && o.nid < BMEND_NID + 90) ? 1 : 0; if (b.sh !== b.shield) { b.sh = b.shield; if (!b.shield && b.ph) { b.expo = S.t + 5; const s = 'His shield is down. Now..'; if (NET.on) netSend({ t: 'omen', s }); omen(s, true); } }
+    b.shield = enemies.some(o => !o.dead && o.nid >= BMEND_NID && o.nid < BMEND_NID + 90) ? 1 : 0; if (b.sh !== b.shield) { b.sh = b.shield; if (!b.shield && b.ph) { b.expo = S.t + 5; const s = 'The boss has lost his shield..'; if (NET.on) netSend({ t: 'omen', s }); omen(s, true); } }
     if (b.t <= 0) { b.t = 3.6 - b.ph * 0.5; for (const p of live) { bossMark(p.x, p.z, 3, 1.35, 34, 0); for (let i = 0; i < 1 + b.ph; i++) { const a = Math.random() * 6.283; bossMark(p.x + Math.cos(a) * rnd(3.5, 7), p.z + Math.sin(a) * rnd(3.5, 7), 2.6, 1.35 + 0.25 * (i + 1), 30, 0); } } setAct(e, ACT.roar, 0.6); }
     if (e.act === ACT.roar && e.actT > 0.6) setAct(e, 0); if (e.los && e.cd <= 0) { e.burst = 5; e.cd = 2.2; } if (e.burst > 0) { e.bt = (e.bt || 0) - dt; if (e.bt <= 0) { fireBolt(e, false, P); e.burst--; e.bt = 0.13; } }
     return dist < 11 ? [-ux + uz * 0.5, -uz - ux * 0.5, 4.6, 0] : dist > 24 || !e.los ? [ux, uz, 4.6, 0] : [-uz * e.strafe, ux * e.strafe, 2.8, 0];
@@ -2965,7 +2966,7 @@ function coreHost(dt, D, C) {
 }
 // ---- the melt coming up under the Crown
 function riseTick(dt, C, P) {
-  const m = C.K.rise; if (!m) return; const D = S.dn; if (D.ph < 2 && D.ph !== 1) { S.ml = -2; } else { const cap = S.exfil ? 4.6 : 0.5, r = S.exfil ? 0.088 : 0.012; if (S.ml === undefined) S.ml = -2; if (S.ml < cap) S.ml = Math.min(cap, S.ml + dt * r); } m.position.y = S.ml; m.visible = S.ml > -0.4; if (S.ml > 0.05 && !S.mlS) { S.mlS = 1; omen('The melt is over the lower deck. Keep climbing..'); }
+  const m = C.K.rise; if (!m) return; const D = S.dn; if (D.ph < 2 && D.ph !== 1) { S.ml = -2; } else { const cap = S.exfil ? 4.6 : 0.5, r = S.exfil ? 0.088 : 0.012; if (S.ml === undefined) S.ml = -2; if (S.ml < cap) S.ml = Math.min(cap, S.ml + dt * r); } m.position.y = S.ml; m.visible = S.ml > -0.4; if (S.ml > 0.05 && !S.mlS) { S.mlS = 1; omen('Molten metal is flooding the lower deck..'); }
   if (P.y < S.ml - 0.05 && !P.dead && !P.downed) { P.burnT = (P.burnT || 0) - dt; if (P.burnT <= 0) { P.burnT = 0.35; damagePlayer(15, P.x, P.z - 1); fxPuff('fire', P.x + rnd(-0.3, 0.3), P.y + 0.6, P.z + rnd(-0.3, 0.3), { s: 0.5, s1: 1.2, life: 0.5, vy: 1.4 }); } } if (isAuth() && S.ml > 0) for (const e of enemies) if (!e.dead && e.y < S.ml - 0.2 && !(e.bnT > S.t)) { e.bnT = S.t + 0.4; strike(e, 260 * waveHp()); }
 }
 // ================= jobs that take more than a button =================
@@ -2973,7 +2974,7 @@ function riseTick(dt, C, P) {
 const BLEED = { valve: 11, rel: 16, thump: 9, charge: 5 }, bleedOf = (C, D) => D.run === 7 ? C.it[D.gz | 0] : null;
 function bleedHost(dt, D, C, L) { const o = bleedOf(C, D); if (!o) return; const on = L.some(p => !p.downed && !p.dn && Math.hypot(p.x - o.x, p.z - o.z) < 6.5); D.gp = Math.max(0, D.gp + (on ? dt / BLEED[o.kind] * (crewRole('eng') ? 1.5 : 1) : -dt / 26)); D.gh = on ? 1 : 0; if (D.gp >= 1) { D.run = 0; D.gp = 0; D.gh = 1; duneAct(o.id, 1, S.dl.bw || duneMe()); } }
 // cells are carried by hand. Whoever has one is slower, and drops it where it came from if they go down
-function cellHost(D) { const H_ = S.dl.cb || (S.dl.cb = {}); for (const k in H_) { const [w, t] = H_[k], me = w === duneMe(), p = me ? S.p : NET.peers.get(w); if (S.t - t < 1.2) continue; if (p && (me ? S.p.cell === +k + 1 && !p.dead : p.a)) continue; delete H_[k]; D.got &= ~(1 << +k); heistSay('A cell was dropped. It is back where it was..'); } }
+function cellHost(D) { const H_ = S.dl.cb || (S.dl.cb = {}); for (const k in H_) { const [w, t] = H_[k], me = w === duneMe(), p = me ? S.p : NET.peers.get(w); if (S.t - t < 1.2) continue; if (p && (me ? S.p.cell === +k + 1 && !p.dead : p.a)) continue; delete H_[k]; D.got &= ~(1 << +k); heistSay('A power cell was dropped..'); } }
 // the key walks about on somebody's belt
 const KEY_NID = 6660400;
 function markForeman(e) { e.keyman = 1; e.nm = HOL ? 'The Gatekeeper' : 'The Foreman'; e.hp *= HOL ? 2 : 4; e.max *= HOL ? 2 : 4; e.g.scale.multiplyScalar(1.18); addHalo(e, 0xffd24a); }
@@ -3072,7 +3073,7 @@ function vesFx(o) {
 }
 function vesFxTick(f, dt) { const v = f.p[3]; if (f.tube) { f.tube.material.color.setHSL(0.54 * (1 - Math.min(1, v * 1.15)), 0.95, 0.55 + (v > 0.75 ? 0.2 * Math.sin(S.t * 14) : 0)); if (v > 0.6 && Math.random() < dt * 14 * v) fxPuff('smoke', f.p[0] + rnd(-0.4, 0.4), f.p[2] + 3, f.p[1] + rnd(-0.4, 0.4), { s: 0.4, s1: 1.6, life: 1.1, vy: 1.6 }); if (v > 0.8 && (f.al = (f.al || 0) - dt) <= 0) { f.al = 0.7; play('ui.deny', { at: { x: f.p[0], y: f.p[2], z: f.p[1] }, g: 0.8, ref: 24, max: 120 }); } } if (f.cell) { f.cell.visible = v === 0; f.cell.rotation.y += dt; } if (f.bit) { const on = v < 1; f.vg.visible = on; f.bit.rotation.y += dt * 9; if (on && Math.random() < dt * 12) spark(f.p[0], f.p[2] + 0.1, f.p[1], 0xffb060, 3, 2, 2); } }
 let lance = null;
-function lanceFire() { if (!lance) { const m = c => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false, fog: false }); lance = new T.Group(); const a = new T.Mesh(new T.CylinderGeometry(1.1, 1.1, 260, 20, 1, true), m(0xffffff)), b = new T.Mesh(new T.CylinderGeometry(2.6, 2.6, 260, 20, 1, true), m(0x6fd0ff)), r = new T.Mesh(new T.RingGeometry(0.86, 1, 64), m(0x9fe8ff)); r.rotation.x = -1.571; r.position.y = -128; r.material.side = T.DoubleSide; lance.add(a, b, r); lance.position.set(0, 130, 0); scene.add(lance); } lance.visible = true; lance.t = 0; play('boom.big', { g: 1, rate: 0.7, rev: 0.4 }); addShake(1); omen('The lance is awake..'); }
+function lanceFire() { if (!lance) { const m = c => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false, fog: false }); lance = new T.Group(); const a = new T.Mesh(new T.CylinderGeometry(1.1, 1.1, 260, 20, 1, true), m(0xffffff)), b = new T.Mesh(new T.CylinderGeometry(2.6, 2.6, 260, 20, 1, true), m(0x6fd0ff)), r = new T.Mesh(new T.RingGeometry(0.86, 1, 64), m(0x9fe8ff)); r.rotation.x = -1.571; r.position.y = -128; r.material.side = T.DoubleSide; lance.add(a, b, r); lance.position.set(0, 130, 0); scene.add(lance); } lance.visible = true; lance.t = 0; play('boom.big', { g: 1, rate: 0.7, rev: 0.4 }); addShake(1); omen('The lance is firing..'); }
 function lanceTick(dt) { if (!lance || !lance.visible) return; lance.t += dt; const k = Math.max(0, 1 - lance.t / 2.6), [a, b, r] = lance.children; a.scale.x = a.scale.z = 0.2 + k; b.scale.x = b.scale.z = 0.3 + k * 1.2; a.material.opacity = k; b.material.opacity = k * 0.5; r.scale.setScalar(4 + lance.t * 40); r.material.opacity = Math.max(0, 0.9 - lance.t * 0.6); if (k <= 0) lance.visible = false; }
 const vesTxt = o => o.ty === 'cool' ? `Holding ${Math.floor(o.prog * 100)}% · ${(h => h > 0.75 ? 'one is about to blow' : 'keep all three cool')(Math.max(...o.pts.map(p => p[3])))}` : o.ty === 'cells' ? (S.p.vc !== undefined ? 'Take it to the middle' : `${o.pts.filter(p => p[3] === 1).length} / ${o.pts.length} cells loaded`) : `${o.pts.filter(p => p[3] >= 1).length} / 3 rigs down`;
 function vesMarks(o, L) { if (o.ty === 'cells' && S.p.vc !== undefined) { L.push([0, 6, 0, '', 'Lance']); return; } o.pts.forEach((p, i) => { if (o.ty === 'cool') L.push([p[0], p[2] + 3.8, p[1], '', `${Math.round(p[3] * 100)}%`]); else if (o.ty === 'cells' ? p[3] === 0 : p[3] < 1) L.push([p[0], p[2] + (o.ty === 'cells' ? 2 : 4.4), p[1], 'ABCD'[i]]); }); }
@@ -3109,7 +3110,7 @@ const BAREA = {
 };
 Object.assign(DAREA, BAREA);
 const wind = { k: 0, t: 0, a: 0, st: 0, n: 14 };
-function windGo(a) { wind.st = 1; wind.t = 0; wind.a = a; for (let i = 0; i < 2; i++) play('toll', { bus: 'amb', g: 0.9, rate: 0.5, rev: 0.8, delay: i * 0.9 }); bell(98, 0.5, 0, 2.2); bell(98, 0.45, 0.9, 2.2); omen('The bell. Get behind something, or stay off the edge..'); }
+function windGo(a) { wind.st = 1; wind.t = 0; wind.a = a; for (let i = 0; i < 2; i++) play('toll', { bus: 'amb', g: 0.9, rate: 0.5, rev: 0.8, delay: i * 0.9 }); bell(98, 0.5, 0, 2.2); bell(98, 0.45, 0.9, 2.2); omen('A strong gust is coming..'); }
 const sheltered = (x, y, z) => { for (const r of [0.8, 1.6, 2.4]) if (inSolid(x - Math.sin(wind.a) * r, y + 0.8, z - Math.cos(wind.a) * r)) return true; return false; };
 function windTick(dt, C, P) {
   if (!LAND.air || !C.A.air) { wind.k = 0; return; } const D = S.dn; if (D.ph === 0) { wind.st = 0; wind.k = Math.max(0, wind.k - dt); wind.n = 14; return; }
@@ -3160,7 +3161,7 @@ Object.assign(DAREA, HAREA);
 function floodTick(dt, C, P) {
   const W_ = C.K.water; if (!W_ || !C.A.flood) { P.wade = 0; return; } const D = S.dn; if (D.ph === 0) { S.fT = 0; S.wl = -0.8; } else { S.fT = (S.fT || 0) + dt; const cap = D.ph === 1 ? 1.62 : 1.1, r = D.ph === 1 ? 0.0118 : 0.035; if ((S.wl ?? -0.8) < cap) S.wl = Math.min(cap, (S.wl ?? -0.8) + dt * r); }
   W_.position.y = S.wl + Math.sin(performance.now() / 900) * 0.02; W_.visible = S.wl > -0.1; const d = S.wl - P.y, wv = Math.hypot(P.x - (P.wx_ ?? P.x), P.z - (P.wz_ ?? P.z)); P.wx_ = P.x; P.wz_ = P.z; P.wade = P.dead || d < 0.3 ? 0 : d > 0.9 ? 2 : 1; if (P.wade && wv > 0.05 && Math.random() < dt * 14) { spark(P.x + rnd(-0.4, 0.4), S.wl + 0.1, P.z + rnd(-0.4, 0.4), 0xa8dcf0, 4, 1.6, 1.6); }
-  { const v = C.it.filter(o => o.kind === 'valve' && duneBit(o.id)).length; if (v > (S.wlV || 0) && D.ph === 1) S.wl = Math.max(-0.8, S.wl - 0.55); S.wlV = D.ph === 0 ? 0 : v; if (D.run === 1 && C.job === 'guard' && D.gh > 0) S.wl = Math.max(-0.4, S.wl - dt * 0.026); } if (S.wl > 0.05 && S.wlS !== D.c) { S.wlS = D.c; omen('Water on the deck. It is not going to stop..'); } if (S.wl > 0.9 && S.wlH !== D.c) { S.wlH = D.c; omen('Get on something high, or get out..'); }
+  { const v = C.it.filter(o => o.kind === 'valve' && duneBit(o.id)).length; if (v > (S.wlV || 0) && D.ph === 1) S.wl = Math.max(-0.8, S.wl - 0.55); S.wlV = D.ph === 0 ? 0 : v; if (D.run === 1 && C.job === 'guard' && D.gh > 0) S.wl = Math.max(-0.4, S.wl - dt * 0.026); } if (S.wl > 0.05 && S.wlS !== D.c) { S.wlS = D.c; omen('The deck is flooding..'); } if (S.wl > 0.9 && S.wlH !== D.c) { S.wlH = D.c; omen('The water is getting deep..'); }
   if (d > 1.18 && !P.dead && !P.downed) { P.drT = (P.drT || 0) - dt; if (P.drT <= 0) { P.drT = 0.7; damagePlayer(9, P.x, P.z - 1); } } for (const e of enemies) if (!e.dead && S.wl - e.y > 0.4 && Math.random() < dt * 1.5) spark(e.x, S.wl + 0.05, e.z, 0xa8dcf0, 3, 1.4, 1.2);
 }
 let seaM = null;
@@ -3205,13 +3206,13 @@ const SAREA = {
 TAREA.rival = SAREA.rival; longer('rival'); delete TAREA.rival;
 Object.assign(DAREA, SAREA);
 // ---- the worm
-let worm = null; const wormSay = ['It heard that..', 'Under you. Move..', 'Get on the rock..'];
+let worm = null; const wormSay = ['The worm has heard you..'];
 function wormMesh() { const g = new T.Group(), M = (q, m, y, z = 0, r) => { const o = new T.Mesh(duneTint(q), m); o.position.set(0, y, z); if (r) o.rotation.set(...r); o.castShadow = true; g.add(o); return o; }; for (let i = 0; i < 8; i++) { const r = 2.1 - i * 0.05; M(new T.CylinderGeometry(r, r + 0.24, 1.5, 18), i % 2 ? DM.rock : DM.wall, 6.6 - i * 1.4); M(new T.TorusGeometry(r + 0.1, 0.2, 8, 22), DM.trim, 7.2 - i * 1.4, 0, [1.571, 0, 0]); } M(new T.CylinderGeometry(2.3, 2, 1.1, 18, 1, true), DM.trim, 7.7); M(new T.CircleGeometry(1.9, 18), DM.black, 7.6, 0, [-1.571, 0, 0]); for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, t = new T.Mesh(duneTint(new T.ConeGeometry(0.22, 1.5, 6)), DM.bone); t.position.set(Math.cos(a) * 1.75, 8.3, Math.sin(a) * 1.75); t.rotation.set(Math.sin(a) * -0.5, 0, Math.cos(a) * 0.5); g.add(t); } g.visible = false; scene.add(g); return g; }
 function wormHit(x, z, quiet) { if (!quiet && NET.on) netSend({ t: 'wrm', x: r2(x), z: r2(z) }); if (!worm) worm = { g: wormMesh(), t: 9 }; if (worm.t < 2.6) return; worm.t = -1.15; worm.x = x; worm.z = z; bossMark(x, z, 4.4, 1.15, 58, 1, 1); play('howler.attack', { at: { x, y: 0, z }, g: 1.1, rate: 0.35, ref: 16, max: 120 }); addShake(0.35); }
 function wormTick(dt, C, P) {
   if (worm) { const w = worm; w.t += dt; if (w.t > 0 && !w.up) { w.up = 1; for (let i = 0; i < 16; i++) fxPuff('dust', w.x + rnd(-3, 3), 0.4, w.z + rnd(-3, 3), { s: 1.4, s1: 5, life: 1.3, vy: 3.4 }); addShake(0.7); if (isAuth()) for (const e of enemies) if (!e.dead && !e.boss && e.y < 0.9 && Math.hypot(e.x - w.x, e.z - w.z) < 4.6) { cnt('wormed'); hurtEnemy(e, 1e9, false, 'gear'); } } if (w.t < 0) { w.up = 0; if (Math.random() < dt * 30) fxPuff('dust', w.x + rnd(-3, 3), 0.2, w.z + rnd(-3, 3), { s: 0.6, s1: 2, life: 0.7, vy: 1 }); } const k = w.t < 0 ? 0 : w.t < 0.35 ? w.t / 0.35 : w.t < 1.1 ? 1 : Math.max(0, 1 - (w.t - 1.1) / 0.7); w.g.visible = k > 0; w.g.position.set(w.x || 0, -10 + 7.4 * k, w.z || 0); w.g.rotation.y += dt * 0.6; w.g.rotation.z = 0.16 * Math.sin(w.t * 5); }
   if (C.job !== 'worm' || S.dn.ph !== 1 && S.dn.ph !== 2) { P.noise = 0; return; } const on = P.onGround && P.y < 0.4 && P.z < C.oz - 4 && P.z > C.oz - C.L + 4 && !P.dead && !P.downed, v = Math.hypot(P.x - (P.nx_ ?? P.x), P.z - (P.nz_ ?? P.z)) / Math.max(dt, 0.001); P.nx_ = P.x; P.nz_ = P.z; const loud = on ? (v > 6.4 ? 0.36 : v > 3.4 ? 0.17 : v > 0.6 ? 0.03 : -0.1) + (input.fire && P.reloadT <= 0 && P.mag > 0 ? 0.1 : 0) : -0.42; P.noise = Math.max(0, Math.min(1, (P.noise || 0) + loud * dt));
-  if (P.noise >= 1) { P.noise = 0.35; wormHit(P.x, P.z); if (!(S.wmN > S.t)) { S.wmN = S.t + 10; omen(wormSay[Math.random() * 3 | 0]); } } if (isAuth() && (S.wmT = (S.wmT ?? 14) - dt) <= 0) { S.wmT = rnd(9, 15); const L = enemies.filter(e => !e.dead && !e.idle && e.y < 0.4 && e.z < C.oz - 8); if (L.length > 3) { const e = L[Math.random() * L.length | 0]; if (!duneLive().some(p => Math.hypot(p.x - e.x, p.z - e.z) < 7)) wormHit(e.x, e.z); } }
+  if (P.noise >= 1) { P.noise = 0.35; wormHit(P.x, P.z); if (!(S.wmN > S.t)) { S.wmN = S.t + 10; omen(wormSay[0]); } } if (isAuth() && (S.wmT = (S.wmT ?? 14) - dt) <= 0) { S.wmT = rnd(9, 15); const L = enemies.filter(e => !e.dead && !e.idle && e.y < 0.4 && e.z < C.oz - 8); if (L.length > 3) { const e = L[Math.random() * L.length | 0]; if (!duneLive().some(p => Math.hypot(p.x - e.x, p.z - e.z) < 7)) wormHit(e.x, e.z); } }
 }
 // ---- the rounds
 BOSS.push({ id: 'champ', ai: 'ram', n: 'The Undefeated', ty: 'brute', hp: 11, sc: 1.4, c: 0xffc83a, t: 'Forty years without a loss. Nobody told him he died', tip: 'Make him charge into a pillar', say: ['The crowd has gone quiet. That is not for you..', 'He is laughing. Something is laughing..', 'He has never been hit this many times..'] });
@@ -3219,7 +3220,7 @@ const ROUND = [['Round one', 'The understudies'], ['Round two', 'The heavies'], 
 function roundHost(dt, D, C) {
   const d = S.dl; if (D.run !== 3) return; d.rq = d.rq || []; d.rt = (d.rt || 0) - dt; const L = enemies.filter(e => e.rnd === D.gz && !e.dead);
   if (d.rq.length && d.rt <= 0 && enemies.length < DCAP) { d.rt = 0.7; for (let i = 0; i < 3 && d.rq.length; i++) { const t = d.rq.shift(), s = duneSpot(); if (!s) { d.rq.push(t); break; } const e = duneBorn(t, s, 1); e.rnd = D.gz; } }
-  const b = theBoss(); D.gp = b ? 1 - b.hp / b.max : d.rn ? 1 - (d.rq.length + L.length) / d.rn : 0; if (!d.rq.length && !L.length && !b) { D.run = 0; D.gp = 0; heistSay(D.gz >= 3 ? 'The whole theatre is on its feet..' : `${ROUND[D.gz - 1][0]} is yours. Hit the gong when you are ready..`); if (D.gz >= 3) duneGo(D.c, 2); }
+  const b = theBoss(); D.gp = b ? 1 - b.hp / b.max : d.rn ? 1 - (d.rq.length + L.length) / d.rn : 0; if (!d.rq.length && !L.length && !b) { D.run = 0; D.gp = 0; heistSay(D.gz >= 3 ? 'All three rounds won..' : `${ROUND[D.gz - 1][0]} cleared..`); if (D.gz >= 3) duneGo(D.c, 2); }
 }
 function roundStart(D, C) { const d = S.dl; D.gz = (D.gz | 0) + 1; D.run = 3; const co = NET.on ? 1 + 0.4 * liveN() : 1, n = Math.round((D.gz === 1 ? 13 : 10) * co), h = HOL; d.rq = D.gz === 3 ? [] : Array.from({ length: n }, (_, i) => D.gz === 1 ? (i % 3 ? (h ? 'shambler' : 'trooper') : (h ? 'lurcher' : 'stalker')) : i < 2 + DC() / 2 ? (h ? 'brute' : 'heavy') : i % 2 ? (h ? 'spitter' : 'bulwark') : (h ? 'lurcher' : 'stalker')); d.rn = d.rq.length; d.rt = 1; if (D.gz === 3) { const i = BOSS.findIndex(b => b.id === 'champ'), e = makeEnemy(HOL ? 'brute' : 'heavy', C.K.lair[0], C.K.lair[1] + C.oz, BOSS_NID + i); e.idle = false; e.rnd = 3; } heistSay(`${ROUND[D.gz - 1][0]}. ${ROUND[D.gz - 1][1]}..`); play(CRY, { bus: 'amb', g: 0.9, rate: 0.4, rev: 0.9 }); }
 // ---- the lift: the room stays where it is and the shaft goes past
@@ -3227,7 +3228,7 @@ function liftTick(dt, C, D) {
   const K = C.K; if (!K.shaft) return; const on = D.ph === 1 && D.run === 4, v = on ? 7.5 : 0; C.lv = (C.lv || 0) + (v - (C.lv || 0)) * Math.min(1, dt * 0.9); C.lp = (C.lp || 0) + C.lv * dt; if (K.smap) K.smap.offset.y = (C.lp / 90 * 8) % 1; K.shaft.forEach((r, i) => { r.position.y = ((i * 14 + C.lp) % 84 + 84) % 84 - 42; }); if (C.lv > 1 && Math.random() < dt * 3) addShake(0.03);
   for (const d of C.pan || []) { const shut = on || D.ph === 1 && D.run === 4; duneDoor(d, shut ? 0 : 1); d.k += ((d.open ? 1 : 0) - d.k) * Math.min(1, dt * 3); d.g.position.y = -5 * d.k; } if (on) { C.lh = (C.lh || 0) - dt; if (C.lh <= 0) { C.lh = 0.9; play('unfold', { at: { x: 0, y: 6, z: C.oz - 30 }, g: 0.35, rate: 0.5, ref: 14, max: 60 }); } }
 }
-function liftHost(dt, D, C) { if (D.run !== 4) return; D.gp = Math.min(1, D.gp + dt / (62 + DC() * 3)); const d = S.dl; d.lt = (d.lt ?? 14) - dt; if (d.lt <= 0) { d.lt = 17 - DC() * 0.6; dunePack(7 + DC() * 2); heistSay(['They are jumping on..', 'Both sides. Watch your back..', 'More of them, from below..'][Math.random() * 3 | 0]); } if (D.gp >= 1) { D.run = 0; duneGo(D.c, 2); } }
+function liftHost(dt, D, C) { if (D.run !== 4) return; D.gp = Math.min(1, D.gp + dt / (62 + DC() * 3)); const d = S.dl; d.lt = (d.lt ?? 14) - dt; if (d.lt <= 0) { d.lt = 17 - DC() * 0.6; dunePack(7 + DC() * 2); heistSay(['Enemies are boarding the lift..', 'Enemies boarding from both sides..', 'More enemies coming up the shaft..'][Math.random() * 3 | 0]); } if (D.gp >= 1) { D.run = 0; duneGo(D.c, 2); } }
 // ---- three lieutenants, each with a hill to hold
 const LIEU_NID = 6660700, LIEU = [['Second Best', 'captain'], ['Long Tom', 'sniper'], ['The Baker', 'heavy']];
 function markLieut(e) { const i = e.nid - LIEU_NID; e.lieu = i; e.nm = LIEU[i][0]; const k = [4, 9, 2.4][i]; e.hp *= k; e.max *= k; e.g.scale.multiplyScalar(1.15); addHalo(e, 0xffa040); }
@@ -3291,7 +3292,7 @@ function taskStart(e, k) {
   b.tk = k; b.opn = 0; b.expo = 0; b.tp = 0; b.tw = 0; b.tm = 4; b.dn_ = {}; const t = k === 'hide' ? 8 : 0; if (NET.on) netSend({ t: 'rt', k, p: p.map(q => q.map(r2)), s: t }); taskShow(k, p, t);
 }
 function pylUp(q, i) { for (const o of enemies) if (o.nid === PYL_NID + i && !o.dead) return; const e = makeEnemy('turret', q[0], q[1], PYL_NID + i); e.y = q[2] + 0.1; e.g.position.y = e.y; e.idle = false; }
-function taskDone(e) { const b = e.boss, k = b.tk; b.tk = null; b.expo = S.t + 6 + (crewRole('spt') ? 3 : 0); b.t = 6; if (NET.on) netSend({ t: 'rt', k: '' }); taskClear(); setAct(e, ACT.vent, b.expo - S.t); b.opn = b.expo; cnt('rtask'); const s = 'It is open. Everything you have..'; if (NET.on) netSend({ t: 'omen', s }); omen(s, true); void k; }
+function taskDone(e) { const b = e.boss, k = b.tk; b.tk = null; b.expo = S.t + 6 + (crewRole('spt') ? 3 : 0); b.t = 6; if (NET.on) netSend({ t: 'rt', k: '' }); taskClear(); setAct(e, ACT.vent, b.expo - S.t); b.opn = b.expo; cnt('rtask'); const s = 'The boss is exposed..'; if (NET.on) netSend({ t: 'omen', s }); omen(s, true); void k; }
 function raidBrain(e, b, live, dt) {   // returns a pose while the boss is busy with it, or null to fight as usual
   const B = b.B, C = DUNE.ch[S.dn.c], cx = C.K.lair[0], cz = C.K.lair[1] + C.oz; if (b.opn > S.t) return [0, 0, 0, 1]; if (b.opn) { b.opn = 0; setAct(e, 0); }
   if (B.hide && !b.tk && b.ph && !b.st) { b.hd = (b.hd ?? 12) - dt; if (b.hd <= 0) { b.hd = B.hide; taskStart(e, 'hide'); } }
@@ -3299,7 +3300,7 @@ function raidBrain(e, b, live, dt) {   // returns a pose while the boss is busy 
   if (b.tk === 'hide') { if (rtask) { rtask.p[0][0] = e.x; rtask.p[0][1] = e.z; } if (d < 1.6 || b.tw > 2.5) b.tp += dt; b.tw += dt; if (rtask) rtask.t = 8 - b.tw; if (NET.on && (b.ts = (b.ts || 0) - dt) <= 0) { b.ts = 0.25; netSend({ t: 'rtu', s: r2(8 - b.tw), v: 0 }); } if (b.tw >= 8) { if (NET.on) netSend({ t: 'rtb', x: r2(e.x), z: r2(e.z) }); kilnBlast(e.x, e.z); taskDone(e); } return go; }
   b.tm -= dt; if (b.tm <= 0) { b.tm = live.length > 1 ? 3.4 : 4.6; for (const p of live) if (p.y < 1.2) bossMark(p.x, p.z, 2.4, 1.5, 22, 0); }
   if (b.tk === 'plates' && rtask) { let all = 1; for (const q of rtask.p) { q[3] = live.some(p => Math.hypot(p.x - q[0], p.z - q[1]) < 2.7) ? 1 : 0; if (!q[3]) all = 0; } b.tp = Math.max(0, Math.min(1, b.tp + (all ? dt / 5 * (crewRole('eng') ? 1.6 : 1) : -dt / 14))); rtask.v = b.tp; if (b.tp >= 1) { taskDone(e); return null; } }
-  if (b.tk === 'cores' && rtask) { for (const o of enemies) if (o.pyl !== undefined) { o.cd = 9; o.burst = 0; } let dead = 0; rtask.p.forEach((q, i) => { const up = enemies.some(o => o.nid === PYL_NID + i && !o.dead); q[3] = up ? 0 : 1; dead += !up; }); if (dead === rtask.p.length) { taskDone(e); return null; } if (dead) { b.tw += dt; const w = (live.length > 1 ? 12 : 24) * (crewRole('eng') ? 1.4 : 1); rtask.v = 1 - b.tw / w; if (b.tw > w) { b.tw = 0; rtask.p.forEach((q, i) => pylUp(q, i)); const s = 'They are talking to each other. Faster..'; if (NET.on) netSend({ t: 'omen', s }); omen(s, true); } } else { b.tw = 0; rtask.v = 0; } }
+  if (b.tk === 'cores' && rtask) { for (const o of enemies) if (o.pyl !== undefined) { o.cd = 9; o.burst = 0; } let dead = 0; rtask.p.forEach((q, i) => { const up = enemies.some(o => o.nid === PYL_NID + i && !o.dead); q[3] = up ? 0 : 1; dead += !up; }); if (dead === rtask.p.length) { taskDone(e); return null; } if (dead) { b.tw += dt; const w = (live.length > 1 ? 12 : 24) * (crewRole('eng') ? 1.4 : 1); rtask.v = 1 - b.tw / w; if (b.tw > w) { b.tw = 0; rtask.p.forEach((q, i) => pylUp(q, i)); const s = 'The exchanges have come back online..'; if (NET.on) netSend({ t: 'omen', s }); omen(s, true); } } else { b.tw = 0; rtask.v = 0; } }
   if (NET.on && (b.ts = (b.ts || 0) - dt) <= 0) { b.ts = 0.2; netSend({ t: 'rtu', v: r2(rtask ? rtask.v : 0), o: rtask ? rtask.p.map(q => q[3]) : [] }); } return go;
 }
 function kilnBlast(x, z) { const P = S.p; flashLight(x, 3, z, 0xff9050, 10, 0.6); play('boom.big', { g: 0.9 }); addShake(0.9); ringFx(x, 0.4, z, 34, 0xffa060, 0.8); for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283; fxPuff('fire', x + Math.cos(a) * 5, 1, z + Math.sin(a) * 5, { s: 1.6, s1: 5, life: 0.9, vx: Math.cos(a) * 16, vz: Math.sin(a) * 16, vy: 1 }); } if (P.dead || P.downed || Math.hypot(P.x - x, P.z - z) > 60) return; if (lineOfSight(x, 2.4, z, P.x, P.y + 1.1, P.z)) { P.shield = 0; if (P.hp > 45) { P.hp = Math.max(10, P.hp * 0.2); damagePlayer(1, x, z); } else damagePlayer(62, x, z); banner('Nothing between you and it', '', 1.6); } else { pickNote('Sheltered'); cnt('shelt'); } }
@@ -3337,10 +3338,10 @@ function arkFar(K) { const sg = i => i % 2 ? 1 : -1; for (let i = 0; i < 30; i++
 const BAGS = 8, BAG_PAY = 6000, bagNeed = () => Math.min(6, 2 + duneLive().length), heistParts = C => C.it.filter(o => o.kind === 'part' && duneBit(o.id)).length, heistOn = C => !!C.vault && (S.dn.run === 2 || S.dn.ph === 2);
 function heistSay(s) { if (NET.on) netSend({ t: 'omen', s }); omen(s, true); }
 function heistWork(dt, D, C, L) {
-  const d = S.dl, o = C.it.find(q => q.kind === 'gen'); GEN.x = o.x; GEN.z = o.z; d.as = (d.as === undefined ? 30 : d.as) - dt; if (d.as <= 0) { d.push = !d.push; d.as = d.push ? 40 + D.c * 2 : 20; heistSay(d.push ? 'Assault incoming. Dig in..' : 'They are pulling back. Move while it is quiet..'); if (d.push) { dunePack(9 + D.c); play(CRY, { bus: 'amb', g: 0.7, rate: 0.55, rev: 0.8 }); } }
+  const d = S.dl, o = C.it.find(q => q.kind === 'gen'); GEN.x = o.x; GEN.z = o.z; d.as = (d.as === undefined ? 30 : d.as) - dt; if (d.as <= 0) { d.push = !d.push; d.as = d.push ? 40 + D.c * 2 : 20; heistSay(d.push ? 'Assault incoming..' : 'The assault is over..'); if (d.push) { dunePack(9 + D.c); play(CRY, { bus: 'amb', g: 0.7, rate: 0.55, rev: 0.8 }); } }
   if (D.run !== 1) return; if (D.gh > 0 && D.gz !== 1 && L.some(p => !p.downed && !p.dn && Math.hypot(p.x - o.x, p.z - o.z) < 24)) D.gp = Math.min(1, D.gp + dt / 95);
-  d.jam = d.jam || 0; if (d.jam < 2 && D.gp > [0.28, 0.76][d.jam] && D.gh > 0) { d.jam++; D.gh = 0; heistSay('The drill has jammed. Get it turning again..'); } if (D.gz === 0 && D.gp > 0.5) { D.gz = 1; heistSay('They have cut the power. Find the breaker..'); }
-  if (D.gp >= 1) { D.run = 2; duneDoor(C.vault, 1); heistSay('The vault is open. Bag it up..'); d.push = true; d.as = 36; dunePack(10 + D.c); if (NET.on) netSend({ t: 'dni', i: 201, w: '' }); heistOpen(); }
+  d.jam = d.jam || 0; if (d.jam < 2 && D.gp > [0.28, 0.76][d.jam] && D.gh > 0) { d.jam++; D.gh = 0; heistSay('The drill has jammed..'); } if (D.gz === 0 && D.gp > 0.5) { D.gz = 1; heistSay('The power has been cut..'); }
+  if (D.gp >= 1) { D.run = 2; duneDoor(C.vault, 1); heistSay('The vault is open..'); d.push = true; d.as = 36; dunePack(10 + D.c); if (NET.on) netSend({ t: 'dni', i: 201, w: '' }); heistOpen(); }
 }
 function heistOpen() { banner('The vault is open', `Get ${bagNeed()} bags to the hoist. Take more if you dare`, 3.4); play('exfil', { bus: 'ui', g: 0.8, rate: 0.55 }); addShake(0.4); }
 function heistBag(who) { const mine = who === duneMe(), n = mine ? 'You' : ((NET.peers.get(who) || {}).name || 'A squadmate'); cnt('bag'); earn(BAG_PAY * (mine ? 1 : 0.6), 'event', { tag: 'Bag on the hoist' }); play('cash.big', { bus: 'ui', g: 0.7 }); pickNote(`${n} sent a bag up`); }
@@ -3477,8 +3478,8 @@ function duneGo(c, ph, quiet) {
     if (!quiet) { waveCleared(); if (c) cnt('dsafe'); if (c && LAND.dive) { cnt('floors'); cntTop('depth', c); S.floor = c; earn(floorPay(c), 'floor', { tag: `Floor ${c} cleared` }); } } if (!LAND.dive) S.mod = twistMod(c); else { S.mod = floorMod(c); diveTidy(c); if (c && !quiet) { addShake(0.35); play('exfil', { bus: 'ui', g: 0.5, rate: 0.4 }); } } duneShow(c); if (dealV('black', 0)) for (let i = LAMPS.length - 1; i >= 0; i--) if (LAMPS[i].z < C.oz) LAMPS.splice(i, 1); duneDoor(DUNE.sf[c].in, 0); for (const e of enemies) if (!e.dead) { e.dead = true; scene.remove(e.g); if (e.beam) scene.remove(e.beam, e.beamDot); } enemies = enemies.filter(e => !e.dead); S.queue = [];
     if (!(P.z < C.oz + 11.6 && P.z > C.oz && Math.abs(P.x) < 6.4)) { P.x = P.lx = rnd(-1.5, 1.5); P.z = P.lz = C.oz + 9.5; P.y = 0; } if (LAND.dive) duneCard(c ? `Floor ${c + 1}${S.mod && S.mod.k < 3 ? ` · ${S.mod.n}` : ''}` : 'The top cage', S.mod ? `${S.mod.k > 2 ? S.mod.n + '.' : S.mod.d} Kills pay ×${S.mod.pay}` : 'Restock, then open the far door'); else duneCard(`Safehouse ${c} of ${NC - 1}`, S.mod && S.mod.fl === c ? `Ahead: ${S.mod.n}. ${S.mod.d}` : 'Restock, then open the far door'); SFX.level(); setTimeout(() => duneMake(c + 1), 2500); if (c && !quiet && isAuth() && !(LAND.dive && c % 3)) { const m = S; setTimeout(() => { if (S === m && S.running && S.dn.ph === 0 && S.dn.c === c && !S.ev) startEvent('offer'); }, 4200); }
   }
-  if (ph === 1) { S.wave = 2 * c + 1; duneDoor(DUNE.sf[c].out, 1); duneTod(A.tod); duneCard(A.n, S.mod && S.mod.fl === c ? `${S.mod.n} · ${S.mod.d} Kills pay ×${S.mod.pay}` : A.s); S.sjT = undefined; S.clkT = 0; S.clkO = 0; if (!quiet) { SFX.wave(); setTimeout(() => S && S.running && S.dn && S.dn.c === c && omen(c > (LAND.dive ? 9 : 0) && LAND.dive ? `Floor ${c + 1}. Nobody came back to tell us about this one..` : c ? A.why : LAND.go), 2600); } if (isAuth() && !quiet) { trainGuards(c); duneSeed(); } }
-  if (ph > 1) D.run = 0; if (ph === 2) { if (isAuth()) dunePack(5 + DC() * 2); if (C.vault) duneDoor(C.vault, 1); if (c === NC - 1) { if (!quiet) waveCleared(); S.wave = NC * 2; } else { D.tm = duneHold(C); } if (!quiet) { play('exfil', { bus: 'ui', g: 0.8, rate: 0.55 }); play(CRY, { bus: 'amb', g: 0.8, rate: 0.5, rev: 0.8 }); addShake(0.4); banner(c === NC - 1 ? LAND.radio[0] : 'The gate is opening', c === NC - 1 ? LAND.radio[1] : 'So is everything else. Hold on', 2.8); omen(LAND.heard, true); } }
+  if (ph === 1) { S.wave = 2 * c + 1; duneDoor(DUNE.sf[c].out, 1); duneTod(A.tod); duneCard(A.n, S.mod && S.mod.fl === c ? `${S.mod.n} · ${S.mod.d} Kills pay ×${S.mod.pay}` : C.vault ? 'Drill the vault' : (DJOB[C.job] || { t: A.s }).t); S.sjT = undefined; S.clkT = 0; S.clkO = 0; if (!quiet) { SFX.wave(); } if (isAuth() && !quiet) { trainGuards(c); duneSeed(); } }
+  if (ph > 1) D.run = 0; if (ph === 2) { if (isAuth()) dunePack(5 + DC() * 2); if (C.vault) duneDoor(C.vault, 1); if (c === NC - 1) { if (!quiet) waveCleared(); S.wave = NC * 2; } else { D.tm = duneHold(C); } if (!quiet) { play('exfil', { bus: 'ui', g: 0.8, rate: 0.55 }); play(CRY, { bus: 'amb', g: 0.8, rate: 0.5, rev: 0.8 }); addShake(0.4); banner(c === NC - 1 ? LAND.radio[0] : 'The gate is opening', c === NC - 1 ? LAND.radio[1] : `Hold out for ${Math.ceil(duneHold(C))} seconds`, 2.8); omen(LAND.heard, true); } }
   if (ph === 3) { if (!quiet) { waveCleared(); cnt('g_' + C.job); cnt('q_' + C.k); } S.wave = 2 * c + 2; duneDoor(C.gate, 1); duneDoor(DUNE.sf[c + 1].in, 1); if (!quiet) { banner('Go!', 'Run for the safehouse', 2.6); SFX.wave(); } }
 }
 // a request from any player; the host decides
@@ -3487,14 +3488,14 @@ function duneAct(id, v, who) {
   if (id === 'out' && D.ph === 0) return duneGo(D.c, 1);
   if (id === 'in' && D.ph === 3 && duneAllIn()) return duneGo(D.c + 1, 0);
   if (id === 'fix' && D.run && !(D.gh > 0)) { D.gh = 0.6; if (NET.on) netSend({ t: 'omen', s: `The ${duneRig(C)} is running again..` }); omen(`The ${duneRig(C)} is running again..`, true); return; }
-  if (id === 'fit') { if (C.job !== 'cells' || D.ph !== 1) return; if (S.dl.cb) delete S.dl.cb[v]; D.paid++; const m_ = `${D.paid} of 3 cells in the gate`; heistSay(D.paid >= 3 ? 'That is all three. Gate has power..' : m_); if (D.paid >= 3) duneGo(D.c, 2); return; }
+  if (id === 'fit') { if (C.job !== 'cells' || D.ph !== 1) return; if (S.dl.cb) delete S.dl.cb[v]; D.paid++; const m_ = `${D.paid} of 3 cells in the gate`; heistSay(D.paid >= 3 ? 'The gate has power..' : m_); if (D.paid >= 3) duneGo(D.c, 2); return; }
   if (id === 'bag') { if (heistOn(C) && D.gx < BAGS) { D.gx++; if (NET.on) netSend({ t: 'dni', i: 200, w: who }); heistBag(who); } return; }
   const o = C.it[id]; if (!o || D.ph !== 1 && !(o.kind === 'cache' && D.ph > 1)) return;
   if (o.kind === 'gate') { if (C.job === 'pay' && v > 0) { D.paid = Math.min(D.need, D.paid + v); if (D.paid >= D.need) duneGo(D.c, 2); } else if (duneReady()) duneGo(D.c, 2); return; }
-  if (o.kind === 'note') { if (!duneBit(id)) noteAct(o, D, C, who); return; } if (o.kind === 'gong') { if (!D.run && (D.gz | 0) < 3) { bell(140, 0.5, 0, 2.6); if (NET.on) netSend({ t: 'gng' }); roundStart(D, C); } return; } if (o.kind === 'start') { if (D.run || !liftReady(C)) return; D.run = 4; D.gp = 0; S.dl.lt = 6; D.got |= 1 << id; if (NET.on) netSend({ t: 'dni', i: id, w: who }); heistSay('Going down. Do not fall off..'); return; } if ((o.kind === 'valve' || o.kind === 'rel' || o.kind === 'thump' || o.kind === 'charge') && v !== 1) { if (D.run === 7 || duneBit(id) || o.kind === 'rel' && duneCount('brk') < 2) return; D.run = 7; D.gz = id; D.gp = 0; S.dl.bw = who; dunePack(5 + DC() * 2); heistSay(o.kind === 'rel' ? 'It is winding back. Stay with it..' : o.kind === 'thump' ? 'Winding the thumper. Stay with it..' : o.kind === 'charge' ? 'Wiring it up..' : 'Valve is bleeding off. Stay with it..'); return; } if (duneBit(id) || o.kind === 'lever' && duneCount('brk') < 2 || o.kind === 'gen' && C.vault && heistParts(C) < 2 || o.kind === 'breaker' && D.gz !== 1) return; if (o.kind === 'breaker') { D.gz = 2; heistSay('The power is back on..'); } D.got |= 1 << id; if (NET.on) netSend({ t: 'dni', i: id, w: who }); duneGot(o, who);
-  if (o.kind === 'lever') duneGo(D.c, 2); if (o.kind === 'radio') { duneGo(NC - 1, 2); S.exfil = { ph: 'hold', t: 75, said: {} }; } if (o.kind === 'valve') { if (duneCount('valve') >= 3) duneGo(D.c, 2); } if (o.kind === 'rel') duneGo(D.c, 2); if (o.kind === 'thump' && duneCount('thump') >= 3) { wormHit(0, C.gate.z + 5); heistSay('It is going for the gate..'); duneGo(D.c, 2); } if (o.kind === 'charge' && duneCount('charge') >= 3) { duneGo(D.c, 2); heistSay('Charges are live. Nine seconds. Get back across..'); } if (o.kind === 'lieu' && duneCount('lieu') >= 3) duneGo(D.c, 2); if (o.kind === 'brk') { dunePack(4 + DC() * 2, o.y ? undefined : o); if (duneCount('brk') === 2) heistSay(C.job === 'crane' ? 'The crane is moving. Ride it out to the tower..' : 'The lever has power..'); } if (o.kind === 'pour') { dunePack(4 + DC() * 2); if (duneCount('pour') >= 3) duneGo(D.c, 2); } if (o.kind === 'core' && duneCount('core') >= 3) duneGo(D.c, 2);
+  if (o.kind === 'note') { if (!duneBit(id)) noteAct(o, D, C, who); return; } if (o.kind === 'gong') { if (!D.run && (D.gz | 0) < 3) { bell(140, 0.5, 0, 2.6); if (NET.on) netSend({ t: 'gng' }); roundStart(D, C); } return; } if (o.kind === 'start') { if (D.run || !liftReady(C)) return; D.run = 4; D.gp = 0; S.dl.lt = 6; D.got |= 1 << id; if (NET.on) netSend({ t: 'dni', i: id, w: who }); heistSay('The lift is moving..'); return; } if ((o.kind === 'valve' || o.kind === 'rel' || o.kind === 'thump' || o.kind === 'charge') && v !== 1) { if (D.run === 7 || duneBit(id) || o.kind === 'rel' && duneCount('brk') < 2) return; D.run = 7; D.gz = id; D.gp = 0; S.dl.bw = who; dunePack(5 + DC() * 2); heistSay(o.kind === 'rel' ? 'The release is winding back..' : o.kind === 'thump' ? 'The thumper is winding up..' : o.kind === 'charge' ? 'Charge being set..' : 'The valve is venting..'); return; } if (duneBit(id) || o.kind === 'lever' && duneCount('brk') < 2 || o.kind === 'gen' && C.vault && heistParts(C) < 2 || o.kind === 'breaker' && D.gz !== 1) return; if (o.kind === 'breaker') { D.gz = 2; heistSay('Power restored..'); } D.got |= 1 << id; if (NET.on) netSend({ t: 'dni', i: id, w: who }); duneGot(o, who);
+  if (o.kind === 'lever') duneGo(D.c, 2); if (o.kind === 'radio') { duneGo(NC - 1, 2); S.exfil = { ph: 'hold', t: 75, said: {} }; } if (o.kind === 'valve') { if (duneCount('valve') >= 3) duneGo(D.c, 2); } if (o.kind === 'rel') duneGo(D.c, 2); if (o.kind === 'thump' && duneCount('thump') >= 3) { wormHit(0, C.gate.z + 5); heistSay('The worm is heading for the gate..'); duneGo(D.c, 2); } if (o.kind === 'charge' && duneCount('charge') >= 3) { duneGo(D.c, 2); heistSay('Charges armed. Detonation in nine seconds..'); } if (o.kind === 'lieu' && duneCount('lieu') >= 3) duneGo(D.c, 2); if (o.kind === 'brk') { dunePack(4 + DC() * 2, o.y ? undefined : o); if (duneCount('brk') === 2) heistSay(C.job === 'crane' ? 'The crane has power..' : 'The lever has power..'); } if (o.kind === 'pour') { dunePack(4 + DC() * 2); if (duneCount('pour') >= 3) duneGo(D.c, 2); } if (o.kind === 'core' && duneCount('core') >= 3) duneGo(D.c, 2);
   if (o.kind === 'gen' || o.kind === 'cart') { D.run = 1; D.gh = 1; S.dl.path = null; dunePack(5 + DC() * 2); if (NET.on) netSend({ t: 'omen', s: LAND.wake }); omen(LAND.wake, true); }
-  if (o.kind === 'clue') { const n = clueN(C); if (n === 2) { dunePack(5 + DC() * 2, o); heistSay('You were meant to find that one..'); } else dunePack(2 + DC()); if (n >= 4) duneGo(D.c, 2); }
+  if (o.kind === 'clue') { const n = clueN(C); if (n === 2) { dunePack(5 + DC() * 2, o); heistSay('Ambush..'); } else dunePack(2 + DC()); if (n >= 4) duneGo(D.c, 2); }
   if (o.kind === 'cell') { (S.dl.cb || (S.dl.cb = {}))[id] = [who, S.t]; dunePack(3 + DC()); } if (o.trap) dunePack(3 + DC(), o);
 }
 const duneMe = () => NET.on ? NET.id : 'me';
@@ -3536,12 +3537,12 @@ function duneBorn(t, s, rush) {
   if (s.wall) { const o = s.wall * (s.W + 1.4), e = makeEnemy(t, o, s.z), zz = e.D.zombie, lo = s.lo ?? (LAND.train ? TDEEP : 6); e.y = lo; e.g.position.y = lo; e.climb = { t: 0, dur: zz === 3 ? 2 : 1.35, ox: o, oz: s.z, oy: lo, wx: s.wall * (s.W + 0.3), wz: s.z, ix: s.x, iz: s.z, iy: 0, sill: lo < 0 ? 0.3 : 6 }; e.pace = undefined; return dunePace(e, rush); }
   const e = makeEnemy(t, s.x + rnd(-0.3, 0.3), s.z + rnd(-0.3, 0.3)); e.y = Math.max(0, groundAt(e.x, e.z, isTall() ? (NAV.hh[navCell(e.x, e.z)] || 0) + 0.3 : 1.2)); if (s.rise) { if (e.D.zombie) setAct(e, ACT.rise, 1.5); else blinkFx(e); } return dunePace(e, rush);
 }
-function dunePace(e, rush) { e.pace = rnd(0.94, 1.24) + S.dn.c * 0.05 + (rush ? 0.1 : 0); if (e.type === 'shambler') e.pace += rush ? 0.18 : 0.06; e.cd = rnd(0.2, 0.8); return e; }
+function dunePace(e, rush) { e.pace = ENEMY[e.type].range ? rnd(0.9, 1.1) : rnd(0.94, 1.18) + S.dn.c * 0.03 + (rush ? 0.1 : 0); if (e.type === 'shambler') e.pace += rush ? 0.18 : 0.06; e.cd = rnd(0.2, 0.8); return e; }
 function duneSeed() {   // the ones already standing around in a quarter when you walk in: groups, facing nowhere, listening
   const D = S.dn, C = DUNE.ch[D.c], tg = [[0, C.oz - 2]]; for (let i = 0; i < 3; i++) navFlow(tg); const n = 4 + DC(); let left = Math.round(fkM() * Math.min(DCAP - 6, 9 + DC() * 3 + (NET.on ? liveN() * 3 : 0)));
   for (let g = 0; g < n && left > 0; g++) for (let q = 0; q < 30; q++) { const x = rnd(-C.w / 2 + 3, C.w / 2 - 3), z = C.oz - rnd(17, C.L - 4), c = navCell(x, z); if (c < 0 || !NAV.ok[c] || !isTall() && NAV.hh[c] > 0.7 || LN.d[0][c] < 12) continue; const m = Math.min(left, 2 + (Math.random() * 3 | 0)); left -= m; for (let i = 0; i < m; i++) { const X = x + rnd(-2, 2), Z = z + rnd(-2, 2), k = navCell(X, Z); if (k < 0 || !NAV.ok[k] || LN.d[0][k] < 12) continue; const e = dunePace(makeEnemy(g === 1 && !i && D.c > 1 ? (HOL ? 'brute' : 'captain') : duneKind(D.c), X, Z)); e.y = Math.max(0, groundAt(X, Z, isTall() ? (NAV.hh[k] || 0) + 0.3 : 1)); e.idle = true; e.g.position.y = e.y; e.g.rotation.y = Math.random() * 6.283; } break; }
 }
-function duneBite(d) { const D = S.dn; if (!D || !(D.gh > 0)) return; D.gh = Math.max(0, D.gh - d / 1500); play('scrap', { at: { x: GEN.x, y: 1, z: GEN.z }, g: 0.6 }); spark(GEN.x + rnd(-0.6, 0.6), 1, GEN.z + rnd(-0.6, 0.6), 0xffc060, 5, 3, 2); if (D.gh <= 0) { const q = `The ${duneRig(DUNE.ch[D.c])} has stopped. Get it going again..`; if (NET.on) netSend({ t: 'omen', s: q }); omen(q, true); } }
+function duneBite(d) { const D = S.dn; if (!D || !(D.gh > 0)) return; D.gh = Math.max(0, D.gh - d / 1500); play('scrap', { at: { x: GEN.x, y: 1, z: GEN.z }, g: 0.6 }); spark(GEN.x + rnd(-0.6, 0.6), 1, GEN.z + rnd(-0.6, 0.6), 0xffc060, 5, 3, 2); if (D.gh <= 0) { const q = `The ${duneRig(DUNE.ch[D.c])} has stopped..`; if (NET.on) netSend({ t: 'omen', s: q }); omen(q, true); } }
 // the pump and the cart, run by the host
 const GEN = { x: 0, y: 0, z: 0, r: 0.95, id: 'gen', gen: 1 };
 function duneWork(dt, D, C, L) {
@@ -3956,7 +3957,7 @@ const SFX = {
   enemyShot(at) { flashLight(at.x, at.y, at.z, 0xff8a40, 2.4, 0.12); play('bolt.trooper', { at, g: 0.85, ref: 10, rev: 0.12, bus: 'world', cap: 7 }); }, heavyShot(at) { flashLight(at.x, at.y, at.z, 0xff5030, 5, 0.2); play('bolt.heavy', { at, g: 1.25, ref: 15, max: 140, rev: 0.25, bus: 'world' }); },
   hit(head) { play(head ? 'crit' : 'hit', { bus: 'ui', g: head ? 0.62 : 0.5, rev: 0 }); }, kill() { play('kill', { bus: 'ui', g: 0.72, rev: 0.05, delay: 0.015 }); }, impact(e) { play(e.D.zombie ? 'imp.flesh' : 'imp.synth', { at: AT(e), g: 0.55, bus: 'world', cap: 4 }); },
   hurt() { play('hurt', { g: 0.8, cap: 3 }); }, shieldHit() { play('sh.hit', { g: 0.42, cap: 4 }); }, shieldBreak() { play('sh.break', { g: 0.9, rev: 0.2 }); }, recharge() { play('sh.up', { g: 0.5, cap: 1 }); }, beep() { play('sh.warn', { g: 0.28, bus: 'ui', rev: 0 }); }, tick() { play('beep', { g: 0.5, bus: 'ui' }); },
-  empty() { play('dry', { bus: 'foley', g: 0.7 }); }, deny() { play('ui.deny', { bus: 'ui', g: 0.7 }); }, pulse() { play('pulse', { g: 1, rev: 0.35 }); }, pickup() { play('pickup', { bus: 'ui', g: 0.7 }); }, heal() { play('heal', { g: 0.6, bus: 'ui' }); },
+  empty() { play('dry', { bus: 'foley', g: 0.7 }); }, deny() { play('ui.deny', { bus: 'ui', g: 0.7 }); }, pulse() { play('pulse', { g: 1, rev: 0.35 }); }, pickup() { play('crate', { bus: 'foley', g: 0.4 }); ammoSnd(0.4); }, heal() { play('unfold', { bus: 'foley', g: 0.5, rate: 0.85 }); play('vk9.back', { bus: 'foley', g: 0.55, rate: 0.8, delay: 0.16 }); play('sh.up', { g: 0.22, rate: 0.7, delay: 0.3, cap: 1 }); },
   wave() { play('objective', { bus: 'ui', g: 0.7, rate: 0.6, rev: 0.4, cap: 1 }); play(HOL ? 'brute.talk' : 'walker.talk', { bus: 'amb', g: 0.5, rate: 0.85, rev: 0.7, lp: 900, delay: 0.5, cap: 1, pan: Math.random() - 0.5 }); }, level() { play('level', { bus: 'ui', g: 0.6, rev: 0.2, cap: 2 }); }, objective() { play('objective', { bus: 'ui', g: 0.7, rev: 0.25, cap: 1 }); }, door(at) { play('door', { at, g: 1.4, ref: 14, bus: 'world', rev: 0.3 }); },
   visor() { play('visor', { g: 0.7 }); }, overdrive() { play('overdrive', { g: 0.8, rev: 0.15 }); },
   travel(dur) { play('ignite', { g: 0.7 }); play('whoosh', { g: 0.8, delay: Math.max(0, dur - 1.6) }); }, whoosh() { play('whoosh', { g: 0.95, rev: 0.2, cap: 2 }); }, ramp() { play('ramp', { g: 0.85, rev: 0.12, cap: 1 }); }, arrive() { play('arrive', { g: 0.8, rev: 0.25 }); }, ignite() { play('ignite', { g: 0.85 }); }, missile() { play('missile', { g: 1, rev: 0.2 }); },
@@ -3974,6 +3975,12 @@ function foeAudio(e, dt, sp) {
 const EARS = { step: 0, air: 0, vy: 0, hb: 0, far: 12 };
 function surfaceAt(P) { if (MAP === 'dune') return (P.y > 0.4 || inRoom(P)) ? 'rock' : 'sand'; if (RUN) return DUNE.ch[DUNE.c] && DUNE.ch[DUNE.c].A.roof || LAND.train || LAND.steel || inRoom(P) || P.y > 0.4 ? 'metal' : LAND.surf; return P.z > 206 ? (Math.abs(P.x) < 3.8 || P.z > 304 ? 'metal' : 'rock') : 'metal'; }
 const inRoom = P => boxes.some(b => b.y0 > P.y + 1.9 && P.x > b.x0 && P.x < b.x1 && P.z > b.z0 && P.z < b.z1);   // a roof overhead
+// a boot, not a tap: the sole, the weight that comes down behind it, and only a touch of whatever you are walking on
+function footfall(sf, g, pan, run) {
+  if (!AC || AC.state !== 'running' && !AC.startRendering) return; const m = sf === 'metal', o = { bus: 'foley', pan, vary: 0.05 };
+  play(m || sf === 'rock' ? 'step.rock' : 'step.' + sf, { ...o, g: g * (m ? 0.72 : 0.62), rate: m ? 0.74 : 0.86, lp: m ? 2600 : 4200, rev: 0.05 }); if (m) { play('step.metal', { ...o, g: g * 0.12, rate: 0.62, lp: 3400, delay: 0.012, rev: 0.12 }); play('heavy.step', { ...o, g: g * 0.17, rate: 1.35, lp: 1100, rev: 0.06 }); } if (run) play('vk9.land', { ...o, g: g * 0.07, rate: 1.15, delay: 0.05, rev: 0 });
+  const t = AC.currentTime, w = AC.createOscillator(), a = AC.createGain(), v = g * (m ? 0.26 : 0.2) * (0.92 + Math.random() * 0.16); w.frequency.setValueAtTime(m ? 92 : 84, t); w.frequency.exponentialRampToValueAtTime(46, t + 0.08); a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(v, t + 0.005); a.gain.exponentialRampToValueAtTime(0.0001, t + 0.13); w.connect(a); a.connect(MX_.foley); w.start(t); w.stop(t + 0.15);
+}
 function audioTick(dt) {
   if (!AC) return; const e = cam.matrixWorld.elements; EAR.x = cam.position.x; EAR.y = cam.position.y; EAR.z = cam.position.z; const l = Math.hypot(e[0], e[2]) || 1; EAR.rx = e[0] / l; EAR.rz = e[2] / l;
   const live = mode === 'game' && S && S.running, P = S && S.p, hall = live && !RUN && EAR.z < 108 ? 1 : 0; if (hall !== EARS.hall) { EARS.hall = hall; MX_.r_open.gain.setTargetAtTime(1 - hall * 0.65, AC.currentTime, 0.6); MX_.r_hall.gain.setTargetAtTime(hall, AC.currentTime, 0.6); }
@@ -3981,8 +3988,8 @@ function audioTick(dt) {
   if (!live || S.intro) return;
   EARS.far -= dt; if (EARS.far <= 0) { EARS.far = 14 + Math.random() * 24; const a = Math.random() * 6.28; play('amb.far', { bus: 'amb', g: 0.35, pan: Math.sin(a), rev: 0.6, vary: 0.15 }); }
   if (P.dead || P.aboard) return;
-  const sf = surfaceAt(P), n = Math.floor(P.bob / Math.PI); if (P.onGround && n !== EARS.step) { play('step.' + sf, { bus: 'foley', g: (P.bobV || 1) * (sf === 'metal' ? 0.3 : 0.36), pan: n & 1 ? 0.12 : -0.12, rev: 0.05, vary: 0.06 }); } EARS.step = n;
-  if (!P.onGround) { EARS.air += dt; EARS.vy = Math.min(EARS.vy, P.vy); } else { if (EARS.air > 0.18) { const k = Math.min(1, -EARS.vy / 11); play('land', { bus: 'foley', g: 0.25 + 0.55 * k }); play('step.' + sf, { bus: 'foley', g: 0.5 }); } EARS.air = 0; EARS.vy = 0; }
+  const sf = surfaceAt(P), n = Math.floor(P.bob / Math.PI); if (P.onGround && n !== EARS.step) footfall(sf, (P.bobV || 1) * (P.sprinting ? 0.8 : 0.62), n & 1 ? 0.1 : -0.1, P.sprinting); EARS.step = n;
+  if (!P.onGround) { EARS.air += dt; EARS.vy = Math.min(EARS.vy, P.vy); } else { if (EARS.air > 0.18) { const k = Math.min(1, -EARS.vy / 11); play('land', { bus: 'foley', g: 0.25 + 0.55 * k }); footfall(sf, 0.7 + 0.4 * k, 0, 1); } EARS.air = 0; EARS.vy = 0; }
   if (P.hp < 35 && !P.downed) { EARS.hb -= dt; if (EARS.hb <= 0) { EARS.hb = 0.62 + P.hp / 35 * 0.4; play('heart', { g: 0.55 * (1.2 - P.hp / 50), rev: 0 }); } }
 }
 // menus
@@ -4579,11 +4586,11 @@ const GUN_HIP = new T.Vector3(0.17, -0.17, -0.4);
 let GUN_ADS = new T.Vector3(0, -0.128, -0.34);
 const WSTATS = {
   lancer: { mag: 15, reserve: 90, maxRes: 150, rate: 0.27, dmg: 46, pellets: 1, recoil: 0.036, reload: 2.9, shell: 0, pick: 24, wave: 36, kick: 0.1, shake: 0.05, pitch: 0.82, semi: 1, heavy: 1, hipMul: 1.6, spread: 0.45 },
-  longshot: { mag: 5, reserve: 30, maxRes: 45, rate: 1.15, dmg: 150, pellets: 1, recoil: 0.07, reload: 3.0, shell: 0, pick: 8, wave: 14, kick: 0.16, shake: 0.12, pitch: 0.62, semi: 1, heavy: 1, bolt: 1, hipMul: 3.5, spread: 0.1 },
+  longshot: { mag: 5, reserve: 30, maxRes: 45, rate: 1.1, dmg: 215, pellets: 1, recoil: 0.07, reload: 3.0, shell: 0, pick: 8, wave: 14, kick: 0.16, shake: 0.12, pitch: 0.62, semi: 1, heavy: 1, bolt: 1, hipMul: 3.5, spread: 0.1 },
   wasp: { mag: 17, reserve: 85, maxRes: 136, rate: 0.15, dmg: 24, pellets: 1, recoil: 0.026, reload: 3.2, shell: 0, pick: 34, wave: 51, kick: 0.115, shake: 0.012, pitch: 1.32, semi: 1 },
   hail: { mag: 32, reserve: 256, maxRes: 352, rate: 0.068, dmg: 12, pellets: 1, recoil: 0.013, reload: 1.9, shell: 0, pick: 48, wave: 64, kick: 0.04, shake: 0.015, pitch: 1.22 },
   vk9: { mag: 40, reserve: 240, maxRes: 360, rate: 0.095, dmg: 17, pellets: 1, recoil: 0.019, reload: 2.2, shell: 0, pick: 45, wave: 60, kick: 0.065, shake: 0.025 },
-  breaker: { mag: 6, reserve: 30, maxRes: 48, rate: 0.85, dmg: 13, pellets: 9, recoil: 0.05, reload: 0, shell: 0.5, pick: 8, wave: 12, kick: 0.09, shake: 0.6 }
+  breaker: { mag: 7, reserve: 42, maxRes: 63, rate: 0.8, dmg: 32, pellets: 9, recoil: 0.05, reload: 0, shell: 0.42, pick: 10, wave: 14, kick: 0.09, shake: 0.6 }
 };
 const GS = Object.assign({ spreadMul: 1, fov: 46, sens: 0.45, optic: 'iron' }, WSTATS.vk9);
 // ---------------- first-person arms ----------------
@@ -4895,9 +4902,10 @@ let hitStop = 0; const freeze = t => { if (!NET.on) hitStop = Math.max(hitStop, 
 // ---- pickups: what the fallen leave behind. Light pours out of it; walk close and it comes to you
 const LOOT = { cache: { c: 0xf8c56c }, chit: { c: 0xf8b83c }, m0: { c: 0xc9a878 }, m1: { c: 0x55b8d0 }, m2: { c: 0xf06ad0 } }, loot = [];
 const lootSpr = { cache: ['11111', '12321', '13331', '12321', '11111'], chit: ['.111.', '12221', '12311', '12221', '.111.'], m0: ['11.11', '12121', '.131.', '12121', '11.11'], m1: ['.111.', '.121.', '12321', '12221', '.111.'], m2: ['..1..', '.131.', '13231', '.121.', '..1..'] }, lootTex = {}, beamTex = pxTex(8, 32, g => { for (let y = 0; y < 32; y++) for (let x = 0; x < 8; x++) { const a = (y / 31) ** 1.4 * (1 - Math.abs(x - 3.5) / 4) ** 1.5; g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(x, y, 1, 1); } });
-function rollLoot(e) { const big = e.type === 'heavy' || e.type === 'brute' ? 3 : e.type === 'walker' ? 9 : e.type === 'turret' ? 2 : 1; for (let i = 0; i < big; i++) if (Math.random() < 0.46) dropLoot('cache', e.x, e.y + 1, e.z); }   // ammo is the only thing left on the floor: no health, no shields, no power-ups
-function dropLoot(id, x, y, z) { const L = LOOT[id], c = '#' + new T.Color(L.c).convertLinearToSRGB().getHexString(), g = new T.Group(); if (!lootTex[id]) lootTex[id] = pxTex(5, 5, q => lootSpr[id].forEach((r, j) => [...r].forEach((v, i) => { if (v !== '.') { q.fillStyle = v === '1' ? '#0b0a12' : v === '2' ? c : '#ffffff'; q.fillRect(i, j, 1, 1); } }))); const s = new T.Sprite(new T.SpriteMaterial({ map: lootTex[id], transparent: true, alphaTest: 0.5 })); s.material.color.setScalar(GFX ? 0.85 : 1); s.scale.setScalar(id === 'core' ? 0.46 : 0.28); const b = new T.Mesh(new T.PlaneGeometry(id === 'core' ? 0.4 : 0.17, id === 'core' ? 6 : 1.7), new T.MeshBasicMaterial({ map: beamTex, color: L.c, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, opacity: 0.8 })); b.position.y = id === 'core' ? 3 : 0.85; g.add(s, b); g.position.set(x, y, z); scene.add(g); const a = Math.random() * 6.28; loot.push({ id, g, s, b, x, y, z, vx: Math.cos(a) * rnd(1, 3), vy: rnd(3, 5), vz: Math.sin(a) * rnd(1, 3), t: 0 }); play(id === 'core' ? 'loot.rare' : 'loot', { at: { x, y, z }, g: id === 'core' ? 1.2 : 0.5, bus: 'world' }); }
-function takeLoot(l) { const P = S.p; if (l.v) return takeVal(l); if (l.big) { ammoGet(); return; } P.reserve = Math.min(GS.reserve * 1.5, P.reserve + Math.ceil(GS.mag * 0.7)) | 0; play('pickup', { bus: 'ui', g: 0.55, rate: 0.9 }); lootToast(l.id); }
+function rollLoot(e) { const big = e.type === 'heavy' || e.type === 'brute' ? 3 : e.type === 'walker' ? 9 : e.type === 'turret' ? 2 : 1; for (let i = 0; i < big; i++) if (Math.random() < 0.36) dropLoot('cache', e.x, e.y + 1, e.z); }   // ammo is the only thing left on the floor: no health, no shields, no power-ups
+function dropLoot(id, x, y, z) { const L = LOOT[id], c = '#' + new T.Color(L.c).convertLinearToSRGB().getHexString(), g = new T.Group(); if (!lootTex[id]) lootTex[id] = pxTex(5, 5, q => lootSpr[id].forEach((r, j) => [...r].forEach((v, i) => { if (v !== '.') { q.fillStyle = v === '1' ? '#0b0a12' : v === '2' ? c : '#ffffff'; q.fillRect(i, j, 1, 1); } }))); const s = new T.Sprite(new T.SpriteMaterial({ map: lootTex[id], transparent: true, alphaTest: 0.5 })); s.material.color.setScalar(GFX ? 0.85 : 1); s.scale.setScalar(id === 'core' ? 0.46 : 0.28); const b = new T.Mesh(new T.PlaneGeometry(id === 'core' ? 0.4 : 0.17, id === 'core' ? 6 : 1.7), new T.MeshBasicMaterial({ map: beamTex, color: L.c, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, opacity: 0.8 })); b.position.y = id === 'core' ? 3 : 0.85; g.add(s, b); g.position.set(x, y, z); scene.add(g); const a = Math.random() * 6.28; loot.push({ id, g, s, b, x, y, z, vx: Math.cos(a) * rnd(1, 3), vy: rnd(3, 5), vz: Math.sin(a) * rnd(1, 3), t: 0 }); if (id === 'cache') { boxLoot(loot[loot.length - 1]); const bx = loot.filter(l => l.box); if (bx.length > 26) { scene.remove(bx[0].g); loot.splice(loot.indexOf(bx[0]), 1); } play('shell', { at: { x, y, z }, g: 0.7, rate: 0.6, bus: 'world' }); } else play(id === 'core' ? 'loot.rare' : 'loot', { at: { x, y, z }, g: id === 'core' ? 1.2 : 0.5, bus: 'world' }); }
+function takeLoot(l) { const P = S.p; if (l.v) return takeVal(l); if (l.big) { ammoGet(); return; } P.reserve = Math.min(Math.max(GS.maxRes, GS.reserve), P.reserve + Math.ceil(GS.mag * (GS.shell ? 1.3 : 1.1))) | 0; feedSome(); ammoSnd(); lootToast(l.id); }
+function feedSome() { const P = S.p, o = curW === primW() ? sideW() : primW(), w = WSTATS[o], st = P.store && P.store[o]; if (w && st) st.reserve = Math.min(w.maxRes, st.reserve + Math.ceil(w.mag * 0.4)); }
 function lootToast(id) { const h = $('lootLog'); if (!h) return; const d = document.createElement('div'); d.textContent = 'Ammo'; d.style.color = '#' + new T.Color(LOOT[id].c).convertLinearToSRGB().getHexString(); h.prepend(d); while (h.children.length > 4) h.lastChild.remove(); setTimeout(() => d.remove(), 2200); }
 function clearFX() { for (const l of loot) scene.remove(l.g); loot.length = 0; for (const d of decals) scene.remove(d); decals.length = 0; for (const p of puffs) { scene.remove(p.o); puffPool.push(p.o); } puffs.length = 0; for (const c of chunks) c.t = 0; hitStop = 0; }
 let lampT = 0;
@@ -4918,16 +4926,16 @@ function updateFX(dt, P) {
   for (const f of flashPool) { if (f.t > 0) f.t -= dt; f.l.intensity = f.t > 0 ? f.i * (f.t / f.d) ** 1.4 : 0; } gunLight.intensity = Math.max(0, gunLight.intensity - dt * 40);
   for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i], o = p.o; p.t += dt; if (p.t < 0) continue; o.visible = true; const k = p.t / p.life; if (k >= 1) { scene.remove(o); puffPool.push(o); puffs.splice(i, 1); continue; } o.position.x += p.vx * dt; o.position.y += p.vy * dt; o.position.z += p.vz * dt; const q = Math.floor(k * 6) / 6; o.scale.setScalar(p.s + (p.s1 - p.s) * Math.sqrt(q)); const F = FXT[p.kind], fr = p.kind === 'fire' ? F[Math.min(6, (k * 7) | 0)] : F[p.n % F.length]; if (o.material.map !== fr) { o.material.map = fr; } o.material.opacity = p.kind === 'fire' ? 1 : 1 - q * 0.55; o.material.alphaTest = 0.4; }
   let any = false; for (let i = 0; i < NCH; i++) { const c = chunks[i]; if (!(c.t > 0)) continue; any = true; c.t -= dt; c.vy -= 15 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; if (c.y < c.g + c.sy * 0.5) { c.y = c.g + c.sy * 0.5; if (c.b++ === 0 && c.drip && Math.random() < 0.45) groundDecal('blood', c.x, c.z, c.y, rnd(0.3, 0.7)); c.vy = Math.abs(c.vy) > 1.2 ? -c.vy * 0.32 : 0; c.vx *= 0.55; c.vz *= 0.55; c.wx *= 0.4; c.wz *= 0.4; } c.rx += c.wx * dt; c.rz += c.wz * dt; const s = c.t < 0.4 ? c.t / 0.4 : 1; if (c.t <= 0) _xm.makeScale(0, 0, 0); else _xm.compose(_xp.set(c.x, c.y, c.z), _xq.setFromEuler(_xe.set(c.rx, 0, c.rz)), _xs.set(c.sx * s, c.sy * s, c.sz * s)); chunkMesh.setMatrixAt(i, _xm); } if (any) chunkMesh.instanceMatrix.needsUpdate = true;
-  if (P) { for (let i = loot.length - 1; i >= 0; i--) { const l = loot[i]; l.t += dt; const g = groundAt(l.x, l.z, l.y + 0.5) + 0.45, d = Math.hypot(P.x - l.x, P.y + 0.6 - l.y, P.z - l.z); if (l.t > 0.55 && (l.v || (!P.dead && !P.downed))) { const k = Math.min(1, dt * (9 + (l.t - 0.55) * 30 + d * 2.4) / Math.max(0.2, d)); l.x += (P.x - l.x) * k; l.y += (P.y + 0.6 - l.y) * k; l.z += (P.z - l.z) * k; if (d < 0.9) { takeLoot(l); scene.remove(l.g); loot.splice(i, 1); continue; } } else { if (l.t > 0.55) l.t = 0.55; l.vy -= 14 * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.z += l.vz * dt; if (l.y < g) { l.y = g; l.vy = Math.abs(l.vy) > 1.5 ? -l.vy * 0.35 : 0; l.vx *= 0.5; l.vz *= 0.5; } } l.g.position.set(l.x, l.y + (l.vy === 0 ? Math.round(Math.sin(l.t * 3) * 3) / 3 * 0.06 : 0), l.z); l.b.rotation.y = Math.atan2(cam.position.x - l.x, cam.position.z - l.z); l.b.material.opacity = 0.4 + 0.2 * Math.sin(l.t * 4);  } }
+  if (P) { for (let i = loot.length - 1; i >= 0; i--) { const l = loot[i]; l.t += dt; const g = groundAt(l.x, l.z, l.y + 0.5) + 0.45, d = Math.hypot(P.x - l.x, P.y + 0.6 - l.y, P.z - l.z); if (l.box) { const full = P.reserve >= Math.max(GS.maxRes, GS.reserve); if (l.t > 0.4 && !P.dead && !P.downed && !full && Math.hypot(P.x - l.x, P.z - l.z) < 1.35 && Math.abs(P.y - l.y) < 1.7) { takeLoot(l); scene.remove(l.g); loot.splice(i, 1); continue; } if (l.t > 50) { scene.remove(l.g); loot.splice(i, 1); continue; } l.vy -= 14 * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.z += l.vz * dt; if (l.y < g) { l.y = g; l.vy = Math.abs(l.vy) > 1.5 ? -l.vy * 0.3 : 0; l.vx *= 0.4; l.vz *= 0.4; } l.g.position.set(l.x, l.y, l.z); continue; } if (l.t > 0.55 && (l.v || (!P.dead && !P.downed))) { const k = Math.min(1, dt * (9 + (l.t - 0.55) * 30 + d * 2.4) / Math.max(0.2, d)); l.x += (P.x - l.x) * k; l.y += (P.y + 0.6 - l.y) * k; l.z += (P.z - l.z) * k; if (d < 0.9) { takeLoot(l); scene.remove(l.g); loot.splice(i, 1); continue; } } else { if (l.t > 0.55) l.t = 0.55; l.vy -= 14 * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.z += l.vz * dt; if (l.y < g) { l.y = g; l.vy = Math.abs(l.vy) > 1.5 ? -l.vy * 0.35 : 0; l.vx *= 0.5; l.vz *= 0.5; } } l.g.position.set(l.x, l.y + (l.vy === 0 ? Math.round(Math.sin(l.t * 3) * 3) / 3 * 0.06 : 0), l.z); l.b.rotation.y = Math.atan2(cam.position.x - l.x, cam.position.z - l.z); l.b.material.opacity = 0.4 + 0.2 * Math.sin(l.t * 4);  } }
 }
 // ---------------- enemies ----------------
 const ENEMY = {
-  trooper: { hp: 50, speed: 4, r: 0.4, scale: 1, armor: 0x8a8f96, visor: 0xff8a2a, pts: 100, range: [7, 20], po: 38 },
-  stalker: { hp: 40, speed: 6.6, r: 0.38, scale: 0.92, armor: 0x7d6f8c, visor: 0xff3f8f, pts: 90, po: 34 },
+  trooper: { hp: 50, speed: 3.1, r: 0.4, scale: 1, armor: 0x8a8f96, visor: 0xff8a2a, pts: 100, range: [7, 20], po: 38 },
+  stalker: { hp: 40, speed: 5.6, r: 0.38, scale: 0.92, armor: 0x7d6f8c, visor: 0xff3f8f, pts: 90, po: 34 },
   heavy:   { hp: 380, speed: 2.4, r: 0.7, scale: 1.45, armor: 0x5c6066, visor: 0xff3020, pts: 450, range: [8, 30], po: 210 },
-  captain: { hp: 150, speed: 4.2, r: 0.46, scale: 1.17, armor: 0xb8923a, visor: 0xffd24a, pts: 350, range: [8, 22], po: 130, geo: 'trooper', tint: 0xffc060 },
+  captain: { hp: 150, speed: 3.2, r: 0.46, scale: 1.17, armor: 0xb8923a, visor: 0xffd24a, pts: 350, range: [8, 22], po: 130, geo: 'trooper', tint: 0xffc060 },
   bulwark: { hp: 110, speed: 2.6, r: 0.5, scale: 1.12, armor: 0x5a7ea8, visor: 0x55b8ff, pts: 250, range: [3, 24], po: 60, geo: 'trooper', tint: 0x86b4ea },
-  sniper:  { hp: 70, speed: 4.6, r: 0.38, scale: 1.04, armor: 0x5a4a5a, visor: 0xff3030, pts: 250, range: [18, 40], po: 30, geo: 'trooper', tint: 0x9a6a78 },
+  sniper:  { hp: 70, speed: 3.6, r: 0.38, scale: 1.04, armor: 0x5a4a5a, visor: 0xff3030, pts: 250, range: [18, 40], po: 30, geo: 'trooper', tint: 0x9a6a78 },
   mender:  { hp: 80, speed: 5, r: 0.45, scale: 1, armor: 0xd8dde0, visor: 0x55c8ff, pts: 250, range: [14, 30], po: 40, fly: 2.4 },
   turret:  { hp: 320, speed: 0, r: 0.9, scale: 1, armor: 0x5a5e62, visor: 0xff5020, pts: 300, range: [0, 38] },
   walker:  { hp: 5200, speed: 1.5, r: 2.6, scale: 1.45, armor: 0x4e5560, visor: 0xff3020, pts: 5000, range: [9, 18] },
@@ -4979,6 +4987,10 @@ class Bone {
 }
 const shift3 = (R_, k) => R_.map(r => [r[0], r[1] * k, r[2] * k, r[3], r[4], r[5]]);
 const FOE_GEO = {};
+// how much thicker each part is than it was drawn: [width, depth]. The bones stay where they are, so every pose still works
+const BULK = { trooper: { torso: [1.2, 1.28], hip: [1.22, 1.25], leg: [1.38, 1.34], arm: [1.36, 1.34], head: [1.14, 1.12] }, stalker: { torso: [1.3, 1.3], hip: [1.34, 1.3], leg: [1.5, 1.42], arm: [1.42, 1.36], head: [1.18, 1.14] }, heavy: { torso: [1.07, 1.1], hip: [1.1, 1.1], leg: [1.16, 1.14], arm: [1.12, 1.12], head: [1.1, 1.08] }, thin: { torso: [1.2, 1.26], hip: [1.22, 1.24], leg: [1.34, 1.32], arm: [1.34, 1.3], head: [1.1, 1.08] }, big: { torso: [1.06, 1.08], hip: [1.08, 1.08], leg: [1.14, 1.12], arm: [1.12, 1.12], head: [1.08, 1.06] } };
+const bulkOf = t => BULK[t] || (ENEMY[t].zombie === 3 ? BULK.big : ENEMY[t].zombie ? BULK.thin : null);
+function thicken(o, B) { if (!B) return o; for (const k in o) { const f = B[/^leg/.test(k) ? 'leg' : /^arm/.test(k) ? 'arm' : k]; if (!f) continue; for (const g of [o[k].s, o[k].l]) if (g) { g.scale(f[0], 1, f[1]); g.computeBoundingSphere(); g.computeBoundingBox(); } } return o; }
 const FOE = {
   // rank and file: bone-white shell over a dark frame, a smooth split mask, the right forearm is the gun
   trooper() {
@@ -5076,7 +5088,7 @@ const FOE = {
 function warmFoes() { if (warmFoes.on) return; warmFoes.on = 1; const L = []; for (const t of LAND.train && HOL ? ['shambler', 'lurcher', 'brute', 'trooper', 'heavy', 'turret'] : HOL ? ['shambler', 'lurcher', 'brute'] : ['trooper', 'stalker', 'heavy', 'turret', 'walker']) for (let v = 0; v < (ENEMY[t].zombie ? 3 : 1); v++) L.push([t, v]); const go = () => { const n = L.shift(); if (!n) { if (NET.on) for (const p of NET.peers.values()) { const M = makeAlly(palOf(p.su || 'std'), p.fc | 0, p.tg || '000000'); scene.remove(M.g); } return; } foeGeo(...n); setTimeout(go, 60); }; setTimeout(go, 300); }
 function foeGeo(type_, vv) {
   const type = ENEMY[type_].geo || type_;
-  const Z = ENEMY[type].zombie, v = vv !== undefined ? vv : Z ? (Math.random() * 3) | 0 : 0, key = type + v; if (!FOE_GEO[key]) { const B = Z ? FOE.hollow(Z, v) : FOE[type](), o = {}; for (const k in B) { if (/^(leg.|hip)/.test(k) && type !== 'walker') { for (const q of B[k].lit) q[1] = new T.Color(ENEMY[type].visor); B[k].solid.push(...B[k].lit); B[k].lit = []; } o[k] = B[k].bake(!!Z); } FOE_GEO[key] = o; } return FOE_GEO[key];
+  const Z = ENEMY[type].zombie, v = vv !== undefined ? vv : Z ? (Math.random() * 3) | 0 : 0, key = type + v; if (!FOE_GEO[key]) { const B = Z ? FOE.hollow(Z, v) : FOE[type](), o = {}; for (const k in B) { if (/^(leg.|hip)/.test(k) && type !== 'walker') { for (const q of B[k].lit) q[1] = new T.Color(ENEMY[type].visor); B[k].solid.push(...B[k].lit); B[k].lit = []; } o[k] = B[k].bake(!!Z); } FOE_GEO[key] = type === 'walker' || type === 'turret' ? o : thicken(o, bulkOf(type)); } return FOE_GEO[key];
 }
 const FOE_LIT = {};
 function foeLit(D) { return FOE_LIT[D.visor] || (FOE_LIT[D.visor] = (() => { const m = new T.MeshBasicMaterial({ color: D.visor }); if (GFX) m.color.multiplyScalar(2.1); return m; })()); }
@@ -5095,9 +5107,9 @@ function foeGait(e, sw, sp) {
 function buildFoe(e, D, x, z) {
   if (D.fly) return buildMender(e, D, x, z); const G = foeGeo(e.type), g = e.g, z_ = D.zombie, stalk = e.type === 'stalker', heavy = e.type === 'heavy', mat = new T.MeshLambertMaterial({ vertexColors: true, color: 0xffffff, emissive: 0x000000 }), lit = foeLit(D); if (D.tint) mat.color.setHex(D.tint); if (mat.roughness !== undefined) { mat.roughness = z_ ? 0.82 : 0.46; mat.metalness = z_ ? 0 : 0.22; } e.mats = [mat];
   const hipY = stalk ? 0.95 : 0.98; e.hipY = hipY; const hip = new T.Group(); hip.position.y = hipY; g.add(hip); foePart(e, G.hip, mat, lit, hip);
-  e.legs = []; e.knees = []; const hw = heavy ? 0.17 : z_ === 3 ? 0.15 : z_ ? 0.095 : 0.105; for (const [k, s] of [['legL', -1], ['legR', 1]]) { const p = new T.Group(); p.position.set(s * hw, hipY, 0); g.add(p); foePart(e, G[k], mat, lit, p); const kn = new T.Group(); kn.position.y = -0.46; p.add(kn); foePart(e, G[k + 'k'], mat, lit, kn); e.legs.push(p); e.knees.push(kn); }
+  e.legs = []; e.knees = []; const hw = heavy ? 0.18 : z_ === 3 ? 0.16 : z_ ? 0.115 : 0.13; for (const [k, s] of [['legL', -1], ['legR', 1]]) { const p = new T.Group(); p.position.set(s * hw, hipY, 0); g.add(p); foePart(e, G[k], mat, lit, p); const kn = new T.Group(); kn.position.y = -0.46; p.add(kn); foePart(e, G[k + 'k'], mat, lit, kn); e.legs.push(p); e.knees.push(kn); }
   const t = new T.Group(); t.position.y = hipY; g.add(t); foePart(e, G.torso, mat, lit, t); e.torso = t; const hd = new T.Group(); t.add(hd); e.head = hd; foePart(e, G.head, mat, lit, hd, true); e.arms = [];
-  const sx = heavy ? 0.42 : stalk ? 0.235 : z_ === 3 ? 0.38 : z_ === 2 ? 0.185 : z_ ? 0.225 : 0.315, sy = heavy ? 0.6 : stalk ? 0.54 : z_ === 3 ? 0.62 : z_ ? 0.59 : 0.58; for (const [k, s] of [['armL', -1], ['armR', 1]]) { const p = new T.Group(); p.position.set(s * sx, sy, stalk ? 0.03 : 0); t.add(p); foePart(e, G[k], mat, lit, p); e.arms.push(p); }
+  const sx = heavy ? 0.45 : stalk ? 0.29 : z_ === 3 ? 0.4 : z_ === 2 ? 0.225 : z_ ? 0.268 : 0.375, sy = heavy ? 0.6 : stalk ? 0.54 : z_ === 3 ? 0.62 : z_ ? 0.59 : 0.58; for (const [k, s] of [['armL', -1], ['armR', 1]]) { const p = new T.Group(); p.position.set(s * sx, sy, stalk ? 0.03 : 0); t.add(p); foePart(e, G[k], mat, lit, p); e.arms.push(p); }
   e.rest = { leg: 0, knee: 0, roll: 0, hz: 0 }; const rn = a => (Math.random() - 0.5) * a;
   if (z_) { hd.position.set(0, z_ === 3 ? 0.76 : 0.7, z_ === 3 ? 0.06 : 0.0); hd.rotation.set(z_ === 2 ? -0.42 : -0.05, rn(0.4), 0); e.rest.hz = rn(0.6); t.rotation.x = z_ === 2 ? 0.58 : 0.2 + Math.random() * 0.14; e.rest.roll = rn(0.2); e.rest.leg = -0.12; e.rest.knee = 0.2; const [a, b] = e.arms; a.rotation.x = z_ === 2 ? -0.75 + rn(0.3) : -1.15 + rn(0.5); b.rotation.x = z_ === 2 ? -0.95 + rn(0.3) : z_ === 3 ? -0.55 : -1.3 + rn(0.6); a.rotation.z = -0.1 - Math.random() * 0.12; b.rotation.z = 0.1 + Math.random() * 0.12; e.armBase = e.arms.map(q => q.rotation.x); g.scale.setScalar(D.scale * (0.94 + Math.random() * 0.12)); }
   else { g.scale.setScalar(D.scale); if (stalk) { t.rotation.x = 0.42; hd.rotation.x = -0.36; hd.position.set(0, -0.03, 0.2); e.arms[0].rotation.x = e.arms[1].rotation.x = -0.5; e.arms[0].rotation.z = -0.25; e.arms[1].rotation.z = 0.25; e.rest.leg = -0.42; e.rest.knee = 0.5; } else if (heavy) { e.arms[0].rotation.set(-0.35, 0, -0.12); e.arms[1].rotation.set(-1.25, 0, 0.06); e.rest.leg = -0.08; e.rest.knee = 0.12; } else { e.arms[1].rotation.x = -1.5; e.arms[0].rotation.set(-0.15, 0, -0.1); e.rest.leg = -0.06; e.rest.knee = 0.1; }
@@ -5129,7 +5141,7 @@ const FOE_MARK = 0.25;   // opaque materials don't blend, so this only tells the
 // the dead go back to being scenery, and their lights go out
 const unmark = g => g.traverse(o => { const m = o.material; if (!o.isMesh || !m || m.transparent || m.opacity !== FOE_MARK) return; if (m.isMeshBasicMaterial) { o.visible = false; return; } if (!m.userData.dead) { m.userData.dead = m.clone(); m.userData.dead.opacity = 1; } o.material = m.userData.dead; });
 // how much more there is to shoot through than the table says. Bosses are set by hand and opt out of it
-const TOUGH = D => D === ENEMY.walker ? 1.9 : D === ENEMY.turret ? 2.6 : D.hp < 200 ? 6.3 : 3.8, CROWD = 0.65, WORTH = 1.5;   // CROWD: how many of them come. WORTH: what each one pays and drops, to match
+const TOUGH = D => D === ENEMY.walker ? 1.9 : D === ENEMY.turret ? 2.6 : D.hp < 200 ? 5.4 : 3.2, CROWD = 0.65, WORTH = 1.5;   // CROWD: how many of them come. WORTH: what each one pays and drops, to match
 function makeEnemy(type, x, z, nid) {
   const D = ENEMY[type], mult = waveHp() * TOUGH(D) * (D.zombie && D.hp < 200 ? 0.6 : RUN ? 0.95 : 1) * (type === 'walker' ? 0.6 + 0.4 * (NET.on ? liveN() : 0) : 1);
   const e = { nid: nid || ++enemySeq, type, body: D.geo || type, act: 0, actT: 0, D, g: new T.Group(), hit: [], hp: D.hp * mult, max: D.hp * mult, x, z, y: 0, vy: 0, kx: 0, kz: 0, cd: rnd(1, 2.5), burst: 0, phase: Math.random() * 6,
@@ -5155,7 +5167,7 @@ function hunt(e, by) {
 const hunted = e => { if (!(e.hunt > S.t)) return null; const P = !NET.on || e.huntBy === NET.id || !e.huntBy ? S.p : NET.peers.get(e.huntBy); return !P ? null : P === S.p ? (P.dead || P.downed || P.aboard ? null : P) : (P.live && P.a && !P.ab && !P.dn ? P : null); };
 function hurtEnemy(e, dmg, headshot, cause, by) {
   if (e.dead) return; if (e.boss && !((dmg = bossHurt(e, dmg)) > 0)) return; if (e.core !== undefined && !(S.dn && S.dn.gz >> e.core & 1)) { spark(e.x, e.y + 1.4, e.z, 0xff6a3a, 5, 3, 2); play('sh.hit', { at: { x: e.x, y: 3, z: e.z }, g: 0.4, cap: 2 }); return; }
-  if (cause !== 'gear') hunt(e, by);
+  if (headshot && !cause) headHit(e, dmg * 2.2); if (cause !== 'gear') hunt(e, by);
   if (e.ward > 0) { const a = dmg * (headshot ? 2.2 : 1); e.ward -= a; e.hurtT = 4; e.lastHurt = S.t; if (!by || by === NET.id) dmgNum(e.x, e.y + 2 * e.D.scale, e.z, a, headshot); spark(e.x, e.y + 1.2, e.z, 0x9bdcff, 4, 3, 2); play('sh.hit', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.5, ref: 8, max: 60, cap: 3 }); if (e.ward <= 0) wardBreak(e); return; }
   e.hp -= dmg * (headshot ? 2.2 : 1); e.flash = 0.08; e.hurtT = 4; SFX.impact(e); if (S.t - (e.cryT || -9) > 0.5 && e.hp > 0 && Math.random() < 0.6) { e.cryT = S.t; SFX.foe(e, 'hurt', { g: 0.75 }); }
   if (!by || by === NET.id) dmgNum(e.x, e.y + 2 * e.D.scale, e.z, dmg * (headshot ? 2.2 : 1), headshot || (e.act === ACT.vent && !cause));
@@ -5304,21 +5316,22 @@ function pounceTick(e, P, dist, ux, uz, dt, o) {
     if (e.actT > 0.2 && e.vy === 0) { const h = e.leap.hit; e.leap = null; e.cd = rnd(o.cd[0], o.cd[1]); if (h) setAct(e, 0); else setAct(e, ACT.vent, o.skid); for (let i = 0; i < 3; i++) fxPuff('dust', e.x, e.y + 0.1, e.z, { s: 0.4, s1: 1.3, life: 0.5, vy: 0.4 }); return hold_; } return [e.leap.x, e.leap.z, e.leap.sp, 1]; }
   if (e.los && dist > o.near && dist < o.far && e.cd <= 0 && Math.abs(P.y - e.y) < 1.6 && canAttack(e)) { take(e, 1.4); setAct(e, ACT.crouch); return free_; } return null;
 }
-function rangedMove(e, P, dist, ux, uz, a, b, k = 0.55) { if (!e.los || dist > b) return [ux, uz, e.D.speed, 0]; if (dist < a) return [-ux, -uz, e.D.speed * 0.75, 1]; if (Math.random() < 0.012) e.strafe *= -1; return [-uz * e.strafe, ux * e.strafe, e.D.speed * k, 1]; }
+// walk, stop, walk: the stops are when you shoot them
+function rangedMove(e, P, dist, ux, uz, a, b, k = 0.75) { if (e.los && dist >= a && dist <= b) { if (!(e.mvE > S.t)) { e.plant = !e.plant; e.mvE = S.t + (e.plant ? rnd(0.7, 1.3) : rnd(1.3, 2.3)); if (!e.plant && Math.random() < 0.5) e.strafe *= -1; } return e.plant ? [0, 0, 0, 1] : [-uz * e.strafe, ux * e.strafe, e.D.speed * k, 1]; } if (!e.los || dist > b) return [ux, uz, e.D.speed, 0]; if (dist < a) return [-ux, -uz, e.D.speed * 0.6, 1]; return [-uz * e.strafe, ux * e.strafe, e.D.speed * k, 1]; }
 // ---- one brain per role: returns [x, z, speed, ignore pathfinding]
 const BRAIN = {
   trooper(e, P, dist, ux, uz, dt) {
     const cap = e.type === 'captain';
     if (cap && isAuth() && !S.last && !(e.ward > 0) && S.t - (e.lastHurt || -9) > 5 && S.t > 2) giveWard(e, e.max * 0.55);
-    if (e.act === ACT.wind) { if (e.actT > (cap ? 0.32 : 0.42)) { setAct(e, 0); e.burst = cap ? 5 : 3; e.bt = 0; } return free_; }
-    if (e.burst > 0) { e.bt -= dt; if (e.bt <= 0) { fireBolt(e, false, P); e.burst--; e.bt = 0.13; } if (e.burst === 0 && Math.random() < 0.6) e.cov = findCover(e, P); return [-uz * e.strafe, ux * e.strafe, e.D.speed * 0.3, 1]; }
-    if (e.act === ACT.dash) { if (e.actT > 0.3) setAct(e, 0); return [e.dvx, e.dvz, 10.5, 1]; }
-    e.dcd = (e.dcd ?? rnd(2, 6)) - dt; if (e.dcd <= 0 && e.los && dist > 5) { e.dcd = 0.25; if (aimedAt(e, dist) && Math.random() < (cap ? 0.3 : 0.16)) { const s = Math.random() < 0.5 ? 1 : -1, vx = -uz * s, vz = ux * s; if (!inSolid(e.x + vx * 2.4, e.y + 1, e.z + vz * 2.4)) { e.dvx = vx; e.dvz = vz; e.dcd = rnd(5, 9); setAct(e, ACT.dash); return [vx, vz, 10.5, 1]; } } }
-    if (e.cov) { const dx = e.cov[0] - e.x, dz = e.cov[1] - e.z, d = Math.hypot(dx, dz); e.covT = (e.covT || 0) + dt; if (d < 0.45) { if (e.act !== ACT.duck) setAct(e, ACT.duck, rnd(0.8, 1.7)); if (e.actT > e.actD) { e.cov = null; e.covT = 0; setAct(e, 0); e.cd = Math.min(e.cd, 0.35); } return free_; } if (e.covT > 2.6) { e.cov = null; e.covT = 0; } else return [dx / d, dz / d, e.D.speed * 1.35, 1]; }
+    if (e.act === ACT.wind) { if (e.actT > (cap ? 0.42 : 0.55)) { setAct(e, 0); e.burst = cap ? 5 : 3; e.bt = 0; } return free_; }
+    if (e.burst > 0) { e.bt -= dt; if (e.bt <= 0) { fireBolt(e, false, P); e.burst--; e.bt = 0.13; } if (e.burst === 0) { e.plant = 1; e.mvE = S.t + rnd(0.5, 0.9); if (Math.random() < 0.3) e.cov = findCover(e, P); } return [0, 0, 0, 1]; }
+    if (e.act === ACT.dash) { if (e.actT > 0.3) setAct(e, 0); return [e.dvx, e.dvz, 7, 1]; }
+    e.dcd = (e.dcd ?? rnd(2, 6)) - dt; if (cap && e.dcd <= 0 && e.los && dist > 5) { e.dcd = 0.4; if (aimedAt(e, dist) && Math.random() < 0.22) { const s = Math.random() < 0.5 ? 1 : -1, vx = -uz * s, vz = ux * s; if (!inSolid(e.x + vx * 2.4, e.y + 1, e.z + vz * 2.4)) { e.dvx = vx; e.dvz = vz; e.dcd = rnd(7, 12); setAct(e, ACT.dash); return [vx, vz, 7, 1]; } } }
+    if (e.cov) { const dx = e.cov[0] - e.x, dz = e.cov[1] - e.z, d = Math.hypot(dx, dz); e.covT = (e.covT || 0) + dt; if (d < 0.45) { if (e.act !== ACT.duck) setAct(e, ACT.duck, rnd(0.8, 1.7)); if (e.actT > e.actD) { e.cov = null; e.covT = 0; setAct(e, 0); e.cd = Math.min(e.cd, 0.35); } return free_; } if (e.covT > 2.6) { e.cov = null; e.covT = 0; } else return [dx / d, dz / d, e.D.speed * 1.2, 1]; }
     // someone has been sitting still: flush them out
     if (e.los && dist > 8 && dist < 25 && (P.campT || 0) > 4.5 && (S.gnCd || 0) <= S.t && S.wave > 1) { S.gnCd = S.t + rnd(8, 13); setAct(e, ACT.duck, 0.4); lob(e, P, 'frag'); return free_; }
     if (e.los && dist < 36 && e.cd <= 0 && canAttack(e)) { take(e, 1.1); e.cd = rnd(1.9, 3.2); setAct(e, ACT.wind); return free_; }
-    if (e.role === undefined) e.role = Math.random() < 0.34 ? 1 : 0; if (e.role && dist < 26 && dist > 9 && e.los) return [-uz * e.strafe * 0.92 + ux * 0.38, ux * e.strafe * 0.92 + uz * 0.38, e.D.speed, 1];
+    if (e.role === undefined) e.role = Math.random() < 0.2 ? 1 : 0; if (e.role && !e.plant && dist < 26 && dist > 9 && e.los) return [-uz * e.strafe * 0.92 + ux * 0.38, ux * e.strafe * 0.92 + uz * 0.38, e.D.speed * 0.75, 1];
     return rangedMove(e, P, dist, ux, uz, 7, 20);
   },
   bulwark(e, P, dist, ux, uz, dt) {
@@ -5390,7 +5403,7 @@ function brain(e, P, dist, ux, uz, dt) {
   if (S.last) { e.cov = null; if (e.D.range && !e.act && !(e.burst > 0) && dist > 9 && e.cd > 0.2) return [ux, uz, e.D.speed * 1.2, 0]; }   // the last few come for you
   if (e.act === ACT.stag || e.act === ACT.vent) { if (e.actT > e.actD) setAct(e, 0); return free_; }
   // hunting: out of cover and straight for the shooter, stopping only to fire once in range
-  if (e.hunt > S.t && !e.act && !(e.burst > 0) && !e.D.fly) { const far = e.type === 'sniper' ? 44 : e.D.range ? 24 : 7; if (dist > far && (dist > 34 || !e.los || e.cd > 0.2)) { e.cov = null; return [ux, uz, e.D.speed * 1.35, 0]; } }
+  if (e.hunt > S.t && !e.act && !(e.burst > 0) && !e.D.fly) { const far = e.type === 'sniper' ? 44 : e.D.range ? 24 : 7; if (dist > far && (dist > 34 || !e.los || e.cd > 0.2)) { e.cov = null; return [ux, uz, e.D.speed * (e.D.range ? 1.15 : 1.3), 0]; } }
   if (e.act === ACT.panic) { if (e.actT > e.actD) { setAct(e, 0); return hold_; } e.pj = (e.pj || 0) - dt; if (e.pj <= 0) { e.pj = rnd(0.3, 0.7); e.pa = rnd(-1.2, 1.2); if (Math.random() < 0.4) fireBolt(e, false, { x: P.x + rnd(-6, 6), y: P.y + rnd(-1, 4), z: P.z + rnd(-6, 6) }); } const a = Math.atan2(-ux, -uz) + e.pa; e.face = a; return [Math.sin(a), Math.cos(a), e.D.speed * 1.25, 1]; }
   const B = BRAIN[e.type]; return B ? B(e, P, dist, ux, uz, dt) : null;
 }
@@ -5444,7 +5457,7 @@ function makeWave(n) {
 }
 // who is new: one line, the first time you ever meet them
 const TIPS = { captain: 'Captain: break the ward and drop them. The rest lose their nerve..', bulwark: 'Bulwark: it lowers the shield to shoot. Or get round the side..', heavy: 'Heavy: when the gun overheats, the core opens. Hit it then..', sniper: 'Longeye: when the light turns white, move..', mender: 'Mender: it wards the others. Take it down first..', spitter: 'Bloat: stay off the green. It bursts, so let it burst near them..', howler: 'Howler: hurt it mid-howl and it stuns its own..', brute: 'Brute: bait the charge into a wall..', stalker: 'Stalker: it crouches before it leaps. Step aside..' };
-function tipFor(t) { if (!TIPS[t]) return; prog.seen = prog.seen || {}; if (prog.seen[t]) return; prog.seen[t] = 1; saveProg(); omen(TIPS[t]); }
+function tipFor(t) { if (!TIPS[t]) return; prog.seen = prog.seen || {}; if (prog.seen[t]) return; prog.seen[t] = 1; saveProg(); }
 // ---- poses on top of the walk cycle
 function foePose(e, dt) {
   const t = e.torso, a = e.act | 0; if (!t || !e.arms || e.arms.length < 2) return; if (!e.b0) e.b0 = { tx: t.rotation.x, ax: e.arms.map(q => q.rotation.x), az: e.arms.map(q => q.rotation.z), gx: 0 };
@@ -5483,6 +5496,7 @@ function menderFx(e, dt) {
 }
 const menders = new Set();
 function updateFoeFx(dt) {   // on every machine
+  feelTick(dt);
   const P = S.p; P.campT = Math.hypot(P.x - (P.cx ?? 1e9), P.z - (P.cz ?? 0)) > 2.2 ? (P.cx = P.x, P.cz = P.z, 0) : (P.campT || 0) + dt; if (isAuth() && NET.on) for (const q of NET.peers.values()) q.campT = Math.hypot(q.x - (q.cx ?? 1e9), q.z - (q.cz ?? 0)) > 2.2 ? (q.cx = q.x, q.cz = q.z, 0) : (q.campT || 0) + dt;
   if (isAuth() && S.pods) { for (const p of S.pods) { p.t -= dt; if (p.t <= 0) p.types.forEach((t, i) => { const a = i / p.types.length * 6.283, e = makeEnemy(t, p.s[0] + Math.cos(a) * 1.6, p.s[1] + Math.sin(a) * 1.6); e.y = p.s[2]; e.idle = false; e.cd = rnd(0.5, 1.6); }); } S.pods = S.pods.filter(p => p.t > 0); }
   for (let i = pods.length - 1; i >= 0; i--) { const p = pods[i]; p.t += dt; p.b.rotation.y = Math.atan2(cam.position.x - p.x, cam.position.z - p.z); if (p.t < 1.7) { p.r.material.opacity = 0.5 + 0.5 * Math.sin(p.t * 22); const k = Math.max(0, 1 - p.t / 1.7); p.g.position.y = p.y + 70 * k; } else if (!p.hit) { p.hit = 1; p.g.position.y = p.y; scene.remove(p.r, p.b); FX.boom({ x: p.x, y: p.y, z: p.z }, 0.7); play('boom.big', { at: { x: p.x, y: p.y, z: p.z }, g: 0.8, rate: 1.3, ref: 16, max: 160 }); splash({ x: p.x, y: p.y + 0.8, z: p.z }, 3, 50); addShake(Math.max(0, 0.8 - Math.hypot(P.x - p.x, P.z - p.z) / 34)); } else if (p.t > 9) { p.g.position.y -= dt * 1.2; if (p.t > 12) { scene.remove(p.g); pods.splice(i, 1); } } }
@@ -5604,7 +5618,7 @@ function updateEnemies(dt) {
 
     // visuals
     e.g.position.set(e.x, e.y, e.z);
-    { const w = e.face !== undefined ? e.face : Math.atan2(ux, uz); let q = w - e.g.rotation.y; q = Math.atan2(Math.sin(q), Math.cos(q)); e.g.rotation.y += e.act === ACT.stag || e.act === ACT.vent ? 0 : q * Math.min(1, dt * 14); }
+    { const w = e.face !== undefined ? e.face : Math.atan2(ux, uz); let q = w - e.g.rotation.y; q = Math.atan2(Math.sin(q), Math.cos(q)); e.g.rotation.y += e.act === ACT.stag || e.act === ACT.vent ? 0 : q * Math.min(1, dt * (e.D.range ? 8 : 12)); }
     e.phase += dt * sp * 2.2; foeAudio(e, dt, sp);
     const sw = sp > 0.2 ? Math.sin(e.phase) * 0.6 : 0;
     if (e.type === 'walker') walkerLegs(e, sp);
@@ -5841,12 +5855,12 @@ function waveCleared() {
   const P = S.p;
   const clean = !S.hullHit; S.hullHit = 0; S.net0 = S.score; earn(400 * S.wave * (clean ? 1.5 : 1), 'wave', { tag: (RUN ? 'Stage clear' : 'Wave held') + (clean ? ' · untouched' : '') }); tally('wave', 1); runRep(10 * S.wave); if (clean) tally('clean', 1); sweepGear(); evWaveClear();
   if (S.wave % 5 === 0) dropGear(mkItem(rollR(PK.luck || 0, 1, ODDS.boss), { run: 1, weak: 1 }), P.x + 1.2, P.y, P.z);   // a sure find for your weakest slot
-  if (S.wave >= (RUN ? landLen(MAP) : 10) && runThr >= prog.tmax && prog.tmax < 9 && prog.lq <= prog.tmax) { prog.lq = prog.tmax + 1; saveProg(); setTimeout(() => omen(`${RUN ? 'All the way across' : 'Ten waves'}. That is proof enough for a Threat ${ROMAN_[prog.lq]} licence..`), 5200); }
+  if (S.wave >= (RUN ? landLen(MAP) : 10) && runThr >= prog.tmax && prog.tmax < 9 && prog.lq <= prog.tmax) { prog.lq = prog.tmax + 1; saveProg(); setTimeout(() => omen(`${RUN ? 'All the way across' : 'Ten waves'}. You qualify for a Threat ${ROMAN_[prog.lq]} licence..`), 5200); }
   P.reserve = Math.min(GS.maxRes, P.reserve + GS.wave);
   if (!RUN) banner('Wave cleared', S.wave % 2 === 0 ? 'Ammo, health and support are ready' : 'Ammo and health are ready', 2.6);
   if (P.dead) setTimeout(() => S && S.running && S.p.dead && respawn(), RUN ? 300 : 2700);
   if (P.downed) reviveMe();
-  if (!RUN && S.wave >= EXFIL_WAVE && !S.exOffered) { S.exOffered = true; setTimeout(() => omen('A dropship is on standby. Call it from the terminal at the LZ..'), 2800); }
+  if (!RUN && S.wave >= EXFIL_WAVE && !S.exOffered) { S.exOffered = true; setTimeout(() => omen('A dropship is on standby..'), 2800); }
 }
 
 // what a big gun does to a crowd besides the holes: a shotgun shoves the front row back, a rifle round knocks over whatever it passes
@@ -5882,13 +5896,13 @@ function tryFire() {
   const cone = (P.visT > 0 ? 0 : 1) * (1 + (P.ads > 0.5 ? 0 : (P.bloom || 0) * 0.45)) * (GS.pellets > 1 ? (P.ads > 0.5 ? 0.045 : 0.06) : (P.ads > 0.5 ? 0.004 : (moving ? 0.03 : 0.016) * (GS.hipMul || 1)) * GS.spreadMul) * (1 - 0.3 * P.ch);
   cam.updateMatrixWorld();
   const targets = [].concat(...enemies.map(e => e.hit));
-  const start = muzzleAt();
+  const start = muzzleAt(), mgT = magTol();
   P.mz = start; const hitsOn = new Map(), shOn = new Map();
   const tw = has('twin') && Math.random() < 0.2 ? GS.pellets : 0, full = GS.pellets + tw, nx = GS.fx === 'split' ? (GS.pellets > 1 ? 4 : 2) : 0, lk = has('omen2') && Math.random() < 0.05 ? 8 : 1; let wall = null; if (tw) setTimeout(() => S && S.running && SFX.shot(1.15), 70);
   for (let i = 0; i < full + nx; i++) {
     const xm = (i < full ? 1 : 0.4) * lk, a = Math.random() * Math.PI * 2, r = (i < full ? cone : Math.max(cone, 0.05)) * (GS.pellets > 1 || i >= full ? Math.sqrt(Math.random()) : Math.random());
     const dir = new T.Vector3(Math.cos(a) * r, Math.sin(a) * r, -1).normalize().applyQuaternion(cam.quaternion);
-    const sh = shotHit(cam.position, dir, 160, targets), hits = sh ? [sh] : [];
+    let sh = shotHit(cam.position, dir, 160, targets); if (!(P.visT > 0)) sh = bendShot(cam.position, dir, sh, targets, 160, mgT); const hits = sh ? [sh] : [];
     // the Hollow wear nothing worth the name: heavy rounds go through them, and a rifle bullet goes through the whole queue
     const thru = Math.max(GS.fx === 'nail' ? 2 : 0, GS.bolt ? 9 : GS.pellets > 1 ? 3 : GS.heavy ? 3 : 0);
     if (thru) for (let n = 0, L = targets; n < thru; n++) { const h = hits[hits.length - 1], en = h && h.object && h.object.userData.enemy; if (!en || h.object.userData.shield || (!(GS.fx === 'nail' && n < 2) && (!en.D.zombie || en.D.hp > 300))) break; L = L.filter(m => m.userData.enemy !== en); const q = shotHit(cam.position, dir, 160, L); if (!q) break; hits.push(q); }
@@ -5900,7 +5914,7 @@ function tryFire() {
       else if (en) {
         const head = h.object.userData.head;
         // pellets lose power with distance; a single rifle round does not
-        const rg = GS.range || 1, fall = GS.pellets > 1 ? (h.distance < 12 * rg ? 1 : h.distance < 26 * rg ? 0.55 : 0.25) : 1;
+        const rg = GS.range || 1, fall = GS.pellets > 1 ? (h.distance < 13 * rg ? 1 : h.distance < 26 * rg ? 1 - 0.5 * (h.distance - 13 * rg) / (13 * rg) : 0.3) : 1;
         const rec = hitsOn.get(en) || { d: 0, head: false, dir }, deep = GS.pellets > 1 && GS.fx !== 'nail' ? [1, 0.75, 0.55, 0.4][Math.min(3, hits.indexOf(h))] : 1;
         rec.d += GS.dmg * fall * (GS.pellets > 1 && head ? 1.6 : 1) * dmgMul(h.distance) * gearHitMul(head) * foeMul(en, head) * xm * deep; if (lk > 1) spark(end.x, end.y, end.z, 0xffe04a, 22, 7, 5); rec.head = rec.head || head;
         hitsOn.set(en, rec);
@@ -5917,7 +5931,7 @@ function tryFire() {
     const d = GS.pellets > 1 && rec.head ? rec.d / 2.2 : rec.d;
     const kb = rec.kb !== undefined ? rec.kb : (en.type === 'walker' ? 0 : big_(en) || en.type === 'bulwark' ? 0.8 : 2.4) * (GS.pellets > 1 ? 2.5 : 1);
     if (isAuth()) hurtEnemy(en, d, rec.head);
-    else { en.flash = 0.08; en.hurtT = 4; dmgNum(en.x, en.y + 2 * en.D.scale, en.z, d * (rec.head ? 2.2 : 1), rec.head); netSend({ t: 'hit', to: NET.hostId, n: en.nid, d: r2(d), h: rec.head ? 1 : 0, kx: r2(rec.dir.x * kb), kz: r2(rec.dir.z * kb) }); }
+    else { if (rec.head) en.hk = 1; en.flash = 0.08; en.hurtT = 4; dmgNum(en.x, en.y + 2 * en.D.scale, en.z, d * (rec.head ? 2.2 : 1), rec.head); netSend({ t: 'hit', to: NET.hostId, n: en.nid, d: r2(d), h: rec.head ? 1 : 0, kx: r2(rec.dir.x * kb), kz: r2(rec.dir.z * kb) }); }
     en.kx += rec.dir.x * kb; en.kz += rec.dir.z * kb;
     killed = killed || en.dead;
   }
@@ -6027,6 +6041,47 @@ function useVisor() {
   cnt('visor'); P.visArm = 0.55; P.reloadT = 0;
   SFX.visor();
 }
+// ================= hits you can feel =================
+// Bullet magnetism: a shot that only just misses bends onto the target, and a shot that only just misses a head finds it.
+// How forgiving depends on the gun: generous from the hip and up close, tight on anything with a big scope
+const _mg = new T.Vector3(), _mh = new T.Vector3(), _mb = new T.Vector3();
+function headAt(e, out) { const m = e.hdm === undefined ? (e.hdm = e.hit.find(q => q.userData.head) || null) : e.hdm; if (!m || !m.geometry) return out.set(e.x, e.y + 1.72 * e.D.scale, e.z); if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); m.updateWorldMatrix(true, false); return m.localToWorld(out.copy(m.geometry.boundingSphere.center)); }
+const magTol = () => { const P = S.p, a = P.ads > 0.5; return GS.sniper || GS.bolt ? (a ? 0.013 : 0.026) : GS.pellets > 1 ? 0.03 : GS.heavy ? (a ? 0.024 : 0.032) : a ? 0.021 : 0.03; };
+// what a ray would bend towards, if anything: { e, p, head }
+function magnet(o, dir, tol) {
+  let best = null, bs = 1; for (const e of enemies) {
+    if (e.dead || e.climb && e.y < -2.5 || e.type === 'walker') continue; const dx = e.x - o.x, dz = e.z - o.z, D = Math.hypot(dx, dz); if (D > 75 || D < 0.6 || dx * dir.x + dz * dir.z < 0) continue; const s = e.D.scale, fade = D > 45 ? 1 - (D - 45) / 60 : 1;
+    headAt(e, _mh); let t = (_mh.x - o.x) * dir.x + (_mh.y - o.y) * dir.y + (_mh.z - o.z) * dir.z, m = Math.hypot(_mh.x - o.x - dir.x * t, _mh.y - o.y - dir.y * t, _mh.z - o.z - dir.z * t), r = 0.13 * s + Math.min(0.24, t * tol * 0.75 * fade), q = m / r * 0.9;
+    if (t > 0 && q < bs && m < r) { bs = q; best = { e, head: 1, p: best ? best.p : new T.Vector3() }; best.p.copy(_mh); }
+    // the body: the nearest point on a line from the knees to the chest
+    const y0 = e.y + (e.D.fly ? -0.2 : 0.55 * s), y1 = e.y + (e.D.fly ? 0.3 : 1.38 * s); t = dx * dir.x + ((y0 + y1) / 2 - o.y) * dir.y + dz * dir.z; const y = Math.max(y0, Math.min(y1, o.y + dir.y * t)), m2 = Math.hypot(e.x - o.x - dir.x * t, y - o.y - dir.y * t, e.z - o.z - dir.z * t), r2_ = 0.24 * s + Math.min(0.5, t * tol * fade), q2 = 0.35 + m2 / r2_ * 0.65;
+    if (t > 0 && m2 < r2_ && q2 < bs) { bs = q2; best = { e, head: 0, p: best ? best.p : new T.Vector3() }; best.p.set(e.x, y, e.z); }
+  } return best;
+}
+function bendShot(o, dir, sh, targets, far, tol) {   // sh: what the straight shot hit. Returns a better one, or the same
+  const on = sh && sh.object && sh.object.userData.enemy; if (on && (sh.object.userData.head || sh.object.userData.shield)) return sh; const q = magnet(o, dir, tol); if (!q || on && (q.e !== on || !q.head)) return sh; _mg.copy(q.p).sub(o).normalize(); const h = shotHit(o, _mg, far, targets); if (!h || !h.object.userData.enemy || h.object.userData.enemy !== q.e || h.object.userData.shield && on) return sh; dir.copy(_mg); return h;
+}
+// the crosshair says so when a shot from here would land
+function crossTick(dt) { const P = S.p; if (P.dead || S.missile) return; crossTick.t = (crossTick.t || 0) - dt; if (crossTick.t > 0) return; crossTick.t = 0.06; cam.updateMatrixWorld(); cam.getWorldDirection(_mb); const q = magnet(cam.position, _mb, magTol()), ok = q && lineOfSight(cam.position.x, cam.position.y, cam.position.z, q.p.x, q.p.y, q.p.z), c = $('cross'), k = ok ? q.head ? 'hd' : 'on' : ''; if (crossTick.k !== k) { crossTick.k = k; c.classList.toggle('lk', k === 'on'); c.classList.toggle('lh', k === 'hd'); } }
+// Plates come off as they weaken, so you can see how it is going without a number
+const bits = [], bitMat = {}; let bitGeo = null;
+function chipOff(e, n, y, hot) {
+  if (!bitGeo) bitGeo = [new T.BoxGeometry(0.2, 0.05, 0.15), new T.BoxGeometry(0.12, 0.06, 0.2), new T.BoxGeometry(0.09, 0.09, 0.09)]; const c = hot ? 0xffb060 : e.D.zombie ? 0x6a3428 : e.D.armor, m = bitMat[c] || (bitMat[c] = hot ? new T.MeshBasicMaterial({ color: c }) : new T.MeshLambertMaterial({ color: c }));
+  for (let i = 0; i < n; i++) { if (bits.length > 46) { const o = bits.shift(); scene.remove(o.m); } const g = new T.Mesh(bitGeo[i % 3], m), a = Math.random() * 6.283, v = rnd(1.4, 3.6); g.position.set(e.x + Math.cos(a) * 0.25, e.y + y * e.D.scale + rnd(-0.2, 0.2), e.z + Math.sin(a) * 0.25); g.scale.setScalar(rnd(0.7, 1.25) * e.D.scale); scene.add(g); bits.push({ m: g, vx: Math.cos(a) * v, vy: rnd(2, 4.6), vz: Math.sin(a) * v, r: rnd(-12, 12), q: rnd(-12, 12), t: 0, f: e.y }); }
+}
+function feelTick(dt) {
+  crossTick(dt); for (const e of enemies) {
+    if (e.dead) continue; if (e.hk > 0) { e.hk = Math.max(0, e.hk - dt * 5); if (e.head) e.head.rotation.x = -0.75 * e.hk; if (!e.hk && e.head) e.head.rotation.x = 0; }
+    if (e.type === 'walker' || e.type === 'turret' || e.D.fly) continue; const f = e.hp / e.max, k = f < 0.34 ? 2 : f < 0.67 ? 1 : 0; if (k > (e.chp || 0)) { e.chp = k; chipOff(e, big_(e) ? 5 : 3, 1.25); if (!e.D.zombie) { spark(e.x, e.y + 1.3 * e.D.scale, e.z, 0xffd890, 12, 4, 3); play('sh.break', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.32, rate: 1.5, cap: 3, ref: 8, max: 50 }); } }
+    if (e.chp > 1 && !e.D.zombie && Math.random() < dt * 5) { if (Math.random() < 0.5) spark(e.x + rnd(-0.2, 0.2), e.y + rnd(0.8, 1.5) * e.D.scale, e.z + rnd(-0.2, 0.2), 0xffb060, 3, 2, 1.5); else fxPuff('smoke', e.x, e.y + 1.3 * e.D.scale, e.z, { s: 0.2, s1: 0.7, life: 0.6, vy: 1.3 }); }
+  }
+  for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.t += dt; b.vy -= 13 * dt; const p = b.m.position; p.x += b.vx * dt; p.y += b.vy * dt; p.z += b.vz * dt; if (p.y < b.f + 0.05 && b.vy < 0) { p.y = b.f + 0.05; b.vy *= -0.35; b.vx *= 0.6; b.vz *= 0.6; b.r *= 0.5; b.q *= 0.5; } b.m.rotation.x += b.r * dt; b.m.rotation.z += b.q * dt; if (b.t > 2.4) b.m.scale.multiplyScalar(Math.max(0, 1 - dt * 5)); if (b.t > 3) { scene.remove(b.m); bits.splice(i, 1); } }
+}
+// a clean run of headshots cracks the visor: it reels, blind and open, once
+function headHit(e, d) { e.hk = 1; if (e.boss || e.type === 'walker' || e.type === 'turret' || e.D.fly || e.crk) return; e.hd_ = (e.hd_ || 0) + d; if (e.hd_ > e.max * (big_(e) ? 0.4 : 0.5) && e.hp > 0) { e.crk = 1; e.stCd = 0; stagger(e, big_(e) ? 1.6 : 1.3); headAt(e, _mb); spark(_mb.x, _mb.y, _mb.z, e.D.zombie ? 0xff5a3a : e.D.visor, 26, 5, 4); chipOff(e, 3, 1.75, !e.D.zombie); play('sh.break', { at: _mb, g: 0.9, rate: 1.7, ref: 12, max: 70 }); } }
+// ammo is a thing on the floor: a small box where they fell. You walk over it, and it sounds like a magazine, not a coin
+const ammoSnd = (g = 0.55) => { const w = SBUF[curW + '.seat'] ? curW : 'vk9'; play(w + '.seat', { bus: 'foley', g, rate: 0.96 }); play(w + '.slap', { bus: 'foley', g: g * 0.55, delay: 0.09 }); };
+function boxLoot(l) { const g = ammoCan(); g.scale.setScalar(0.62); g.rotation.y = Math.random() * 6.283; g.traverse(o => { if (o.material && (o.material.isMeshBasicMaterial && o.material.transparent)) o.visible = o.geometry.type === 'RingGeometry'; }); g.position.y = -0.32; l.g.remove(l.s); l.g.add(g); l.b.visible = false; l.box = g; }
 // centre mass of an enemy, used by touch aim assist
 function aimPt(e, out) { return out.set(e.x, e.y + (e.type === 'walker' ? 2.6 : e.type === 'turret' ? 1.1 : 1.15 * (e.D.scale || 1)), e.z); }
 function assistTarget() {
@@ -7357,12 +7412,12 @@ function evSpots() {
 }
 function beginEvent(d) {
   if (!S || !S.running) return; clearEv(); const k = d.k;
-  if (k === 'elite') { S.elite = d.w; omen('Something meaner is coming. Elites in the next wave..'); play('sh.warn', { bus: 'ui', g: 0.6 }); return; }
+  if (k === 'elite') { S.elite = d.w; omen('Elites in the next wave..'); play('sh.warn', { bus: 'ui', g: 0.6 }); return; }
   S.ev = Object.assign({ votes: new Map(), mine: null, p: 0, by: null }, d);
   if (k === 'offer') { const all = squadN() > 1 ? ' Needs the whole squad.' : '', r = Math.round(Math.min(0.6, (S.risk || 0) + 0.12) * 100); S.ev.opts = [['Take the lift', `Walk away with ${CR(S.score * (1 + outPay()))}. That is ${Math.round(outPay() * 100)}% on top.` + all], ['Push on', `Kills pay ×${((S.push || 1) * PUSH).toFixed(2)} from here, and the next lift pays more. Go down and you lose ${r}% of your haul.` + all]]; }
   if (k === 'gamble') S.ev.opts = d.o.map(i => [DEALS[i].n, DEALS[i].d]);
-  if (k === 'offer') omen('A pilot is on the line. Leave rich, or stay and get richer..'); if (k === 'gamble') omen('Somebody wants to make the next wave interesting..');
-  if (k === 'smug') { omen('A sealed case, no owner. Get it to the support terminal..'); S.ev.g = caseModel(); } if (k === 'heist') { omen('There is a vault out there. The drill needs company..'); S.ev.g = vaultModel(); }
+  if (k === 'offer') omen('Incoming call from the pilot..'); if (k === 'gamble') omen('Someone is offering a wager on the next wave..');
+  if (k === 'smug') { omen('A sealed case has been spotted nearby..'); S.ev.g = caseModel(); } if (k === 'heist') { omen('A vault has been found nearby..'); S.ev.g = vaultModel(); }
   if (S.ev.g) { S.ev.g.position.set(d.x, d.y, d.z); scene.add(S.ev.g); } play('objective', { bus: 'ui', g: 0.6 }); renderEv();
 }
 function renderEv() {
@@ -7410,10 +7465,10 @@ function hostEv(a, id, i) {   // requests from players, handled by the host
   if (a === 'fix' && E.k === 'heist' && E.jam) { E.jam = 0; E.jt = rnd(17, 26); evSend(); }
 }
 function evSend() { const E = S.ev; if (E && NET.on && NET.host) netSend({ t: 'evs', p: r2(E.p), j: E.jam ? 1 : 0, by: E.by, x: r2(E.x), y: r2(E.y), z: r2(E.z), r: E.run ? 1 : 0 }); }
-function evGrabbed() { S.p.carry = 1; omen('Heavy, and they know you have it..'); play('pickup', { bus: 'ui', g: 0.8, rate: 0.7 }); }
+function evGrabbed() { S.p.carry = 1; omen('Enemies are tracking the case..'); play('pickup', { bus: 'ui', g: 0.8, rate: 0.7 }); }
 function evEnd(ok) { if (NET.on && NET.host) netSend({ t: 'eve', ok }); evDone(ok); }
 function evDone(ok) {
-  const E = S && S.ev; if (!E) return; const { k, x, y, z } = E; clearEv(); if (!ok) { omen(k === 'heist' ? 'The vault crew packed up. Too slow..' : 'The case is gone. Somebody else has it now..'); return; }
+  const E = S && S.ev; if (!E) return; const { k, x, y, z } = E; clearEv(); if (!ok) { omen(k === 'heist' ? 'The vault crew has left..' : 'The case is gone..'); return; }
   if (k === 'smug') { earn(5000 * wavePay(), 'event', { tag: 'Contraband delivered', gold: 1 }); addMat(1, 1); }
   if (k === 'heist') { earn(11000 * wavePay(), 'event', { tag: 'Vault cracked', gold: 1 }); addMat(0, 8); addMat(1, 2); burst(x, y + 1, z, 3, 40 * abil()); dropGear(mkItem(rollR(PK.luck || 0, 0, ODDS.boss), { run: 1, add: 1 }), x, y, z + 1.6); addShake(0.4); }
   play('cash.big', { bus: 'ui', g: 0.9 });
@@ -7651,7 +7706,7 @@ function gainXP(amount) {
     setTimeout(() => {
       banner(rk.g === 1 || lv >= MAX_LEVEL ? `New name: ${rk.name}` : rk.title, `Level ${lv} · 1 talent point`, 2.6);
       $('banner').insertAdjacentHTML('afterbegin', `<div class="bb">${badgeSVG(lv, 64)}</div>`);
-      SFX.level(); updateTalBar(); if (lv === GIFT_LV && !prog.gift) omen('The quartermaster is holding a gun for you. No charge..');
+      SFX.level(); updateTalBar(); if (lv === GIFT_LV && !prog.gift) omen('The quartermaster has a free gun for you..');
     }, 400);
   }
   saveProg();
@@ -7902,10 +7957,9 @@ function waveOmen(n, q) {
   const heavy = q.filter(t => t === 'heavy').length, stalk = q.filter(t => t === 'stalker').length;
   let line = null;
   if (heavy >= 2) line = 'A group of heavies are approaching..';
-  else if (heavy === 1) line = 'Heavy footsteps shake the ground..';
+  else if (heavy === 1) line = 'A heavy is approaching..';
   else if (stalk >= q.length * 0.4 && stalk >= 4) line = 'Stalkers are closing in fast..';
   else if (q.length >= 30) line = 'The horde is bigger this time..';
-  else if (n > 1 && Math.random() < 0.4) line = OMEN_FLAVOR[Math.floor(Math.random() * OMEN_FLAVOR.length)];
   if (line) omen(line, true);
 }
 
@@ -9582,7 +9636,7 @@ function updateIntro(dt) {
   if (t >= INTRO) {
     S.intro = null; S.calmT = 6; $('intro').hidden = true; $('hud').hidden = false; lastHud = '';
     P.y = sh.gy; P.vy = 0; P.onGround = true; P.shake = 0;
-    banner(LZ_NAME, S.introStamp, 2.6); omen('Vesper Point went dark nine hours ago. Cross the Span..');
+    banner(LZ_NAME, S.introStamp, 2.6); omen('Contact lost with Vesper Point nine hours ago..');
     if (!isTouch && lookMode === 'lock' && document.pointerLockElement !== cv) openPause('Click Resume to take control');
   }
 }
@@ -9801,7 +9855,7 @@ function updateAmmoBox() {
   S.nearAmmo = near ? (!free ? 'used' : full ? 'full' : 'ready') : null;
   if (near && input.use) {
     input.use = false; if (full || !free) { if (!free) SFX.deny(); return; }
-    S.claim.ammo = S.wave; P.reserve = GS.maxRes; feedOther(true); if (!(P.reloadT > 0)) P.mag = GS.mag; SFX.pickup(); pickNote('Ammo filled');
+    S.claim.ammo = S.wave; P.reserve = GS.maxRes; feedOther(true); if (!(P.reloadT > 0)) P.mag = GS.mag; ammoSnd(0.8); play('crate', { bus: 'foley', g: 0.35 }); pickNote('Ammo filled');
   }
 }
 
@@ -10244,7 +10298,7 @@ function wakeSweep(e) {
 }
 function sweepCleared() {
   banner(RUN ? 'Outpost secured' : 'Station secured', 'Dig in. Wave 1 is coming', 2.8); SFX.level();
-  if (isAuth()) omen('Something out there heard the gunfire..', true);
+  if (isAuth()) omen('The gunfire has drawn attention..', true);
 }
 const inR = (P, x0, z0, x1, z1) => P.x > x0 && P.x < x1 && P.z > z0 && P.z < z1;
 const AREAS = RUN ? [] : [
@@ -10336,17 +10390,17 @@ function startExfil() {
   S.exfil = { ph: 'hold', t: EX_HOLD, said: {} };
   S.queue = makeWave(S.wave + 1);
   banner('Exfil called', 'Hold out until the dropship arrives', 2.6); SFX.wave();
-  omen('Dropship inbound. Hold the line..', true);
+  omen('Dropship inbound..', true);
 }
 function hostExfilTick(dt) {
   const X = S.exfil; if (X.ph === 'gone') return;
   X.t -= dt;
   if (X.ph === 'hold') {
-    if (X.t < 60 && !X.said.a) { X.said.a = 1; omen('They know you\'re leaving..', true); }
-    if (X.t < 20 && !X.said.c) { X.said.c = 1; omen('Rotor wash on the horizon. Start moving to the LZ..', true); }
-    if (X.t <= 0) { X.ph = 'board'; X.t = EX_BOARD; omen('The dropship is down. Get aboard..', true); }
+    if (X.t < 60 && !X.said.a) { X.said.a = 1; omen('Enemies are converging on the LZ..', true); }
+    if (X.t < 20 && !X.said.c) { X.said.c = 1; omen('The dropship is one minute out..', true); }
+    if (X.t <= 0) { X.ph = 'board'; X.t = EX_BOARD; omen('The dropship has landed..', true); }
   } else if (X.ph === 'board') {
-    if (X.t < 12 && !X.said.b) { X.said.b = 1; omen('Engines are spooling up..', true); }
+    if (X.t < 12 && !X.said.b) { X.said.b = 1; omen('The dropship is about to leave..', true); }
     const live = [];
     if (!S.p.dead) live.push(!!S.p.aboard);
     if (NET.on) for (const p of NET.peers.values()) if (p.a) live.push(!!p.ab);
@@ -11060,7 +11114,7 @@ function hubMove(dt) {
     const nx = Math.max(b.x0, Math.min(b.x1, hub.x)), nz = Math.max(b.z0, Math.min(b.z1, hub.z)), dx = hub.x - nx, dz = hub.z - nz, d = Math.hypot(dx, dz); if (d >= R0) continue; if (d > 0.0001) { hub.x += dx / d * (R0 - d); hub.z += dz / d * (R0 - d); } else { const e = [hub.x - b.x0, b.x1 - hub.x, hub.z - b.z0, b.z1 - hub.z], i = e.indexOf(Math.min(...e)); if (i === 0) hub.x = b.x0 - R0; if (i === 1) hub.x = b.x1 + R0; if (i === 2) hub.z = b.z0 - R0; if (i === 3) hub.z = b.z1 + R0; } }
   if (K[' '] && hub.y === 0 && !hub.boarding) { hub.vy = 5; hub.y = 0.01; play('jump', { bus: 'foley', g: 0.5 }); } if (hub.y > 0) { hub.vy -= 14 * dt; hub.y += hub.vy * dt; if (hub.y <= 0) { hub.y = hub.vy = 0; play('land', { bus: 'foley', g: 0.3 }); } }
   hub.sp += (Math.hypot(hub.x - ox, hub.z - oz) / Math.max(dt, 0.001) - hub.sp) * Math.min(1, dt * 14); if (il > 0.1) hub.face = Math.atan2(hub.vx, hub.vz);
-  const n = Math.floor(hub.me.ph / Math.PI); if (n !== hub.step && hub.sp > 0.6 && hub.y === 0) play('step.metal', { bus: 'foley', g: hub.sp > 5 ? 0.3 : 0.2 }); hub.step = n;
+  const n = Math.floor(hub.me.ph / Math.PI); if (n !== hub.step && hub.sp > 0.6 && hub.y === 0) footfall('metal', hub.sp > 5 ? 0.6 : 0.42, n & 1 ? 0.1 : -0.1, hub.sp > 5); hub.step = n;
 }
 function renderHub(dt) {
   if ((hub.fq = (hub.fq || 0) - dt) <= 0) { hub.fq = 1; frontTick(); }
@@ -11216,12 +11270,12 @@ function magTick(dt) {
 }
 function markMagpie(e) {
   e.mag = 1; e.magT = 30; e.hp *= 5.5; e.max *= 5.5; addHalo(e, 0xffc83a); const b = new T.Mesh(new T.PlaneGeometry(0.8, 14), new T.MeshBasicMaterial({ map: beamTex, color: 0xffc83a, transparent: true, opacity: 0.6, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); b.position.y = 9; b.userData.noFit = true; e.g.add(b); e.btyB = b; e.btyS = b.clone(); e.btyS.visible = false; e.g.add(e.btyS);
-  const k = new T.Mesh(sackGeo(), new T.MeshLambertMaterial({ vertexColors: true })); k.scale.setScalar(1.25); k.position.set(0, 0.75, -0.34); e.g.add(k); S.magOn = 1; omen(`The Magpie is here, with ${CR(magHoard())} that isn't hers. Thirty seconds..`, true); for (const [i, n] of [0, 5, 9, 12].entries()) bell(semi(784, n), 0.09, i * 0.07, 0.6);
+  const k = new T.Mesh(sackGeo(), new T.MeshLambertMaterial({ vertexColors: true })); k.scale.setScalar(1.25); k.position.set(0, 0.75, -0.34); e.g.add(k); S.magOn = 1; omen(`The Magpie is here, with ${CR(magHoard())} that isn't hers. She leaves in thirty seconds..`, true); for (const [i, n] of [0, 5, 9, 12].entries()) bell(semi(784, n), 0.09, i * 0.07, 0.6);
 }
 const magGoal = e => { if (S.t - (e.mgT || 0) > 0.7) { if (Math.hypot(e.x - (e.mgX ?? 1e9), e.z - (e.mgZ ?? 0)) < 0.6) e.mgo = null; e.mgT = S.t; e.mgX = e.x; e.mgZ = e.z; } const g = e.mgo; if (g && Math.hypot(g.x - e.x, g.z - e.z) > 3.2 && S.t < g.t) return g; let best = null, bv = -1e9; for (let i = 0; i < 12; i++) { const s = nearSpot(e, 6, 18); if (!s) continue; let v = Math.random() * 6 - (lineOfSight(e.x, e.y + 0.7, e.z, s[0], s[2] + 0.7, s[1]) ? 0 : 40); for (const p of [S.p, ...(NET.on ? NET.peers.values() : [])]) { const d = Math.hypot(s[0] - p.x, s[1] - p.z); v += Math.min(24, d) - (d < 7 ? 20 : 0); } if (v > bv) { bv = v; best = s; } } best = best || [e.x + 4, e.z, e.y]; return e.mgo = { x: best[0], z: best[1], y: best[2], r: 0.3, t: S.t + 4 }; };
 function magFx(e, dt) {   // on every screen
   if (Math.random() < dt * 5) noteFx(e.x, e.y + 1, e.z, 1, 0.6, 1.4); e.mgS = (e.mgS || 0) - dt; if (e.mgS <= 0) { e.mgS = 0.5; play('coin', { at: AT(e), g: 0.8, ref: 14, max: 70, rate: 1.2 }); } if (!isAuth()) return;
-  e.magT -= dt; if (e.magT < 5 && !e.magW) { e.magW = 1; omen('She is about to vanish..'); if (NET.on) netSend({ t: 'omen', s: 'She is about to vanish..' }); } if (e.magT <= 0) { e.dead = true; magGone(e); scene.remove(e.g); if (NET.on) netSend({ t: 'mag', x: r2(e.x), y: r2(e.y), z: r2(e.z) }); }
+  e.magT -= dt; if (e.magT < 5 && !e.magW) { e.magW = 1; omen('The Magpie is about to leave..'); if (NET.on) netSend({ t: 'omen', s: 'The Magpie is about to leave..' }); } if (e.magT <= 0) { e.dead = true; magGone(e); scene.remove(e.g); if (NET.on) netSend({ t: 'mag', x: r2(e.x), y: r2(e.y), z: r2(e.z) }); }
 }
 function magGone(e) { for (let i = 0; i < 3; i++) blinkFx(e); play('whoosh', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 1.2, rate: 0.8 }); prog.mag = Math.min(6, (prog.mag | 0) + 1); saveProg(); banner('Gone', `The Magpie got away. Next time she'll have ${CR(magHoard())}`, 3.2); }
 function magPaid(e) { const n = magHoard(); prog.mag = 0; cnt('mag'); noteFx(e.x, e.y + 1, e.z, 46, 3.4, 5); earn(n, 'mark', { tag: 'The Magpie\'s hoard', gold: 1 }); banner('Got her', 'Everything she took is yours', 2.8); play('cash.big', { bus: 'ui', g: 1 }); dropGear(mkItem(rollR(PK.luck || 0, 0, ODDS.boss), { run: 1, add: 1 }), e.x, e.y, e.z); keyRoll(0.5); }
@@ -11420,7 +11474,7 @@ function start(tod, seed, wx, thr = 0, wid = '', late = 0) {
   if (RUN) startTravel('approach', runMis.n, `${runWorld.n} · ${LAND.n}`, () => {
     mode = 'game'; lastHud = ''; S.calmT = 3; $('hud').hidden = false;
     const P = S.p; P.x = NET.on ? P.x : 0; P.y = 0; P.z = 7.5; P.yaw = 0; P.pitch = 0;
-    if (NET.on && !NET.host) S.dnSeen = 0; duneCard(...LAND.card);
+    if (NET.on && !NET.host) S.dnSeen = 0; duneCard(LAND.card[0], LAND.goal);
     if (!isTouch && lookMode === 'lock' && document.pointerLockElement !== cv) openPause('Click Resume to take control');
   });
   else startTravel('approach', runMis.n, `${runWorld.n} · Vesper Point`, () => {
