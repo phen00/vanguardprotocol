@@ -12,8 +12,9 @@ A pixel-art sci-fi co-op horde shooter that runs in the browser, for one to four
 - **The Last Train**: fight along a moving train, and across to the one beside it.
 - **Nine Bells**: a station round a storm, in low gravity.
 - **Halden Deep**: a flooding rig at the bottom of the sea.
+- **The Warm Below**: a raid built for four, with three bosses and a role each. Needs a Threat II licence.
 
-Runs are put together from a seed, with different routes, objectives, twists and side jobs each time.
+Runs are put together from a seed, with different routes, objectives, twists and side jobs each time. The weekly contract is the exception: one mission, the same for everybody, with three odd rules and a one-off reward.
 
 ## Play
 
