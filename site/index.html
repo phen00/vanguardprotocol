@@ -909,6 +909,8 @@ body, button, input { font-weight: 400 !important; }
 @media (max-width: 900px) { .node b { font-size: 15px; } .node i, .node em { font-size: 14px; } } @media (max-aspect-ratio: 1/1) { .node .nl { display: none; } .node.on .nl { display: grid; top: 40px; left: 50%; right: auto; transform: translateX(-50%); text-align: center; } .node.on { z-index: 2; } .node .dia { width: 14px; height: 14px; left: 19px; top: 19px; } }
 .smside { background: #12131d; border-left: 3px solid #22283a; padding: 0 20px 18px; overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 12px; pointer-events: auto; } #smBall { width: calc(100% + 40px); margin: 0 -20px; aspect-ratio: 160 / 112; image-rendering: pixelated; flex: none; max-height: 200px; object-fit: contain; background: #0b0b14; } #smInfo { flex: 1; min-height: 0; overflow-y: auto; align-content: start; margin-right: -12px; padding-right: 12px; scrollbar-width: thin; scrollbar-color: #525d70 transparent; display: grid; gap: 9px; font: 18px/1.25 var(--mono); color: var(--k6); } #smInfo > small { color: var(--ember); font-size: 17px; } #smInfo h3 { font: 36px/.95 var(--display); color: var(--bone); margin: 0; } #smInfo p { margin: 0 0 4px; }
 .smrow { display: flex; justify-content: space-between; gap: 12px; border-top: 2px solid #232839; padding-top: 7px; } .smrow b { color: var(--bone); font-weight: 400; text-align: right; } .smrow .syn { color: #7fdcff; } .smrow .hol { color: #e8b04a; } .smlib { display: grid; grid-template-columns: 1fr auto; gap: 6px; border-top: 2px solid #232839; padding-top: 9px; } .smlib b { color: #8be07a; font-weight: 400; } .smlib i { grid-column: 1 / -1; height: 12px; background: #0b0a12; padding: 2px; } .smlib s { display: block; height: 100%; background: #8be07a; } .smlib small, .smthr small { grid-column: 1 / -1; font-size: 16px; }
+.smwhy { margin: 0; } .smwhy b { display: block; color: var(--bone); font-weight: 400; margin-bottom: 3px; } .smwant { display: flex; justify-content: space-between; gap: 10px; background: #2a1a1f; border-left: 4px solid #ff4a3a; padding: 8px 11px; color: #ff9a8a; } .smwant b { color: var(--gold); font-weight: 400; } .smthr .smlic { display: grid; grid-template-columns: 1fr; gap: 6px; background: #1a1d2a; border-left: 4px solid var(--gold); padding: 10px 12px; margin-top: 4px; } .smlic b { font: 19px/1 var(--display); color: var(--gold); } .smlic span { color: var(--k6); font: 17px/1.15 var(--mono); padding-left: 18px; position: relative; } .smlic span::before { content: ''; position: absolute; left: 0; top: 4px; width: 9px; height: 9px; background: #3a4058; } .smlic .ok { color: #8be07a; } .smlic .ok::before { background: #8be07a; } .smthr .lic { font-size: 17px; padding: 10px; margin-top: 3px; background: var(--ember); color: var(--k0); } .smthr .lic:disabled { background: #2a3044; color: var(--k5); opacity: .8; }
+.wgr { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 13px; margin: 10px 0 24px; } .want { background: #2a1a1f; box-shadow: var(--frame); border-top: 4px solid #ff4a3a; padding: 13px 14px 14px; display: grid; gap: 6px; font: 17px/1.15 var(--mono); color: var(--k6); } .want small { color: #ff8a78; font-size: 16px; } .want b { font: 27px/1 var(--display); color: var(--bone); } .want em { font: 25px/1 var(--display); font-style: normal; color: var(--gold); margin-top: 3px; }
 .smthr { display: grid; gap: 8px; border-top: 2px solid #232839; padding-top: 9px; } .smthr > div { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; } .smthr button { pointer-events: auto; cursor: pointer; border: 0; background: #2a3044; color: var(--bone); font: 16px/1 var(--display); padding: 10px 0; } .smthr button.on { background: var(--ember); color: #14101c; } .smthr button:disabled:not(.on) { opacity: .32; cursor: default; } #game #smGo { font-size: 24px; padding: 15px; margin-top: auto; flex: none; } #smGo:disabled { opacity: .5; pointer-events: none; }
 @media (max-width: 900px) { .smcols { grid-template-columns: minmax(0, 1fr) 290px; } .pin { font-size: 15px; } .pin.on { font-size: 17px; } .sec { font-size: 14px; } } @media (min-width: 901px) and (max-height: 820px) { #smBall { max-height: 128px; } #smInfo { font-size: 17px; gap: 6px; } #smInfo h3 { font-size: 30px; } .smrow { padding-top: 5px; } } @media (max-height: 520px) { #smBall { max-height: 60px; } #game #smGo { font-size: 18px; padding: 9px; } .smside { padding-bottom: 10px; gap: 8px; } .smhead { padding: 7px 14px; } #game .smhead h2 { font-size: 24px; } .smhead small { display: none; } #smInfo { font-size: 16px; } #smInfo h3 { font-size: 26px; } }
 @media (max-aspect-ratio: 1/1) { .smcols { grid-template-columns: minmax(0, 1fr); grid-template-rows: 40% minmax(0, 1fr); } .smside { border-left: 0; border-top: 3px solid #22283a; } #smBall { display: none; } .smside { padding-top: 14px; } .smfit { width: 100cqw; } .pin { font-size: 13px; } .pin.on { font-size: 14px; } .pin i { width: 40px; } .sec { display: none; } }
@@ -929,7 +931,7 @@ body, button, input { font-weight: 400 !important; }
 .gi.seal { filter: brightness(0) drop-shadow(2px 0 0 var(--rc)) drop-shadow(-2px 0 0 var(--rc)) drop-shadow(0 2px 0 var(--rc)) drop-shadow(0 -2px 0 var(--rc)); } .oloot .gt.rev { animation: reveal .45s steps(9) !important; } @keyframes reveal { 0% { transform: scaleX(0); filter: brightness(6); } 45% { transform: scale(1.18); filter: brightness(3); } 100% { transform: none; } }
 /* the end of a run */
 #over { background: rgba(8,7,14,.96); } #over h1 { font-size: clamp(34px, 5vw, 60px) !important; margin: 0; } #game #over .eyebrow { margin: 0 0 4px; }
-#armoryView h2 { margin: 2px 0 0; } #armoryView.wide { max-width: 1700px; } #armoryView.wide > :is(.eyebrow, h2, .purse, .ctrl) { display: none; } .tthd { display: flex; align-items: baseline; gap: 12px; font: 18px/1.1 var(--mono); color: var(--k6); } .tthd #tPts { font: 40px/.8 var(--display); color: var(--k5); } .tthd #tPts.hot { color: var(--gold); } .tthd .ghost { margin-left: auto; align-self: center; }
+#armoryView h2, #board h2, #hubMenu h2 { margin: 2px 0 0; } .smside small u { text-decoration: none; } #armoryView.wide { max-width: 1700px; } #armoryView.wide > :is(.eyebrow, h2, .purse, .ctrl) { display: none; } .tthd { display: flex; align-items: baseline; gap: 12px; font: 18px/1.1 var(--mono); color: var(--k6); } .tthd #tPts { font: 40px/.8 var(--display); color: var(--k5); } .tthd #tPts.hot { color: var(--gold); } .tthd .ghost { margin-left: auto; align-self: center; }
 .tmain { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: stretch; } #tWrap { position: relative; height: max(230px, calc(100vh - 222px)); background: radial-gradient(circle at 50% 50%, #1b1e2c 0, #0e0f18 62%, #0b0a12 100%); box-shadow: var(--frame); overflow: hidden; touch-action: none; cursor: grab; pointer-events: auto; user-select: none; } #tWrap:active { cursor: grabbing; }
 #talents { position: absolute; inset: 0; width: 100%; height: 100%; } #talents text { font: 34px/1 var(--display); opacity: .55; pointer-events: none; } #tE path { fill: none; stroke: #2e3345; stroke-width: 5; } #tE .on { stroke: var(--gold); stroke-width: 7; } #tE .way { stroke: #f4f0e2; stroke-width: 7; } #tE .far { stroke: #8a3b32; stroke-width: 6; }
 .tk { cursor: pointer; outline: none; } .tk .bg { fill: #171a26; stroke: #3f4760; stroke-width: 4; } .tk .ic, .tk .pip { fill: #59627c; } .tk.big .bg, .tk.key .bg { stroke: color-mix(in srgb, var(--c) 42%, #2a2f40); } .tk.big .ic, .tk.key .ic { fill: color-mix(in srgb, var(--c) 58%, #2a2f40); } .tk.key .bg { stroke-width: 6; } .tk.sock .bg { stroke: #7d86a0; stroke-dasharray: 10 6; }
@@ -940,7 +942,7 @@ body, button, input { font-weight: 400 !important; }
 @media (max-width: 860px) { .tmain { grid-template-columns: minmax(0, 1fr); } #tWrap { height: max(330px, calc(100vh - 262px)); } #tSide { max-height: none; } #tInfo { font-size: 16px; padding: 11px 13px; } }
 @media (max-height: 520px) { #tWrap, #tSide { height: calc(100vh - 176px); min-height: 190px; max-height: none; } #tInfo { width: min(290px, 60%); } .tmain { grid-template-columns: minmax(0, 1fr) 230px; } }
 #over .panel { width: min(960px, 94vw); max-width: none; max-height: 96vh; overflow: auto; padding: 22px 30px; gap: 0; } #over h1 { font-size: clamp(34px, 4.6vw, 54px); margin: 8px 0 0; } #overLine { margin: 10px 0 0; font: 19px/1.2 var(--mono); color: var(--k6); } #overBody { margin: 22px 0 24px; min-height: min(430px, 52vh); } #overFullBtn { margin-left: auto; }
-.ohero { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; } .ohero b { transform-origin: 0 50%; font: clamp(52px, 7.4vw, 92px)/.9 var(--display); color: var(--gold); text-shadow: 0 5px 0 var(--rust), 0 9px 0 var(--k0); white-space: nowrap; } .ohero b.done { animation: gain .3s steps(5); } .ohero span { font: 20px/1 var(--mono); color: var(--k6); }
+.ohero { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; } .ohero b { transform-origin: 0 50%; font: clamp(52px, 7.4vw, 92px)/.9 var(--display); color: var(--gold); text-shadow: 0 5px 0 var(--rust), 0 9px 0 var(--k0); white-space: nowrap; } .ohero b.done { animation: gain .3s steps(5); } .ohero span { font: 20px/1.2 var(--mono); color: var(--k6); } .ohero u { text-decoration: none; color: #f0693f; }
 .oltop { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin: 34px 0 12px; min-height: 40px; } .oltop > b { font: 24px/1 var(--display); color: var(--bone); } .oltop .ghost { margin-left: auto; font-size: 17px; padding: 10px 14px; color: var(--gold); } .olrow { display: flex; gap: 20px; align-items: flex-start; } .oloot { flex: 1; min-width: 0; max-height: 250px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; padding: 4px; } .oloot .gt { height: 108px; animation: ccell .26s steps(6) backwards; } .oloot .off { display: none; } .oloot .tl { display: none; } .omore { --rc: var(--k3); --rb: var(--k2); align-content: center; } .omore b { font: 30px/1 var(--display); color: var(--bone); } .olrow { position: relative; } .ocard { position: absolute; right: 0; bottom: 0; width: 290px; z-index: 3; filter: drop-shadow(0 0 0 #08080e) drop-shadow(0 6px 18px #000); } .ocard.lf { right: auto; left: 0; } .omore span { color: var(--k6) !important; } .ocard .hint { color: var(--k6); }
 .ocells { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 30px; margin-top: 30px; } .ocell > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .ocell b { font: 21px/1 var(--display); color: var(--bone); white-space: nowrap; } .ocell span { font: 17px/1 var(--mono); color: var(--k6); text-align: right; } .ocell p { margin: 8px 0 0; font: 17px/1.2 var(--mono); color: var(--gold); } .obar { display: block; height: 10px; margin-top: 9px; padding: 2px; background: var(--k0); box-shadow: 0 0 0 2px var(--k3); } .obar s { display: block; height: 100%; background: var(--gold); transform-origin: 0 0; } #oXpF { transition: transform 1.3s steps(26); }
 #oFull:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; align-items: start; } #oFull h3 { margin: 0 0 14px; font: 24px/1 var(--display); color: var(--bone); } #oFull .con { margin-bottom: 12px; } #oFull .con + h3 { margin-top: 26px; } .oled { display: grid; gap: 10px; font: 19px/1 var(--mono); color: var(--k6); } .oled div { display: flex; justify-content: space-between; gap: 12px; } .oled b { font: inherit; color: var(--bone); } .oled .neg b { color: #f0693f; } .oled .owal { margin-top: 6px; padding-top: 14px; border-top: 3px solid var(--k3); } .oled .owal b { color: var(--gold); }
@@ -1061,16 +1063,17 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.11 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.12 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
       <label class="cs"><span>Callsign</span><input id="callsign" maxlength="16" autocomplete="off" spellcheck="false"></label>
+      <label class="cs"><span>Crew</span><input id="crewName" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Name your crew"></label>
       <div class="mrn" id="mRankName"></div>
       <div class="rank"><div class="mtrack"><i id="mFill"></i></div><span id="mXp"></span></div>
       <div id="mWal"><span class="wallet"></span></div>
     </div></div>
-    <div class="mbrief"><i></i><div><b>Vesper Point has gone dark</b><p>Synth patrols hold the only road in. Land on the ridge, cross the Span and hold the station for as long as you can.</p></div></div>
+    <div class="mbrief"><i></i><div><b>Guns for hire</b><p>You fly with a freelance crew off the frigate Aster Vale. Nobody gives you orders. Take a job, get paid, get home.</p></div></div>
   </div>
 
   <div id="hubHud" hidden>
@@ -1088,7 +1091,7 @@ body, button, input { font-weight: 400 !important; }
     <div class="smcols"><div class="smview"><div class="smfit"><canvas id="smMap"></canvas><div id="smPins"></div></div></div><aside class="smside"><div id="smInfo"></div><button class="go" id="smGo" type="button">Set course</button></aside></div></div>
   <div class="overlay loadout" id="board" hidden><div class="lpanel"><div class="eyebrow">Frigate Aster Vale · Contracts</div><h2>Contracts</h2>
     <p class="pnote">Carry up to three. They keep their progress from run to run, and new work goes up after every mission.</p>
-    <div class="attlbl">With you</div><div class="cgrid" id="bdMine"></div><div class="attlbl">On the board</div><div class="cgrid" id="bdOff"></div>
+    <div class="attlbl">Wanted</div><div class="wgr" id="bdWant"></div><div class="attlbl">With you</div><div class="cgrid" id="bdMine"></div><div class="attlbl">On the board</div><div class="cgrid" id="bdOff"></div>
     <div class="lbtns"><button class="ghost" id="boardBack" type="button">Back</button></div></div></div>
   <div class="overlay loadout" id="playMenu" hidden>
     <div class="lpanel">
@@ -1123,7 +1126,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay loadout" id="profile" hidden>
     <div class="lpanel">
       <div class="eyebrow">Service record</div>
-      <div class="prow"><span id="pBadge"></span><div><h2 id="pName">Operator</h2><div class="mrn" id="pRank"></div><div class="rank"><div class="mtrack"><i id="pFill"></i></div><span id="pXp"></span></div></div></div>
+      <div class="prow"><span id="pBadge"></span><div><h2 id="pName">Freelancer</h2><div class="mrn" id="pRank"></div><div class="rank"><div class="mtrack"><i id="pFill"></i></div><span id="pXp"></span></div></div></div>
       <div class="acct" id="acct"></div>
       <div class="seg tabs" id="pTabs"><button type="button" data-tab="stats" aria-pressed="true">Stats</button><button type="button" data-tab="unlocks" aria-pressed="false">Future unlocks</button><button type="button" data-tab="bp" aria-pressed="false">Battle pass</button></div>
       <div class="tabp" id="pt-stats"><div class="pstats" id="pStats"></div></div>
@@ -1154,7 +1157,7 @@ body, button, input { font-weight: 400 !important; }
         </div>
         <details class="ctrl"><summary>Classes</summary>
         <div class="ccards">
-          <button type="button" class="ccard sel" aria-pressed="true"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M20 4 L35 11 V21 C35 29 28 34 20 37 C12 34 5 29 5 21 V11 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 19 L20 14 L28 19 V23 L20 18 L12 23 Z" fill="currentColor"/><path d="M12 27 L20 22 L28 27 V30 L20 25 L12 30 Z" fill="currentColor"/></svg><b>Soldier</b><span>Frontline · Shoulder launcher</span></button>
+          <button type="button" class="ccard sel" aria-pressed="true"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M20 4 L35 11 V21 C35 29 28 34 20 37 C12 34 5 29 5 21 V11 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 19 L20 14 L28 19 V23 L20 18 L12 23 Z" fill="currentColor"/><path d="M12 27 L20 22 L28 27 V30 L20 25 L12 30 Z" fill="currentColor"/></svg><b>Gunhand</b><span>Frontline · Shoulder launcher</span></button>
           <div class="ccard soon"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 11 V29 M11 20 H29" stroke="currentColor" stroke-width="3"/></svg><b>Engineer</b><span>Coming soon</span></div>
           <div class="ccard soon"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 12 V28 M12 20 H28" stroke="currentColor" stroke-width="5"/></svg><b>Medic</b><span>Coming soon</span></div>
           <div class="ccard soon"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="3" fill="currentColor"/><path d="M20 3 V11 M20 29 V37 M3 20 H11 M29 20 H37" stroke="currentColor" stroke-width="2.5"/></svg><b>Recon</b><span>Coming soon</span></div>
@@ -1250,7 +1253,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay scoreov" id="score" hidden>
     <div class="sbpanel">
       <div class="sbhead"><div><div class="eyebrow" id="sbMapName">Holdout: Vesper Point</div><h2 id="sbWave">Wave 1</h2></div><button class="ghost" id="sbClose" type="button">Close</button></div>
-      <div class="sbwrap"><table class="sb"><thead><tr><th>Operator</th><th>Kills</th><th>XP this run</th><th>Status</th></tr></thead><tbody id="sbRows"></tbody></table></div>
+      <div class="sbwrap"><table class="sb"><thead><tr><th>Crew</th><th>Kills</th><th>XP this run</th><th>Status</th></tr></thead><tbody id="sbRows"></tbody></table></div>
     </div>
   </div>
 
@@ -3968,7 +3971,7 @@ function makeEnemy(type, x, z, nid) {
   const D = ENEMY[type], mult = waveHp() * (type === 'walker' ? 0.6 + 0.4 * (NET.on ? liveN() : 0) : 1);
   const e = { nid: nid || ++enemySeq, type, body: D.geo || type, act: 0, actT: 0, D, g: new T.Group(), hit: [], hp: D.hp * mult, max: D.hp * mult, x, z, y: 0, vy: 0, kx: 0, kz: 0, cd: rnd(1, 2.5), burst: 0, phase: Math.random() * 6,
     strafe: Math.random() < .5 ? 1 : -1, los: false, losT: 0, stuckT: 0, detour: 0, dx: 0, dz: 0, lastX: x, lastZ: z, flash: 0, mats: [], charge: 0 };
-  const o_ = type === 'turret' || type === 'walker' ? buildEmplaced(e, D, x, z) : buildFoe(e, D, x, z); for (const m of e.mats) m.opacity = FOE_MARK; foeLit(D).opacity = FOE_MARK; const ek_ = eliteKind(e.nid, type); if (ek_) markElite(e, ek_); else if (isBounty(e.nid, type)) { e.hp *= 1.6; e.max *= 1.6; markBounty(e); } return o_;
+  const o_ = type === 'turret' || type === 'walker' ? buildEmplaced(e, D, x, z) : buildFoe(e, D, x, z); for (const m of e.mats) m.opacity = FOE_MARK; foeLit(D).opacity = FOE_MARK; const ek_ = eliteKind(e.nid, type); if (e.nid === MARK_NID && runMis.mark) markWanted(e); else if (ek_) markElite(e, ek_); else if (isBounty(e.nid, type)) { e.hp *= 1.6; e.max *= 1.6; markBounty(e); } return o_;
 }
 const ENAMES = { trooper: 'Synth Trooper', stalker: 'Synth Stalker', heavy: 'Synth Heavy', walker: 'Crab Walker', turret: 'Broken Sentry', shambler: 'Hollow', lurcher: 'Hollow Lurcher', brute: 'Hollow Brute', captain: 'Synth Captain', bulwark: 'Synth Bulwark', sniper: 'Synth Longeye', mender: 'Mender', spitter: 'Hollow Bloat', howler: 'Hollow Howler' };
 let dnums = [];
@@ -4034,7 +4037,7 @@ function killEnemy(e, headshot, cause, by) {
   if (e.type === 'heavy' || e.type === 'walker' || Math.random() < 0.12) { dropLoot('cache', e.x, e.y + 1, e.z); loot[loot.length - 1].big = 1; }
   if (isAuth() && S.obj && S.obj.ty === 'kills') S.obj.k++;
   if (e.type === 'turret') { spark(e.x, e.y + 1.2, e.z, 0xffa040, 26, 5, 4); SFX.boom(AT(e), 0.8); const w = new T.Mesh(new T.CylinderGeometry(0.6, 0.65, 0.4, 8), MX.char); w.position.set(e.x, e.y + 0.2, e.z); scene.add(w); }
-  if (e.type === 'walker') rollCore(ODDS.core.boss);
+  if (e.type === 'walker') rollCore(ODDS.core.boss); if (e.mark) markPaid(e);
   if (e.type === 'walker') { for (let i = 0; i < 4; i++) setTimeout(() => spark(e.x + rnd(-2, 2), rnd(1, 4), e.z + rnd(-2, 2), 0xffa040, 30, 6, 5), i * 180); SFX.bigBoom(AT(e)); }
 }
 const pickGeo = new T.BoxGeometry(0.45, 0.45, 0.45);
@@ -4672,7 +4675,7 @@ function waveCleared() {
   const P = S.p;
   const clean = !S.hullHit; S.hullHit = 0; S.net0 = S.score; earn(400 * S.wave * (clean ? 1.5 : 1), 'wave', { tag: clean ? 'Wave held · untouched' : 'Wave held' }); tally('wave', 1); runRep(10 * S.wave); if (clean) tally('clean', 1); sweepGear(); evWaveClear();
   if (S.wave % 5 === 0) dropGear(mkItem(rollR(PK.luck || 0, 1, ODDS.boss), { run: 1, weak: 1 }), P.x + 1.2, P.y, P.z);   // a sure find for your weakest slot
-  if (S.wave >= 10 && runThr >= prog.tmax && prog.tmax < 9) { prog.tmax++; saveProg(); setTimeout(() => omen(`Threat ${ROMAN_[prog.tmax]} unlocked. Pick it before your next run..`), 5200); }
+  if (S.wave >= 10 && runThr >= prog.tmax && prog.tmax < 9 && prog.lq <= prog.tmax) { prog.lq = prog.tmax + 1; saveProg(); setTimeout(() => omen(`Ten waves. That is proof enough for a Threat ${ROMAN_[prog.lq]} licence..`), 5200); }
   P.reserve = Math.min(GS.maxRes, P.reserve + GS.wave);
   banner('Wave cleared', S.wave % 2 === 0 ? 'Ammo, health and support are ready' : 'Ammo and health are ready', 2.6);
   if (P.dead) setTimeout(() => S && S.running && S.p.dead && respawn(), 2700);
@@ -5173,7 +5176,7 @@ function update(dt) {
     NAV.t -= dt;
     if (NAV.t <= 0) { NAV.t = isTouch ? 0.16 : 0.11; const tg = []; if (!P.dead && !P.downed) tg.push([P.x, P.z, P.y]); if (NET.on) for (const p of NET.peers.values()) if (p.a && !p.dn) tg.push([p.x, p.z, p.y]); if (tg.length) (MAP === 'dune' ? navFlow : knavFlow)(tg); }
   }
-  updateEnemies(dt); updateFoeFx(dt);
+  if (isAuth()) markTick(dt); updateEnemies(dt); updateFoeFx(dt);
   updateBolts(dt);
   updateNades(dt);
   updateBooms(dt);
@@ -5315,8 +5318,8 @@ const rc = $('radar').getContext('2d');
 // fill an arc from its centre outward (v in 0..1)
 function arcFill(el, v) { const L = Math.max(0, Math.min(1, v)) * 100; el.style.strokeDasharray = `${L.toFixed(2)} 100`; el.style.strokeDashoffset = (-(100 - L) / 2).toFixed(2); }
 // ---------------- ranks & badges ----------------
-const RANKS = ['Recruit', 'Private', 'Lance Corporal', 'Corporal', 'Sergeant', 'Staff Sergeant', 'Gunnery Sergeant', 'Master Sergeant',
-  'Warrant Officer', 'Lieutenant', 'Captain', 'Major', 'Lt. Commander', 'Commander', 'Colonel', 'Brigadier', 'Major General', 'Lt. General', 'General', 'Field Marshal'];
+const RANKS = ['Stray', 'Drifter', 'Hired Hand', 'Hired Gun', 'Tracker', 'Contractor', 'Enforcer', 'Fixer', 'Breaker', 'Closer',
+  'Specialist', 'Old Hand', 'Crew Boss', 'Warbroker', 'Blacklister', 'Kingmaker', 'Untouchable', 'Last Resort', 'Household Name', 'Any Price'];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 const MAX_LEVEL = 100;
 function rankOf(l) {
@@ -5354,8 +5357,8 @@ function badgeSVG(level, size) {
     + `<path d="M32 2 L58 12 L58 34 C58 48 46 57 32 62 C18 57 6 48 6 34 L6 12 Z" fill="url(#${id})"/>`
     + `<path d="M32 6 L54 14.5 L54 34 C54 46 44 53.5 32 58 C20 53.5 10 46 10 34 L10 14.5 Z" fill="#0d1220"/>${art}${pips}</svg>`;
 }
-let callsign = 'Operator';
-try { callsign = (localStorage.getItem('kessa-name') || 'Operator').slice(0, 16) || 'Operator'; } catch (e) {}
+let callsign = 'Freelancer';
+try { callsign = (localStorage.getItem('kessa-name') || 'Freelancer').slice(0, 16) || 'Freelancer'; } catch (e) {}
 let prog = { level: 1, xp: 0 };
 try { const p = JSON.parse(localStorage.getItem('kessa-prog')); if (p && p.level) prog = p; } catch (e) {}
 // ---------- weapon levels: each gun earns XP from its own kills ----------
@@ -5412,7 +5415,7 @@ const TREE = {}, TEDGE = [];
   const put = (id, r, a, o) => { const q = a * Math.PI / 180; TREE[id] = { id, x: Math.cos(q) * r * 68, y: Math.sin(q) * r * 68, to: [], ...o }; return id; };
   const tie = (...L) => { for (let i = 1; i < L.length; i++) { TEDGE.push([L[i - 1], L[i]]); TREE[L[i - 1]].to.push(L[i]); TREE[L[i]].to.push(L[i - 1]); } };
   const named = (id, r, a, t, i) => { const d = TDEF[id]; return put(id, r, a, { t, n: d[0], d: d[1], st: d[2] || null, m: d[3] || null, dn: d[4] || '', arm: i }); };
-  put('0', 0, 0, { t: 'root', n: 'Soldier' });
+  put('0', 0, 0, { t: 'root', n: 'Gunhand' });
   TARM.forEach((A, i) => {
     const a = A.a = -90 + i * 60, S_ = (j, r, o) => put(A.k + j, r, a + o, { t: 'small', st: A.s[j], arm: i });
     const a0 = A.s[0] ? S_(0, 1.2, 0) : named('s1', 1.2, 0 + a, 'big', i), a1 = S_(1, 2, 0), n = A.n5.map((id, j) => named(id, [2.95, 4.6, 4.6, 5.45, 7.5][j], a + [0, -14, 14, 0, 0][j], 'big', i)), k = A.key.map((id, j) => named(id, 7.8, a + (j ? 15 : -15), 'key', i));
@@ -5486,7 +5489,7 @@ function profInit() {
   if (!(prog.cr >= 0)) prog.cr = 0;
   if (!prog.gear || !Array.isArray(prog.gear.it)) prog.gear = { n: 1, it: [], eq: {}, shop: (Math.random() * 1e9) | 0, sold: [] };
   if (!prog.gear.gl) { prog.gear.gl = 1; for (const it of prog.gear.it) it.l = 8 + Math.min(12, Math.round((it.l || 1) / 2)) + [0, 1, 3, 6, 10][it.r | 0]; prog.gear.slv = 0; }   // from the days when items carried your rank
-  if (!Array.isArray(prog.con)) prog.con = []; if (!prog.mas) prog.mas = {}; if (!(prog.tmax >= 0)) prog.tmax = 0;
+  if (!Array.isArray(prog.con)) prog.con = []; if (!prog.mas) prog.mas = {}; if (!(prog.tmax >= 0)) prog.tmax = 0; if (!(prog.lq >= 0)) prog.lq = prog.tmax;
   if (!prog.own) prog.own = [];
   if (!prog.rep) { prog.rep = {}; for (const [k, q] of Object.entries(prog.ws || {})) if (q && q.w > 0) prog.rep[k] = q.w * 35; delete prog.ws; }   // waves held before standing existed count towards it
   if (!prog.mat) prog.mat = [0, 0, 0];
@@ -5569,7 +5572,7 @@ function offers() {
   prog.offer = out.sort((x, y) => x.k - y.k); saveProg(); return prog.offer;
 }
 function tally(m, n, top) {
-  if (!S || !S.tr || !S.running) return; S.tr[m] = top ? Math.max(S.tr[m] || 0, n) : (S.tr[m] || 0) + n; goalTally(m, n);
+  if (!S || !S.tr || !S.running) return; S.tr[m] = top ? Math.max(S.tr[m] || 0, n) : (S.tr[m] || 0) + n; goalTally(m, n); if (m === 'wave' && S.tr.wave >= 5) depBack();
   for (const c of S.con) if (c.m === m && !c.done) {
     c.v = Math.min(c.n, (c.v || 0) + n); S.conDirty = 1;
     if (c.v >= c.n) { c.done = 1; S.conShow = 6; earn(CON_CR[c.k], 'con', { tag: 'Contract complete', gold: 1 }); if (c.k) dropGear(mkItem(c.k, { run: 1, add: 1 }), S.p.x + 1, S.p.y, S.p.z); else addMat(0, 5); play('objective', { bus: 'ui', g: 0.8 }); }
@@ -5578,7 +5581,7 @@ function tally(m, n, top) {
 const conRow = c => `<div class="con${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? CR(CON_CR[c.k]) : c.v.toLocaleString('en-GB') + ' / ' + c.n.toLocaleString('en-GB')}</em><u><s style="transform:scaleX(${(c.v / c.n).toFixed(3)})"></s></u></div>`;
 function conHud(dt) {
   S.conShow = Math.max(0, (S.conShow || 0) - dt); const on = S.running && !S.missile && !(isTouch && S.nearGear) && $('evBox').hidden && S.conShow > 0 && (S.con.length > 0 || (S.goals || []).length > 0), el = $('conHud'); el.style.translate = !isTouch && NET.on ? `0 ${liveN() * 66}px` : '';
-  if (el.hidden === on) { el.hidden = !on; S.conDirty = 1; } if (on && S.conDirty) { S.conDirty = 0; el.innerHTML = ((S.goals || []).length ? '<b class="ha">High alert</b>' + S.goals.map(goalRow).join('') : '') + (S.con.length ? '<b>Contracts</b>' + S.con.map(conRow).join('') : ''); }
+  if (el.hidden === on) { el.hidden = !on; S.conDirty = 1; } if (on && S.conDirty) { S.conDirty = 0; el.innerHTML = ((S.goals || []).length ? `<b class="${runMis.hot ? 'ha' : ''}">${runMis.hot ? 'High alert' : 'The job'}</b>` + S.goals.map(goalRow).join('') : '') + (S.con.length ? '<b>Contracts</b>' + S.con.map(conRow).join('') : ''); }
 }
 // ================= gear =================
 // An item is stored as a few numbers (kind, base, rarity, level, seed, upgrades); everything else is worked out from the seed.
@@ -6109,6 +6112,12 @@ function markElite(e, k) {
   e.elk = k; e.hp *= 1.4; e.max *= 1.4; if (k === 'ward') e.ward = e.max; e.blT = 2 + Math.random() * 2;
   const s = new T.Sprite(new T.SpriteMaterial({ map: haloTex, color: ELITE[k][1], transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.9 })); const q = 2.5 * e.D.scale; s.scale.set(q * (k === 'ward' ? 1 : 0.8), q, 1); s.position.y = 1.05 * e.D.scale; e.g.add(s); e.halo = s;
 }
+function markWanted(e) {
+  const m = runMis.mark, k = e.D.hp > 300 ? 2.6 : 7; e.mark = m; e.hp *= k; e.max *= k; if (!haloTex) addHalo(e, 0xff4a3a); else addHalo(e, 0xff4a3a); const b = new T.Mesh(new T.PlaneGeometry(0.7, 14), new T.MeshBasicMaterial({ map: beamTex, color: 0xff4a3a, transparent: true, opacity: 0.6, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); b.position.y = 9; b.userData.noFit = true; e.g.add(b); e.btyB = b; e.btyS = b.clone(); e.btyS.visible = false; e.g.add(e.btyS);
+  omen(`Wanted: ${m.n}. ${CR(m.cr)} for whoever brings them down..`); play('sh.warn', { bus: 'ui', g: 0.7 });
+}
+function markTick(dt) { const m = runMis && runMis.mark; if (!m || S.mkOn || S.wave < m.w || S.intermission > 0 || S.sweep || !markDue(runMis)) return; S.mkT = (S.mkT || 0) + dt; if (S.mkT < 5) return; const s = nearSpot(S.p, 18, 32); if (!s) return; S.mkOn = 1; const e = makeEnemy(m.ty, s[0], s[1], MARK_NID); e.y = s[2]; e.idle = false; }
+function markPaid(e) { S.mkOn = 1; if (!markDue(runMis)) return; const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(9); earn(e.mark.cr, 'mark', { tag: e.mark.n + ' · paid', gold: 1 }); banner(e.mark.n, 'Wanted, and now paid for', 2.6); play('cash.big', { bus: 'ui', g: 0.8 }); addMat(1, 1); }
 function wardBreak(e, remote) { e.ward = 0; if (e.halo && e.elk === 'ward') e.halo.visible = false; spark(e.x, e.y + 1.2, e.z, 0x9bdcff, 26, 6, 4); play('sh.break', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.9, ref: 8, max: 60 }); if (!remote && NET.on && NET.host) netSend({ t: 'evb', n: e.nid }); }
 function eliteDeath(e) {
   if (e.elk !== 'volatile') return; const x = e.x, y = e.y + 0.8, z = e.z; play('beep', { at: { x, y, z }, g: 1, ref: 8, max: 50, rate: 1.4 }); fxPuff('fire', x, y, z, { s: 0.6, s1: 2, life: 0.6, vy: 0.4 });
@@ -6240,23 +6249,23 @@ function evWaveStart(q) {   // the wave the host is about to send, bent by a dea
 }
 function evWaveClear() { if (S.mod && S.mod.w <= S.wave) S.mod = null; if (S.elite && S.elite <= S.wave) S.elite = 0; if (isAuth()) { if (S.ev && !S.ev.opts && S.wave >= S.ev.until) evEnd(0); setTimeout(() => S && S.running && S.intermission > 0 && rollEvent(), 3200); } }
 // ================= end of a run =================
-function bankRun() { if (!S || S.banked) return; S.banked = 1; prog.con = prog.con.filter(c => !c.done); prog.offer = null; for (const l of loot) if (l.v) { if (l.id === 'chit') { S.score += l.v; S.led.chit = (S.led.chit || 0) + l.v; } else { const i = +l.id[1]; prog.mat[i] = (prog.mat[i] || 0) + l.v; if (S.mats) S.mats[i] += l.v; } } for (const l of loot) scene.remove(l.g); loot.length = 0; sweepGear0(); clearEv(); if (S.risk && S.exResult !== 'out') { const l = Math.round(S.score * S.risk); S.score -= l; S.led.lost = l; } S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.contracts = (stats.contracts || 0) + S.con.filter(c => c.done).length; stats.gear = (stats.gear || 0) + S.loot.length; saveProg(); }
+function bankRun() { if (!S || S.banked) return; S.banked = 1; if (S.dep > 0) { if (S.wave < 1) bankAdd(S.dep); else S.led.depl = S.dep; } prog.con = prog.con.filter(c => !c.done); prog.offer = null; for (const l of loot) if (l.v) { if (l.id === 'chit') { S.score += l.v; S.led.chit = (S.led.chit || 0) + l.v; } else { const i = +l.id[1]; prog.mat[i] = (prog.mat[i] || 0) + l.v; if (S.mats) S.mats[i] += l.v; } } for (const l of loot) scene.remove(l.g); loot.length = 0; sweepGear0(); clearEv(); if (S.risk && S.exResult !== 'out') { const l = Math.round(S.score * S.risk); S.score -= l; S.led.lost = l; } S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.contracts = (stats.contracts || 0) + S.con.filter(c => c.done).length; stats.gear = (stats.gear || 0) + S.loot.length; saveProg(); }
 function sweepGear0() { for (const d of gDrops.slice()) { const it = d.it; it.i = prog.gear.n++; S.loot.push(it); makeRoom(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); } else { it.sold = 1; S.score += gVal(it); S.led.sold = (S.led.sold || 0) + gVal(it); } } clearGear(); }
-const LEDN = [['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['goal', 'High alert goals'], ['sold', 'Gear sold'], ['event', 'Side jobs'], ['exfil', 'Got out alive'], ['lost', 'Lost when you fell'], ['spent', 'Spent in the field']];
+const LEDN = [['fee', 'Job fee'], ['mark', 'Wanted'], ['dep', 'Deposit bonus'], ['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['goal', 'High alert goals'], ['sold', 'Gear sold'], ['event', 'Side jobs'], ['exfil', 'Got out alive'], ['lost', 'Lost when you fell'], ['spent', 'Spent in the field'], ['depl', 'Deposit forfeited']], LEDX = ['spent', 'lost', 'depl'];
 // Two pages, so the first one stays calm: what you banked, what you found, and how far everything moved. The rest is a button away.
 function renderOver() {
   const m = Math.floor(S.t / 60), sec = String(Math.floor(S.t % 60)).padStart(2, '0'), waves = S.exResult ? S.wave : Math.max(0, S.wave - 1), rec = S.net > 0 && S.net >= (stats.bestHaul || 0), L = S.loot.slice().sort((a, b) => b.r - a.r), C = S.cores || [], max = prog.level >= MAX_LEVEL;
   const NV = Math.max(4, (innerWidth < 760 ? 6 : 12) - C.length), fold = L.length > NV ? NV - 1 : L.length, hid = new Set(reduceMotion ? [] : L.slice(0, fold).filter(sealed)), up = bestItems().length, gu = Math.floor(bestLvl()) - Math.floor(S.gl0 || 0), won = prog.level - S.lv0, done = a => a.filter(c => c.done).length, some = S.mats.some(Boolean);
   const cell = (a, b, k, note, id = '') => `<div class="ocell"><div><b>${a}</b><span>${b}</span></div><i class="obar"><s ${id} style="transform:scaleX(${k.toFixed(3)})"></s></i>${note ? `<p>${note}</p>` : ''}</div>`;
-  $('overBody').innerHTML = `<div id="oMain"><div class="ohero"><b id="oCash">0Ȼ</b><span>${rec ? 'Banked · your best haul yet' : 'Banked'}</span></div>
+  $('overBody').innerHTML = `<div id="oMain"><div class="ohero"><b id="oCash">0Ȼ</b><span>${rec ? 'Paid · your best haul yet' : 'Paid'}${S.led.depl ? `<br><u>Deposit of ${CR(S.led.depl)} forfeited</u>` : ''}</span></div>
     <div class="oltop"><b>${L.length + C.length ? 'What you found' : 'No gear this time'}</b>${some ? `<span class="cmats">${S.mats.map((n, i) => n ? matTxt(i, n) : '').join('')}</span>` : ''}${up ? `<button class="ghost" id="oBest" type="button">Equip ${up} upgrade${up > 1 ? 's' : ''}${gu > 0 ? ` · gear level ${Math.floor(bestLvl())}` : ''}</button>` : ''}</div>
     ${L.length + C.length ? `<div class="olrow"><div class="oloot">${C.map(c => `<button type="button" class="gt cr" style="--rc:${CORES[c.k].c};--rb:#241c30">${gem(CORES[c.k].c, 52)}<span>${CORES[c.k].n}</span></button>`).join('')}${L.map((i, j) => { const f = j >= fold ? 'off' : ''; return hid.has(i) ? `<button type="button" class="gt it r${i.r} ${f}" aria-label="${sealName(i)}, unidentified">${sealIcon(i)}<span>${sealName(i)}</span></button>` : tile(i, 'it ' + f, i.sold ? '<em>Sold</em>' : ''); }).join('')}${fold < L.length ? `<button type="button" class="gt omore" id="oMore"><b>+${L.length - fold}</b><span>more</span></button>` : ''}</div><div class="ocard" id="oCard" hidden></div></div>` : ''}
     <div class="ocells">${cell(`Level ${prog.level}`, `+${S.xp.toLocaleString('en-GB')} XP`, won || max ? 0 : S.xp0 / xpNeed(S.lv0), won ? `Up ${won} · ${won} talent ${won > 1 ? 'points' : 'point'}` : '', 'id="oXpF"')}
     ${S.repR ? cell(worldOf(S.repR.id).n, `+${S.repR.n.toLocaleString('en-GB')} standing`, repK(S.repR.b), S.repR.up.map(r => `${REPN[r]}: ${REPR[r]}`).join('<br>')) : ''}
-    ${(S.goals || []).length ? cell('High alert', `${done(S.goals)} of ${S.goals.length}`, done(S.goals) / S.goals.length) : ''}${S.con.length ? cell('Contracts', `${done(S.con)} of ${S.con.length}`, done(S.con) / S.con.length) : ''}</div></div>
-    <div id="oFull" hidden><div><h3>Credits</h3><div class="oled">${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${k === 'spent' || k === 'lost' ? ' class="neg"' : ''}><span>${n}</span><b>${k === 'spent' || k === 'lost' ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || '<div><span>Nothing earned this time</span></div>'}<div class="owal"><span>You now have</span><b>${CR(prog.cr)}</b></div></div></div>
+    ${(S.goals || []).length ? cell(runMis.hot ? 'High alert' : 'The job', `${done(S.goals)} of ${S.goals.length}`, done(S.goals) / S.goals.length) : ''}${S.con.length ? cell('Contracts', `${done(S.con)} of ${S.con.length}`, done(S.con) / S.con.length) : ''}</div></div>
+    <div id="oFull" hidden><div><h3>Invoice</h3><div class="oled"><div><span>Client</span><b>${FOLK[runMis.w]}</b></div>${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${LEDX.includes(k) ? ' class="neg"' : ''}><span>${n}</span><b>${LEDX.includes(k) ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || '<div><span>Nothing earned this time</span></div>'}<div class="owal"><span>You now have</span><b>${CR(prog.cr)}</b></div></div></div>
     <div><h3>The fight</h3><div class="oled">${[['Waves held', waves], ['Kills', S.kills], ['Headshots', S.tr.head || 0], ['Gold targets', S.tr.bounty || 0], ['Time', `${m}:${sec}`]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div></div>
-    <div>${(S.goals || []).length ? `<h3>High alert</h3>${S.goals.map(goalRow).join('')}` : ''}<h3>Contracts</h3>${S.con.map(conRow).join('') || '<p class="stnone">You had none with you. The board on the Aster Vale always has work.</p>'}</div></div>`;
+    <div>${(S.goals || []).length ? `<h3>${runMis.hot ? 'High alert' : 'The job'}</h3>${S.goals.map(goalRow).join('')}` : ''}<h3>Contracts</h3>${S.con.map(conRow).join('') || '<p class="stnone">You had none with you. The board on the Aster Vale always has work.</p>'}</div></div>`;
   $('overLine').textContent = [runMis && runMis.n, `${waves} ${waves === 1 ? 'wave' : 'waves'} held`, `${S.kills} ${S.kills === 1 ? 'kill' : 'kills'}`, `${m}:${sec}`].filter(Boolean).join(' · ');
   const tab = $('overFullBtn'); tab.textContent = 'Full report'; tab.onclick = () => { const f = $('oFull').hidden; $('oFull').hidden = !f; $('oMain').hidden = f; tab.textContent = f ? 'Back to summary' : 'Full report'; SFX.tick(); };
   { const b = $('oBest'); if (b) b.addEventListener('click', () => { for (const it of bestItems()) equipItem(it); calcGear(); SFX.level(); b.disabled = true; b.textContent = 'All on'; }); }
@@ -6297,7 +6306,7 @@ function gainXP(amount) {
     prog.xp -= xpNeed(prog.level); prog.level++;
     const lv = prog.level, rk = rankOf(lv);
     setTimeout(() => {
-      banner(rk.g === 1 || lv >= MAX_LEVEL ? `Promoted: ${rk.name}` : rk.title, `Level ${lv} · 1 talent point`, 2.6);
+      banner(rk.g === 1 || lv >= MAX_LEVEL ? `New name: ${rk.name}` : rk.title, `Level ${lv} · 1 talent point`, 2.6);
       $('banner').insertAdjacentHTML('afterbegin', `<div class="bb">${badgeSVG(lv, 64)}</div>`);
       SFX.level(); updateTalBar();
     }, 400);
@@ -6355,13 +6364,13 @@ function updateEnemyTags(dt) {
     const d = Math.hypot(e.x - S.p.x, e.z - S.p.z);
     if (e.tagT <= 0) { e.tagT = 0.3; e.seen = d < 40 && lineOfSight(cam.position.x, cam.position.y, cam.position.z, e.x, e.y + 1.7 * e.D.scale, e.z); }
     let el = etagEls.get(e);
-    const show = ((e.seen && (e.D.pts >= 200 || e.elk || e.bty)) || e.hurtT > 0) && d < 45;   // names only on the ones worth picking out
+    const show = ((e.seen && (e.D.pts >= 200 || e.elk || e.bty || e.mark)) || e.hurtT > 0) && d < 45;   // names only on the ones worth picking out
     if (!show) { if (el) el.hidden = true; continue; }
     _tv.set(e.x, e.y + 2.15 * e.D.scale, e.z).project(cam);
     if (_tv.z > 1 || Math.abs(_tv.x) > 1.1 || Math.abs(_tv.y) > 1.1) { if (el) el.hidden = true; continue; }
     if (!el) {
       el = document.createElement('div'); el.className = 'etag' + (e.type === 'heavy' ? ' heavy' : '');
-      const n = document.createElement('b'); n.textContent = (e.elk ? ELITE[e.elk][0] + ' ' : '') + ENAMES[e.type]; if (e.elk) n.style.color = '#' + ELITE[e.elk][1].toString(16).padStart(6, '0');
+      const n = document.createElement('b'); n.textContent = e.mark ? 'Wanted · ' + e.mark.n : (e.elk ? ELITE[e.elk][0] + ' ' : '') + ENAMES[e.type]; if (e.mark) n.style.color = '#ff8a78'; if (e.elk) n.style.color = '#' + ELITE[e.elk][1].toString(16).padStart(6, '0');
       const bar = document.createElement('i'); bar.append(document.createElement('u'), document.createElement('em'));
       el.append(n, bar); $('etags').append(el); etagEls.set(e, el); el.lag = 1;
     }
@@ -7115,7 +7124,7 @@ async function signIn(kind) {
     try { localStorage.setItem('vp-auth', JSON.stringify(auth)); } catch (e) {}
     // keep whichever save has more progress
     if (thisSeason(j.profile) && progScore(j.profile) >= progScore(profileData())) adoptProfile(j.profile); else pushProfile();
-    if (callsign === 'Operator') { callsign = j.name; try { localStorage.setItem('kessa-name', callsign); } catch (e) {} }
+    if (callsign === 'Freelancer') { callsign = j.name; try { localStorage.setItem('kessa-name', callsign); } catch (e) {} }
     renderProfile();
   } catch (e) { msg.className = 'amsg err'; msg.textContent = e.message; }
 }
@@ -7500,18 +7509,18 @@ function onNet(m) {
       addPeer(m); setHost(m.host); renderLobby();
       if (NET.host) { netSend({ t: 'map', to: m.id, map: MAP }); if (MAP === 'dune' && mode === 'game') setTimeout(() => netSend({ t: 'doors', to: m.id, l: DUNE.doors.map((d, i) => d.open ? i : -1).filter(i => i >= 0) }), 1500); }
       if (mode === 'game') feedNote(`${m.name} joined`); if (mode === 'hub') toast_(`${m.name} joined your squad.`);
-      if (NET.host && (mode === 'travel' || (mode === 'game' && S && S.running))) netSend({ t: 'start', to: m.id, tod: S.tod, seed: S.seed, wx: env.w, map: MAP, thr: runThr, wd: runMis.k }); sendCourse(m.id);
+      if (NET.host && (mode === 'travel' || (mode === 'game' && S && S.running))) netSend({ t: 'start', to: m.id, tod: S.tod, seed: S.seed, wx: env.w, map: MAP, thr: runThr, wd: runMis.k, lj: mode === 'game' ? 1 : 0 }); sendCourse(m.id);
       break;
     case 'leave': removePeer(m.id); setHost(m.host); renderLobby(); break;
     case 'map': if ((m.map === 'dune' ? 'dune' : 'kessa') !== MAP) { lobbyStatus('Switching to the host\'s map…'); goMap(m.map === 'dune' ? 'dune' : 'kessa', NET.room); } break;
     case 'door': if (MAP === 'dune' && S && S.running) { const d = DUNE.doors[m.i]; if (d && !d.open) openDoor(d, true, m.n); } break;
     case 'doors': if (MAP === 'dune' && S && S.running) for (const i of m.l || []) { const d = DUNE.doors[i]; if (d && !d.open) openDoor(d, true); } break;
     case 'start': if (m.map && m.map !== MAP) { goMap(m.map, NET.room); break; }
-      if (mode !== 'travel' && (mode !== 'game' || !S || !S.running)) start(m.tod, m.seed, m.wx, m.thr, m.wd); break;
+      if (mode !== 'travel' && (mode !== 'game' || !S || !S.running)) start(m.tod, m.seed, m.wx, m.thr, m.wd, m.lj | 0); break;
     case 'crs': { const q = misOf(m.k); NET.crs = q ? { m: q, t: Math.max(0, Math.min(9, m.h | 0)) } : null; } if (hub.on) hub.k = ''; break;
     case 'probe': netSend({ t: 'ping', at: Date.now() }); break;
     case 'p': {
-      let p = NET.peers.get(m.from); if (!p) { addPeer({ id: m.from, name: m.n || 'Operator', lvl: m.l }); p = NET.peers.get(m.from); if (!p) break; }
+      let p = NET.peers.get(m.from); if (!p) { addPeer({ id: m.from, name: m.n || 'Freelancer', lvl: m.l }); p = NET.peers.get(m.from); if (!p) break; }
       p.live = true; p.seen = performance.now(); p.w = m.w || 'vk9';
       if (m.su && m.su !== p.su) { p.su = m.su; if (p.model) { scene.remove(p.model.g); p.model = null; } } p.gl = m.gl | 0; p.ap = +m.ap || 1; Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, yw: m.yw, pt: m.pt, a: m.a, f: m.f, ab: m.ab, hp: m.hp ?? 100, sh: m.sh ?? 100, hl: m.hl, dn: m.dn || 0, c: m.dn ? 1 : m.c || 0, kills: m.k || 0, xpRun: m.xr || 0 });
       if (m.n) p.name = m.n;
@@ -7791,7 +7800,7 @@ async function loadRooms() {
   const box = $('roomList'), base = httpBase(); if (!base || $('lobby').hidden || NET.on) return;
   let j; try { const r = await fetch(base + '/api/rooms', { cache: 'no-store' }); j = await r.json(); } catch (e) { if (!NET.on) box.innerHTML = '<p class="rnone">The room list can\'t be reached right now. You can still join with a code.</p>'; return; }
   if (NET.on) return; const L = (j && j.rooms) || []; box.innerHTML = ''; if (!L.length) { box.innerHTML = '<p class="rnone">No open squads right now. Start one and your friends will see it here.</p>'; return; }
-  for (const r of L) { const full = r.n >= (r.max || 4), d = document.createElement('div'); d.className = 'rrow' + (full ? ' full' : ''); const bd = document.createElement('span'); bd.innerHTML = badgeSVG(Math.max(1, r.lvl | 0), 30); const t = document.createElement('div'); t.className = 'rt2'; const b = document.createElement('b'); b.textContent = `${r.host || 'Operator'}'s squad`; const s2 = document.createElement('span'); s2.textContent = `${r.map === 'dune' ? 'Dunebreak' : 'Vesper Point'} · ${r.st === 'game' ? (r.w > 0 ? 'Wave ' + r.w : 'Just dropped in') : 'In the lobby'}`; const s3 = document.createElement('small'); s3.textContent = (r.names || []).join(', '); t.append(b, s2, s3);
+  for (const r of L) { const full = r.n >= (r.max || 4), d = document.createElement('div'); d.className = 'rrow' + (full ? ' full' : ''); const bd = document.createElement('span'); bd.innerHTML = badgeSVG(Math.max(1, r.lvl | 0), 30); const t = document.createElement('div'); t.className = 'rt2'; const b = document.createElement('b'); b.textContent = `${r.host || 'Freelancer'}'s squad`; const s2 = document.createElement('span'); s2.textContent = `${r.map === 'dune' ? 'Dunebreak' : 'Vesper Point'} · ${r.st === 'game' ? (r.w > 0 ? 'Wave ' + r.w : 'Just dropped in') : 'In the lobby'}`; const s3 = document.createElement('small'); s3.textContent = (r.names || []).join(', '); t.append(b, s2, s3);
     const n = document.createElement('em'); n.textContent = `${r.n}/${r.max || 4}`; const q = document.createElement('button'); q.type = 'button'; q.className = full ? 'ghost' : 'go'; q.textContent = full ? 'Full' : 'Join'; q.disabled = full; q.addEventListener('click', () => { initAudio(); netConnect(r.code); }); d.append(bd, t, n, q); box.append(d); }
 }
 setInterval(() => { sendMeta(); if (!$('lobby').hidden && !NET.on && !document.hidden) loadRooms(); }, 4000);
@@ -9159,10 +9168,31 @@ async function frontLoad() {
 // ask again every minute, and straight away when something has run out
 function frontTick() { const t = performance.now() - front.at, n = srvNow(), out = front.m && WORLDS.some(w => front.m[w.id].some(m => m.e <= n)); if (!front.at || t > 60000 || (out && t > 4000)) frontLoad(); }
 const frontOk = () => front.m && srvNow() - Math.min(...WORLDS.flatMap(w => front.m[w.id].map(m => m.e))) < 90000;   // a list nobody has refreshed for a while is no list
+const JOBS = [[
+  'Their water pump is inside the wire. They want it back.', 'A survey team left its instruments behind. And its survey team.', 'Synths have been counting their houses at night. They would like that to stop.', 'The relay went quiet and the insurance only pays if somebody checks.',
+  'Forty people are waiting to go home and there is a patrol on the doorstep.', 'Somebody has to hold the pad while the last shuttle loads.', 'They tried asking the fleet. The fleet sent a form.', 'The harvest is in there. So is everything they owe on it.',
+  'Their militia is two brothers and a dog. The dog is doing its best.', 'They want the station loud for an hour, so nobody looks at the road.', 'The generators keep the clinic running. Keep the generators running.', 'A rival buyer hired Synths. They hired you.'
+], [
+  'The well is under the market. The market is full of the dead.', 'They want the bodies to stop walking long enough to bury them.', 'There is medicine in the old garrison. Nobody who went for it came back quietly.', 'The caravan leaves at dusk and needs the gates clear.',
+  'Their grandmother is in there. She has asked, politely, not to be.', 'The archive burns if the town falls again. They paid in advance.', 'Something is teaching the Hollow to knock. They want it stopped.', 'The bells are down there. They would like to hear them once more.'
+]];
+const WANTED = [['captain', 'heavy', 'sniper', 'bulwark'], ['brute', 'howler', 'spitter']], WANT_A = ['Old', 'Laughing', 'Nine-Finger', 'Sweet', 'Patient', 'Uncle', 'Saint', 'Quiet', 'Lucky', 'Mother', 'Broken', 'Half-Price', 'Mister', 'Velvet'], WANT_B = ['Copper', 'Marrow', 'Tuesday', 'Static', 'Kettle', 'Sorrow', 'Hinge', 'Lantern', 'Vesper', 'Ruin', 'Teeth', 'Ledger', 'Grin', 'Ash'];
+const MARK_NID = 7777777, markDue = m => m && m.mark && !((prog.gd || {})[m.k] || []).includes(9);
+// ================= licences and deposits =================
+// A harder class of work needs its licence: proof from the class below, clients who vouch for you, and the fee.
+const LIC_R = [0, 500, 1500, 3500, 7000, 12000, 19000, 28000, 40000, 55000], LIC_C = [0, 75000, 200000, 450000, 900000, 1600000, 2800000, 4500000, 7000000, 10000000];
+const vouch = () => Object.values(prog.rep || {}).reduce((a, b) => a + b, 0), licNeeds = (t = prog.tmax + 1) => [[`Hold 10 waves at ${t > 1 ? 'Threat ' + ROMAN_[t - 1] : 'Standard'}`, prog.lq >= t], [`Standing with clients · ${Math.min(vouch(), LIC_R[t]).toLocaleString('en-GB')} of ${LIC_R[t].toLocaleString('en-GB')}`, vouch() >= LIC_R[t]], [CR(LIC_C[t]), prog.cr >= LIC_C[t]]];
+function licBuy() { const t = prog.tmax + 1; if (t > 9 || !licNeeds().every(q => q[1])) return; bankAdd(-LIC_C[t]); prog.tmax = t; sm.th = t; saveProg(); play('cash.big', { bus: 'ui', g: 0.9 }); play('level', { bus: 'ui', g: 0.7 }); toast_(`Licensed for Threat ${ROMAN_[t]}.`); smSide(); }
+// Money down on the hard ones. Finish the job (hold 5 waves) and it comes back with half as much again; fall short and it is gone.
+const depOf = (t, hot) => 500 * Math.round((5000 * t * (1 + t * 0.3) + (hot ? 10000 : 0)) / 500);
+function depTake(late) { const d = late ? 0 : Math.min(prog.cr, depOf(runThr, runMis.hot)); S.dep = d; if (d > 0) { bankAdd(-d); saveProg(); } }
+function depBack() { if (!(S.dep > 0)) return; const d = S.dep; S.dep = 0; S.depOk = d; bankAdd(d); earn(d * 0.5 / (1 + 0.35 * runThr), 'dep', { tag: 'Deposit back · half as much again', gold: 1 }); saveProg(); }
 function misAt(wid, s, e, hot) {
   const key = `${wid}:${s}:${e}:${hot ? 1 : 0}`; if (misCache.has(key)) return misCache.get(key); const wi = WORLDS.findIndex(w => w.id === wid); if (wi < 0 || !(s >= 0 && s < MIS_N) || !Number.isInteger(e)) return null; const w = WORLDS[wi], r = mulb((wi + 1) * 7919 ^ (s + 1) * 104729 ^ Math.imul(e, 2654435)); for (let i = 0; i < 5; i++) r();
   const x = HOT_X[r() * HOT_X.length | 0], p = MIS_AT[s], m = { k: key, w: wid, s, e, n: `Operation ${MIS_A[r() * MIS_A.length | 0]} ${MIS_B[r() * MIS_B.length | 0]}`, x: p[0] + (r() - 0.5) * 0.14, y: p[1] + (r() - 0.5) * 0.14, hot: !!hot, tod: w.map === 'dune' ? 4 : w.tod !== undefined ? w.tod : r() * 4 | 0, mods: [], end: 0 };
-  m.goals = hot ? [{ m: 'wave', t: 'Hold 5 waves', n: 5, cr: 10000, rep: 100 }, { ...x, cr: 15000, rep: 150 }, { m: 'wave', t: 'Hold 10 waves', n: 10, cr: 30000, rep: 250, flux: 2 }] : []; if (misCache.size > 600) misCache.clear(); misCache.set(key, m); return m;
+  const fee = 500 * Math.round(12 + r() * 12), J = JOBS[w.foe === 'Synths' ? 0 : 1], T_ = WANTED[w.map === 'dune' ? 1 : 0]; m.why = J[r() * J.length | 0];
+  const mk = r() < 0.12, mq = [r(), r(), r(), r()]; if (mk) m.mark = { n: WANT_A[mq[0] * WANT_A.length | 0] + ' ' + WANT_B[mq[1] * WANT_B.length | 0], ty: T_[mq[2] * T_.length | 0], w: 3 + (mq[3] * 4 | 0), cr: 500 * Math.round(40 + mq[3] * 60 + mq[0] * 20) };
+  m.fee = hot ? 10000 : fee; if (!hot) m.goals = [{ m: 'wave', t: 'Hold 5 waves', n: 5, cr: fee, rep: 60, job: 1 }]; else m.goals = [{ m: 'wave', t: 'Hold 5 waves', n: 5, cr: 10000, rep: 100, job: 1 }, { ...x, cr: 15000, rep: 150 }, { m: 'wave', t: 'Hold 10 waves', n: 10, cr: 30000, rep: 250, flux: 2 }]; if (misCache.size > 600) misCache.clear(); misCache.set(key, m); return m;
 }
 function misNow(wid) {
   if (frontOk()) return front.m[wid].map((q, s) => { const m = misAt(wid, s, q.i, q.h); m.end = q.e / 1000; return m; });
@@ -9186,7 +9216,7 @@ function repGain(id, n) {
 const runRep = n => { if (S && S.running && n > 0) S.rep = (S.rep || 0) + Math.round(n * (1 + 0.2 * runThr)); };
 const goalRow = c => `<div class="con hg${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? (c.old ? 'Paid' : CR(c.cr)) : c.v + ' / ' + c.n}</em><u><s style="transform:scaleX(${(c.done ? 1 : c.v / c.n).toFixed(3)})"></s></u></div>`;
 function goalTally(m, n) {
-  for (const [i, c] of (S.goals || []).entries()) if (c.m === m && !c.done) { c.v = Math.min(c.n, c.v + n); S.conDirty = 1; if (c.v < c.n) continue; c.done = 1; S.conShow = 6; earn(c.cr, 'goal', { tag: 'High alert', gold: 1 }); runRep(c.rep); if (c.flux) { addMat(1, c.flux); rollCore(ODDS.core.alert, 1); } play('objective', { bus: 'ui', g: 0.8 }); const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(i); const ks = Object.keys(g); if (ks.length > 40) delete g[ks[0]]; saveProg(); }
+  for (const [i, c] of (S.goals || []).entries()) if (c.m === m && !c.done) { c.v = Math.min(c.n, c.v + n); S.conDirty = 1; if (c.v < c.n) continue; c.done = 1; S.conShow = 6; earn(c.cr, c.job ? 'fee' : 'goal', { tag: c.job ? 'Job done · fee paid' : 'High alert', gold: 1 }); runRep(c.rep); if (c.flux) { addMat(1, c.flux); rollCore(ODDS.core.alert, 1); } play('objective', { bus: 'ui', g: 0.8 }); const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(i); const ks = Object.keys(g); if (ks.length > 40) delete g[ks[0]]; saveProg(); }
 }
 // your own course, or the host's when you fly with somebody else. A mission you picked stays yours until you have flown it
 function course() {
@@ -9267,11 +9297,11 @@ function smSide() {
   }
   const w = worldOf(sm.w), m = misOf(sm.k) || sm.list[0], p = repOf(w.id), rk = repRank(p), paid = (prog.gd && prog.gd[m.k]) || [], lv = startLv({ t: sm.th, m });
   box.innerHTML = `<div class="smtab"><button type="button" data-tab="m" class="${sm.tab === 'm' ? 'on' : ''}">Mission</button><button type="button" data-tab="p" class="${sm.tab === 'p' ? 'on' : ''}">The people</button></div>` + (sm.tab === 'p' ? `<h3>${FOLK[w.id]}</h3><p>${w.t}</p><div class="smlib"><span>${REPN[rk]}</span><b>${rk === 5 ? p.toLocaleString('en-GB') : `${p.toLocaleString('en-GB')} / ${REPT[rk + 1].toLocaleString('en-GB')}`}</b><i><s style="width:${(repK(p) * 100).toFixed(1)}%"></s></i><small>Every wave you hold here earns their trust. Later waves, objectives, higher threat and high alerts earn more.</small></div><div class="smrk">${REPN.slice(1).map((n, i) => `<div class="${rk > i ? 'got' : ''}"><b>${n}</b><span>${REPR[i + 1]}</span></div>`).join('')}</div>`
-    : `${m.hot ? '<small class="ha">High alert</small>' : `<small>${m.k === c.k ? 'Course set' : 'Holdout'}</small>`}<h3>${m.n}</h3>
-    <div class="smrow"><span>Ends in</span><b><u data-end="${m.end}">${clock_(misLeft(m))}</u></b></div><div class="smrow"><span>Landing site</span><b>${w.map === 'dune' ? 'Dunebreak' : 'Vesper Point'}</b></div><div class="smrow"><span>Hour</span><b>${TODN[m.tod]}</b></div>${m.hot ? '' : `<div class="smrow"><span>Held by</span><b class="${w.foe === 'Synths' ? 'syn' : 'hol'}">${w.foe}</b></div>`}
+    : `<small class="${m.hot ? 'ha' : ''}">${m.hot ? 'High alert' : m.k === c.k ? 'Course set' : 'Holdout'} · ends in <u data-end="${m.end}">${clock_(misLeft(m))}</u></small><h3>${m.n}</h3><p class="smwhy"><b>${FOLK[w.id]}</b>${m.why}</p>${markDue(m) ? `<div class="smwant"><span>Wanted: ${m.mark.n}</span><b>${CR(m.mark.cr * (1 + 0.35 * sm.th))}</b></div>` : ''}${m.hot ? '' : `<div class="smrow"><span>Fee for 5 waves</span><b>${paid.includes(0) ? 'Paid' : CR(m.fee * (1 + 0.35 * sm.th))}</b></div>`}${depOf(sm.th, m.hot) ? `<div class="smrow"><span>Deposit</span><b>${CR(depOf(sm.th, m.hot))}</b></div>` : ''}<div class="smrow"><span>${w.map === 'dune' ? 'Dunebreak' : 'Vesper Point'}, ${TODN[m.tod].toLowerCase()}</span><b class="${w.foe === 'Synths' ? 'syn' : 'hol'}">${w.foe}</b></div>
     ${m.hot ? `<div class="smgl"><span>Enemies are ${HOT_LV * 10} levels stronger. Each of these pays extra credits and standing:</span>${m.goals.map((g, i) => `<div class="${paid.includes(i) ? 'got' : ''}"><b>${g.m === 'wave' ? g.t : `${g.t}: ${g.n}`}</b><em>${paid.includes(i) ? 'Paid' : CR(g.cr)}</em></div>`).join('')}</div>` : ''}
-    <div class="smthr"><span>Threat</span><div>${Array.from({ length: 10 }, (_, i) => `<button type="button" data-t="${i}" aria-label="${i ? 'Threat ' + ROMAN_[i] : 'Standard'}${i > prog.tmax && !wait ? ', locked' : ''}" class="${i === sm.th ? 'on' : ''}" ${i > prog.tmax || wait ? 'disabled' : ''}>${i ? ROMAN_[i] : '0'}</button>`).join('')}</div><small>${sm.th ? 'Threat ' + ROMAN_[sm.th] : 'Standard'} · starts at level ${lv}${sm.th ? ` · pays ${35 * sm.th}% more` : ''}${sm.th === prog.tmax && prog.tmax < 9 && !wait ? ` · hold wave 10 to unlock ${ROMAN_[prog.tmax + 1]}` : ''}</small></div>`);
+    <div class="smthr"><span>Threat</span><div>${Array.from({ length: 10 }, (_, i) => `<button type="button" data-t="${i}" aria-label="${i ? 'Threat ' + ROMAN_[i] : 'Standard'}${i > prog.tmax && !wait ? ', locked' : ''}" class="${i === sm.th ? 'on' : ''}" ${i > prog.tmax || wait ? 'disabled' : ''}>${i ? ROMAN_[i] : '0'}</button>`).join('')}</div><small>${sm.th ? 'Threat ' + ROMAN_[sm.th] : 'Standard'} · starts at level ${lv}${sm.th ? ` · pays ${35 * sm.th}% more` : ''}${depOf(sm.th, m.hot) ? ' · hold 5 waves and the deposit comes back, half as much again on top' : ''}</small>${prog.tmax < 9 && !wait ? `<div class="smlic"><b>Threat ${ROMAN_[prog.tmax + 1]} licence</b>${licNeeds().map(([t, ok]) => `<span class="${ok ? 'ok' : ''}">${t}</span>`).join('')}<button type="button" class="lic" data-lic${licNeeds().every(q => q[1]) ? '' : ' disabled'}>Buy the licence</button></div>` : ''}</div>`);
   go.textContent = wait ? 'The host sets the course' : 'Set course'; go.disabled = wait;
+  { const b = box.querySelector('[data-lic]'); if (b) b.addEventListener('click', licBuy); }
   for (const b of box.querySelectorAll('[data-t]')) b.addEventListener('click', () => { sm.th = +b.dataset.t; SFX.tick(); smSide(); }); for (const b of box.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { sm.tab = b.dataset.tab; SFX.tick(); smSide(); box.scrollTop = 0; });
 }
 function smGo() {
@@ -9383,7 +9413,7 @@ function buildHub() {
   ['longshot', 'lancer', 'vk9', 'hail', 'breaker'].forEach((w, i) => { const g = makeGun(w, {}); g.scale.setScalar(1.45); g.rotation.y = 0; g.position.set(-17, 1.35 + (i % 4) * 0.85, 9 + (i < 4 ? [1.4, -1.2, 1.6, -1.4][i] : -1.6)); if (i === 4) g.position.y = 1.35 + 2 * 0.85; hubScene.add(g); });
   // signs
   for (const [a, c, x, z, r, col_] of [['Armoury', 'Gear and workbench', -16.6, 9, Math.PI / 2, '#ffb468'], ['Quartermaster', 'Crates and market', -16.4, -4, Math.PI / 2, '#9be4e6'], ['Contracts', 'Work that pays', 16.8, 9, -Math.PI / 2, '#ff6a58'], ['Squad comms', 'Find your friends', 16.6, -4, -Math.PI / 2, '#5dff96'], ['Suit locker', '', -7, 19.6, Math.PI, '#ffb468'], ['Training', 'Talents and cores', 7.4, 19.9, Math.PI, '#7fdcff']]) { const m = hubSign(a, c, col_, 4.4); m.position.set(x, 5.6, z); m.rotation.y = r; hubScene.add(m); }
-  { const m = hubSign('Dropship', 'Board to deploy', '#d99a2b', 4.6); m.position.set(0, 7.6, -14); hubScene.add(m); const bk = new T.Mesh(new T.BoxGeometry(4.8, 1.5, 0.2), mat.clone()); bk.material.vertexColors = false; bk.material.color.set(0x343c50); bk.position.set(0, 7.6, -14.14); hubScene.add(bk); }
+  { const m = hubSign(prog.crew || 'Dropship', 'Board to deploy', '#d99a2b', 4.6); m.position.set(0, 7.6, -14); hubScene.add(m); hub.crewM = m; hub.crewN = prog.crew || ''; const bk = new T.Mesh(new T.BoxGeometry(4.8, 1.5, 0.2), mat.clone()); bk.material.vertexColors = false; bk.material.color.set(0x343c50); bk.position.set(0, 7.6, -14.14); hubScene.add(bk); }
   // squadron colours between the ribs
   const bt = pxTex(32, 72, q => { q.fillStyle = '#8a2a1c'; q.fillRect(0, 0, 32, 72); q.fillStyle = '#c4551c'; q.fillRect(3, 0, 26, 66); q.fillStyle = '#f4f0e2'; for (let i = 0; i < 12; i++) { q.fillRect(4 + i, 22 + i, 3, 3); q.fillRect(25 - i, 22 + i, 3, 3); q.fillRect(4 + i, 32 + i, 3, 2); q.fillRect(25 - i, 32 + i, 3, 2); } q.fillRect(14, 12, 4, 4); q.clearRect(0, 66, 32, 6); q.fillStyle = '#8a2a1c'; q.fillRect(0, 66, 8, 6); q.fillRect(24, 66, 8, 6); }); if (GFX) bt.encoding = T.sRGBEncoding;
   for (const sd of [-1, 1]) for (const z of [-15, -23, -31]) { const m = new T.Mesh(new T.PlaneGeometry(1.7, 3.8), new T.MeshStandardMaterial({ map: bt, transparent: true, alphaTest: 0.5, roughness: 0.9, side: T.DoubleSide })); m.position.set(sd * (HX - 0.1), 4.6, z + 4); m.rotation.y = -sd * Math.PI / 2; hubScene.add(m); }
@@ -9428,7 +9458,8 @@ function enterHub(pos) {
   if (!isTouch && navigator.userActivation && navigator.userActivation.isActive) lockPointer();
 }
 function leaveHub() { if (!hub.on) return; hubAnswer(0); hub.on = false; hub.ui = false; for (const o of drawSky) menuScene.add(o); hubHudShow(false); hubNetOff(); }
-function hubDress() { const it = eqItem('primary') || eqItem('sidearm'), g = it && gearOf(it), M = hub.me; if (M.pal !== loadout.suit) { hubScene.remove(M.g, M.sh); hub.me = hubFolk(palOf(loadout.suit)); hub.me.ph0 = 0; hub.me.pal = loadout.suit; } hubGun(hub.me, g ? g.gun : 'wasp', g ? g.att : {}, g ? g.fin : null); }
+function hubCrew() { if (!hub.crewM || hub.crewN === (prog.crew || '')) return; hub.crewN = prog.crew || ''; const m = hubSign(hub.crewN || 'Dropship', 'Board to deploy', '#d99a2b', 4.6); m.position.copy(hub.crewM.position); hubScene.remove(hub.crewM); hubScene.add(m); hub.crewM = m; }
+function hubDress() { hubCrew(); const it = eqItem('primary') || eqItem('sidearm'), g = it && gearOf(it), M = hub.me; if (M.pal !== loadout.suit) { hubScene.remove(M.g, M.sh); hub.me = hubFolk(palOf(loadout.suit)); hub.me.ph0 = 0; hub.me.pal = loadout.suit; } hubGun(hub.me, g ? g.gun : 'wasp', g ? g.att : {}, g ? g.fin : null); }
 function hubHudShow(on) { $('hubHud').hidden = !on; if (on) { hub.k = ''; hubPanel(); } }
 function hubOpen(id) {
   if (id === 'ship') { hubLaunch(); return; }
@@ -9449,9 +9480,9 @@ function hubLaunch() {
 }
 // ---- the pages in the corner
 function hubPanel() {
-  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), course().k, THRN(), prog.con.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
-  $('hhMe').innerHTML = `<span>${badgeSVG(prog.level, 44)}</span><div><b></b><small>Level ${prog.level} · ${rk.title}</small><small>Gear level <u>${Math.floor(PK.gl || 0)}</u> · <i>${CR(prog.cr)}</i></small></div>`; $('hhMe').querySelector('b').textContent = callsign;
-  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${course().m.n}</span>${course().m.hot ? '<span class="ha">High alert</span>' : ''}<span>${THRN()} · starts at level ${startLv(course())}</span>${prog.con.length ? '<small>Contracts</small>' + prog.con.map(c => `<div><span>${c.t}</span><em>${c.v.toLocaleString('en-GB')} / ${c.n.toLocaleString('en-GB')}</em></div>`).join('') : ''}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
+  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.crew, prog.level, prog.cr, Math.floor(PK.gl || 0), course().k, THRN(), prog.con.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
+  $('hhMe').innerHTML = `<span>${badgeSVG(prog.level, 44)}</span><div><b></b>${prog.crew ? `<small>${prog.crew}</small>` : ''}<small>Level ${prog.level} · ${rk.title}</small><small>Gear level <u>${Math.floor(PK.gl || 0)}</u> · <i>${CR(prog.cr)}</i></small></div>`; $('hhMe').querySelector('b').textContent = callsign;
+  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${course().m.n}</span>${course().m.hot ? '<span class="ha">High alert</span>' : ''}<span>${THRN()} · starts at level ${startLv(course())}</span>${depOf(course().t, course().m.hot) ? `<span>Deposit ${CR(depOf(course().t, course().m.hot))}</span>` : ''}${prog.con.length ? '<small>Contracts</small>' + prog.con.map(c => `<div><span>${c.t}</span><em>${c.v.toLocaleString('en-GB')} / ${c.n.toLocaleString('en-GB')}</em></div>`).join('') : ''}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
 }
 function hubToast(a, b, f, g) { const e = $('hhAsk'); e.innerHTML = `<b></b><div><button class="go" type="button">${b}${isTouch ? '' : ' · Y'}</button><button class="ghost" type="button">No${isTouch ? '' : ' · N'}</button></div>`; e.querySelector('b').textContent = a; e.hidden = false; hub.ask = [f, g]; const [y, n] = e.querySelectorAll('button'); y.onclick = () => hubAnswer(1); n.onclick = () => hubAnswer(0); clearTimeout(hub.askT); hub.askT = setTimeout(() => hubAnswer(0), 20000); play('objective', { bus: 'ui', g: 0.6 }); }
 function hubAnswer(y) { if (!hub.ask) return; const [f, g] = hub.ask; hub.ask = null; $('hhAsk').hidden = true; clearTimeout(hub.askT); if (y) f(); else if (g) g(); }
@@ -9468,17 +9499,17 @@ function hubGone(id) { const p = HN.peers.get(id); if (!p) return; HN.peers.dele
 const hubSend = o => { if (HN.ws && HN.ws.readyState === 1) HN.ws.send(JSON.stringify(o)); };
 function hubMsg(m) {
   if (m.t === 'welcome') { HN.on = true; HN.t = 0; HN.last = ''; HN.retry = 0; return; } if (m.t === 'leave') { hubGone(m.id); return; } if (m.t === 'join') { HN.last = ''; return; } if (m.t === 'probe') { hubSend({ t: 'ping', at: Date.now() }); return; }
-  if (m.t === 'h') { let p = HN.peers.get(m.from); if (!p) { p = { x: +m.x || 0, z: +m.z || 0, y: 0, f: +m.r || 0, sp: 0 }; HN.peers.set(m.from, p); HN.last = ''; } p.id = m.from; p.seen = performance.now(); p.tx = Math.max(-HX, Math.min(HX, +m.x || 0)); p.tz = Math.max(HZ0, Math.min(HZ1, +m.z || 0)); p.ty = Math.max(0, Math.min(3, +m.y || 0)); p.tf = +m.r || 0; p.name = String(m.n || 'Operator').slice(0, 16); p.lvl = m.l | 0; p.gl = m.g | 0; p.w = m.w; p.s = m.s; p.q = typeof m.q === 'string' && /^[A-Z0-9]{3,12}$/.test(m.q) ? m.q : ''; p.c = m.c | 0; p.ui = m.u | 0; return; }
+  if (m.t === 'h') { let p = HN.peers.get(m.from); if (!p) { p = { x: +m.x || 0, z: +m.z || 0, y: 0, f: +m.r || 0, sp: 0 }; HN.peers.set(m.from, p); HN.last = ''; } p.id = m.from; p.seen = performance.now(); p.tx = Math.max(-HX, Math.min(HX, +m.x || 0)); p.tz = Math.max(HZ0, Math.min(HZ1, +m.z || 0)); p.ty = Math.max(0, Math.min(3, +m.y || 0)); p.tf = +m.r || 0; p.name = String(m.n || 'Freelancer').slice(0, 16); p.crew = String(m.cw || '').replace(/[<>&"]/g, '').slice(0, 18); p.lvl = m.l | 0; p.gl = m.g | 0; p.w = m.w; p.s = m.s; p.q = typeof m.q === 'string' && /^[A-Z0-9]{3,12}$/.test(m.q) ? m.q : ''; p.c = m.c | 0; p.ui = m.u | 0; return; }
   if (m.t === 'inv' && hub.on && typeof m.code === 'string' && /^[A-Z0-9]{3,12}$/.test(m.code) && !(NET.on && NET.room === m.code)) { const n = String(m.n || 'Someone').slice(0, 16); hubToast(`${n} wants you in their squad`, 'Join', () => netConnect(m.code)); }
 }
 function hubNetTick(dt) {
-  HN.t -= dt; HN.keep -= dt; const moving = hub.sp > 0.1 || hub.y > 0; if (HN.on && HN.t <= 0) { HN.t = moving ? 0.14 : 0.4; const o = { t: 'h', x: r2(hub.x), z: r2(hub.z), y: r2(hub.y), r: r2(hub.face), n: callsign, l: prog.level, g: Math.floor(PK.gl || 0), w: loadout.primary !== 'none' ? loadout.primary : loadout.sidearm, s: loadout.suit, q: NET.on ? NET.room : '', c: NET.on ? NET.peers.size + 1 : 0, u: hub.ui ? 1 : 0 }, k = JSON.stringify(o); if (k !== HN.last || HN.keep <= 0) { HN.last = k; HN.keep = 4; hubSend(o); } }
+  HN.t -= dt; HN.keep -= dt; const moving = hub.sp > 0.1 || hub.y > 0; if (HN.on && HN.t <= 0) { HN.t = moving ? 0.14 : 0.4; const o = { t: 'h', x: r2(hub.x), z: r2(hub.z), y: r2(hub.y), r: r2(hub.face), n: callsign, cw: prog.crew || undefined, l: prog.level, g: Math.floor(PK.gl || 0), w: loadout.primary !== 'none' ? loadout.primary : loadout.sidearm, s: loadout.suit, q: NET.on ? NET.room : '', c: NET.on ? NET.peers.size + 1 : 0, u: hub.ui ? 1 : 0 }, k = JSON.stringify(o); if (k !== HN.last || HN.keep <= 0) { HN.last = k; HN.keep = 4; hubSend(o); } }
   const q = Math.min(1, dt * 9);
   for (const p of [...HN.peers.values()]) {
     if (performance.now() - p.seen > 14000) { hubGone(p.id); continue; }
     if (!p.M || p.M.pal !== p.s) { if (p.M) { hubScene.remove(p.M.g, p.M.sh); if (p.M.tag) hubScene.remove(p.M.tag); } p.M = hubFolk(palOf(p.s)); p.M.pal = p.s; p.M.ph0 = Math.random() * 6; p.M.g.rotation.y = p.f; } hubGun(p.M, WSTATS[p.w] ? p.w : 'wasp', {});
     const ox = p.x, oz = p.z; p.x += (p.tx - p.x) * q; p.z += (p.tz - p.z) * q; p.y += (p.ty - p.y) * q; p.sp += (Math.hypot(p.x - ox, p.z - oz) / Math.max(dt, 0.001) - p.sp) * Math.min(1, dt * 10); hubPose(p.M, p.x, p.y, p.z, p.tf, p.sp, dt); const mate = NET.on && p.q === NET.room;
-    hubTag(p.M, p.name, p.ui ? 'Busy at a terminal' : `Gear ${p.gl}${p.q ? mate ? ' · your squad' : ` · squad ${p.c}/4` : ''}`, mate ? '#8be07a' : '#8fd6ff'); if (p.M.tag) p.M.tag.position.set(p.x, p.y + 2.35, p.z);
+    hubTag(p.M, p.name, p.ui ? 'Busy at a terminal' : `${p.crew ? p.crew + ' · g' : 'G'}ear ${p.gl}${p.q ? mate ? ' · your squad' : ` · squad ${p.c}/4` : ''}`, mate ? '#8be07a' : '#8fd6ff'); if (p.M.tag) p.M.tag.position.set(p.x, p.y + 2.35, p.z);
   }
 }
 // ---- the Escape menu: channels, and everybody you could take with you
@@ -9494,7 +9525,7 @@ function hubMenu() {
   if (NET.on) { head(`Your squad · ${squad.length + 1} of 4 · code ${NET.room}`); row(prog.level, callsign, NET.host ? 'You · host' : 'You', 'Leave', () => { netLeave(); hub.wk = ''; HN.t = 0; hubMenu(); }, 'me'); for (const p of squad) row(p.lvl, p.name, p.id === NET.hostId ? 'Host' : 'Ready when you are', '', null, 'me'); }
   const rest = here.filter(p => !(NET.on && p.q === NET.room)); head(`On this channel · ${rest.length}`);
   if (!rest.length) { const q = document.createElement('p'); q.className = 'stnone'; q.textContent = HN.on ? 'Nobody else here right now. Friends who open the game land on channel 1.' : 'Connecting…'; box.append(q); }
-  for (const p of rest) { const join = !NET.on && p.q, full = join ? p.c >= 4 : NET.on && squad.length >= 3, asked = performance.now() - (hubAsked.get(p.id) || -1e9) < 8000; row(p.lvl, p.name, `Gear ${p.gl}${p.q ? ` · in a squad, ${p.c} of 4` : p.ui ? ' · at a terminal' : ''}`, full ? 'Full' : asked ? 'Asked' : join ? 'Join' : 'Invite', full || asked ? null : () => { hubMeet(p); hub.wk = ''; hubMenu(); }); }
+  for (const p of rest) { const join = !NET.on && p.q, full = join ? p.c >= 4 : NET.on && squad.length >= 3, asked = performance.now() - (hubAsked.get(p.id) || -1e9) < 8000; row(p.lvl, p.name, `${p.crew ? p.crew + ' · ' : ''}Gear ${p.gl}${p.q ? ` · in a squad, ${p.c} of 4` : p.ui ? ' · at a terminal' : ''}`, full ? 'Full' : asked ? 'Asked' : join ? 'Join' : 'Invite', full || asked ? null : () => { hubMeet(p); hub.wk = ''; hubMenu(); }); }
   for (let n = 1; n <= CHANS; n++) { const L = n === HN.inst ? [] : (hubWho.deck[n] || []); if (!L.length) continue; head(`Channel ${n} · ${L.length}`); for (const nm of L) row(1, nm, mates.has(nm) ? 'In your squad' : `On channel ${n}`, 'Go there', () => hubChan(n)); }
 }
 const hubAsked = new Map();
@@ -9559,6 +9590,9 @@ $('boardBack').addEventListener('click', hubBack); $('lobBack').addEventListener
 const conPay = c => [[4000, '5 salvage'], [15000, 'an uncommon find'], [40000, 'a rare find']][c.k];
 function hubBoardTex() { if (!hub.boardTex) return; const g = hub.boardTex.image.getContext('2d'); g.fillStyle = '#12101a'; g.fillRect(0, 0, 192, 128); g.fillStyle = '#c23040'; g.fillRect(0, 0, 192, 16); g.fillStyle = '#f4f0e2'; g.font = '14px "VP Head", sans-serif'; g.textBaseline = 'middle'; g.fillText('CONTRACTS', 6, 9); offers().forEach((c, i) => { const x = 6 + (i % 3) * 62, y = 23 + (i / 3 | 0) * 52; g.fillStyle = c.taken ? '#1f2a24' : '#262232'; g.fillRect(x, y, 56, 46); g.fillStyle = ['#6cc05a', '#4f9be0', '#f59a2c'][c.k]; g.fillRect(x, y, 56, 3); g.fillStyle = '#8a8698'; g.fillRect(x + 5, y + 10, 34, 3); g.fillRect(x + 5, y + 17, 44, 2); g.fillRect(x + 5, y + 22, 26, 2); g.fillStyle = '#f8b83c'; g.fillRect(x + 5, y + 35, 14 + c.k * 9, 4); }); hub.boardTex.needsUpdate = true; }
 function renderBoard() {
+  const W_ = WORLDS.flatMap(w => misNow(w.id)).filter(markDue).sort((a, b) => b.mark.cr - a.mark.cr).slice(0, innerWidth < 760 ? 2 : 3);
+  $('bdWant').innerHTML = W_.map(m => `<div class="want"><small>${ENAMES[m.mark.ty]}</small><b>${m.mark.n}</b><span>${worldOf(m.w).n}, from wave ${m.mark.w}</span><span>Gone in ${clock_(misLeft(m))}</span><em>${CR(m.mark.cr)}</em>${NET.on && !NET.host ? '' : `<button class="ghost" type="button" data-want="${m.k}">Show me</button>`}</div>`).join('') || '<p class="stnone">Nobody with a price on their head right now. Names come and go with the missions.</p>';
+  for (const b of $('bdWant').querySelectorAll('[data-want]')) b.addEventListener('click', () => { const m = misOf(b.dataset.want); if (!m) { renderBoard(); return; } openStarmap(); smWorld(m.w, m.k); });
   const full = prog.con.length >= 3, tag = c => c.b ? `<i class="bty">Bounty${c.mp ? ' · ' + (c.mp === 'dune' ? 'Dunebreak' : 'Vesper Point') : ''}</i>` : '<i>Contract</i>';
   $('bdMine').innerHTML = [0, 1, 2].map(i => { const c = prog.con[i]; return c ? `<div class="cc k${c.k}">${tag(c)}<b>${c.t}</b><div class="track"><i style="transform:scaleX(${(c.v / c.n).toFixed(3)})"></i></div><span>${c.v.toLocaleString('en-GB')} / ${c.n.toLocaleString('en-GB')}</span><em>${CR(conPay(c)[0])} · ${conPay(c)[1]}</em><button class="ghost" type="button" data-drop="${i}">Give up</button></div>` : '<div class="cc none"><span>Empty slot</span></div>'; }).join('');
   $('bdOff').innerHTML = offers().map((c, i) => `<div class="cc k${c.k}${c.taken ? ' got' : ''}">${tag(c)}<b>${c.t}</b><span>${c.n.toLocaleString('en-GB')} to do</span><em>${CR(conPay(c)[0])} · ${conPay(c)[1]}</em><button class="${c.taken ? 'ghost' : 'go'}" type="button" data-take="${i}"${c.taken || full ? ' disabled' : ''}>${c.taken ? 'Taken' : full ? 'No room' : 'Take it'}</button></div>`).join('');
@@ -9594,11 +9628,12 @@ function frame_(now) {
     hud();
   }
 }
+$('crewName').addEventListener('input', e => { prog.crew = e.target.value.replace(/[<>&"]/g, '').trim().slice(0, 18); saveProg(); hubCrew(); });
 $('callsign').addEventListener('input', e => {
-  callsign = e.target.value.trim().slice(0, 16) || 'Operator';
+  callsign = e.target.value.trim().slice(0, 16) || 'Freelancer';
   try { localStorage.setItem('kessa-name', callsign); } catch (err) {}
 });
-addEventListener('keydown', e => { if (e.target && e.target.id === 'callsign') e.stopPropagation(); }, true);
+addEventListener('keydown', e => { if (e.target && (e.target.id === 'callsign' || e.target.id === 'crewName')) e.stopPropagation(); }, true);
 // lifetime service record, kept in this browser
 let stats = { matches: 0, kills: 0, bestWave: 0, waves: 0, xp: 0, time: 0 };
 try { Object.assign(stats, JSON.parse(localStorage.getItem('vp-stats')) || {}); } catch (e) {}
@@ -9634,7 +9669,7 @@ function refreshRank() {
   const rk = rankOf(prog.level);
   $('mBadge').innerHTML = badgeSVG(prog.level, 72);
   $('mRankName').textContent = `Level ${prog.level} · ${rk.title}`;
-  $('callsign').value = callsign; wallet(); $('armDot').hidden = !!prog.freed;
+  $('crewName').value = prog.crew || ''; $('callsign').value = callsign; wallet(); $('armDot').hidden = !!prog.freed;
   if (prog.level >= MAX_LEVEL) { $('mFill').style.transform = 'scaleX(1)'; $('mXp').textContent = 'Max level'; return; }
   $('mFill').style.transform = `scaleX(${prog.xp / xpNeed(prog.level)})`;
   $('mXp').textContent = `${prog.xp.toLocaleString()} / ${xpNeed(prog.level).toLocaleString()} XP`;
@@ -9643,11 +9678,11 @@ function refreshRank() {
 function renderThreat() {
   prog.tsel = Math.max(0, Math.min(prog.tmax, prog.tsel | 0)); const t = prog.tsel, wait = NET.on && !NET.host;
   for (const e of document.querySelectorAll('.thr')) {
-    e.innerHTML = wait ? '<small>The host picks the threat.</small>' : `<button class="ghost" type="button" data-t="-1" aria-label="Lower threat"${t ? '' : ' disabled'}>−</button><b>${t ? 'Threat ' + ROMAN_[t] : 'Standard'}</b><button class="ghost" type="button" data-t="1" aria-label="Raise threat"${t < prog.tmax ? '' : ' disabled'}>+</button><small>Starts at level ${10 + t * 50}${t ? ` · pays ${35 * t}% more, better finds` : ''}. ${t < prog.tmax ? '' : prog.tmax < 9 ? `Hold wave 10 here to unlock Threat ${ROMAN_[prog.tmax + 1]}.` : ''}</small>`;
+    e.innerHTML = wait ? '<small>The host picks the threat.</small>' : `<button class="ghost" type="button" data-t="-1" aria-label="Lower threat"${t ? '' : ' disabled'}>−</button><b>${t ? 'Threat ' + ROMAN_[t] : 'Standard'}</b><button class="ghost" type="button" data-t="1" aria-label="Raise threat"${t < prog.tmax ? '' : ' disabled'}>+</button><small>Starts at level ${10 + t * 50}${t ? ` · pays ${35 * t}% more, better finds` : ''}. ${t < prog.tmax ? '' : prog.tmax < 9 ? `Threat ${ROMAN_[prog.tmax + 1]} needs a licence from the war table.` : ''}</small>`;
     for (const b of e.querySelectorAll('button')) b.addEventListener('click', () => { prog.tsel = t + +b.dataset.t; saveProg(); SFX.tick(); renderThreat(); });
   }
 }
-function start(tod, seed, wx, thr = 0, wid = '') {
+function start(tod, seed, wx, thr = 0, wid = '', late = 0) {
   { const m = misOf(wid) || course().m; runMis = worldOf(m.w).map === MAP ? m : misNow(worldFor(MAP).id)[0]; } runWorld = worldOf(runMis.w); if (tod === undefined && MAP !== 'dune') tod = runMis.tod;
   leaveHub(); runThr = thr | 0;
   initAudio(); syncLoadout(); applySuit(); S.running = false;
@@ -9662,7 +9697,7 @@ function start(tod, seed, wx, thr = 0, wid = '') {
   try { $('hbGun').src = thumb(curW); } catch (e) {}
   curW = loadout.primary !== 'none' ? loadout.primary : loadout.sidearm; applyLoadout();
   $('npName').textContent = callsign;
-  newGame(); lastHud = ''; S.rep = 0; { const had = (prog.gd && prog.gd[runMis.k]) || []; S.goals = runMis.goals.map((c, i) => ({ ...c, v: 0, done: had.includes(i) ? 1 : 0, old: had.includes(i) })); } $('obMapName').textContent = $('sbMapName').textContent = runMis.n; $('obMapName').classList.toggle('ha', runMis.hot); S.tod = tod; S.seed = seed;
+  newGame(); lastHud = ''; S.rep = 0; { const had = (prog.gd && prog.gd[runMis.k]) || []; S.goals = runMis.goals.map((c, i) => ({ ...c, v: 0, done: had.includes(i) ? 1 : 0, old: had.includes(i) })); } $('obMapName').textContent = $('sbMapName').textContent = runMis.n; $('obMapName').classList.toggle('ha', runMis.hot); depTake(late); S.tod = tod; S.seed = seed;
   setWeather(wx, true); env.nextChange = MAP === 'dune' ? 1e9 : rnd(150, 240); env.flash = 0;
   if (MAP === 'dune') { S.sweep = 0; S.intermission = 9; }
   NET.lastW = 0; NET.lastI = 0;
