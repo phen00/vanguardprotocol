@@ -66,7 +66,7 @@ export class Room {
       if (path === '/api/register') {
         if (u) return json({ error: 'That username is taken.' }, 409);
         const salt = crypto.getRandomValues(new Uint8Array(16));
-        u = { name, salt: hex(salt), hash: await pbkdf2(pass, salt), created: Date.now(), profile: body.profile && JSON.stringify(body.profile).length < 16000 ? body.profile : null };
+        u = { name, salt: hex(salt), hash: await pbkdf2(pass, salt), created: Date.now(), profile: body.profile && JSON.stringify(body.profile).length < 64000 ? body.profile : null };
         await st.put(key, u);
       } else {
         const lockKey = 'f:' + name.toLowerCase(), lock = (await st.get(lockKey)) || { n: 0, t: 0 };
@@ -89,7 +89,7 @@ export class Room {
     if (path === '/api/profile' && request.method === 'GET') return json({ name: u.name, profile: u.profile || null });
     if (path === '/api/profile' && request.method === 'PUT') {
       const prof = body.profile;
-      if (!prof || typeof prof !== 'object' || JSON.stringify(prof).length > 16000) return json({ error: 'Profile too large.' }, 400);
+      if (!prof || typeof prof !== 'object' || JSON.stringify(prof).length > 64000) return json({ error: 'Profile too large.' }, 400);
       u.profile = prof; u.saved = Date.now(); await st.put(t.u, u);
       return json({ ok: true, saved: u.saved });
     }

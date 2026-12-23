@@ -16,6 +16,13 @@ A pixel-art sci-fi co-op horde shooter that runs in the browser, for one to four
 
 Runs are put together from a seed, with different routes, objectives, twists and side jobs each time. The weekly contract is the exception: one mission, the same for everybody, with three odd rules and a one-off reward.
 
+## The ship, exotics and prestige
+
+- **The ship** starts nearly empty. Hire people and pay for eight rooms, and they open the rest of the game: planets, gun types, crates, talent rings, the workbench, medgel, contracts and trophies.
+- **Exotics** are 38 one-of-a-kind guns and pieces of gear, one worn at a time. Each comes from a single boss or set piece, with a tiny chance to drop and a trail that makes one certain in the end.
+- **Prestige** at level 100 takes you back to level 1. Gear level is its own climb and stays, along with the ship and credits.
+- **Character screen**: press C on the ship or in the middle of a mission to change what you are wearing.
+
 ## Play
 
 Open https://vanguard-protocol.pages.dev in Chrome or Edge, or open `site/index.html` directly.
