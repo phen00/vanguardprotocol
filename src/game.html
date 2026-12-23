@@ -916,7 +916,7 @@ body, button, input { font-weight: 400 !important; }
 .thr { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; } .thr b { font: 22px/1 var(--display); color: var(--bone); min-width: 104px; text-align: center; } .thr small { flex-basis: 100%; font: 16px/1.25 var(--mono); color: var(--k6); } #game .thr .ghost { padding: 8px 14px; } .thr button:disabled { opacity: .35; pointer-events: none; } #game .stbtn .fav { color: var(--amber); } .stbtn i { font: 700 16px/1 sans-serif; } .fvn { margin: 2px 0 0; font: 16px/1.25 var(--mono); color: var(--k6); }
 .gt.tick { outline: 3px solid var(--amber); outline-offset: 1px; } .gt.tick::after { content: '✓'; position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; display: grid; place-items: center; background: var(--amber); color: #14101c; font: 700 14px/1 sans-serif; } .gt.na { opacity: .4; }
 .stmain { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; } .stgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 11px; padding: 4px; } .stnone { font: 18px/1.3 var(--mono); color: var(--k6); margin: 0; grid-column: 1 / -1; } .stbtn { display: grid; gap: 9px; margin-top: 12px; } #game .stbtn button { width: 100%; display: flex; justify-content: center; gap: 8px; }
-.crates { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; } .crc { background: var(--k2); box-shadow: var(--frame); padding: 18px 16px; display: grid; justify-items: center; gap: 8px; text-align: center; align-content: start; } .crc img { width: 102px; height: 78px; image-rendering: pixelated; } .crc b { font: 25px/1 var(--display); color: var(--bone); } .crc p { margin: 0; font: 16px/1.25 var(--mono); color: var(--k6); min-height: 60px; } .crc .go { width: 100%; } .crc .go[aria-disabled] { filter: grayscale(.8) brightness(.7); } .crc.free { background: #321a1b; } 
+.crc.gift .gi { width: 176px; height: 78px; } .crates { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; } .crc { background: var(--k2); box-shadow: var(--frame); padding: 18px 16px; display: grid; justify-items: center; gap: 8px; text-align: center; align-content: start; } .crc img { width: 102px; height: 78px; image-rendering: pixelated; } .crc b { font: 25px/1 var(--display); color: var(--bone); } .crc p { margin: 0; font: 16px/1.25 var(--mono); color: var(--k6); min-height: 60px; } .crc .go { width: 100%; } .crc .go[aria-disabled] { filter: grayscale(.8) brightness(.7); } .crc.free { background: #321a1b; } 
 .crate { position: absolute; inset: 0; z-index: 60; background: rgba(8,7,14,.95); display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 24px; overflow: auto; padding: 24px 12px; pointer-events: auto; } .crate[hidden] { display: none; } .cbox { position: relative; z-index: 1; } .cbox img { width: 238px; height: 182px; image-rendering: pixelated; filter: drop-shadow(0 0 34px var(--rc)); } .crate.jolt .cbox { animation: jolt .32s steps(8); } @keyframes jolt { 0% { transform: translate(0, -20px) rotate(-5deg); } 30% { transform: translate(9px, 0) rotate(4deg); } 60% { transform: translate(-7px, -5px) rotate(-3deg); } 100% { transform: none; } } .crays { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax; opacity: 0; background: repeating-conic-gradient(var(--rc) 0 5deg, transparent 5deg 18deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 46%); mask: radial-gradient(circle, #000 0, transparent 46%); pointer-events: none; } .crate.open .crays { opacity: .2; animation: rays 40s linear infinite; } @keyframes rays { to { transform: rotate(360deg); } } .crate.open .cbox { animation: cburst .3s steps(6) forwards; margin: -70px 0; } @keyframes cburst { 40% { transform: scale(1.5); filter: brightness(4); } 100% { transform: scale(0); } }
 .cout { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; z-index: 1; } .cout:empty { display: none; } .ccell { width: 256px; animation: ccell .26s steps(6); } @keyframes ccell { 0% { transform: scaleX(0); filter: brightness(5); } 100% { transform: none; } } .cskip { font: 17px var(--mono); color: var(--k5); z-index: 1; } .crate .go { z-index: 1; }
 #mtoast { position: absolute; left: 50%; bottom: 34px; z-index: 70; transform: translateX(-50%); background: var(--k0); color: var(--bone); font: 19px/1.2 var(--mono); padding: 12px 18px; box-shadow: 0 0 0 3px var(--rust); opacity: 0; pointer-events: none; max-width: 90vw; } #mtoast.on { animation: mtoast 3.2s steps(20); } @keyframes mtoast { 0%, 100% { opacity: 0; } 8%, 85% { opacity: 1; } }
@@ -1057,7 +1057,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.12.6 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.12.7 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -3650,11 +3650,24 @@ function updateSteam(dt) {
   for (const p of steam) { p.t += dt; p.s.position.x += p.vx * dt; p.s.position.y += p.vy * dt; p.s.scale.setScalar(0.035 + p.t * 0.1); p.s.material.opacity = Math.max(0, 0.34 * (1 - p.t / 0.9)); if (p.t > 0.9) gun.remove(p.s); }
   steam = steam.filter(p => p.t <= 0.9);
 }
+// the very end of whatever is fitted to the gun: the middle of its foremost points
+function gunTip(model) {
+  model.updateMatrixWorld(true); const inv = model.matrixWorld.clone().invert(), v = new T.Vector3(), P = []; let z0 = 1e9;
+  model.traverse(o => { if (!o.isMesh || !o.visible || !o.geometry.attributes.position || (o.material.transparent && o.material.opacity < 0.5)) return; const A = o.geometry.attributes.position, m = inv.clone().multiply(o.matrixWorld); for (let i = 0; i < A.count; i++) { v.fromBufferAttribute(A, i).applyMatrix4(m); if (Math.abs(v.x) > 0.05) continue; if (v.z < z0) z0 = v.z; if (v.z < -0.2) P.push(v.x, v.y, v.z); } });
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < P.length; i += 3) if (P[i + 2] < z0 + 0.012) { x0 = Math.min(x0, P[i]); x1 = Math.max(x1, P[i]); y0 = Math.min(y0, P[i + 1]); y1 = Math.max(y1, P[i + 1]); }
+  return z0 < 1e8 && x1 >= x0 ? new T.Vector3((x0 + x1) / 2, (y0 + y1) / 2, z0) : new T.Vector3(0, 0.01, model.userData.muzzle);
+}
+// The gun is drawn by its own camera, so a point on it has to be moved to the place in the world that covers the same spot on the screen
+function muzzleAt(out = new T.Vector3()) {
+  cam.updateMatrixWorld(); if (!gunModel) return out.set(0.18, -0.16, -0.7).applyMatrix4(cam.matrixWorld);
+  gun.updateMatrixWorld(true); out.copy(gunModel.userData.tip || (gunModel.userData.tip = gunTip(gunModel))); gunModel.localToWorld(out); const d = Math.max(0.25, -out.clone().applyMatrix4(gunCam.matrixWorldInverse).z); out.project(gunCam);
+  const h = Math.tan(cam.fov * Math.PI / 360) / (cam.zoom || 1); return out.set(out.x * h * cam.aspect * d, out.y * h * d, -d).applyMatrix4(cam.matrixWorld);
+}
 function equipViewmodel(id, att) {
   if (gunModel) gun.remove(gunModel);
   gunModel = makeGun(id, att); gun.add(gunModel); try { const it = gunItem(id); if (it) tintGun(gunModel, gearOf(it).fin); } catch (e) {} attachHands(gunModel, id);
   try { if (typeof prog !== 'undefined') updateWeaponBar(); } catch (e) {}
-  flash.position.set(0, 0.01, gunModel.userData.muzzle - 0.06);
+  { const t = gunModel.userData.tip = gunTip(gunModel); flash.position.set(t.x, t.y, t.z - 0.05); }
   GUN_ADS = new T.Vector3(0, -gunModel.userData.sightY - (id === 'breaker' || id === 'hail' || id === 'lancer' || id === 'longshot' || (id === 'wasp' && att.optic !== 'reflex') || ((att.optic || 'iron') === 'iron' && id === 'vk9') ? 0 : 0.012), gunModel.userData.adsZ || (att.optic === 'acog' ? -0.26 : -0.34));
 }
 equipViewmodel('vk9', {});
@@ -4701,7 +4714,7 @@ function tryFire() {
   const cone = (P.visT > 0 ? 0 : 1) * (1 + (P.ads > 0.5 ? 0 : (P.bloom || 0) * 0.45)) * (GS.pellets > 1 ? (P.ads > 0.5 ? 0.045 : 0.06) : (P.ads > 0.5 ? 0.004 : (moving ? 0.03 : 0.016) * (GS.hipMul || 1)) * GS.spreadMul) * (1 - 0.3 * P.ch);
   cam.updateMatrixWorld();
   const targets = [].concat(...enemies.map(e => e.hit));
-  gun.updateMatrixWorld(true); const start = gunModel ? gunModel.localToWorld(new T.Vector3(0, 0.01, gunModel.userData.muzzle)).applyQuaternion(cam.quaternion).add(cam.position) : new T.Vector3(0.18, -0.16, -0.7).applyQuaternion(cam.quaternion).add(cam.position);
+  const start = muzzleAt();
   P.mz = start; const hitsOn = new Map(), shOn = new Map();
   const tw = has('twin') && Math.random() < 0.2 ? GS.pellets : 0, full = GS.pellets + tw, nx = GS.fx === 'split' ? (GS.pellets > 1 ? 4 : 2) : 0, lk = has('omen2') && Math.random() < 0.05 ? 8 : 1; let wall = null; if (tw) setTimeout(() => S && S.running && SFX.shot(1.15), 70);
   for (let i = 0; i < full + nx; i++) {
@@ -5754,12 +5767,12 @@ function halo_(e, c) {
 }
 function updateZaps(dt) {
   for (let i = halos.length - 1; i >= 0; i--) { const h = halos[i], e = h.e; h.t += dt; if (h.t > 0.6) { scene.remove(h.m, h.n); halos.splice(i, 1); continue; } const k = 1 - h.t / 0.6, w = e.D.scale, y = e.y + 1.05 * w, f = 0.88 + Math.random() * 0.24; h.m.position.set(e.x, y, e.z); h.n.position.set(e.x, y + 0.1, e.z); h.m.scale.set(3.5 * w * f, 4 * w * f, 1); h.n.scale.set(1.8 * w * f, 2.3 * w * f, 1); h.m.material.opacity = 0.85 * Math.min(1, k * 1.7); h.n.material.opacity = 0.7 * k * k; if (Math.random() < dt * 34) spark(e.x + rnd(-0.8, 0.8) * w, y + rnd(-0.8, 1) * w, e.z + rnd(-0.8, 0.8) * w, Math.random() < 0.5 ? 0x4a5cff : 0x9fd0ff, 1, 0.7, 1.2); }
-  for (let i = zaps.length - 1; i >= 0; i--) { const z = zaps[i]; z.t += dt; if (z.o) z.a.copy(z.o).applyMatrix4(cam.matrixWorld); if (z.t > 0.52) { scene.remove(z.m); z.m.geometry.dispose(); z.m.material.dispose(); zaps.splice(i, 1); continue; } for (const [e, p] of [[z.A, z.a], [z.B, z.b]]) if (e && !e.dead) p.set(e.x, e.y + 1.2 * e.D.scale, e.z); if ((z.k -= dt) <= 0) { z.k = 0.045; zapDraw(z); } }
+  for (let i = zaps.length - 1; i >= 0; i--) { const z = zaps[i]; z.t += dt; if (z.o) muzzleAt(z.a); if (z.t > 0.52) { scene.remove(z.m); z.m.geometry.dispose(); z.m.material.dispose(); zaps.splice(i, 1); continue; } for (const [e, p] of [[z.A, z.a], [z.B, z.b]]) if (e && !e.dead) p.set(e.x, e.y + 1.2 * e.D.scale, e.z); if ((z.k -= dt) <= 0) { z.k = 0.045; zapDraw(z); } }
 }
 const mid = e => new T.Vector3(e.x, e.y + 1.2 * e.D.scale, e.z);
 function zap(a, e, d, c) { const b = mid(e); jag(a, b, c, null, e); fxNet('z', [a.x, a.y, a.z, b.x, b.y, b.z]); play('sh.hit', { at: b, g: 0.45, rate: 1.7, ref: 9, max: 60, cap: 3 }); strike(e, d); }
 function chain(e, d, n, r = 10, keep = 0.88) {   // from one to the next, a beat apart, never the same one twice
-  let from = e; const seen = new Set([e]); if (S.p.mz) { const b = mid(e); jag(S.p.mz, b, undefined, null, e); cam.updateMatrixWorld(); zaps[zaps.length - 1].o = cam.worldToLocal(S.p.mz.clone()); fxNet('z', [S.p.mz.x, S.p.mz.y, S.p.mz.z, b.x, b.y, b.z]); }
+  let from = e; const seen = new Set([e]); if (S.p.mz) { const b = mid(e); jag(S.p.mz, b, undefined, null, e); zaps[zaps.length - 1].o = 1; fxNet('z', [S.p.mz.x, S.p.mz.y, S.p.mz.z, b.x, b.y, b.z]); }
   for (let i = 0; i < n; i++) {
     const o = enemies.filter(q => !q.dead && !seen.has(q) && Math.hypot(q.x - from.x, q.z - from.z) < r).sort((p, q) => Math.hypot(p.x - from.x, p.z - from.z) - Math.hypot(q.x - from.x, q.z - from.z))[0]; if (!o) break;
     seen.add(o); const F = from, a = mid(from), dm = d; d *= keep; from = o; const hop = () => { const p = F.dead ? a : mid(F), b = mid(o); jag(p, b, undefined, F, o); fxNet('z', [p.x, p.y, p.z, b.x, b.y, b.z]); play('sh.hit', { at: b, g: 0.6, rate: 1.45 + i * 0.12, ref: 10, max: 70, cap: 4 }); strike(o, dm); };
@@ -6062,11 +6075,17 @@ const crateSpr = c => { const k = 'crate' + c; if (gTex[k]) return gTex[k]; cons
 const shopItems = () => { const R = mulb(prog.gear.shop | 0), W = ODDS.shop; return [0, 1, 2, 3].map(j => { let x = R() * 100, r = 1; for (; r < 4; r++) { x -= W[r]; if (x < 0) break; } const k = R() < 0.5 ? 0 : 1 + (R() * 6 | 0), it = { k, b: R() * (k ? 3 : 6) | 0, r, l: Math.max(LV0, (prog.gear.slv || LV0) - 2 + r * 2), s: 1 + (R() * 2e9 | 0), a: 1 + (R() * 2e9 | 0), f: 1 + (R() * 2e9 | 0), u: 0 }; return { it, p: gVal(it) * 5, gone: (prog.gear.sold || []).includes(j), j }; }); };
 function newShop() { prog.gear.shop = Math.random() * 1e9 | 0; prog.gear.sold = []; prog.gear.slv = Math.round(bestLvl()); }
 let mkSel = null;
+// everybody's first special gun: an uncommon Arc SMG, free once you reach level 2. The seed is the first that comes out as Arc
+const GIFT_LV = 2; let giftSeed = 0;
+const giftDue = () => !prog.gift && prog.level >= GIFT_LV;
+function giftItem(l) { const it = { k: 0, b: 1, r: 1, l: l || LV0, s: giftSeed || 1, a: 4242, f: 77, u: 0 }; if (!giftSeed) { while (gearOf(it).el !== 'shock') it.s++; giftSeed = it.s; } return it; }
+function giftTake() { if (!giftDue() || !stashRoom(1)) return; const it = giftItem(Math.max(LV0, Math.round(bestLvl()))); it.i = prog.gear.n++; it.nw = 1; prog.gift = 1; prog.gear.it.push(it); saveProg(); SFX.level(); play('loot.rare', { bus: 'ui', g: 0.8 }); toast_(`${gearOf(it).name} is in your stash.`); renderMarket(); }
 function renderMarket() {
   wallet(); const box = $('mPanel'), off = shopItems(), sel = off.find(o => o.j === mkSel && !o.gone);
-  box.innerHTML = `<div class="crates">${CRATES.filter(c => !c.free || !prog.freed).map(c => `<div class="crc${c.free ? ' free' : ''}"><img alt="" src="${crateSpr(c.c)}"><b>${c.n}</b><p>${c.d}</p><button class="go" type="button" data-c="${c.id}"${prog.cr < c.p ? ' aria-disabled="true"' : ''}>${c.free ? 'Open' : CR(c.p)}</button></div>`).join('')}</div>
+  box.innerHTML = `<div class="crates">${prog.gift ? '' : `<div class="crc gift${giftDue() ? ' free' : ''}">${gIcon(giftItem())}<b>${gearOf(giftItem()).name}</b><p>On the house at level ${GIFT_LV}. Its lightning jumps from one enemy to the next.</p><button class="go" type="button" id="mkGift"${giftDue() ? '' : ' disabled'}>${giftDue() ? 'Claim free' : `Reach level ${GIFT_LV}`}</button></div>`}${CRATES.filter(c => !c.free || !prog.freed).map(c => `<div class="crc${c.free ? ' free' : ''}"><img alt="" src="${crateSpr(c.c)}"><b>${c.n}</b><p>${c.d}</p><button class="go" type="button" data-c="${c.id}"${prog.cr < c.p ? ' aria-disabled="true"' : ''}>${c.free ? 'Open' : CR(c.p)}</button></div>`).join('')}</div>
     <div class="stbar"><span>On the shelf · changes after every run</span><button class="ghost" id="mkRe" type="button">New stock · ${CR(5000)}</button></div>
     <div class="stmain"><div class="stgrid shelf">${off.map(o => o.gone ? '<div class="gt none"><span>Sold</span></div>' : tile(o.it, o.j === mkSel ? 'sel' : '', `<em>${CR(o.p)}</em>`).replace('data-i=""', `data-j="${o.j}"`)).join('')}</div><div class="stside">${sel ? itemCard(sel.it, { cmp: 1 }) + `<div class="stbtn"><button class="go" id="mkBuy" type="button">Buy · ${CR(sel.p)}</button></div>` : '<p class="stnone">Pick something from the shelf to compare it with what you wear.</p>'}</div></div>`;
+  { const b = $('mkGift'); if (b) b.addEventListener('click', giftTake); }
   for (const b of box.querySelectorAll('[data-c]')) b.addEventListener('click', () => openCrate(CRATES.find(c => c.id === b.dataset.c)));
   for (const b of box.querySelectorAll('[data-j]')) b.addEventListener('click', () => { mkSel = +b.dataset.j; renderMarket(); });
   $('mkRe').addEventListener('click', () => { if (pay(5000)) { newShop(); mkSel = null; saveProg(); renderMarket(); } });
@@ -6334,7 +6353,7 @@ function gainXP(amount) {
     setTimeout(() => {
       banner(rk.g === 1 || lv >= MAX_LEVEL ? `New name: ${rk.name}` : rk.title, `Level ${lv} · 1 talent point`, 2.6);
       $('banner').insertAdjacentHTML('afterbegin', `<div class="bb">${badgeSVG(lv, 64)}</div>`);
-      SFX.level(); updateTalBar();
+      SFX.level(); updateTalBar(); if (lv === GIFT_LV && !prog.gift) omen('The quartermaster is holding a gun for you. No charge..');
     }, 400);
   }
   saveProg();
@@ -9478,7 +9497,7 @@ function buildHub() {
   for (const [pal, path] of [['deck', [[-9, -14], [-8.5, -33], [-9, -20], [-9.5, -12]]], ['deck2', [[9, -34], [9, -24], [8.6, -12], [9.2, -28]]], ['deck', [[-10, 14.5], [-9.6, 3], [-9.5, -9], [-10, 4]]]]) { const M = hubFolk(CREW[pal]); M.ph0 = Math.random() * 6; M.path = path; M.pi = 0; M.x = path[0][0]; M.z = path[0][1]; M.wait = Math.random() * 4; M.f = 0; hub.folk.push(M); }
   hub.stations = [
     { id: 'gear', x: -12, z: 9, r: 3.4, n: 'Armoury', hot: () => bestItems().length > 0, why: () => `${bestItems().length} better ${bestItems().length > 1 ? 'items' : 'item'} to put on` },
-    { id: 'crates', x: -12, z: -4, r: 3.2, n: 'Quartermaster', hot: () => !prog.freed, why: () => 'A free crate is waiting' },
+    { id: 'crates', x: -12, z: -4, r: 3.2, n: 'Quartermaster', hot: () => !prog.freed || giftDue(), why: () => prog.freed ? 'A free gun is waiting' : 'A free crate is waiting' },
     { id: 'board', x: 12.4, z: 9, r: 3.2, n: 'Contracts', hot: () => prog.con.length < 3, why: () => `${3 - prog.con.length} free ${prog.con.length === 2 ? 'slot' : 'slots'}` },
     { id: 'squad', x: 12, z: -4, r: 3.2, n: 'Squad comms', why: () => NET.on ? `Room ${NET.room} · ${NET.peers.size + 1} of 4` : '' },
     { id: 'mission', x: 0, z: 2.5, r: 3.6, n: 'Mission table', why: () => course().m.n },
