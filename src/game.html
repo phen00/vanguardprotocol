@@ -1073,7 +1073,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.17.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.17.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -3676,7 +3676,7 @@ const GS = Object.assign({ spreadMul: 1, fov: 46, sens: 0.45, optic: 'iron' }, W
 // Two armoured arms with fully jointed hands. A pose says where the palm is, which way the fingers point, which way the
 // palm faces and how far each joint curls; animations blend between poses, and the elbows are solved every frame.
 const HM = {
-  glove: new T.MeshLambertMaterial({ color: 0x4b545e }), pad: new T.MeshLambertMaterial({ color: 0x2c3238 }), plate: new T.MeshLambertMaterial({ color: 0x98a3ad }),
+  glove: new T.MeshLambertMaterial({ color: 0x2b364a }), pad: new T.MeshLambertMaterial({ color: 0x141922 }), plate: new T.MeshLambertMaterial({ color: 0x98a3ad }),
   shell: new T.MeshLambertMaterial({ color: 0xcfd5da }), trim: new T.MeshLambertMaterial({ color: 0xd9622b })
 };
 function handFinish() { for (const [m, r, me] of [[HM.glove, 0.86, 0], [HM.pad, 0.92, 0], [HM.plate, 0.42, 0.4], [HM.shell, 0.34, 0.05], [HM.trim, 0.42, 0.05]]) if (m.isMeshStandardMaterial) { m.roughness = r; m.metalness = me; m.envMapIntensity = 0.9; } }
@@ -3698,11 +3698,12 @@ function buildHand(side) {
   box(0.034, 0.024, 0.052, -0.024, -0.007, 0.018, HM.glove, 0.0115, 0, 0.45);                                                      // ball of the thumb
   box(0.058, 0.004, 0.05, 0.002, -0.0135, -0.004, HM.pad, 0.0018);                                                                // palm pad
   { const k = gunKit(h); k.S([[-0.03, 0.01], [0.026, 0.01], ['q', 0.034, 0.0165, 0.024, 0.02], ['q', -0.012, 0.025, -0.034, 0.02], [-0.038, 0.013]], 0.064, HM.shell, { bev: 0.006 }); k.S([[-0.022, 0.018], [0.012, 0.0208], [0.012, 0.0235], [-0.022, 0.0235]], 0.012, HM.trim, { bev: 0.0015 }); }   // back plate
+  for (let i = 0; i < 4; i++) box(0.0165, 0.0095, 0.019, -0.0295 + i * 0.0193, 0.0125, -0.0385 + Math.abs(i - 1.2) * 0.0018, HM.shell, 0.0035, 0.16); box(0.07, 0.0075, 0.007, -0.0005, 0.0135, -0.0255, HM.trim, 0.0025); box(0.064, 0.0365, 0.012, 0.002, 0, 0.0475, HM.pad, 0.005); box(0.02, 0.006, 0.014, 0.006, 0.0195, 0.0475, HM.trim, 0.002);
   const fingers = FINGERS.map(([x, z, a, b, c, r]) => { const J = [new T.Group(), new T.Group(), new T.Group()]; J[0].position.set(x, 0.001, z); h.add(J[0]); J[1].position.z = -a; J[0].add(J[1]); J[2].position.z = -b; J[1].add(J[2]);
-    fseg(J[0], a, r * 1.04, r * 0.97, HM.glove, HM.plate); fseg(J[1], b, r * 0.96, r * 0.9, HM.glove, HM.plate); fseg(J[2], c - r * 0.5, r * 0.9, r * 0.78, HM.pad);
+    fseg(J[0], a, r * 1.04, r * 0.97, HM.glove, HM.plate); fseg(J[1], b, r * 0.96, r * 0.9, HM.glove, HM.plate); fseg(J[2], c - r * 0.5, r * 0.9, r * 0.78, HM.pad); for (const [q, l] of [[J[0], a], [J[1], b]]) { const sm = new T.Mesh(new T.TorusGeometry(r * 0.97, r * 0.09, 5, 16), HM.pad); sm.position.z = -l * 0.96; q.add(sm); }
     const kn = new T.Mesh(new T.SphereGeometry(r * 1.2, 14, 10), HM.plate); kn.position.set(0, r * 0.42, 0); kn.scale.set(0.95, 0.72, 1.1); J[0].add(kn); return J; });
   const th = [new T.Group(), new T.Group(), new T.Group()]; th[0].rotation.order = 'YXZ'; th[0].position.set(-0.03, -0.006, 0.014); h.add(th[0]); th[1].position.z = -0.036; th[0].add(th[1]); th[2].position.z = -0.03; th[1].add(th[2]);
-  fseg(th[0], 0.036, 0.0128, 0.0112, HM.glove); fseg(th[1], 0.03, 0.0112, 0.0102, HM.glove, HM.plate); fseg(th[2], 0.019, 0.0102, 0.0086, HM.pad);
+  fseg(th[0], 0.036, 0.0128, 0.0112, HM.glove); fseg(th[1], 0.03, 0.0112, 0.0102, HM.glove); { const c = new T.Mesh(roundBox(0.013, 0.004, 0.017, 0.05, 0.0018), HM.plate); c.position.set(0, 0.0098, -0.012); th[1].add(c); const e = new T.Mesh(roundBox(0.017, 0.006, 0.02, 0.05, 0.0025), HM.pad); e.position.set(0, 0.0105, -0.018); th[0].add(e); } fseg(th[2], 0.019, 0.0102, 0.0086, HM.pad);
   // forearm (from the wrist, along +z) and upper arm: undersuit, moulded guard, cuff ring
   const mk = (len, r0, r1, armour) => { const g = new T.Group(), K = gunKit(g); K.V([[0, r0 * 0.8], [0.006, r0], [len * 0.35, (r0 + r1) / 2 * 1.06], [len, r1], [len + 0.02, r1 * 0.7]].map(([a, b]) => [-a, b]).reverse(), HM.glove, 0);
     if (armour) { K.V([[0.012, r0 * 1.0], [0.014, r0 * 1.16], [0.034, r0 * 1.2], [0.037, r0 * 1.02]].map(([a, b]) => [-a, b]).reverse(), HM.plate, 0); K.V([[0.04, r0 * 1.02], [0.041, r0 * 1.12], [0.048, r0 * 1.14], [0.05, r0 * 1.03]].map(([a, b]) => [-a, b]).reverse(), HM.trim, 0);
@@ -6630,7 +6631,7 @@ function renderRoom(dt) {
     let v = 0; vlt.seq.forEach((q, j) => { const k = cl((t - q.a) / (q.b - q.a)); if (k > 0) v = q.from + q.v * k; if (k > 0 && j > vlt.ln) { vlt.ln = j; const L = $('crL'); for (const e of L.children) e.classList.remove('on'); const d = document.createElement('div'); d.className = 'on' + (q.v < 0 ? ' neg' : '') + (q.bd ? ' bd' : ''); d.innerHTML = `<span>${q.n}</span><b></b>`; L.append(d); if (j) play(q.v < 0 ? 'ui.deny' : 'objective', { bus: 'ui', g: q.v < 0 ? 0.5 : 0.28, rate: 0.9 + j * 0.05 }); } if (k > 0 && $('crL').children[j]) { const b = $('crL').children[j].lastChild, s = (q.v < 0 ? '−' : '+') + CR(Math.abs(q.v) * k); if (b.textContent !== s) b.textContent = s; } });
     const s = CR(v); if (s !== vlt.shown) { vlt.shown = s; $('crN').textContent = s; } if (t >= vlt.end + (vlt.tot > 0 ? 0.12 : 0.6)) roomEnd();
   }
-  for (const [j, M] of vlt.folk.entries()) { const w = Math.sin(t * 1.5 + j * 2); M.up.rotation.x = 0.05 + w * 0.015; M.up.position.y = 1.2 + w * 0.005; M.head.rotation.x = 0.16; M.head.rotation.y = Math.sin(t * 0.4 + j) * 0.15; }
+  for (const [j, M] of vlt.folk.entries()) { const w = Math.sin(t * 1.5 + j * 2); standIdle(M, t, Math.max(0.001, dt), 1, [1, 0, 3, 2][j]); M.arms.forEach(armSolve); M.head.rotation.x = 0.2 + w * 0.01; M.head.rotation.y *= 0.5; }
   // camera: starts on the case, drifts in, and steps aside for the report
   if (Math.abs(C.aspect - W / H) > 0.001) C.aspect = W / H; C.fov = wide ? 40 : 74; vlt.side = (vlt.side || 0) + ((cd ? 1 : 0) - (vlt.side || 0)) * Math.min(1, dt * 3.2); if (!cd && t < 0.1) vlt.side = 0; vlt.kick = Math.max(0, vlt.kick - dt * 2.6);
   const p = ease(cl(t / Math.max(2.5, vlt.end))), in_ = 3.7 - p * 0.75 - vlt.kick * 0.12, x = -0.55 + p * 0.55 + Math.sin(t * 0.22) * 0.1; C.position.set(x, 2.02 - p * 0.05 + vlt.kick * 0.02 * Math.sin(t * 60), in_); C.up.set(0, 1, 0); C.lookAt(-0.35 + p * 0.35, wide ? 1.02 : 1.05, 0); if (wide) C.setViewOffset(W, H, W * 0.235 * ease(vlt.side), H * 0.05, W, H); else C.setViewOffset(W, H, 0, H * (0.02 + 0.27 * ease(vlt.side)), W, H); C.updateProjectionMatrix();
@@ -8142,7 +8143,10 @@ function allyGeo(pal, f, gear) {
   for (const m of [-1, 1]) t.P([[-0.125, 0.33], [-0.1, 0.42], [-0.02, 0.462], [0.06, 0.44], [0.128, 0.34], [0.112, 0.33], [0.05, 0.415], [-0.02, 0.436], [-0.085, 0.4], [-0.108, 0.33]], 0.05, armour ? W : RG, { x: m * 0.1 * w, bev: 0.006 }); for (let q = -1; q < 2; q++) t.add(roundBox(0.066, 0.12, 0.042, 1, 0.012), K, { x: q * 0.076, y: 0.12, z: 0.146 }).add(roundBox(0.07, 0.035, 0.048, 1, 0.01), O, { x: q * 0.076, y: 0.17, z: 0.147 }); t.add(roundBox(0.05, 0.085, 0.034, 1, 0.01), K, { x: -0.115 * w, y: 0.29, z: 0.14 }).C(0.006, 0.11, K, { x: -0.13 * w, y: 0.37, z: 0.138 }).add(bx(0.1, 0.035, 0.01), O, { x: 0.075 * w, y: 0.29, z: 0.15 });
   for (const m of [-1, 1]) { t.add(new T.SphereGeometry(0.088, 16, 12), S_, { x: m * (0.232 * w + 0.04), y: 0.352, sx: 1.02, sy: 1.02, sz: 0.98 }); if (m > 0) t.add(roundBox(0.02, 0.064, 0.064, 1, 0.006), O, { x: m * (0.232 * w + 0.124), y: 0.362, rz: -m * 0.12 }); }
   // sleeves, elbow pads, gloves with fingers wrapped round something
-  N_('upper').L([[0, 0.07, 0.07], [0.08, 0.066, 0.068], [0.16, 0.06, 0.061], [0.22, 0.062, 0.063], [0.28, 0.054, 0.054]], S_, { rx: 1.5708, n: 2.1 }); const fo = N_('fore').L([[-0.03, 0.05, 0.05], [0.02, 0.058, 0.057], [0.1, 0.053, 0.053], [0.2, 0.044, 0.044], [0.215, 0.05, 0.05], [0.24, 0.05, 0.05]], S_, { rx: 1.5708, n: 2.1 }).L([[-0.035, 0.048, 0.05], [-0.01, 0.063, 0.064], [0.045, 0.06, 0.062], [0.06, 0.05, 0.05]], RG, { rx: 1.5708, n: 3 }).L([[0.225, 0.04, 0.04], [0.26, 0.05, 0.034], [0.32, 0.054, 0.036], [0.345, 0.05, 0.034]], BT, { rx: 1.5708, n: 2.8 }); for (let q = 0; q < 4; q++) fo.L([[0, 0.0125, 0.0135], [0.04, 0.0125, 0.0135], [0.06, 0.008, 0.009, 0, -0.012]], BT, { rx: 1.5708, x: -0.037 + q * 0.0245, z: 0.335, seg: 8 }); fo.L([[0, 0.014, 0.014], [0.05, 0.012, 0.012], [0.065, 0.007, 0.007]], BT, { rx: 1.5708, ry: 0.5, x: 0.046, z: 0.27, seg: 8 });
+  N_('upper').L([[0, 0.07, 0.07], [0.08, 0.066, 0.068], [0.16, 0.06, 0.061], [0.22, 0.062, 0.063], [0.28, 0.054, 0.054]], S_, { rx: 1.5708, n: 2.1 }); const fo = N_('fore').L([[-0.03, 0.05, 0.05], [0.02, 0.058, 0.057], [0.1, 0.053, 0.053], [0.2, 0.044, 0.044], [0.215, 0.05, 0.05], [0.24, 0.05, 0.05]], S_, { rx: 1.5708, n: 2.1 }).L([[-0.035, 0.048, 0.05], [-0.01, 0.063, 0.064], [0.045, 0.06, 0.062], [0.06, 0.05, 0.05]], RG, { rx: 1.5708, n: 3 }).L([[0.222, 0.042, 0.042], [0.236, 0.05, 0.05], [0.262, 0.05, 0.05], [0.268, 0.036, 0.034]], BT, { rx: 1.5708, n: 2.4 });
+  for (const [k, C1, C2, C3, tb] of [['handR', 0.42, 0.55, 0.4, 0.35], ['handG', 1.15, 1.35, 0.9, 0.9], ['handF', 0.08, 0.14, 0.1, 0.2]]) { const h = N_(k), sg = (x, y, z, a, l, r, ry = 0) => h.add(roundBox(r * 2, r * 1.9, l + r * 1.1, 1, r * 0.72), BT, { x, y: y - Math.sin(a) * l / 2, z: z + Math.cos(a) * l / 2, rx: a, ry, ord: 'YXZ' });
+    h.add(roundBox(0.088, 0.04, 0.092, 1, 0.017), BT, { y: 0, z: 0.04 }).add(roundBox(0.074, 0.018, 0.066, 1, 0.008), RG, { y: 0.021, z: 0.04 }).add(roundBox(0.062, 0.012, 0.02, 1, 0.004), O, { y: 0.029, z: 0.052 }); for (let q = 0; q < 4; q++) { const L_ = [0.034, 0.039, 0.037, 0.03][q], x = -0.0325 + q * 0.0217, r = 0.0108; let y = 0.002, z = 0.082, a = C1 + q * 0.04; for (const [l, c] of [[L_, C2], [L_ * 0.74, C3], [L_ * 0.6, 0]]) { sg(x, y, z, a, l, r); y -= Math.sin(a) * l; z += Math.cos(a) * l; a += c; } }
+    { let x = -0.042, y = -0.012, z = 0.022; const a = tb * 0.75; sg(x - 0.004, y, z, a * 0.7, 0.036, 0.0128, -0.5 + tb * 0.35); x -= 0.014 - tb * 0.012; y -= Math.sin(a * 0.7) * 0.036; z += 0.03; sg(x, y, z, a, 0.032, 0.0115, tb * 0.5); } }
   // cargo trousers, knee pads, laced boots
   for (const [k, m] of [['legL', -1], ['legR', 1]]) { N_(k).L([[0.05, 0.075, 0.095], [-0.03, 0.094, 0.108], [-0.16, 0.088, 0.098], [-0.32, 0.072, 0.08], [-0.44, 0.066, 0.072]], PT, { n: 2.15 }).add(roundBox(0.035, 0.14, 0.12, 1, 0.014), cl(PT, 0x000000, 0.16), { x: m * 0.092, y: -0.2, rz: m * 0.05 }).add(roundBox(0.04, 0.035, 0.125, 1, 0.01), cl(PT, 0x000000, 0.3), { x: m * 0.094, y: -0.138, rz: m * 0.05 }); if (m > 0) N_.h = b[k].L([[-0.1, 0.1, 0.112], [-0.105, 0.102, 0.114], [-0.13, 0.1, 0.112]], BT, { n: 2.2 });
     N_(k + 'k').L([[0.05, 0.066, 0.072], [-0.04, 0.066, 0.072, 0, -0.004], [-0.14, 0.07, 0.08, 0, -0.012], [-0.24, 0.064, 0.072, 0, -0.008], [-0.27, 0.058, 0.064, 0, -0.004]], PT, { n: 2.15 }).P([[0.05, 0.075], [0.092, 0.04], [0.098, -0.03], [0.07, -0.085], [0.04, -0.07]], 0.115, S2 > 0 ? W : RG, { bev: 0.024 }).L([[-0.23, 0.066, 0.074, 0, -0.004], [-0.25, 0.068, 0.078, 0, -0.004], [-0.4, 0.056, 0.068, 0, 0], [-0.44, 0.056, 0.075, 0, 0.004]], BT, { n: 2.3 }).P([[-0.075, -0.37], [0.055, -0.36], [0.1, -0.41], [0.185, -0.435], [0.2, -0.485], [-0.085, -0.485]], 0.112, BT, { bev: 0.03 }).P([[-0.092, -0.468], [0.208, -0.468], [0.208, -0.495], [-0.092, -0.495]], 0.12, K, { bev: 0.006 }); for (let q = 0; q < 4; q++) b[k + 'k'].add(bx(0.055, 0.008, 0.012), 0x8a7a62, { y: -0.29 - q * 0.032, z: 0.074 - q * 0.001 }); }
@@ -8177,6 +8181,49 @@ function allyGeo(pal, f, gear) {
     if (+V_ === 3) { h.P([[0.098, 0.062], ['q', 0.128, 0.02, 0.112, -0.034], [0.06, -0.048], [-0.02, -0.02], [-0.08, 0.004], [-0.08, 0.04], [0.02, 0.07]], 0.196, W, { bev: 0.018 }).P([[0.112, 0.05], ['q', 0.13, 0.015, 0.117, -0.024], [0.08, -0.03], [0.08, 0.05]], 0.176, K, { bev: 0.01 }); for (const [x, y, r] of [[0.036, 0.022, 0.02], [-0.036, 0.022, 0.02], [0.062, -0.004, 0.012], [-0.062, -0.004, 0.012], [0, 0.034, 0.011]]) { h.C(r * 1.25, 0.024, O, { x, y, z: 0.12 - Math.abs(x) * 0.12, rx: 1.5708 }); lit(h, new T.CylinderGeometry(r, r, 0.008, 14), x || y > 0.03 ? VI : 0xffffff, { x, y, z: 0.134 - Math.abs(x) * 0.12, rx: 1.5708 }); } for (const m of [-1, 1]) { h.P([[-0.02, 0.05], [-0.06, 0.09], [-0.17, 0.15], [-0.13, 0.08], [-0.07, 0.02]], 0.014, W, { x: m * 0.102, ry: 0, rz: -m * 0.16, bev: 0.004 }); lit(h, bx(0.006, 0.008, 0.11), VI, { x: m * 0.114, y: 0.094, z: -0.092, rx: 0.52, rz: -m * 0.16 }); } } }
   const o = {}; for (const k in b) o[k] = b[k].bake(); return o;
 }
+// ---------------- arms that reach ----------------
+// Shoulder, elbow and wrist, solved for wherever the hand has to be. x > 0 is the body's own left; s is +1 for that side.
+// A hand is told where the wrist goes, where the fingers point (f) and where its back faces (b)
+const _a1 = V3(), _a2 = V3(), _a3 = V3(), _ax = V3(), _ay = V3(), _az = V3(), _am = new T.Matrix4(), _aY = V3(0, 1, 0);
+function armRig(up, G, mat, sh) {
+  return [1, -1].map(s => { const u = new T.Mesh(G.upper.s, mat), f = new T.Mesh(G.fore.s, mat), h = new T.Group(), H = ['handR', 'handG', 'handF'].map((k, i) => { const m = new T.Mesh(G[k].s, mat); m.visible = !i; h.add(m); return m; }); h.scale.x = s; up.add(u, f, h); return { s, u, f, h, H, S: V3(s * sh, 0.355, 0), w: V3(), d: V3(0, -1, 0), b: V3(s, 0, 0), p: V3(s * 0.3, 0, -1), k: 0 }; });
+}
+function armSolve(A) {
+  const a = 0.28, c = 0.25, d = _a1.subVectors(A.w, A.S), L0 = d.length() || 0.01, L = Math.min(L0, a + c - 0.003), st = Math.min(1.22, L0 / L); d.multiplyScalar(1 / L0); const k = (a * a - c * c + L * L) / (2 * L), r = Math.sqrt(Math.max(0, a * a - k * k)), pl = _a2.copy(A.p).addScaledVector(d, -A.p.dot(d)).normalize(), e = _a3.copy(A.S).addScaledVector(d, k).addScaledVector(pl, r);
+  const lay = (m, from, to, hint, z) => { _az.subVectors(to, from).normalize(); _ay.copy(hint).addScaledVector(_az, -hint.dot(_az)); if (_ay.lengthSq() < 1e-5) _ay.set(0.01, 0, 1); _ay.normalize(); _ax.crossVectors(_ay, _az); m.position.copy(from); m.quaternion.setFromRotationMatrix(_am.makeBasis(_ax, _ay, _az)); m.scale.z = z; };
+  const w = V3().copy(A.S).addScaledVector(d, L * st); lay(A.u, A.S, e, pl, 1); lay(A.f, e, w, A.b, e.distanceTo(w) / c); _az.copy(A.d).normalize(); _ay.copy(A.b).addScaledVector(_az, -A.b.dot(_az)).normalize(); _ax.crossVectors(_ay, _az); A.h.position.copy(w); A.h.quaternion.setFromRotationMatrix(_am.makeBasis(_ax, _ay, _az));
+}
+const handAs = (A, k) => { if (A.k === k) return; A.k = k; A.H.forEach((m, i) => m.visible = i === k); };
+// standing about: [wrist, fingers, back of the hand, where the elbow goes, hand shape], mirrored by s
+const REST = {
+  hang: s => [[s * 0.292, -0.142, 0.045], [-s * 0.1, -1, 0.16], [s, -0.05, -0.22], [s * 0.22, 0, -1], 0], hip: s => [[s * 0.262, -0.055, -0.035], [-s * 0.42, -0.42, 0.8], [s * 0.85, 0.35, 0.45], [s, 0.1, -0.75], 2],
+  over: s => [[-s * 0.055, 0.168, 0.232], [-s, 0.16, -0.2], [s * 0.1, 0.35, 1], [s * 0.7, -1, 0.35], 2], under: s => [[-s * 0.02, 0.118, 0.205], [-s, 0.3, -0.08], [0, 0.2, 1], [s * 0.7, -1, 0.3], 0],
+  belt: s => [[s * 0.158, -0.052, 0.168], [-s * 0.45, -0.86, 0.02], [s * 0.35, 0.15, 1], [s, -0.1, -0.35], 0], strap: s => [[s * 0.135, 0.185, 0.205], [-s * 0.5, 0.8, -0.05], [s * 0.35, 0.1, 1], [s * 0.7, -1, 0.1], 1]
+}, STAND = [['hang', 'hip'], ['over', 'under'], ['hang', 'strap'], ['belt', 'belt'], ['hang', 'hang'], ['hip', 'hang']];
+const _t3 = V3(); function armTo(A, q, k) { for (const [v, a] of [[A.w, q[0]], [A.d, q[1]], [A.b, q[2]], [A.p, q[3]]]) { _t3.set(a[0], a[1], a[2]); if (v !== A.w) _t3.normalize(); k >= 1 ? v.copy(_t3) : v.lerp(_t3, k); } handAs(A, q[4]); }
+// walking and running: the forearm comes up as you go faster, and each arm goes with the other leg
+function armStride(A, a, run, amp) { const s = A.s, bx = s * (0.02 - run * 0.05), by = -0.47 + run * 0.24, bz = 0.09 + run * 0.17, c = Math.cos(a), n = Math.sin(a), f = 0.35 + run * 1.15 + a; void amp; return [[A.S.x + bx - s * Math.max(0, a) * 0.06, A.S.y + by * c + bz * n, bz * c - by * n], [-s * (0.12 + run * 0.12), -Math.cos(f), Math.sin(f)], [s, 0.1 * run, -0.2], [s * 0.25, 0, -1], run > 0.3 ? 1 : 0]; }
+// ---- holding a weapon. Where the grip and the forehand are on each one: [grip y, z, forehand y, z, two hands on the grip]
+const GRIPS = { vk9: [-0.105, 0.07, -0.04, -0.27], hail: [-0.105, 0.07, -0.035, -0.23], breaker: [-0.115, 0.13, -0.075, -0.33], lancer: [-0.1, -0.05, -0.03, -0.3], longshot: [-0.1, 0.1, -0.05, -0.27], wasp: [-0.07, 0.014, -0.07, 0.014, 1] };
+const _g1 = V3(), _g2 = V3(), _g3 = V3();
+function holdGun(M, k = 1, o = {}) {   // o: rd ready 0..1, bob, low (lying down)
+  const id = GRIPS[M.gunId] ? M.gunId : 'vk9', [gy, gz, fy, fz, one] = GRIPS[id], rd = o.rd ?? 1, th = o.low ? 0 : one ? 0.12 : 0.44 - 0.12 * (1 - rd), p = o.low ? Math.PI / 3 : (1 - rd) * (one ? 0.75 : 0.62), G = _g1;
+  if (o.low) G.set(0.1, 0.07, 0.4); else if (one) G.set(0.07, 0.36 - (1 - rd) * 0.2, 0.44 - (1 - rd) * 0.1); else G.set(0.135 - (1 - rd) * 0.03, 0.275 - (1 - rd) * 0.1, 0.19); G.y += o.bob || 0; G.z -= o.kick || 0;
+  const cp = Math.cos(p), sp = Math.sin(p), at = (v, x, y, z) => { const X = -x, Y = y - gy, Z = -(z - gz); return v.set(G.x + X, G.y + Y * cp - Z * sp, G.z + Y * sp + Z * cp).applyAxisAngle(_aY, -th); }, dir = (v, x, y, z) => v.set(x, y * cp - z * sp, y * sp + z * cp).applyAxisAngle(_aY, -th).normalize();
+  at(_g2, 0, 0, 0); if (M.gun.parent === M.up) { M.gun.position.copy(_g2); M.gun.rotation.set(-p, Math.PI - th, 0, 'YXZ'); }
+  const [L, R] = M.arms, set = (A, x, y, z, f, b, pl, h) => { at(_g2, x, y, z); dir(_g3, ...f); A.d.lerp(_g3, k); A.w.lerp(_g2.addScaledVector(_g3, -0.066), k); dir(_g3, ...b); A.b.lerp(_g3, k); _g3.set(...pl); A.p.lerp(_g3, k); handAs(A, h); };
+  set(L, -0.028, gy + 0.012, gz + 0.012, [-0.1, -0.12, 1], [1, 0.05, 0.12], [0.75, -1, -0.15], 1);
+  if (one) set(R, 0.03, gy - 0.012, gz - 0.006, [0.25, -0.05, 1], [-1, -0.25, 0.2], [-0.75, -1, -0.1], 1); else set(R, 0.004, fy - 0.032, fz, [0.55, 0.12, 0.8], [-0.25, -1, 0.1], [-0.55, -1, 0.05], 1);
+  M.up.rotation.y = th; M.head.rotation.y = -th; M.head.rotation.x = o.low ? 0.5 : 0.1 * rd; M.head.rotation.z = o.low || one ? 0 : -0.1 * rd; armSolve(L); armSolve(R);
+}
+// weight from one foot to the other, a breath, a glance; every so often a new way of standing
+function standIdle(M, t, dt, k = 1, set) {
+  const ph = M.ph0 || 0; if (!(M.idT > t)) { M.idT = t + 9 + Math.random() * 12; const o = M.idN; do M.idN = set ?? (Math.random() * STAND.length | 0); while (set === undefined && M.idN === o); M.idF = Math.random() < 0.5; M.wsG = Math.random() < 0.5 ? -1 : 1; } M.ws = (M.ws || 0) + ((M.wsG || 1) - (M.ws || 0)) * Math.min(1, dt * 1.6); const w = M.ws * k, br = Math.sin(t * 1.55 + ph);
+  const S_ = STAND[M.idN], q = Math.min(1, dt * 5) * k; M.arms.forEach((A, i) => { const P_ = REST[S_[(i ^ (M.idF ? 1 : 0))]](A.s); P_[0][1] += br * 0.004; armTo(A, P_, q); });
+  M.up.position.x = w * 0.028; M.up.position.y = 1.2 + br * 0.004; M.up.rotation.z = w * 0.045; M.up.rotation.y = -w * 0.06 + Math.sin(t * 0.31 + ph) * 0.05 * k; M.up.rotation.x = 0.02 + br * 0.008; M.hipG.position.x = w * 0.03; M.hipG.rotation.z = -w * 0.05; M.head.rotation.y = (Math.sin(t * 0.37 + ph * 2) * 0.22 + Math.sin(t * 0.83 + ph) * 0.1) * k; M.head.rotation.x = 0.03 + Math.sin(t * 0.52 + ph) * 0.05 * k; M.head.rotation.z = -w * 0.05;
+  M.legs.forEach((l, i) => { const s = i ? 1 : -1, free = Math.max(0, -s * w); l.position.x = s * 0.11 + w * 0.026; l.rotation.z = s * (0.035 + free * 0.075) - w * 0.012; l.rotation.x = -0.03 - free * 0.17; l.rotation.y = s * (0.1 + free * 0.25); M.knees[i].rotation.x = 0.05 + free * 0.26; });
+}
+const stride0 = M => { M.up.position.x = M.hipG.position.x = 0; M.up.rotation.z = M.hipG.rotation.z = 0; M.head.rotation.set(0, 0, 0); M.legs.forEach((l, i) => { l.position.x = i ? 0.11 : -0.11; l.rotation.z = l.rotation.y = 0; }); };
 function makeAlly(pal, face = 0, gear = '000000') {
   const F = FOLKS[face] || FOLKS[0], gk = (pal || []).join() + '|' + (F.f | 0) + gear; if (!ALLY_GEO.has(gk)) { if (ALLY_GEO.size > 60) ALLY_GEO.clear(); ALLY_GEO.set(gk, allyGeo(pal, F.f, [...gear].map(Number))); } const G = ALLY_GEO.get(gk), g = new T.Group(), mat = new T.MeshLambertMaterial({ vertexColors: true, color: 0xffffff }), lit = new T.MeshBasicMaterial({ color: 0xffffff, vertexColors: true }); if (mat.roughness !== undefined) { mat.roughness = 0.68; mat.metalness = 0.05; } if (GFX) lit.color.multiplyScalar(1.8);
   const hang = (k, par) => { if (G[k].s) par.add(new T.Mesh(G[k].s, mat)); if (G[k].l) par.add(new T.Mesh(G[k].l, lit)); };
@@ -8186,12 +8233,9 @@ function makeAlly(pal, face = 0, gear = '000000') {
   const up = new T.Group(); up.position.y = 1.2; g.add(up); hang('up', up);
   const H = headFor(face), hd = new T.Group(); hd.position.set(0, 0.6, 0.012); hd.scale.setScalar(1.12); hd.add(new T.Mesh(H.g, H.m)); if (H.h) hd.add(new T.Mesh(H.h, mat)); hang('head', hd); up.add(hd);
   const gunM = makeGun('vk9', {}); gunM.rotation.y = Math.PI; gunM.position.set(0.18, 0.3, 0.56); up.add(gunM);
-  // two-bone arms: shoulder → elbow (dropped and out) → hand on the weapon
-  const arm = (sx, x, y, z) => { const A = new T.Group(); up.add(A); const s = new T.Vector3(sx * 0.31, 0.36, 0), h = new T.Vector3(x, y, z), d = h.clone().sub(s), L = Math.min(d.length(), 0.6), a = 0.28, c = 0.34, k = (a * a - c * c + L * L) / (2 * L), r = Math.sqrt(Math.max(0, a * a - k * k)), dir = d.normalize(), pole = new T.Vector3(sx * 0.7, -1, 0); pole.addScaledVector(dir, -pole.dot(dir)).normalize(); const e = s.clone().addScaledVector(dir, k).addScaledVector(pole, r);
-    for (const [key, p, q] of [['upper', s, e], ['fore', e, h]]) { const m = new T.Mesh(G[key].s, mat); m.position.copy(p); m.quaternion.setFromUnitVectors(_Zp, q.clone().sub(p).normalize()); A.add(m); } return A; };
-  const aimArm = arm(1, 0.18, 0.19, 0.46), dnArms = [arm(1, 0.22, 0.1, 0.38), arm(-1, -0.04, -0.04, 0.22)]; for (const a of dnArms) a.visible = false; g.rotation.order = 'YXZ';   // turned first, then laid down
-  const supportArm = arm(-1, 0.16, 0.26, 0.5), hangArm = arm(-1, -0.33, -0.21, 0.1), hangR = arm(1, 0.33, -0.21, 0.1); hangArm.visible = hangR.visible = false;
-  scene.add(g); return { g, legs, knees, up, head: hd, gun: gunM, gunId: 'vk9', aimArm, dnArms, supportArm, hangArm, hangR };
+  g.rotation.order = 'YXZ';   // turned first, then laid down
+  const ghost = () => ({ visible: false }), arms_ = armRig(up, G, mat, 0.232 * (F.f ? 0.9 : 1) + 0.036);
+  const M_ = { g, legs, knees, up, head: hd, hipG: hip, gun: gunM, gunId: 'vk9', arms: arms_, aimArm: ghost(), dnArms: [], supportArm: ghost(), hangArm: ghost(), hangR: ghost() }; for (const A of arms_) armTo(A, REST.hang(A.s), 1), armSolve(A); scene.add(g); return M_;
 }
 // Downed squadmates: flat on their back, shoulders propped up, one knee raised, pistol held out over their feet.
 // Everything on layer 3 is drawn a second time on top of the finished picture, in red, so walls don't hide them
@@ -8207,8 +8251,7 @@ function drawDown(cm) {
 function poseDown(p, dt, sp) {
   const M = p.model, on = !!p.dn; M.d = Math.max(0, Math.min(1, (M.d || 0) + (on ? dt * 2.6 : -dt * 2.2))); const d = M.d * M.d * (3 - 2 * M.d), low = M.d > 0.45;
   if (M.red !== on) { M.red = on; M.g.traverse(o => on ? o.layers.enable(DN_LAYER) : o.layers.disable(DN_LAYER)); if (on) { play('land', { at: { x: p.x, y: p.y, z: p.z }, g: 1, ref: 8, max: 50 }); } }
-  M.aimArm.visible = !low; for (const a of M.dnArms) a.visible = low; if (low) M.supportArm.visible = M.hangArm.visible = false; else { const one = M.gunId === 'wasp'; M.supportArm.visible = !one; M.hangArm.visible = one; }
-  if (M.low !== low) { M.low = low; if (low) { M.gun.position.set(0.22, 0.075, 0.44); M.gun.rotation.set(Math.PI / 3, Math.PI, 0); } else { M.gun.rotation.set(0, Math.PI, 0); M.gun.position.set(0.18, M.gunId === 'wasp' ? 0.32 : 0.3, M.gunId === 'wasp' ? 0.62 : 0.56); } }
+  M.low = low;
   M.g.rotation.x = -Math.PI / 2 * d; if (!d) return;
   const ry = M.g.rotation.y, crawl = sp > 0.25 ? Math.sin(p.phase * 1.6) * 0.3 : 0; M.g.position.x += Math.sin(ry) * 0.8 * d; M.g.position.z += Math.cos(ry) * 0.8 * d; M.g.position.y += 0.15 * d;
   const mix = (a, b) => a + (b - a) * d; M.legs[0].rotation.x = mix(M.legs[0].rotation.x, -0.85 + crawl); M.knees[0].rotation.x = mix(M.knees[0].rotation.x, 1.5 - crawl); M.legs[1].rotation.x = mix(M.legs[1].rotation.x, -0.12 - crawl * 0.8); M.knees[1].rotation.x = mix(M.knees[1].rotation.x, 0.2 + Math.abs(crawl)); M.legs[1].rotation.z = 0.16 * d; M.legs[0].rotation.z = -0.08 * d;
@@ -8233,12 +8276,12 @@ function updatePeers(dt) {
     const pw = p.dn ? 'wasp' : p.w;
     if (pw && p.model.gunId !== pw && WSTATS[pw]) {
       p.model.up.remove(p.model.gun); const gm_ = makeGun(pw, {}); gm_.rotation.y = Math.PI;
-      if (pw === 'wasp') gm_.position.set(0.18, 0.32, 0.62); else gm_.position.set(0.18, 0.3, 0.56);
+      
       p.model.up.add(gm_); p.model.gun = gm_; p.model.gunId = pw; p.model.low = undefined; p.model.red = undefined;
-      const one = pw === 'wasp'; p.model.supportArm.visible = !one; p.model.hangArm.visible = one;
     }
     p.model.up.rotation.x += (-p.pt * 0.85 - p.model.up.rotation.x) * k;
     p.model.g.scale.y += ((1 - 0.32 * (p.dn ? 0 : p.c || 0)) - p.model.g.scale.y) * k; poseDown(p, dt, sp);
+    { const M = p.model, on = p.f || Math.abs(p.pt) > 0.12 && sp < 6; p.rdT = on ? 2.2 : (p.rdT || 0) - dt; const go = p.rdT > 0 ? 1 : sp > 6.2 ? 0 : 0.35; p.rd = (p.rd ?? 0.35) + (go - (p.rd ?? 0.35)) * Math.min(1, dt * (go ? 11 : 5)); p.kc_ = Math.max(0, (p.kc_ || 0) - dt * 7); const st = sp < 0.4 ? 1 : 0; if (!M.low) { M.legs.forEach((l, i) => { const s = i ? 1 : -1; l.rotation.y = s * 0.12 + 0.2 * st; l.rotation.z = s * 0.05 * st; if (st) { l.rotation.x = s * 0.2 - 0.05; M.knees[i].rotation.x = i ? 0.2 : 0.24; } }); M.up.position.y = 1.2 + Math.abs(Math.cos(p.phase)) * 0.025 * (1 - st) + (st ? Math.sin(S.t * 1.7 + p.x) * 0.004 : 0); } holdGun(M, 1, { rd: p.rd, low: M.low, bob: st ? 0 : Math.sin(p.phase * 2) * 0.012, kick: p.kc_ * 0.05 }); }
     if (p.f && p.a && !p.dn) {
       p.fireT -= dt;
       if (p.fireT <= 0) {
@@ -8248,7 +8291,7 @@ function updatePeers(dt) {
         const from = new T.Vector3(p.x, p.y + 1.55 - 0.5 * (p.c || 0), p.z);
         const sh = shotHit(from, dir, 120, [].concat(...enemies.map(e => e.hit)));
         const end = sh ? sh.point : dir.clone().multiplyScalar(80).add(from);
-        tracer(from.clone().addScaledVector(dir, 0.8), end);
+        p.kc_ = 1; tracer(from.clone().addScaledVector(dir, 0.8), end);
         SFX.remoteShot(from, p.w);
       }
     } else p.fireT = 0;
@@ -9864,12 +9907,12 @@ const CREW = { armour: [0x7a3b22, 0x4b4f58, 0xf8b83c], quarter: [0x2c6f7e, 0x8a8
 const drawSky = [];
 // a person: the squadmate model with its hands empty and its gun across its back
 function hubFolk(pal, w, att, face, gear) {
-  const M = makeAlly(pal, face ?? (hubFolk.n = ((hubFolk.n || 0) + 1) % FOLKS.length), gear); hubScene.add(M.g); M.up.remove(M.gun); M.aimArm.visible = M.supportArm.visible = false; for (const a of M.dnArms) a.visible = false; M.hangArm.visible = M.hangR.visible = true; M.ph = Math.random() * 6; M.back = null; M.backId = '';
+  const M = makeAlly(pal, face ?? (hubFolk.n = ((hubFolk.n || 0) + 1) % FOLKS.length), gear); hubScene.add(M.g); M.up.remove(M.gun); M.aimArm.visible = M.supportArm.visible = false; for (const a of M.dnArms) a.visible = false; M.ph = Math.random() * 6; M.ph0 = Math.random() * 6; M.back = null; M.backId = '';
   const sh = new T.Mesh(new T.CircleGeometry(0.42, 20), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.38, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.012; hubScene.add(sh); M.sh = sh; if (w) hubGun(M, w, att); return M;
 }
 function hubGun(M, w, att, fin) { const id = w + JSON.stringify(att || {}) + (fin ? fin.id : ''); if (M.backId === id || !WSTATS[w]) return; M.backId = id; if (M.back) M.up.remove(M.back); const g = makeGun(w, att || {}); if (fin) tintGun(g, fin); slingGun(M, g, w); M.back = g; }
 // slung flat: its side against the pack, muzzle down across the back, however long the gun is. Pistols sit on the hip, muzzle down
-const packZ = M => { if (M.pkZ !== undefined) return M.pkZ; const R = new T.Raycaster(), H = []; M.up.updateMatrixWorld(true); const bk = [M.back, M.aimArm, M.supportArm, M.hangArm, M.hangR, ...(M.dnArms || [])]; M.up.traverseVisible(o => { if (!o.isMesh) return; for (let q = o; q; q = q.parent) if (bk.includes(q)) return; H.push(o); }); let z = 0; for (const x of [-0.12, 0, 0.12]) for (const y of [0.05, 0.15, 0.25, 0.35]) { const a = M.up.localToWorld(new T.Vector3(x, y, -2)), b = M.up.localToWorld(new T.Vector3(x, y, 0)), L = a.distanceTo(b); R.set(a, b.clone().sub(a).normalize()); const h = R.intersectObjects(H, false)[0]; if (h && h.distance < L) z = Math.min(z, -2 + 2 * h.distance / L); } return M.pkZ = z; };
+const packZ = M => { if (M.pkZ !== undefined) return M.pkZ; const R = new T.Raycaster(), H = []; M.up.updateMatrixWorld(true); const bk = [M.back, M.bag, ...M.arms.flatMap(A => [A.u, A.f, A.h])]; M.up.traverseVisible(o => { if (!o.isMesh) return; for (let q = o; q; q = q.parent) if (bk.includes(q)) return; H.push(o); }); let z = 0; for (const x of [-0.12, 0, 0.12]) for (const y of [0.05, 0.15, 0.25, 0.35]) { const a = M.up.localToWorld(new T.Vector3(x, y, -2)), b = M.up.localToWorld(new T.Vector3(x, y, 0)), L = a.distanceTo(b); R.set(a, b.clone().sub(a).normalize()); const h = R.intersectObjects(H, false)[0]; if (h && h.distance < L) z = Math.min(z, -2 + 2 * h.distance / L); } return M.pkZ = z; };
 function slingGun(M, g, w) {
   const hip = w === 'wasp', a = hip ? 0.12 : 0.6, d = new T.Vector3(Math.sin(a), -Math.cos(a), 0), n = new T.Vector3(0, 0, 1), H = new T.Group();   // d: where the muzzle points
   if (hip) { d.set(0, -1, 0.08).normalize(); n.set(1, 0, 0); }
@@ -9877,12 +9920,13 @@ function slingGun(M, g, w) {
   let b = new T.Box3().setFromObject(H); const L = Math.hypot(b.max.x - b.min.x, b.max.y - b.min.y); if (!hip && L > 1.05) { g.scale.multiplyScalar(1.05 / L); b = new T.Box3().setFromObject(H); }
   const c = b.getCenter(new T.Vector3()); if (hip) g.position.set(0.2 - b.min.x, -0.3 - c.y, 0.02 - c.z); else g.position.set(-c.x, 0.13 - c.y, packZ(M) + Math.min(0.045, (b.max.z - b.min.z) * 0.3) - b.max.z); M.up.add(g);
 }
-const swingArm = (A, sx, a) => { A.rotation.x = a; A.position.set(0, 0.36 - 0.36 * Math.cos(a), -0.36 * Math.sin(a)); };
 function hubPose(M, x, y, z, face, sp, dt) {
   let d = face - M.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); M.g.rotation.y += d * Math.min(1, dt * 11); M.g.position.set(x, y, z); M.sh.position.x = x; M.sh.position.z = z; M.sh.scale.setScalar(1 - Math.min(0.5, y * 0.3));
-  M.ph += dt * (sp > 0.2 ? 2.6 + sp * 1.15 : 0); const k = Math.min(1, sp / 4), run = Math.min(1, Math.max(0, (sp - 4.6) / 2)), s = Math.sin(M.ph) * (0.5 + 0.28 * run) * k, c = Math.cos(M.ph), air = y > 0.05 ? 1 : 0;
+  M.ph += dt * (sp > 0.2 ? 2.6 + sp * 1.15 : 0); const k = Math.min(1, sp / 4), run = Math.min(1, Math.max(0, (sp - 4.6) / 2)), s = Math.sin(M.ph) * (0.5 + 0.28 * run) * k, c = Math.cos(M.ph), air = y > 0.05 && !M.doll ? 1 : 0;
   M.legs[0].rotation.x = air ? -0.5 : s - 0.04; M.legs[1].rotation.x = air ? 0.25 : -s - 0.04; M.knees[0].rotation.x = air ? 0.9 : 0.07 + Math.max(0, -c) * (0.95 + run * 0.5) * k; M.knees[1].rotation.x = air ? 0.5 : 0.07 + Math.max(0, c) * (0.95 + run * 0.5) * k;
-  const br = Math.sin(hub.t * 1.5 + M.ph0) * 0.02; swingArm(M.hangArm, -1, -s * 0.8 - run * 0.35 + br); swingArm(M.hangR, 1, s * 0.8 - run * 0.35 + br); M.up.rotation.x = 0.03 + run * 0.16 + br * 0.4; M.up.rotation.y = s * 0.12; M.g.position.y = y + Math.abs(c) * 0.03 * k;
+  if (k < 0.06 && !air) { standIdle(M, hub.t, Math.max(dt, 0.001), 1, M.pose); M.arms.forEach(armSolve); M.mv = 0; return; } if (!M.mv) { M.mv = 1; stride0(M); } M.idT = 0;
+  M.arms.forEach((A, i) => { const a = (i ? 1 : -1) * -s * (0.75 + run * 0.35) + 0.06; armTo(A, air ? [[A.s * 0.42, 0.02, 0.1], [A.s * 0.4, -0.5, 0.5], [A.s * 0.4, 1, 0], [A.s * 0.4, -0.3, -1], 0] : armStride(A, a, run, k), Math.min(1, dt * 14)); armSolve(A); });
+  M.up.position.y = 1.2; M.up.rotation.x = 0.03 + run * 0.17; M.up.rotation.y = -s * 0.16; M.hipG.rotation.y = s * 0.14; M.head.rotation.y = s * 0.12; M.head.rotation.x = -run * 0.1; M.g.position.y = y + Math.abs(c) * 0.035 * k;
 }
 const hubSign = (a, b, col, w = 3.2) => { const t = pxTex(256, 72, g => { g.fillStyle = '#0b0b14'; g.fillRect(0, 0, 256, 72); g.fillStyle = col; g.fillRect(0, 0, 256, 4); g.fillRect(0, 68, 256, 4); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '32px "VP Head", sans-serif'; g.fillStyle = '#f4f0e2'; g.fillText(a, 128, b ? 28 : 38); if (b) { g.font = '18px "VP Text", sans-serif'; g.fillStyle = col; g.fillText(b, 128, 54); } });
   const m = new T.Mesh(new T.PlaneGeometry(w, w * 72 / 256), new T.MeshBasicMaterial({ map: t })); m.material.color.setScalar(GFX ? 1.5 : 1); return m; };
@@ -9954,9 +9998,9 @@ function buildHub() {
   const holo = (o, c, k = 0.5) => new T.Mesh(o, new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(GFX ? 1.6 : 1), wireframe: true, transparent: true, opacity: k, blending: T.AdditiveBlending, depthWrite: false }));
   const globe = new T.Group(); globe.position.set(0, 2.35, 2.5); globe.add(holo(new T.IcosahedronGeometry(0.78, 2), 0x5cc8ff, 0.55)); const core = new T.Mesh(new T.SphereGeometry(0.72, 20, 14), new T.MeshBasicMaterial({ color: 0x2a86c8, transparent: true, opacity: 0.22, blending: T.AdditiveBlending, depthWrite: false })); globe.add(core); const ring = holo(new T.TorusGeometry(1.15, 0.02, 4, 48), 0xffb468, 0.9); ring.material.wireframe = false; ring.rotation.x = 1.3; globe.add(ring); hub.pin = new T.Mesh(new T.ConeGeometry(0.07, 0.22, 4), new T.MeshBasicMaterial({ color: 0xff6a3a })); hub.pin.rotation.x = Math.PI; hub.pin.position.set(0, 0.95, 0); globe.add(hub.pin); hubScene.add(globe); hub.spin.push([globe, 0.35]);
   const sat = new T.Group(); sat.position.set(13.2, 2.1, -4); for (let i = 0; i < 3; i++) { const q = holo(new T.TorusGeometry(0.35 + i * 0.22, 0.015, 4, 32), 0x5dff96, 0.9); q.material.wireframe = false; q.rotation.set(i * 0.9, i * 0.7, 0); sat.add(q); } hubScene.add(sat); hub.spin.push([sat, 0.8]);
-  const tr = makeAlly(null); hubScene.add(tr.g); const hm = new T.MeshBasicMaterial({ color: 0x3fb0ff, transparent: true, opacity: 0.34, blending: T.AdditiveBlending, depthWrite: false }); tr.g.traverse(o => { if (o.isMesh) o.material = hm; }); for (const a of tr.dnArms) a.visible = false; tr.g.position.set(7.4, 0.35, 18); tr.g.scale.setScalar(1.15); hub.spin.push([tr.g, 0.5]);
+  const tr = makeAlly(null); hubScene.add(tr.g); const hm = new T.MeshBasicMaterial({ color: 0x3fb0ff, transparent: true, opacity: 0.34, blending: T.AdditiveBlending, depthWrite: false }); tr.g.traverse(o => { if (o.isMesh) o.material = hm; }); tr.gun.material = hm; holdGun(tr); tr.g.position.set(7.4, 0.35, 18); tr.g.scale.setScalar(1.15); hub.spin.push([tr.g, 0.5]);
   // suits on show
-  hub.dolls = [-9.2, -7, -4.8].map((x, i) => { const M = hubFolk([palOf('reef'), palOf('blood'), palOf('royal')][i]); M.ph0 = i; hubPose(M, x, 0.25, 18.6, Math.PI, 0, 1); M.g.rotation.y = Math.PI; return M; });
+  hub.dolls = [-9.2, -7, -4.8].map((x, i) => { const M = hubFolk([palOf('reef'), palOf('blood'), palOf('royal')][i]); M.ph0 = i; M.pose = [1, 0, 3][i]; M.doll = 1; hubPose(M, x, 0.25, 18.6, Math.PI, 0, 1); M.g.rotation.y = Math.PI; return M; });
   // the ship, ramp down
   const g = buildShuttle(); g.position.set(0, 0.55, -21.5); g.rotation.y = Math.PI; g.userData.ramp.rotation.x = -Math.asin(0.55 / 2); hubScene.add(g); hub.ship = g; col(-2.6, 2.6, -33, -21.6, 5);
   // the crew
