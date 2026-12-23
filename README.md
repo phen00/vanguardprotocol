@@ -1,6 +1,19 @@
 # Vanguard Protocol
 
-A pixel-art sci-fi co-op horde shooter that runs in the browser. Version 0.15: you play a crew of mercenaries, with clients, fees, deposits, wanted targets and licences for harder work. Rare effects on loot, XP that comes from the money you earn, enemies that split up and flank, a 126-node talent tree with sockets for cores, missions rolled by the server, high alerts, standing with each world, a shared hub deck (the Aster Vale) to walk around between missions, and every run is about the haul. Credits, crates, randomly rolled gear, a workbench, contracts and surprise events. Maps: **Vesper Point (Kessa-4)**, a holdout, and **Dunebreak**, a run across a dead desert city: five quarters drawn from ten, a different gate job in each (pay, lever, key, cells, valves), safehouses between them and an airfield at the end. Sound and music credits are in CREDITS.md.
+A pixel-art sci-fi co-op horde shooter that runs in the browser, for one to four players. You play a crew of freelancers: take a contract, earn as much as you can, get out alive, and spend it on gear, licences and your cabin.
+
+## Where you can go
+
+- **Vesper Point**: hold an observatory against waves. Eight kinds of objective, gravity lifts between floors, and faults that change how a wave plays.
+- **Dunebreak**: cross a dead city. Includes a sandworm that hunts by sound and three rounds in the Bone Theatre.
+- **Cinder Ark**: a foundry on a lava field, and a vault heist.
+- **Tallis**: a mine that goes down for as long as you can.
+- **Orrin Vale**: track a wanted target through the woods and fight it.
+- **The Last Train**: fight along a moving train, and across to the one beside it.
+- **Nine Bells**: a station round a storm, in low gravity.
+- **Halden Deep**: a flooding rig at the bottom of the sea.
+
+Runs are put together from a seed, with different routes, objectives, twists and side jobs each time.
 
 ## Play
 
