@@ -1057,7 +1057,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.12 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.12.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -4341,8 +4341,7 @@ function updateEnemies(dt) {
     e.losT -= dt;
     if (e.losT <= 0) { e.losT = rnd(0.2, 0.35); e.los = lineOfSight(e.x, e.y + 1.6 * D.scale, e.z, P.x, P.y + 1.5, P.z); }
     if (e.idle) {
-      if (!e.route && S.sweep === 2 && !S.alarm && dist < 60) S.nearT = (S.nearT || 0) + dt / Math.max(1, enemies.length);
-      if ((e.los && dist < 30) || e.hp < e.max || heardShots(e) || (e.wakeT && S.t > e.wakeT) || (!e.route && S.nearT > 25)) wakeSweep(e);
+      if ((e.los && dist < 30) || e.hp < e.max || heardShots(e)) wakeSweep(e);
       else { patrol(e, dt); e.g.position.set(e.x, e.y, e.z); continue; }
     }
     if (e.type === 'turret') { turretTick(e, P, dist, dt); continue; }
@@ -5149,7 +5148,7 @@ function update(dt) {
   if (S.sweep) {
     // before wave 1: synths are standing around the outpost; clear them all to start the horde
     if (S.sweep === 1) { spawnSweep(); S.sweep = 2; }
-    else if (!(S.pods && S.pods.length) && !enemies.some(e => !e.dead && !e.route)) { S.sweep = 0; S.intermission = 10; despawnRoute(); sweepCleared(); }
+    else if (scouts(dt), !(S.pods && S.pods.length) && !enemies.some(e => !e.dead && !e.route)) { S.sweep = 0; S.intermission = 10; despawnRoute(); sweepCleared(); }
   } else if (S.intermission > 0) {
     S.intermission -= dt;
     if (S.intermission <= 0) { S.wave++; S.queue = evWaveStart(makeWave(S.wave)); if (isObjWave(S.wave)) startObjective(); else { banner(`Wave ${S.wave}`, `${S.queue.length} hostiles inbound · level ${recLvl()}`, 2); SFX.wave(); } waveOmen(S.wave, S.queue); }
@@ -8719,10 +8718,17 @@ function heardShots(e) {
   if (NET.on) for (const p of NET.peers.values()) if (p.f && Math.hypot(p.x - e.x, p.z - e.z) < 30) return true;
   return false;
 }
+// Once somebody is inside the station its squads come looking, one after another, the nearest first. Gunfire hurries them up;
+// a dozen already on their feet makes the rest wait, and when nobody is left standing the next lot sets off at once.
+function scouts(dt) {
+  const at = [S.p, ...(NET.on ? NET.peers.values() : [])].filter(p => p === S.p ? !p.dead && !p.aboard : p.a && !p.ab), P = at.find(p => p.z < 54); if (!P) return;
+  const idle = [], up = enemies.filter(e => { if (e.dead || e.route || e.type === 'turret') return false; if (e.idle) idle.push(e); return !e.idle; }).length; if (!idle.length) return;
+  if (S.scT === undefined) S.scT = 5; S.scT = Math.min(S.scT, up ? 99 : 2.5) - dt; if (S.scT > 0 || up >= 12) return; S.scT = S.alarm ? rnd(6, 9) : rnd(10, 14);
+  const d = e => Math.hypot(e.x - P.x, e.z - P.z), a = idle.sort((p, q) => d(p) - d(q))[0]; let n = 0; for (const e of idle) if (n < 5 && Math.hypot(e.x - a.x, e.z - a.z) < 9) { e.idle = false; e.hunt = S.t + HUNT; e.huntBy = P === S.p ? NET.id || 0 : P.id; n++; }
+}
 function wakeSweep(e) {
   e.idle = false;
-  if (!e.route && !S.alarm && S.sweep === 2) { S.alarm = 1; S.alarmT = S.t; for (const o of enemies) if (o.idle && !o.route) o.wakeT = S.t + 2 + Math.hypot(o.x - e.x, o.z - e.z) / 5 + Math.random() * 12;   // word gets round the whole station and everybody comes to look
-    omen('They have raised the alarm..', true); play('exfil', { bus: 'ui', g: 0.7, rate: 0.6 }); for (const [t, q] of [[4500, ['trooper', 'trooper', 'trooper', 'stalker']], [13000, ['captain', 'trooper', 'trooper', 'stalker']]]) setTimeout(() => S && S.running && S.sweep === 2 && podDrop(q), t); }
+  if (!e.route && !S.alarm && S.sweep === 2) { S.alarm = 1;  S.scT = Math.min(S.scT ?? 9, 5); omen('They have raised the alarm..', true); play('exfil', { bus: 'ui', g: 0.7, rate: 0.6 }); for (const [t, q] of [[4500, ['trooper', 'trooper', 'trooper', 'stalker']], [13000, ['captain', 'trooper', 'trooper', 'stalker']]]) setTimeout(() => S && S.running && S.sweep === 2 && podDrop(q), t); }
   for (const o of enemies) if (o.idle && Math.hypot(o.x - e.x, o.z - e.z) < 16) o.idle = false;
 }
 function sweepCleared() {
