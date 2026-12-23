@@ -1057,7 +1057,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.12.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.12.2 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -9346,7 +9346,16 @@ function hubFolk(pal, w, att) {
   const M = makeAlly(pal); hubScene.add(M.g); M.up.remove(M.gun); M.aimArm.visible = M.supportArm.visible = false; for (const a of M.dnArms) a.visible = false; M.hangArm.visible = M.hangR.visible = true; M.ph = Math.random() * 6; M.back = null; M.backId = '';
   const sh = new T.Mesh(new T.CircleGeometry(0.42, 20), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.38, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.012; hubScene.add(sh); M.sh = sh; if (w) hubGun(M, w, att); return M;
 }
-function hubGun(M, w, att, fin) { const id = w + JSON.stringify(att || {}) + (fin ? fin.id : ''); if (M.backId === id || !WSTATS[w]) return; M.backId = id; if (M.back) M.up.remove(M.back); const g = makeGun(w, att || {}); if (fin) tintGun(g, fin); g.rotation.set(Math.PI / 2, 0, 0.62, 'ZXY'); g.position.set(0.1, 0.12, -0.24); M.up.add(g); M.back = g; }
+function hubGun(M, w, att, fin) { const id = w + JSON.stringify(att || {}) + (fin ? fin.id : ''); if (M.backId === id || !WSTATS[w]) return; M.backId = id; if (M.back) M.up.remove(M.back); const g = makeGun(w, att || {}); if (fin) tintGun(g, fin); slingGun(M, g, w); M.back = g; }
+// slung flat: its side against the pack, muzzle down across the back, however long the gun is. Pistols sit on the hip, muzzle down
+const packZ = M => { if (M.pkZ !== undefined) return M.pkZ; const R = new T.Raycaster(), H = []; M.up.updateMatrixWorld(true); const bk = [M.back, M.aimArm, M.supportArm, M.hangArm, M.hangR, ...(M.dnArms || [])]; M.up.traverseVisible(o => { if (!o.isMesh) return; for (let q = o; q; q = q.parent) if (bk.includes(q)) return; H.push(o); }); let z = 0; for (const x of [-0.12, 0, 0.12]) for (const y of [0.05, 0.15, 0.25, 0.35]) { const a = M.up.localToWorld(new T.Vector3(x, y, -2)), b = M.up.localToWorld(new T.Vector3(x, y, 0)), L = a.distanceTo(b); R.set(a, b.clone().sub(a).normalize()); const h = R.intersectObjects(H, false)[0]; if (h && h.distance < L) z = Math.min(z, -2 + 2 * h.distance / L); } return M.pkZ = z; };
+function slingGun(M, g, w) {
+  const hip = w === 'wasp', a = hip ? 0.12 : 0.6, d = new T.Vector3(Math.sin(a), -Math.cos(a), 0), n = new T.Vector3(0, 0, 1), H = new T.Group();   // d: where the muzzle points
+  if (hip) { d.set(0, -1, 0.08).normalize(); n.set(1, 0, 0); }
+  const bz = d.clone().negate(), by = new T.Vector3().crossVectors(bz, n).normalize(), bx = new T.Vector3().crossVectors(by, bz); g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(bx, by, bz)); H.add(g);
+  let b = new T.Box3().setFromObject(H); const L = Math.hypot(b.max.x - b.min.x, b.max.y - b.min.y); if (!hip && L > 1.05) { g.scale.multiplyScalar(1.05 / L); b = new T.Box3().setFromObject(H); }
+  const c = b.getCenter(new T.Vector3()); if (hip) g.position.set(0.2 - b.min.x, -0.3 - c.y, 0.02 - c.z); else g.position.set(-c.x, 0.13 - c.y, packZ(M) + Math.min(0.045, (b.max.z - b.min.z) * 0.3) - b.max.z); M.up.add(g);
+}
 const swingArm = (A, sx, a) => { A.rotation.x = a; A.position.set(0, 0.36 - 0.36 * Math.cos(a), -0.36 * Math.sin(a)); };
 function hubPose(M, x, y, z, face, sp, dt) {
   let d = face - M.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); M.g.rotation.y += d * Math.min(1, dt * 11); M.g.position.set(x, y, z); M.sh.position.x = x; M.sh.position.z = z; M.sh.scale.setScalar(1 - Math.min(0.5, y * 0.3));
