@@ -1058,7 +1058,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.14.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.14.2 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -6352,7 +6352,7 @@ function styleButtons(list, key, after) {
     bind: box => { for (const b of box.querySelectorAll('.sty')) b.addEventListener('click', () => { const [id, , p] = list.find(x => x[0] === b.dataset.s); if (!owns(key + ':' + id)) { if (!pay(p)) return; prog.own.push(key + ':' + id); SFX.level(); } loadout[key] = id; saveLoadout(); saveProg(); applySuit(); applyLoadout(); after(); }); } };
 }
 function renderStyle() {
-  wallet(); const s = styleButtons(SUITS.filter(q => q[2] >= 0 || owns('suit:' + q[0])), 'suit', renderStyle); $('sPanel').innerHTML = `<div class="stbar"><span>Suit colours · your arms and gloves in the field</span></div><div class="styg" id="styS">${s.html}</div>`; s.bind($('styS')); { const box = document.createElement('div'); box.innerHTML = `<div class="stbar"><span>Who you are · what the others see</span></div><div class="styg facg">${FOLKS.map((q, i) => `<button type="button" class="sty${faceOf() === i ? ' on' : ''}" data-f="${i}"><img alt="" src="${faceShot(i)}"><b>${q.n}</b></button>`).join('')}</div>`; $('sPanel').prepend(box); for (const b of box.querySelectorAll('[data-f]')) b.addEventListener('click', () => { prog.fc = +b.dataset.f; saveProg(); SFX.tick(); if (hub.on && hub.built) hubDress(); renderStyle(); }); }
+  wallet(); const s = styleButtons(SUITS.filter(q => q[2] >= 0 || owns('suit:' + q[0])), 'suit', renderStyle); $('sPanel').innerHTML = `<div class="stbar"><span>Suit colours · your arms and gloves in the field</span></div><div class="styg" id="styS">${s.html}</div>`; s.bind($('styS')); { const box = document.createElement('div'); box.innerHTML = `<div class="stbar"><span>Body · what the others see</span></div><div class="styg facg">${FOLKS.map((q, i) => `<button type="button" class="sty${faceOf() === i ? ' on' : ''}" data-f="${i}"><img alt="" src="${faceShot(i)}"><b>${q.n}</b></button>`).join('')}</div>`; $('sPanel').prepend(box); for (const b of box.querySelectorAll('[data-f]')) b.addEventListener('click', () => { prog.fc = +b.dataset.f; saveProg(); SFX.tick(); if (hub.on && hub.built) hubDress(); renderStyle(); }); }
 }
 // ================= surprise events =================
 // Now and then the host picks one. Never two at once, never one of the last two kinds again, always at least one quiet wave
@@ -7923,12 +7923,8 @@ function netTick(dt) {
 // remote squadmates
 // squadmates: the same suit as the player's own arms. White shell over grey weave, orange flashes, a wide cyan visor
 // ================= people =================
-// Twelve faces to choose from. s: skin, h: hair colour, c: cut, b: beard, e: eyes, f: a lighter build, m: a mark (scar, paint, freckles)
-const FOLKS = [
-  { n: 'Reyes', s: 0xb9805a, h: 0x231a17, c: 'crop', b: 1, e: 0x4a3222 }, { n: 'Halloran', s: 0xe6b795, h: 0x9a4a22, c: 'pony', e: 0x3f7a5a, f: 1, m: 'freckles' }, { n: 'Okafor', s: 0x6b442f, h: 0x15110f, c: 'fade', b: 2, e: 0x2f2018 },
-  { n: 'Lindqvist', s: 0xeec6a8, h: 0xd9bd84, c: 'under', e: 0x4d86b0, f: 1 }, { n: 'Tanaka', s: 0xdcab82, h: 0x17151a, c: 'swept', e: 0x2c211c }, { n: 'Mbeki', s: 0x55352a, h: 0x130f10, c: 'dreads', e: 0x3a2618, f: 1 },
-  { n: 'Doyle', s: 0xd9a384, h: 0x8b8a88, c: 'crop', b: 3, e: 0x5c7a8c, m: 'scar' }, { n: 'Navarro', s: 0xc98f66, h: 0x2a1c18, c: 'bob', e: 0x5a3d22, f: 1 }, { n: 'Sato', s: 0xe2b590, h: 0x3a5f8a, c: 'mohawk', e: 0x2a2220, m: 'paint' },
-  { n: 'Aziz', s: 0xa8714c, h: 0x1b1513, c: 'long', b: 2, e: 0x4a3520 }, { n: 'Volkov', s: 0xe4b498, h: 0x6a4a30, c: 'bald', b: 3, e: 0x6a8a96 }, { n: 'Adeyemi', s: 0x7c5038, h: 0x1a1412, c: 'buns', e: 0x33221a, f: 1, m: 'paint' }];
+// Two plain models. s: skin, h: hair colour, c: cut, b: beard, e: eyes, f: a lighter build, m: a mark (scar, paint, freckles)
+const FOLKS = [{ n: 'Male', s: 0xc99a78, h: 0x3a2a22, c: 'crop', e: 0x4a3a2e }, { n: 'Female', s: 0xc99a78, h: 0x3a2a22, c: 'pony', e: 0x4a3a2e, f: 1 }];
 const faceOf = () => { if (prog.fc !== undefined && FOLKS[prog.fc]) return prog.fc | 0; let h = 7; for (const c of callsign || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % FOLKS.length; };
 // how far you have gone down each arm of the tree: 0 nothing, 1 started, 2 most of it, 3 all of it and a keystone
 const gearLook = () => TARM.map(A => { const n = A.n5.filter(hasT).length, k = A.key.some(hasT); return n >= 5 && k ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; }).join('');
@@ -9715,7 +9711,7 @@ const CREW = { armour: [0x7a3b22, 0x4b4f58, 0xf8b83c], quarter: [0x2c6f7e, 0x8a8
 const drawSky = [];
 // a person: the squadmate model with its hands empty and its gun across its back
 function hubFolk(pal, w, att, face, gear) {
-  const M = makeAlly(pal, face ?? (hubFolk.n = ((hubFolk.n || 0) + 5) % FOLKS.length), gear); hubScene.add(M.g); M.up.remove(M.gun); M.aimArm.visible = M.supportArm.visible = false; for (const a of M.dnArms) a.visible = false; M.hangArm.visible = M.hangR.visible = true; M.ph = Math.random() * 6; M.back = null; M.backId = '';
+  const M = makeAlly(pal, face ?? (hubFolk.n = ((hubFolk.n || 0) + 1) % FOLKS.length), gear); hubScene.add(M.g); M.up.remove(M.gun); M.aimArm.visible = M.supportArm.visible = false; for (const a of M.dnArms) a.visible = false; M.hangArm.visible = M.hangR.visible = true; M.ph = Math.random() * 6; M.back = null; M.backId = '';
   const sh = new T.Mesh(new T.CircleGeometry(0.42, 20), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.38, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.012; hubScene.add(sh); M.sh = sh; if (w) hubGun(M, w, att); return M;
 }
 function hubGun(M, w, att, fin) { const id = w + JSON.stringify(att || {}) + (fin ? fin.id : ''); if (M.backId === id || !WSTATS[w]) return; M.backId = id; if (M.back) M.up.remove(M.back); const g = makeGun(w, att || {}); if (fin) tintGun(g, fin); slingGun(M, g, w); M.back = g; }
@@ -9878,7 +9874,7 @@ function hubGone(id) { const p = HN.peers.get(id); if (!p) return; HN.peers.dele
 const hubSend = o => { if (HN.ws && HN.ws.readyState === 1) HN.ws.send(JSON.stringify(o)); };
 function hubMsg(m) {
   if (m.t === 'welcome') { HN.on = true; HN.t = 0; HN.last = ''; HN.retry = 0; return; } if (m.t === 'leave') { hubGone(m.id); return; } if (m.t === 'join') { HN.last = ''; return; } if (m.t === 'probe') { hubSend({ t: 'ping', at: Date.now() }); return; }
-  if (m.t === 'h') { let p = HN.peers.get(m.from); if (!p) { p = { x: +m.x || 0, z: +m.z || 0, y: 0, f: +m.r || 0, sp: 0 }; HN.peers.set(m.from, p); HN.last = ''; } p.fc = Math.max(0, Math.min(11, m.fc | 0)); p.tg = /^[0-3]{6}$/.test(m.tg) ? m.tg : '000000'; p.id = m.from; p.seen = performance.now(); p.tx = Math.max(-HX, Math.min(HX, +m.x || 0)); p.tz = Math.max(HZ0, Math.min(HZ1, +m.z || 0)); p.ty = Math.max(0, Math.min(3, +m.y || 0)); p.tf = +m.r || 0; p.name = String(m.n || 'Freelancer').slice(0, 16); p.lvl = m.l | 0; p.gl = m.g | 0; p.w = m.w; p.s = m.s; p.q = typeof m.q === 'string' && /^[A-Z0-9]{3,12}$/.test(m.q) ? m.q : ''; p.c = m.c | 0; p.ui = m.u | 0; return; }
+  if (m.t === 'h') { let p = HN.peers.get(m.from); if (!p) { p = { x: +m.x || 0, z: +m.z || 0, y: 0, f: +m.r || 0, sp: 0 }; HN.peers.set(m.from, p); HN.last = ''; } p.fc = Math.max(0, Math.min(FOLKS.length - 1, m.fc | 0)); p.tg = /^[0-3]{6}$/.test(m.tg) ? m.tg : '000000'; p.id = m.from; p.seen = performance.now(); p.tx = Math.max(-HX, Math.min(HX, +m.x || 0)); p.tz = Math.max(HZ0, Math.min(HZ1, +m.z || 0)); p.ty = Math.max(0, Math.min(3, +m.y || 0)); p.tf = +m.r || 0; p.name = String(m.n || 'Freelancer').slice(0, 16); p.lvl = m.l | 0; p.gl = m.g | 0; p.w = m.w; p.s = m.s; p.q = typeof m.q === 'string' && /^[A-Z0-9]{3,12}$/.test(m.q) ? m.q : ''; p.c = m.c | 0; p.ui = m.u | 0; return; }
   if (m.t === 'inv' && hub.on && typeof m.code === 'string' && /^[A-Z0-9]{3,12}$/.test(m.code) && !(NET.on && NET.room === m.code)) { const n = String(m.n || 'Someone').slice(0, 16); hubToast(`${n} wants you in their squad`, 'Join', () => netConnect(m.code)); }
 }
 function hubNetTick(dt) {
