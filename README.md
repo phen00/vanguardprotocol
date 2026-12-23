@@ -1,6 +1,6 @@
 # Vanguard Protocol
 
-A pixel-art sci-fi co-op horde shooter that runs in the browser. Version 0.8.1: a shared hub deck (the Aster Vale) to walk around between missions, and every run is about the haul. Credits, crates, randomly rolled gear, a workbench, contracts and surprise events. Maps: **Vesper Point (Kessa-4)** and **Dunebreak**. Sound and music credits are in CREDITS.md.
+A pixel-art sci-fi co-op horde shooter that runs in the browser. Version 0.9: missions rolled by the server, high alerts, standing with each world, a shared hub deck (the Aster Vale) to walk around between missions, and every run is about the haul. Credits, crates, randomly rolled gear, a workbench, contracts and surprise events. Maps: **Vesper Point (Kessa-4)** and **Dunebreak**. Sound and music credits are in CREDITS.md.
 
 ## Play
 

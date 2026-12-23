@@ -9,7 +9,7 @@
 // Dead connections: every client says something at least once a minute. Anyone silent for longer is dropped, and a player
 // who comes back replaces their own old connection, so nobody appears twice.
 
-const MAX_PLAYERS = 4, SILENT = 100000, CHECK = 30000, PROBE = 4000, ROOM_TTL = 100000, DECK = 16;   // the shared deck (rooms ASTERVALE1, 2, …) holds more than a squad
+const MAX_PLAYERS = 4, SILENT = 100000, CHECK = 30000, PROBE = 4000, ROOM_TTL = 100000, DECK = 16, WORLDS = ['kessa', 'ashara', 'wick', 'tallis', 'orrin', 'halden', 'cinder', 'bells', 'rest', 'unlit'];   // the shared deck (rooms ASTERVALE1, 2, …) holds more than a squad
 
 export class Room {
   constructor(ctx, env) {
@@ -19,6 +19,7 @@ export class Room {
   async fetch(request) {
     const path0 = new URL(request.url).pathname;
     if (path0 === '/api/rooms' || path0 === '/lobby/report') return this.lobby(request, path0);
+    if (path0 === '/api/front') return this.front();
     if (path0.startsWith('/api/')) return this.api(request);
     if (request.headers.get('Upgrade') !== 'websocket') {
       return new Response('Expected a WebSocket upgrade', { status: 426 });
@@ -153,6 +154,16 @@ export class Room {
     try { await this.env.ROOMS.get(this.env.ROOMS.idFromName('__LOBBY__')).fetch('https://lobby/lobby/report', { method: 'POST', body }); } catch (e) {}
     if (!ps.length) { this.meta = null; await this.ctx.storage.delete('meta'); }
   }
+  // the war front (instance __FRONT__): five missions on every world, rolled at random and replaced as they run out.
+  // The server decides which, for how long and which are on high alert; the game works out names and details from the seed.
+  async front() {
+    const now = Date.now(); let F = this.fr || (await this.ctx.storage.get('front')) || {}, changed = false; const R = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+    const all = () => Object.values(F).flat().filter(m => m && m.e > now), jobs = [];
+    for (const w of WORLDS) for (let s = 0; s < 5; s++) { const m = (F[w] = F[w] || [])[s]; if (!m || m.e <= now) jobs.push([w, s]); }
+    for (let i = jobs.length - 1; i > 0; i--) { const j = R(i + 1); [jobs[i], jobs[j]] = [jobs[j], jobs[i]]; }
+    for (const [w, s] of jobs) { const n = all().filter(m => m.h).length, h = !F[w].some(m => m && m.h && m.e > now) && R(100) < (n < 2 ? 40 : n < 4 ? 8 : 0) ? 1 : 0; F[w][s] = { i: 1 + R(999999999), h, e: now + (h ? 12 + R(14) : 18 + R(43)) * 60000 + R(60) * 1000 }; changed = true; }
+    this.fr = F; if (changed) await this.ctx.storage.put('front', F); return json({ now, front: F });
+  }
   // the instance that keeps the list
   async lobby(request, path) {
     if (path === '/lobby/report') {
@@ -187,6 +198,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    if (url.pathname === '/api/front') return env.ROOMS.get(env.ROOMS.idFromName('__FRONT__')).fetch(request);
     if (url.pathname === '/api/rooms') return env.ROOMS.get(env.ROOMS.idFromName('__LOBBY__')).fetch(request);
     if (url.pathname.startsWith('/api/')) return env.ROOMS.get(env.ROOMS.idFromName('__ACCOUNTS__')).fetch(request);
     const m = url.pathname.match(/^\/room\/([A-Za-z0-9]{3,12})$/);

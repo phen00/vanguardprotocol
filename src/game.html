@@ -926,6 +926,13 @@ body, button, input { font-weight: 400 !important; }
 .smcols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 372px; } .smview { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; background: #0a0b12; container-type: size; } .smfit { position: relative; width: max(100cqw, 166.67cqh); aspect-ratio: 480 / 288; flex: none; } @media (min-aspect-ratio: 1/1) { .smfit { width: min(100cqw, 166.67cqh); } } #smMap { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; } #smPins { position: absolute; inset: 0; }
 .pin { position: absolute; transform: translateX(-50%); pointer-events: auto; cursor: pointer; border: 0; background: none; padding: 3px 9px 7px; display: grid; justify-items: center; gap: 4px; color: var(--bone); font: 19px/1 var(--display); text-shadow: 2px 2px 0 #0b0a12, -1px -1px 0 #0b0a12, 1px -1px 0 #0b0a12, -1px 1px 0 #0b0a12; } .pin::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 74px; height: 58px; transform: translateX(-50%); } .pin b { font-weight: 400; } .pin i { display: block; width: 62px; height: 6px; background: #0b0a12; padding: 1px; box-sizing: border-box; } .pin i s { display: block; height: 100%; background: #8be07a; } .pin em { font: 15px/1 var(--mono); color: var(--gold); font-style: normal; } .pin:hover, .pin.on { color: var(--gold); } .pin.on { font-size: 23px; } .pin:focus-visible { outline: 2px solid var(--gold); }
 .sec { position: absolute; transform: translate(-50%, -50%); font: 17px/1 var(--mono); letter-spacing: .12em; color: #6f86a4; pointer-events: none; white-space: nowrap; } .sec.f2 { color: #c4705a; } .sec.f0 { color: #6fb096; }
+.ha { color: #ff6a58 !important; } #smPins.mv { opacity: 0; pointer-events: none; } #smPins { transition: opacity .15s; } .con.hg i { background: #ff6a58; }
+.node { position: absolute; width: 52px; height: 52px; margin: -26px; pointer-events: auto; cursor: pointer; border: 0; background: none; color: var(--bone); } .node .dia { position: absolute; left: 17px; top: 17px; width: 18px; height: 18px; transform: rotate(45deg); background: #f8c56c; box-shadow: 0 0 0 3px #0b0a12, 0 0 0 5px rgba(248,197,108,.55); } .node .nl { position: absolute; left: 48px; top: 7px; white-space: nowrap; text-align: left; display: grid; gap: 3px; background: rgba(11,10,18,.82); padding: 5px 9px 6px; } .node.lf .nl { left: auto; right: 48px; text-align: right; } .node b { font: 19px/1 var(--display); } .node i { font: 16px/1 var(--mono); font-style: normal; color: var(--k6); } .node u, #starmap u { text-decoration: none; font-variant-numeric: tabular-nums; } .node em { font: 15px/1 var(--mono); font-style: normal; color: var(--gold); }
+.node.hot .dia { background: #ff4a3a; box-shadow: 0 0 0 3px #0b0a12, 0 0 0 5px rgba(255,74,58,.6); } .node.hot .dia::after { content: ''; position: absolute; inset: -7px; border: 3px solid #ff4a3a; animation: hotp 1.5s steps(8) infinite; } .node.hot i { color: #ff8a7a; } .node.on .nl { background: var(--ember); color: #14101c; } .node.on i, .node.on em { color: #14101c !important; } .node.soon u { color: #ff8a7a; } .node.on.soon u { color: #14101c; } .node:hover .dia { background: #fff; } .node:focus-visible { outline: 2px solid var(--gold); } @keyframes hotp { from { transform: scale(.7); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+.smtab { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 4px; } .smtab button, .smlist button, .smst { pointer-events: auto; cursor: pointer; border: 0; background: #22273a; color: var(--k6); font: 18px/1 var(--mono); padding: 11px 8px; } .smtab .on { background: var(--k6); color: #14101c; } .smh { font: 20px/1 var(--display); color: var(--bone); border-top: 2px solid #232839; padding-top: 12px; margin-top: 4px; } .smlist { display: grid; gap: 6px; } .smlist button { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; text-align: left; padding: 9px 12px; border-left: 4px solid #ff4a3a; } .smlist b { font: 19px/1 var(--display); color: var(--bone); } .smlist span { grid-row: 2; } .smlist u { grid-row: 1 / 3; grid-column: 2; align-self: center; color: #ff8a7a; font-size: 20px; } .smst { display: grid; grid-template-columns: 1fr auto; gap: 7px; text-align: left; padding: 9px 12px; } .smst b { color: var(--bone); font-weight: 400; } .smst span { color: #8be07a; } .smst i, .orep > i { grid-column: 1 / -1; height: 8px; background: #0b0a12; padding: 2px; display: block; } .smst s, .orep s { display: block; height: 100%; background: #8be07a; }
+.smgl { display: grid; gap: 6px; border-top: 2px solid #232839; padding-top: 9px; } .smgl div { background: #2a1a1f; border-left: 4px solid #ff4a3a; padding: 8px 11px; display: flex; justify-content: space-between; gap: 10px; } .smgl b { color: var(--bone); font-weight: 400; } .smgl em { font-style: normal; color: var(--gold); font-size: 16px; } .smgl .got { opacity: .5; } .smrk { display: grid; gap: 5px; } .smrk div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; background: #1a1d2b; padding: 9px 11px; } .smrk b { font: 18px/1.1 var(--display); color: var(--k5); } .smrk .got { background: #1d2c26; } .smrk .got b { color: #8be07a; } #smInfo { padding-top: 16px; }
+.orep > div { display: flex; align-items: baseline; gap: 12px; margin: 6px 0; } .orep b { font: 26px/.95 var(--display); color: #8be07a; } .orep em { font: 18px/1 var(--mono); font-style: normal; color: var(--k6); } .orep p { margin: 8px 0 0; font: 18px/1.2 var(--mono); color: var(--gold); }
+@media (max-width: 900px) { .node b { font-size: 15px; } .node i, .node em { font-size: 14px; } } @media (max-aspect-ratio: 1/1) { .node .nl { display: none; } .node.on .nl { display: grid; top: 40px; left: 50%; right: auto; transform: translateX(-50%); text-align: center; } .node.on { z-index: 2; } .node .dia { width: 14px; height: 14px; left: 19px; top: 19px; } }
 .smside { background: #12131d; border-left: 3px solid #22283a; padding: 0 20px 18px; overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 12px; pointer-events: auto; } #smBall { width: calc(100% + 40px); margin: 0 -20px; aspect-ratio: 160 / 112; image-rendering: pixelated; flex: none; max-height: 200px; object-fit: contain; background: #0b0b14; } #smInfo { flex: 1; min-height: 0; overflow-y: auto; align-content: start; margin-right: -12px; padding-right: 12px; scrollbar-width: thin; scrollbar-color: #525d70 transparent; display: grid; gap: 9px; font: 18px/1.25 var(--mono); color: var(--k6); } #smInfo > small { color: var(--ember); font-size: 17px; } #smInfo h3 { font: 36px/.95 var(--display); color: var(--bone); margin: 0; } #smInfo p { margin: 0 0 4px; }
 .smrow { display: flex; justify-content: space-between; gap: 12px; border-top: 2px solid #232839; padding-top: 7px; } .smrow b { color: var(--bone); font-weight: 400; text-align: right; } .smrow .syn { color: #7fdcff; } .smrow .hol { color: #e8b04a; } .smlib { display: grid; grid-template-columns: 1fr auto; gap: 6px; border-top: 2px solid #232839; padding-top: 9px; } .smlib b { color: #8be07a; font-weight: 400; } .smlib i { grid-column: 1 / -1; height: 12px; background: #0b0a12; padding: 2px; } .smlib s { display: block; height: 100%; background: #8be07a; } .smlib small, .smthr small { grid-column: 1 / -1; font-size: 16px; }
 .smthr { display: grid; gap: 8px; border-top: 2px solid #232839; padding-top: 9px; } .smthr > div { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; } .smthr button { pointer-events: auto; cursor: pointer; border: 0; background: #2a3044; color: var(--bone); font: 16px/1 var(--display); padding: 10px 0; } .smthr button.on { background: var(--ember); color: #14101c; } .smthr button:disabled:not(.on) { opacity: .32; cursor: default; } #game #smGo { font-size: 24px; padding: 15px; margin-top: auto; flex: none; } #smGo:disabled { opacity: .5; pointer-events: none; }
@@ -1062,7 +1069,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.8.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.9 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1085,8 +1092,8 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay loadout" id="hubMenu" hidden><div class="lpanel"><div class="eyebrow">Frigate Aster Vale</div><h2>On deck</h2>
     <div class="hmcols"><div class="hmenu"><button class="go" type="button" data-h="back">Back to the deck</button><button class="ghost" type="button" data-h="mission">Missions</button><button class="ghost" type="button" data-h="gear">Armoury</button><button class="ghost" type="button" data-h="crates">Crates</button><button class="ghost" type="button" data-h="board">Contracts</button><button class="ghost" type="button" data-h="squad">Open squads</button><button class="ghost" type="button" data-h="record">Service record</button><button class="ghost" type="button" data-h="set">Settings</button><button class="ghost" type="button" data-h="title">Title screen</button></div>
     <div class="hmside"><div class="attlbl">Channel</div><div id="hmChan"></div><div class="attlbl">Players</div><div id="hmWho"></div></div></div></div></div>
-  <div class="overlay" id="starmap" hidden><div class="smhead"><div><small>Frigate Aster Vale · War table</small><h2>Kessa front</h2></div><button class="ghost" id="smBack" type="button">Close</button></div>
-    <div class="smcols"><div class="smview"><div class="smfit"><canvas id="smMap"></canvas><div id="smPins"></div></div></div><aside class="smside"><canvas id="smBall"></canvas><div id="smInfo"></div><button class="go" id="smGo" type="button">Set course</button></aside></div></div>
+  <div class="overlay" id="starmap" hidden><div class="smhead"><div><small id="smSub">Frigate Aster Vale · War table</small><h2 id="smTitle">Kessa front</h2></div><button class="ghost" id="smBack" type="button">Close</button></div>
+    <div class="smcols"><div class="smview"><div class="smfit"><canvas id="smMap"></canvas><div id="smPins"></div></div></div><aside class="smside"><div id="smInfo"></div><button class="go" id="smGo" type="button">Set course</button></aside></div></div>
   <div class="overlay loadout" id="board" hidden><div class="lpanel"><div class="eyebrow">Frigate Aster Vale · Contracts</div><h2>Contracts</h2>
     <p class="pnote">Carry up to three. They keep their progress from run to run, and new work goes up after every mission.</p>
     <div class="attlbl">With you</div><div class="cgrid" id="bdMine"></div><div class="attlbl">On the board</div><div class="cgrid" id="bdOff"></div>
@@ -4663,7 +4670,7 @@ function respawn() {
 }
 function waveCleared() {
   const P = S.p;
-  const clean = !S.hullHit; S.hullHit = 0; S.net0 = S.score; earn(400 * S.wave * (clean ? 1.5 : 1), 'wave', { tag: clean ? 'Wave held · untouched' : 'Wave held' }); tally('wave', 1); if (clean) tally('clean', 1); sweepGear(); evWaveClear();
+  const clean = !S.hullHit; S.hullHit = 0; S.net0 = S.score; earn(400 * S.wave * (clean ? 1.5 : 1), 'wave', { tag: clean ? 'Wave held · untouched' : 'Wave held' }); tally('wave', 1); runRep(10 * S.wave); if (clean) tally('clean', 1); sweepGear(); evWaveClear();
   if (S.wave % 5 === 0) dropGear(mkItem(rollR(PK.luck || 0, 1, ODDS.boss), { run: 1, weak: 1 }), P.x + 1.2, P.y, P.z);   // a sure find for your weakest slot
   if (S.wave >= 10 && runThr >= prog.tmax && prog.tmax < 9) { prog.tmax++; saveProg(); setTimeout(() => omen(`Threat ${ROMAN_[prog.tmax]} unlocked. Pick it before your next run..`), 5200); }
   P.reserve = Math.min(GS.maxRes, P.reserve + GS.wave);
@@ -5383,6 +5390,7 @@ function profInit() {
   if (!prog.gear.gl) { prog.gear.gl = 1; for (const it of prog.gear.it) it.l = 8 + Math.min(12, Math.round((it.l || 1) / 2)) + [0, 1, 3, 6, 10][it.r | 0]; prog.gear.slv = 0; }   // from the days when items carried your rank
   if (!Array.isArray(prog.con)) prog.con = []; if (!prog.mas) prog.mas = {}; if (!(prog.tmax >= 0)) prog.tmax = 0;
   if (!prog.own) prog.own = [];
+  if (!prog.rep) { prog.rep = {}; for (const [k, q] of Object.entries(prog.ws || {})) if (q && q.w > 0) prog.rep[k] = q.w * 35; delete prog.ws; }   // waves held before standing existed count towards it
   if (!prog.mat) prog.mat = [0, 0, 0];
 }
 profInit();
@@ -5401,7 +5409,7 @@ const cash = { shown: 0, pend: 0, last: null };
 function bankAdd(n) { prog.cr = Math.max(0, Math.round(prog.cr + n)); }
 function earn(n, src, o = {}) {
   if (!S || !S.running || !(n > 0)) return 0;
-  n = Math.round(n * (1 + (PK.cr || 0)) * (src === 'sold' ? 1 : 1 + 0.35 * runThr));
+  n = Math.round(n * (1 + (PK.cr || 0)) * (src === 'sold' ? 1 : (1 + 0.35 * runThr) * (homeRank() >= 2 ? 1.1 : 1)));
   S.score += n; S.earned = (S.earned || 0) + n; S.led[src] = (S.led[src] || 0) + n;
   if (!o.quiet) cashPop(n, o);
   tally('cash', n); return n;
@@ -5458,7 +5466,7 @@ function offers() {
   prog.offer = out.sort((x, y) => x.k - y.k); saveProg(); return prog.offer;
 }
 function tally(m, n, top) {
-  if (!S || !S.tr || !S.running) return; S.tr[m] = top ? Math.max(S.tr[m] || 0, n) : (S.tr[m] || 0) + n;
+  if (!S || !S.tr || !S.running) return; S.tr[m] = top ? Math.max(S.tr[m] || 0, n) : (S.tr[m] || 0) + n; goalTally(m, n);
   for (const c of S.con) if (c.m === m && !c.done) {
     c.v = Math.min(c.n, (c.v || 0) + n); S.conDirty = 1;
     if (c.v >= c.n) { c.done = 1; S.conShow = 6; earn(CON_CR[c.k], 'con', { tag: 'Contract complete', gold: 1 }); gainXP(CON_XP[c.k], 'Contract complete', true, true); if (c.k) dropGear(mkItem(c.k, { run: 1, add: 1 }), S.p.x + 1, S.p.y, S.p.z); else addMat(0, 5); play('objective', { bus: 'ui', g: 0.8 }); }
@@ -5466,8 +5474,8 @@ function tally(m, n, top) {
 }
 const conRow = c => `<div class="con${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? CR(CON_CR[c.k]) : c.v.toLocaleString('en-GB') + ' / ' + c.n.toLocaleString('en-GB')}</em><u><s style="transform:scaleX(${(c.v / c.n).toFixed(3)})"></s></u></div>`;
 function conHud(dt) {
-  S.conShow = Math.max(0, (S.conShow || 0) - dt); const on = S.running && !S.missile && !(isTouch && S.nearGear) && $('evBox').hidden && S.conShow > 0 && S.con.length > 0, el = $('conHud'); el.style.translate = !isTouch && NET.on ? `0 ${liveN() * 66}px` : '';
-  if (el.hidden === on) { el.hidden = !on; S.conDirty = 1; } if (on && S.conDirty) { S.conDirty = 0; el.innerHTML = '<b>Contracts</b>' + S.con.map(conRow).join(''); }
+  S.conShow = Math.max(0, (S.conShow || 0) - dt); const on = S.running && !S.missile && !(isTouch && S.nearGear) && $('evBox').hidden && S.conShow > 0 && (S.con.length > 0 || (S.goals || []).length > 0), el = $('conHud'); el.style.translate = !isTouch && NET.on ? `0 ${liveN() * 66}px` : '';
+  if (el.hidden === on) { el.hidden = !on; S.conDirty = 1; } if (on && S.conDirty) { S.conDirty = 0; el.innerHTML = ((S.goals || []).length ? '<b class="ha">High alert</b>' + S.goals.map(goalRow).join('') : '') + (S.con.length ? '<b>Contracts</b>' + S.con.map(conRow).join('') : ''); }
 }
 // ================= gear =================
 // An item is stored as a few numbers (kind, base, rarity, level, seed, upgrades); everything else is worked out from the seed.
@@ -5476,7 +5484,7 @@ const RAR = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'], RCOL = ['#d3d6d
 // Every wave is worth ten levels. Enemies grow 18% tougher and hit 10% harder per wave, compounding; ten gear levels buy exactly that much back.
 const ROMAN_ = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 let runThr = 0;                                                             // threat tier of this run: each one starts the enemies five waves further on
-const LV0 = 10, LV_NONE = 5, EW = () => Math.max(1, S ? S.wave : 1) + runThr * 5, recLvl = () => EW() * 10;
+const LV0 = 10, LV_NONE = 5, EW = () => Math.max(1, S ? S.wave : 1) + runThr * 5 + (runMis && runMis.hot ? HOT_LV : 0), recLvl = () => EW() * 10;
 const lvDmg = l => 1.18 ** ((l - LV0) / 10), lvTou = l => 1.1 ** ((l - LV0) / 10), waveHp = () => 1.18 ** (EW() - 1), waveDm = () => 1.1 ** (EW() - 1);
 const glv = it => it.l + (it.u || 0) * 3;
 const slotLvls = best => GSLOTS.map(sl => { if (!best) { const it = eqItem(sl); return it ? glv(it) : LV_NONE; } let m = LV_NONE; for (const it of prog.gear.it) if (gearOf(it).slot === sl) m = Math.max(m, glv(it)); return m; });
@@ -5614,7 +5622,7 @@ function gSprite(kind, r) { const key = kind + r; if (gTex[key]) return gTex[key
   const t = new T.CanvasTexture(c); t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; if (GFX) t.encoding = T.sRGBEncoding; return gTex[key] = { t, url: c.toDataURL(), w, h }; }
 function rollGear(e) {
   const c = ODDS.drop[e.type] ?? ODDS.drop.any; S.dry = (S.dry || 0) + 1;
-  if (e.type !== 'walker' && Math.random() > (c + Math.min(0.04, S.dry * ODDS.dry)) * (e.bty ? 7 : e.elk ? 5 : 1) * dealV('gear') * (PK.n4 ? 2 : 1) * (S.obj ? 0.4 : 1)) return;
+  if (e.type !== 'walker' && Math.random() > (c + Math.min(0.04, S.dry * ODDS.dry)) * (e.bty ? 7 : e.elk ? 5 : 1) * dealV('gear') * (PK.n4 ? 2 : 1) * (homeRank() >= 3 ? 1.15 : 1) * (S.obj ? 0.4 : 1)) return;
   S.dry = 0; const luck = (PK.luck || 0) + S.wave * 0.02 + runThr * 0.15; for (let i = e.type === 'walker' ? 2 : 1; i > 0; i--) dropGear(mkItem(rollR(luck, 0, e.type === 'walker' ? ODDS.boss : ODDS.kill), { run: 1, add: e.type === 'walker' ? 1 : 0 }), e.x + rnd(-0.6, 0.6), e.y, e.z + rnd(-0.6, 0.6));
 }
 // ---- crafting materials
@@ -5843,7 +5851,7 @@ function styleButtons(list, key, after) {
     bind: box => { for (const b of box.querySelectorAll('.sty')) b.addEventListener('click', () => { const [id, , p] = list.find(x => x[0] === b.dataset.s); if (!owns(key + ':' + id)) { if (!pay(p)) return; prog.own.push(key + ':' + id); SFX.level(); } loadout[key] = id; saveLoadout(); saveProg(); applySuit(); applyLoadout(); after(); }); } };
 }
 function renderStyle() {
-  wallet(); const s = styleButtons(SUITS, 'suit', renderStyle); $('sPanel').innerHTML = `<div class="stbar"><span>Suit colours · your arms and gloves in the field</span></div><div class="styg" id="styS">${s.html}</div>`; s.bind($('styS'));
+  wallet(); const s = styleButtons(SUITS.filter(q => q[2] >= 0 || owns('suit:' + q[0])), 'suit', renderStyle); $('sPanel').innerHTML = `<div class="stbar"><span>Suit colours · your arms and gloves in the field</span></div><div class="styg" id="styS">${s.html}</div>`; s.bind($('styS'));
 }
 // ================= surprise events =================
 // Now and then the host picks one. Never two at once, never one of the last two kinds again, always at least one quiet wave
@@ -5931,7 +5939,7 @@ function evApply(i) {
   const E = S && S.ev; if (!E || !E.opts) return; const k = E.k, o = E.o; clearEv(); if (i < 0) return;
   if (k === 'gamble') { S.mod = Object.assign({ w: S.wave + 1 }, DEALS[o[i]]); banner(S.mod.n, S.mod.d, 3); SFX.level(); return; }
   if (i === 1) { S.push = (S.push || 1) * 1.4; S.risk = Math.min(0.6, (S.risk || 0) + 0.3); $('haulL').textContent = `Haul · ${Math.round(S.risk * 100)}% at risk`; banner('Push on', 'Kills pay 40% more. Don\'t go down', 2.8); SFX.level(); return; }
-  S.exResult = 'out'; S.intermission = 60; S.p.dead = false; earn(S.score * 0.25, 'exfil', { tag: 'Out alive · +25%', gold: 1 }); addMat(1, 1); banner('Lifted out', 'Everything you earned comes with you', 3.2); SFX.level(); play('arrive', { bus: 'ui', g: 0.8 }); const mine = S; setTimeout(() => { if (S === mine && S.running) gameOver(); }, 3400);
+  S.exResult = 'out'; runRep((S.rep || 0) * 0.2 / (1 + 0.2 * runThr)); S.intermission = 60; S.p.dead = false; earn(S.score * 0.25, 'exfil', { tag: 'Out alive · +25%', gold: 1 }); addMat(1, 1); banner('Lifted out', 'Everything you earned comes with you', 3.2); SFX.level(); play('arrive', { bus: 'ui', g: 0.8 }); const mine = S; setTimeout(() => { if (S === mine && S.running) gameOver(); }, 3400);
 }
 // ---- the case and the vault
 function caseModel() {
@@ -6004,13 +6012,14 @@ function evWaveClear() { if (S.mod && S.mod.w <= S.wave) S.mod = null; if (S.eli
 // ================= end of a run =================
 function bankRun() { if (!S || S.banked) return; S.banked = 1; prog.con = prog.con.filter(c => !c.done); prog.offer = null; for (const l of loot) if (l.v) { if (l.id === 'chit') { S.score += l.v; S.led.chit = (S.led.chit || 0) + l.v; } else { const i = +l.id[1]; prog.mat[i] = (prog.mat[i] || 0) + l.v; if (S.mats) S.mats[i] += l.v; } } for (const l of loot) scene.remove(l.g); loot.length = 0; sweepGear0(); clearEv(); if (S.risk && S.exResult !== 'out') { const l = Math.round(S.score * S.risk); S.score -= l; S.led.lost = l; } S.net = S.score; bankAdd(S.score); newShop(); stats.credits = (stats.credits || 0) + S.score; stats.bestHaul = Math.max(stats.bestHaul || 0, S.score); stats.contracts = (stats.contracts || 0) + S.con.filter(c => c.done).length; stats.gear = (stats.gear || 0) + S.loot.length; saveProg(); }
 function sweepGear0() { for (const d of gDrops.slice()) { const it = d.it; it.i = prog.gear.n++; S.loot.push(it); makeRoom(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); } else { it.sold = 1; S.score += gVal(it); S.led.sold = (S.led.sold || 0) + gVal(it); } } clearGear(); }
-const LEDN = [['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['sold', 'Gear sold'], ['event', 'Side jobs'], ['exfil', 'Got out alive'], ['lost', 'Lost when you fell'], ['spent', 'Spent in the field']];
+const LEDN = [['kill', 'Kills'], ['squad', 'Squad kills'], ['bounty', 'Gold targets'], ['chit', 'Credit chits'], ['wave', 'Waves held'], ['obj', 'Objectives'], ['con', 'Contracts'], ['goal', 'High alert goals'], ['sold', 'Gear sold'], ['event', 'Side jobs'], ['exfil', 'Got out alive'], ['lost', 'Lost when you fell'], ['spent', 'Spent in the field']];
 function renderOver() {
   const m = Math.floor(S.t / 60), sec = String(Math.floor(S.t % 60)).padStart(2, '0'), waves = S.exResult ? S.wave : Math.max(0, S.wave - 1), rec = S.net > 0 && S.net >= (stats.bestHaul || 0), L = S.loot.slice().sort((a, b) => b.r - a.r), max = prog.level >= MAX_LEVEL;
   const hid = new Set(reduceMotion ? [] : L.filter(sealed));
   $('overBody').innerHTML = `<div class="ocash"><small>${rec ? 'Best haul yet' : 'Banked'}</small><b id="oCash">0Ȼ</b><div class="oled">${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${k === 'spent' || k === 'lost' ? ' class="neg"' : ''}><span>${n}</span><b>${k === 'spent' || k === 'lost' ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || '<div><span>Nothing earned this time</span></div>'}</div><div class="owal"><span>Your credits</span><b>${CR(prog.cr)}</b></div><div class="ocard" id="oCard"></div></div>
     <div class="oright"><div class="oxp"><div><small>XP earned</small><b>+${S.xp.toLocaleString('en-GB')}</b><span>Level ${prog.level}${prog.level > S.lv0 ? ` <em>up ${prog.level - S.lv0}</em>` : ''}</span></div><div class="track"><i id="oXpF" style="transform:scaleX(${prog.level > S.lv0 || max ? 0 : (S.xp0 / xpNeed(S.lv0)).toFixed(3)})"></i></div></div>
     <div class="osec ogl"><small>Best gear level</small><div><b>${Math.floor(bestLvl())}</b>${Math.floor(bestLvl()) > Math.floor(S.gl0 || 0) ? `<em>up ${Math.floor(bestLvl()) - Math.floor(S.gl0 || 0)}</em>` : ''}<span>${bestItems().length ? `${bestItems().length} upgrade${bestItems().length > 1 ? 's' : ''} waiting` : 'Nothing better to put on yet'}</span>${bestItems().length ? '<button class="ghost" id="oBest" type="button">Equip highest</button>' : ''}</div></div>
+    ${S.repR ? `<div class="osec orep"><small>${worldOf(S.repR.id).n} · ${FOLK[S.repR.id]}</small><div><b>${REPN[repRank(S.repR.b)]}</b><em>+${S.repR.n.toLocaleString('en-GB')} standing</em></div><i><s style="width:${(repK(S.repR.b) * 100).toFixed(1)}%"></s></i>${S.repR.up.map(r => `<p>${REPN[r]}: ${REPR[r]}</p>`).join('')}</div>` : ''}${(S.goals || []).length ? `<div class="osec"><small>High alert · ${S.goals.filter(c => c.done).length} of ${S.goals.length} done</small>${S.goals.map(goalRow).join('')}</div>` : ''}
     <div class="osec"><small>Contracts${S.con.length ? ` · ${S.con.filter(c => c.done).length} of ${S.con.length} completed` : ''}</small>${S.con.map(conRow).join('') || '<p class="stnone">You had none with you. The board on the Aster Vale always has work.</p>'}</div>
     <div class="osec"><small>Loot collected · ${L.length}</small><div class="oloot">${L.map(i => hid.has(i) ? `<button type="button" class="gt r${i.r}" aria-label="${sealName(i)}, unidentified">${sealIcon(i)}<span>${sealName(i)}</span></button>` : tile(i, '', i.sold ? '<em>Sold</em>' : '')).join('') || '<p class="stnone">No gear dropped this time.</p>'}</div>${S.mats.some(Boolean) ? `<div class="cmats">${S.mats.map((n, i) => n ? matTxt(i, n).replace('</span>', ' ' + MATN[i] + '</span>') : '').join('')}</div>` : ''}</div>
     <div class="ostat">${[['Waves', waves], ['Kills', S.kills], ['Headshots', S.tr.head || 0], ['Gold targets', S.tr.bounty || 0], ['Time', `${m}:${sec}`]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join('')}</div></div>`;
@@ -6479,7 +6488,7 @@ document.addEventListener('pointerlockchange', () => {
   if (!S || !S.running || isTouch || mode !== 'game') return;
   if (lookMode === 'lock' && !paused) openPause();
 });
-function openPause(note) { if (S && S.con) $('pauseCon').innerHTML = (S.con.length ? '<small>Contracts</small>' : '') + S.con.map(conRow).join('');
+function openPause(note) { if (S && S.con) $('pauseCon').innerHTML = ((S.goals || []).length ? '<small>High alert</small>' + S.goals.map(goalRow).join('') : '') + (S.con.length ? '<small>Contracts</small>' : '') + S.con.map(conRow).join('');
   paused = true; input.fire = false; input.ads = false;
   $('pauseNote').textContent = note || (NET.on ? 'Menu · the squad keeps fighting while you are here' : 'Paused');
   $('pause').hidden = false;
@@ -7243,7 +7252,7 @@ function onNet(m) {
       addPeer(m); setHost(m.host); renderLobby();
       if (NET.host) { netSend({ t: 'map', to: m.id, map: MAP }); if (MAP === 'dune' && mode === 'game') setTimeout(() => netSend({ t: 'doors', to: m.id, l: DUNE.doors.map((d, i) => d.open ? i : -1).filter(i => i >= 0) }), 1500); }
       if (mode === 'game') feedNote(`${m.name} joined`); if (mode === 'hub') toast_(`${m.name} joined your squad.`);
-      if (NET.host && (mode === 'travel' || (mode === 'game' && S && S.running))) netSend({ t: 'start', to: m.id, tod: S.tod, seed: S.seed, wx: env.w, map: MAP, thr: runThr, wd: runWorld.id }); sendCourse(m.id);
+      if (NET.host && (mode === 'travel' || (mode === 'game' && S && S.running))) netSend({ t: 'start', to: m.id, tod: S.tod, seed: S.seed, wx: env.w, map: MAP, thr: runThr, wd: runMis.k }); sendCourse(m.id);
       break;
     case 'leave': removePeer(m.id); setHost(m.host); renderLobby(); break;
     case 'map': if ((m.map === 'dune' ? 'dune' : 'kessa') !== MAP) { lobbyStatus('Switching to the host\'s map…'); goMap(m.map === 'dune' ? 'dune' : 'kessa', NET.room); } break;
@@ -7251,7 +7260,7 @@ function onNet(m) {
     case 'doors': if (MAP === 'dune' && S && S.running) for (const i of m.l || []) { const d = DUNE.doors[i]; if (d && !d.open) openDoor(d, true); } break;
     case 'start': if (m.map && m.map !== MAP) { goMap(m.map, NET.room); break; }
       if (mode !== 'travel' && (mode !== 'game' || !S || !S.running)) start(m.tod, m.seed, m.wx, m.thr, m.wd); break;
-    case 'crs': NET.crs = { w: worldOf(m.w).id, t: Math.max(0, Math.min(9, m.h | 0)) }; if (hub.on) hub.k = ''; break;
+    case 'crs': { const q = misOf(m.k); NET.crs = q ? { m: q, t: Math.max(0, Math.min(9, m.h | 0)) } : null; } if (hub.on) hub.k = ''; break;
     case 'probe': netSend({ t: 'ping', at: Date.now() }); break;
     case 'p': {
       let p = NET.peers.get(m.from); if (!p) { addPeer({ id: m.from, name: m.n || 'Operator', lvl: m.l }); p = NET.peers.get(m.from); if (!p) break; }
@@ -7517,7 +7526,7 @@ $('createBtn').addEventListener('click', () => {
 $('joinBtn').addEventListener('click', () => netConnect($('roomCode').value));
 $('roomCode').addEventListener('keydown', e => { if (e.key === 'Enter') netConnect($('roomCode').value); });
 $('mpStart').addEventListener('click', () => squadStart());
-function squadStart() { if (!NET.host) return; const W_ = worldOf(course().w), tod = W_.tod !== undefined ? W_.tod : [0, 1, 2, 2, 3, 3][Math.floor(Math.random() * 6)], seed = 1 + Math.floor(Math.random() * 100000); const wx = 'clear'; netSend({ t: 'start', tod, seed, wx, map: MAP, thr: prog.tsel | 0, wd: W_.id }); start(tod, seed, wx, prog.tsel, W_.id); }
+function squadStart() { if (!NET.host) return; const C_ = course(), tod = C_.m.tod, seed = 1 + Math.floor(Math.random() * 100000); const wx = 'clear'; netSend({ t: 'start', tod, seed, wx, map: MAP, thr: prog.tsel | 0, wd: C_.k }); start(tod, seed, wx, prog.tsel, C_.k); }
 let armoryFrom = 'solo';
 $('mpLoadout').addEventListener('click', () => { armoryFrom = 'lobby'; mode = 'loadout'; showOnly('loadout'); $('deployBtn').textContent = 'Back to lobby'; $('deployBtn').hidden = false; showArmory(); });
 $('mpLeave').addEventListener('click', () => { netLeave(); if (hub.on) { hubOpen('squad'); return; } mode = 'menu'; showOnly('playMenu'); });
@@ -8158,7 +8167,7 @@ function objResult(ok) {
   const o = S.obj; S.obj = null; clearObjFx(); renderObjHud(true);
   if (ok) {
     const bonus = 2500 + 250 * S.wave;
-    gainXP(bonus, 'Objective complete', true, true); earn(bonus * 2, 'obj', { tag: 'Objective', gold: 1 }); addMat(1, 2); S.objDone = (S.objDone || 0) + 1;
+    gainXP(bonus, 'Objective complete', true, true); earn(bonus * 2, 'obj', { tag: 'Objective', gold: 1 }); addMat(1, 2); S.objDone = (S.objDone || 0) + 1; runRep(60);
     banner('Objective complete', `+${bonus.toLocaleString()} XP`, 3); SFX.level();
   } else {
     S.failReason = 'Objective failed · ' + (o ? OBJ_TYPES[o.ty].title : '');
@@ -8883,10 +8892,60 @@ const WORLDS = [
 ];
 const worldOf = id => WORLDS.find(w => w.id === id) || WORLDS[0], worldFor = map => WORLDS.find(w => w.map === map);
 let runWorld = WORLDS[0]; const LANES = [['kessa', 'ashara'], ['kessa', 'wick'], ['kessa', 'tallis'], ['tallis', 'orrin'], ['orrin', 'halden'], ['kessa', 'halden'], ['halden', 'cinder'], ['cinder', 'bells'], ['wick', 'rest'], ['rest', 'unlit'], ['bells', 'unlit']];
-// your own course, or the host's when you fly with somebody else
-const course = () => { if (NET.on && !NET.host && NET.crs) return NET.crs; let w = worldOf(prog.world); if (w.map !== MAP) w = worldFor(MAP); return { w: w.id, t: prog.tsel | 0 }; };
-const sendCourse = to => { if (NET.on && NET.host) netSend({ t: 'crs', w: course().w, h: course().t, ...(to ? { to } : {}) }); };
-const wrec = id => (prog.ws && prog.ws[id]) || { w: 0, b: 0, r: 0 };   // waves held there, best wave, runs
+// ================= missions: five on every world, always changing =================
+// The server rolls them at random and says how long each one lasts; name, place and goals follow from its seed, so everybody sees the same.
+// With no server in reach the front still turns, by the clock. 'mods' is where weather, enemies and objectives will hook in.
+const MIS_N = 5, MIS_P = [1800, 2700, 2100, 3300, 1200], MIS_AT = [[-0.56, -0.36], [0.16, -0.62], [0.62, -0.08], [-0.34, 0.42], [0.34, 0.5]];
+const MIS_A = ['Broken', 'Cold', 'Silent', 'Iron', 'Hollow', 'Long', 'Burning', 'Second', 'Paper', 'Glass', 'Patient', 'Crooked', 'Salt', 'Borrowed', 'Distant', 'Last', 'Amber', 'Quiet', 'Falling', 'Honest'], MIS_B = ['Lantern', 'Harbour', 'Orchard', 'Hammer', 'Choir', 'Winter', 'Ladder', 'Compass', 'Kettle', 'Sparrow', 'Bridge', 'Harvest', 'Anchor', 'Signal', 'Shepherd', 'Mirror', 'Furnace', 'Thread', 'Arrow', 'Morning'];
+const HOT_X = [{ m: 'head', t: 'Headshot kills', n: 40 }, { m: 'multi', t: 'Triple kills', n: 6 }, { m: 'near', t: 'Kills within 8 metres', n: 30 }, { m: 'big', t: 'Heavies brought down', n: 6 }, { m: 'clean', t: 'Waves without hull damage', n: 2 }, { m: 'nade', t: 'Launcher kills', n: 12 }, { m: 'side', t: 'Sidearm kills', n: 15 }];
+const HOT_LV = 2;   // high alert: everything there is two waves stronger, always
+const TODN = ['Dawn', 'Midday', 'Dusk', 'Night', 'Midday'];
+const misOff = (wi, s) => (wi * 397 + s * 811) % MIS_P[s], misCache = new Map(), front = { m: null, skew: 0, at: 0, busy: 0 };
+const srvNow = () => Date.now() + front.skew;
+try { const q = JSON.parse(localStorage.getItem('vp-front')); if (q && q.m && q.m.kessa) { front.m = q.m; front.skew = q.skew || 0; } } catch (e) {}
+async function frontLoad() {
+  if (front.busy || typeof fetch !== 'function') return; const base = httpBase(); if (!base) return; front.busy = 1; front.at = performance.now();
+  try { const j = await (await fetch(base + '/api/front', { cache: 'no-store' })).json(); if (j && j.front && WORLDS.every(w => Array.isArray(j.front[w.id]) && j.front[w.id].length === MIS_N)) { front.m = j.front; front.skew = j.now - Date.now(); try { localStorage.setItem('vp-front', JSON.stringify({ m: front.m, skew: front.skew })); } catch (e) {} } } catch (e) {} front.busy = 0;
+}
+// ask again every minute, and straight away when something has run out
+function frontTick() { const t = performance.now() - front.at, n = srvNow(), out = front.m && WORLDS.some(w => front.m[w.id].some(m => m.e <= n)); if (!front.at || t > 60000 || (out && t > 4000)) frontLoad(); }
+const frontOk = () => front.m && srvNow() - Math.min(...WORLDS.flatMap(w => front.m[w.id].map(m => m.e))) < 90000;   // a list nobody has refreshed for a while is no list
+function misAt(wid, s, e, hot) {
+  const key = `${wid}:${s}:${e}:${hot ? 1 : 0}`; if (misCache.has(key)) return misCache.get(key); const wi = WORLDS.findIndex(w => w.id === wid); if (wi < 0 || !(s >= 0 && s < MIS_N) || !Number.isInteger(e)) return null; const w = WORLDS[wi], r = mulb((wi + 1) * 7919 ^ (s + 1) * 104729 ^ Math.imul(e, 2654435)); for (let i = 0; i < 5; i++) r();
+  const x = HOT_X[r() * HOT_X.length | 0], p = MIS_AT[s], m = { k: key, w: wid, s, e, n: `Operation ${MIS_A[r() * MIS_A.length | 0]} ${MIS_B[r() * MIS_B.length | 0]}`, x: p[0] + (r() - 0.5) * 0.14, y: p[1] + (r() - 0.5) * 0.14, hot: !!hot, tod: w.map === 'dune' ? 4 : w.tod !== undefined ? w.tod : r() * 4 | 0, mods: [], end: 0 };
+  m.goals = hot ? [{ m: 'wave', t: 'Hold 5 waves', n: 5, cr: 10000, rep: 100 }, { ...x, cr: 15000, rep: 150 }, { m: 'wave', t: 'Hold 10 waves', n: 10, cr: 30000, rep: 250, flux: 2 }] : []; if (misCache.size > 600) misCache.clear(); misCache.set(key, m); return m;
+}
+function misNow(wid) {
+  if (frontOk()) return front.m[wid].map((q, s) => { const m = misAt(wid, s, q.i, q.h); m.end = q.e / 1000; return m; });
+  const wi = WORLDS.findIndex(w => w.id === wid), t = srvNow() / 1000; return MIS_P.map((p, s) => { const e = Math.floor((t + misOff(wi, s)) / p), m = misAt(wid, s, e, mulb((wi + 1) * 31 ^ (s + 1) * 977 ^ Math.imul(e, 40503))() < (s === 4 ? 0.32 : 0.012)); m.end = (e + 1) * p - misOff(wi, s); return m; });
+}
+const misOf = k => { const q = /^([a-z]+):(\d):(\d{1,10}):([01])$/.exec(k || ''); if (!q) return null; const m = misAt(q[1], +q[2], +q[3], +q[4]); if (m && !m.end) { misNow(m.w); if (!m.end && prog.ms === m.k) m.end = prog.msE || 0; } return m; };
+const misLeft = m => m.end - srvNow() / 1000, clock_ = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+let runMis = null;
+// ================= standing with the people who live there =================
+const FOLK = { kessa: 'Thornfield Colony', ashara: 'The Wellkeepers', wick: 'The Lamplighters', tallis: 'Deepcut Miners', orrin: 'Vale Rangers', halden: 'Tidewatch', cinder: 'The Foundry Hands', bells: 'The Ninth Bell', rest: 'The Sextons', unlit: 'The Warm Few' };
+const REPN = ['Stranger', 'Known', 'Friend', 'Trusted', 'Kin', 'Liberator'], REPT = [0, 500, 1600, 3600, 7000, 12000];
+const REPR = ['', '10,000Ȼ and 10 salvage', '10% more credits on this world', 'A rare item, and 15% better odds of finding gear here', 'A suit in their colours', '100,000Ȼ and 2 prism cores. This world is free'];
+const repOf = id => (prog.rep && prog.rep[id]) || 0, repRank = p => { let n = 0; while (n < 5 && p >= REPT[n + 1]) n++; return n; }, repK = p => { const n = repRank(p); return n === 5 ? 1 : (p - REPT[n]) / (REPT[n + 1] - REPT[n]); };
+const homeRank = () => runMis ? repRank(repOf(runMis.w)) : 0;
+for (const w of WORLDS) SUITS.push(['r_' + w.id, FOLK[w.id].replace(/^The /, ''), -1, [1, 3, 2].map(i => parseInt(w.pal[i].slice(1), 16))]);
+function repGain(id, n) {
+  const a = repOf(id), b = a + n, r0 = repRank(a), r1 = repRank(b), up = []; prog.rep[id] = b;
+  for (let r = r0 + 1; r <= r1; r++) { up.push(r); if (r === 1) { bankAdd(10000); prog.mat[0] = (prog.mat[0] || 0) + 10; } if (r === 3) { const it = mkItem(2, {}); it.i = prog.gear.n++; makeRoom(it); if (prog.gear.it.length < STASH_MAX) { it.nw = 1; prog.gear.it.push(it); S.loot.push(it); } else bankAdd(gVal(it)); } if (r === 4 && !prog.own.includes('suit:r_' + id)) prog.own.push('suit:r_' + id); if (r === 5) { bankAdd(100000); prog.mat[2] = (prog.mat[2] || 0) + 2; } }
+  return { id, a, b, n, up };
+}
+const runRep = n => { if (S && S.running && n > 0) S.rep = (S.rep || 0) + Math.round(n * (1 + 0.2 * runThr)); };
+const goalRow = c => `<div class="con hg${c.done ? ' done' : ''}"><i></i><span>${c.t}</span><em>${c.done ? (c.old ? 'Paid' : CR(c.cr)) : c.v + ' / ' + c.n}</em><u><s style="transform:scaleX(${(c.done ? 1 : c.v / c.n).toFixed(3)})"></s></u></div>`;
+function goalTally(m, n) {
+  for (const [i, c] of (S.goals || []).entries()) if (c.m === m && !c.done) { c.v = Math.min(c.n, c.v + n); S.conDirty = 1; if (c.v < c.n) continue; c.done = 1; S.conShow = 6; earn(c.cr, 'goal', { tag: 'High alert', gold: 1 }); runRep(c.rep); if (c.flux) addMat(1, c.flux); play('objective', { bus: 'ui', g: 0.8 }); const g = prog.gd = prog.gd || {}; (g[runMis.k] = g[runMis.k] || []).push(i); const ks = Object.keys(g); if (ks.length > 40) delete g[ks[0]]; saveProg(); }
+}
+// your own course, or the host's when you fly with somebody else. A mission you picked stays yours until you have flown it
+function course() {
+  const wrap = (m, t) => ({ w: m.w, t, k: m.k, m }); if (NET.on && !NET.host && NET.crs) return wrap(NET.crs.m, NET.crs.t);
+  let m = misOf(prog.ms); if (!m || worldOf(m.w).map !== MAP || misLeft(m) < -7200) { let w = worldOf(prog.world); if (w.map !== MAP) w = worldFor(MAP); const L = misNow(w.id); m = L.find(q => !q.hot) || L[0]; } return wrap(m, prog.tsel | 0);
+}
+const startLv = c => 10 + c.t * 50 + (c.m.hot ? HOT_LV * 10 : 0);
+const sendCourse = to => { if (NET.on && NET.host) { const c = course(); netSend({ t: 'crs', w: c.w, k: c.k, h: c.t, ...(to ? { to } : {}) }); } };
 const smNoise = (x, y, s) => { const h = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); }, i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; };
 const hexRGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], smPal = new Map();
 // a world, one pixel at a time: four colours of ground, a lit side, a dithered edge to the night
@@ -8914,28 +8973,74 @@ function smBase() {
   }
   g.putImageData(im, 0, 0); for (const w of WORLDS) drawWorld(g, Math.round(w.x * SMW), Math.round(w.y * SMH), w.r, w, 0.4); sm.base = c;
 }
-function openStarmap() { sm.w = course().w; sm.th = course().t; sm.wait = NET.on && !NET.host; showOnly('starmap'); smBase(); smLabels(); smSide(); sm.t = sm.bt = 0; }
-function smLabels() {
-  $('smPins').innerHTML = WORLDS.map(w => { const q = wrec(w.id), p = Math.min(100, q.w), here = w.id === course().w; return `<button type="button" class="pin f${SECT[w.s].f}${w.id === sm.w ? ' on' : ''}" data-w="${w.id}" style="left:${w.x * 100}%;top:${((w.y * SMH + w.r + 8) / SMH * 100).toFixed(2)}%"><b>${w.n}</b><i><s style="width:${p}%"></s></i>${here ? '<em>Course set</em>' : ''}</button>`; }).join('') + SECT.map(s => `<span class="sec f${s.f}" style="left:${(s.n === 'Home Space' ? 0.065 : s.n === 'The Quiet' ? 0.8 : s.n === 'Ember Line' ? 0.86 : s.n === 'Sable Drift' ? 0.38 : 0.36) * 100}%;top:${(s.n === 'Home Space' ? 0.44 : s.n === 'The Quiet' ? 0.95 : s.n === 'Ember Line' ? 0.08 : s.n === 'Sable Drift' ? 0.045 : 0.94) * 100}%">${s.n}</span>`).join('');
-  for (const b of $('smPins').querySelectorAll('.pin')) b.addEventListener('click', () => smPick(b.dataset.w));
+// ---- a whole globe, quick enough to redraw while it turns: the ground is worked out once and looked up after that
+const texOf = new Map(), geoOf = new Map();
+function worldTex(w) {
+  if (texOf.has(w.id)) return texOf.get(w.id); const U = 320, V = 160, a = new Uint8Array(U * V), s = WORLDS.indexOf(w) + 1, f = 3.2;
+  for (let y = 0; y < V; y++) for (let x = 0; x < U; x++) { const lon = x / U * 6.2832, lat = (y / V - 0.5) * 3.1416; const v = w.band ? 0.5 + 0.5 * Math.sin(lat * 9 + smNoise(Math.cos(lon) * 2 + 7, Math.sin(lon) * 2 + lat * 4, s) * 2.4) : smNoise(Math.cos(lon) * f + 9, Math.sin(lon) * f + lat * f * 1.7, s) * 0.56 + smNoise(Math.cos(lon) * f * 2.6 + 3, Math.sin(lon) * f * 2.6 + lat * f * 4, s + 5) * 0.29 + smNoise(Math.cos(lon) * f * 6 + 5, Math.sin(lon) * f * 6 + lat * f * 9, s + 11) * 0.15; a[y * U + x] = (w.ice && Math.abs(lat) > 1.12 + v * 0.2 ? 3 : v < 0.4 ? 0 : v < 0.53 ? 1 : v < 0.66 ? 2 : 3) | (smNoise(x * 3.7, y * 5.3, s + 40) > 0.93 ? 8 : 0); }
+  texOf.set(w.id, a); return a;
 }
-function smPick(id) { if (id === sm.w) return; sm.w = id; SFX.tick(); smLabels(); smSide(); sm.bt = 0; }
+function drawGlobe(g, cx, cy, r, w, rot) {
+  if (!smPal.has(w.id)) smPal.set(w.id, w.pal.map(hexRGB)); const P = smPal.get(w.id), T_ = worldTex(w), pad = Math.ceil(w.ring ? r * 1.9 : r + 9), n = pad * 2 + 1; const gk = r + (w.ring ? 1000 : 0); let G = geoOf.get(gk);
+  if (!G) { G = { u: new Float32Array(n * n), v: new Uint8Array(n * n), s: new Int8Array(n * n).fill(-1), n }; for (let y = -pad; y <= pad; y++) for (let x = -pad; x <= pad; x++) { const i = (y + pad) * n + x + pad, X = x / r, Y = y / r, d = Math.hypot(X, Y); if (d >= 1) { if (d < 1 + 8 / r) G.s[i] = 20 + Math.min(3, Math.floor((d - 1) * r / 2.1)) + (x * -0.62 + y * -0.45 > 0 ? 0 : 4); continue; } const z = Math.sqrt(1 - d * d), L = X * -0.62 + Y * -0.45 + z * 0.64 + (((x & 1) ^ (y & 1)) ? 0.05 : -0.05) + ((x + y * 2 & 3) ? 0.02 : -0.05); G.u[i] = Math.atan2(X, z) / 6.2832; G.v[i] = Math.min(159, (Math.asin(Y) / 3.1416 + 0.5) * 160); G.s[i] = (L > 0.72 ? 5 : L > 0.5 ? 4 : L > 0.26 ? 3 : L > 0.04 ? 2 : L > -0.12 ? 1 : 0) + (d > 0.93 && L > 0.1 ? 10 : 0); } if (geoOf.size > 6) geoOf.clear(); geoOf.set(gk, G); }
+  const x0 = Math.round(cx) - pad, y0 = Math.round(cy) - pad, im = g.getImageData(x0, y0, n, n), D = im.data, SH = [0.13, 0.27, 0.5, 0.76, 0.96, 1.14], ro = rot / 6.2832 + 10;
+  for (let i = 0, j = 0; i < n * n; i++, j += 4) { const s = G.s[i]; if (s >= 20) { const q = (s - 20) % 4, a = [0.5, 0.3, 0.16, 0.07][q] * (s >= 24 ? 0.3 : 1); D[j] += (110 - D[j]) * a; D[j + 1] += (180 - D[j + 1]) * a; D[j + 2] += (250 - D[j + 2]) * a; continue; } if (s < 0) continue; const q = T_[G.v[i] * 320 + (((G.u[i] + ro) % 1) * 320 | 0)], k = q & 3, l = SH[s % 10], c = P[k]; if (s % 10 < 1 && q & 8 && !w.band) { D[j] = 255; D[j + 1] = 196; D[j + 2] = 110; continue; } const e = w.hot && k === 3 ? 1 : 0, m = s >= 10 ? 0.55 : 1; D[j] = e ? 255 : c[0] * l * m + (1 - m) * 150; D[j + 1] = e ? 150 : c[1] * l * m + (1 - m) * 205; D[j + 2] = e ? 50 : c[2] * l * m + (1 - m) * 255; }
+  if (w.ring) for (let y = -pad; y <= pad; y++) for (let x = -pad; x <= pad; x++) { const v = y * 3.4 + x * 0.9, q = Math.hypot(x, v) / r; if (q > 1.32 && q < 1.86 && (Math.hypot(x, y) > r || v > 0) && ((q * 26 | 0) % 5)) { const j = ((y + pad) * n + x + pad) * 4, h = 0.72 + 0.28 * ((q * 13 | 0) & 1); D[j] = 222 * h; D[j + 1] = 184 * h; D[j + 2] = 158 * h; } }
+  g.putImageData(im, x0, y0);
+}
+// ---- the screen: the front, and one world close up. sm.z runs 0 (front) to 1 (world)
+const GX = 240, GY = 146, GR = w => w.ring ? 84 : 112;
+function openStarmap() { const c = course(); sm.w = c.w; sm.th = c.t; sm.k = ''; sm.tab = 'm'; sm.view = 'front'; sm.z = 0; sm.wait = NET.on && !NET.host; showOnly('starmap'); smBase(); smPaint(); sm.t = sm.bt = sm.st = 0; }
+function smPaint() { smLabels(); smSide(); const w = worldOf(sm.w), f = sm.view === 'front'; $('smTitle').textContent = f ? 'Kessa front' : w.n; $('smSub').textContent = f ? 'Frigate Aster Vale · War table' : `${SECT[w.s].n} · ${w.k}`; $('smBack').textContent = f ? 'Close' : 'Back'; sm.bt = 0; }
+const hotOn = id => misNow(id).filter(m => m.hot);
+function smLabels() {
+  const box = $('smPins'), c = course(); box.classList.toggle('mv', sm.z > 0 && sm.z < 1);
+  if (sm.view === 'front') {
+    box.innerHTML = WORLDS.map(w => { const p = repOf(w.id), h = hotOn(w.id)[0]; return `<button type="button" class="pin f${SECT[w.s].f}${w.id === sm.w ? ' on' : ''}" data-w="${w.id}" style="left:${w.x * 100}%;top:${((w.y * SMH + w.r + 8) / SMH * 100).toFixed(2)}%"><b>${w.n}</b><i><s style="width:${Math.min(100, p / REPT[5] * 100)}%"></s></i>${w.id === c.w ? '<em>Course set</em>' : ''}${h ? '<em class="ha">High alert</em>' : ''}</button>`; }).join('') + SECT.map(s => `<span class="sec f${s.f}" style="left:${(s.n === 'Home Space' ? 0.065 : s.n === 'The Quiet' ? 0.8 : s.n === 'Ember Line' ? 0.86 : s.n === 'Sable Drift' ? 0.38 : 0.36) * 100}%;top:${(s.n === 'Home Space' ? 0.44 : s.n === 'The Quiet' ? 0.95 : s.n === 'Ember Line' ? 0.08 : s.n === 'Sable Drift' ? 0.045 : 0.94) * 100}%">${s.n}</span>`).join('');
+    for (const b of box.querySelectorAll('.pin')) b.addEventListener('click', () => smWorld(b.dataset.w));
+  } else {
+    sm.list = misNow(sm.w); if (!sm.list.some(m => m.k === sm.k) && sm.k !== c.k) sm.k = '';
+    if (!sm.k) sm.k = (sm.w === c.w && sm.list.some(m => m.k === c.k) ? c.k : (sm.list.find(m => !m.hot) || sm.list[0]).k);
+    box.innerHTML = sm.list.map(m => `<button type="button" class="node${m.hot ? ' hot' : ''}${m.k === sm.k ? ' on' : ''}${m.x < 0 ? ' lf' : ''}" data-k="${m.k}"><span class="dia"></span><span class="nl"><b>${m.n.replace('Operation ', '')}</b><i>${m.hot ? 'High alert · ' : ''}<u>${clock_(misLeft(m))}</u></i>${m.k === c.k ? '<em>Course set</em>' : ''}</span></button>`).join('');
+    for (const b of box.querySelectorAll('.node')) b.addEventListener('click', () => { sm.k = b.dataset.k; sm.tab = 'm'; SFX.tick(); smPaint(); }); smPlace();
+  }
+}
+// missions ride on the surface as the globe sways
+function smPlace() { const w = worldOf(sm.w), R0 = GR(w), sw = Math.sin(sm.t * 0.22) * 0.12; for (const b of $('smPins').querySelectorAll('.node')) { const m = sm.list.find(q => q.k === b.dataset.k); if (!m) continue; const cl = Math.sqrt(1 - m.y * m.y), lon = Math.asin(Math.max(-0.98, Math.min(0.98, m.x / cl))) - sw; b.style.left = ((GX + Math.sin(lon) * cl * R0) / SMW * 100).toFixed(2) + '%'; b.style.top = ((GY + m.y * R0) / SMH * 100).toFixed(2) + '%'; } }
+function smWorld(id, k) { if (sm.view === 'world' && id === sm.w) return; sm.w = id; sm.k = k || ''; sm.tab = 'm'; sm.view = 'world'; sm.z = reduceMotion ? 1 : 0.001; SFX.tick(); play('swap', { bus: 'ui', g: 0.3 }); smPaint(); $('smInfo').scrollTop = 0; }
+function smFront() { sm.view = 'front'; sm.z = reduceMotion ? 0 : 0.999; SFX.tick(); smPaint(); $('smInfo').scrollTop = 0; }
 function smSide() {
-  const w = worldOf(sm.w), q = wrec(w.id), p = Math.min(100, q.w), S_ = SECT[w.s], wait = sm.wait, lv = 10 + sm.th * 50;
-  $('smInfo').innerHTML = `<small>${S_.n} · ${w.k}</small><h3>${w.n}</h3><p>${w.t}</p>
-    <div class="smrow"><span>Held by</span><b class="${w.foe === 'Synths' ? 'syn' : 'hol'}">${w.foe}</b></div><div class="smrow"><span>Landing site</span><b>${w.map === 'dune' ? 'Dunebreak' : 'Vesper Point'}</b></div><div class="smrow"><span>Conditions</span><b>${w.cond}</b></div>
-    <div class="smlib"><span>${p >= 100 ? 'Secured' : 'Your campaign'}</span><b>${p}%</b><i><s style="width:${p}%"></s></i><small>${q.r ? `${q.w} ${q.w === 1 ? 'wave' : 'waves'} held in ${q.r} ${q.r === 1 ? 'run' : 'runs'} · best ${q.b}` : 'You have not set foot here yet. Hold 100 waves to secure it.'}</small></div>
-    <div class="smthr"><span>Threat</span><div>${Array.from({ length: 10 }, (_, i) => `<button type="button" data-t="${i}" aria-label="${i ? 'Threat ' + ROMAN_[i] : 'Standard'}${i > prog.tmax && !wait ? ', locked' : ''}" class="${i === sm.th ? 'on' : ''}" ${i > prog.tmax || wait ? 'disabled' : ''}>${i ? ROMAN_[i] : '0'}</button>`).join('')}</div><small>${sm.th ? 'Threat ' + ROMAN_[sm.th] : 'Standard'} · starts at level ${lv}${sm.th ? ` · pays ${35 * sm.th}% more` : ''}${sm.th === prog.tmax && prog.tmax < 9 && !wait ? ` · hold wave 10 to unlock ${ROMAN_[prog.tmax + 1]}` : ''}</small></div>`;
-  $('smGo').textContent = wait ? 'The host sets the course' : 'Set course'; $('smGo').disabled = wait;
-  for (const b of $('smInfo').querySelectorAll('[data-t]')) b.addEventListener('click', () => { sm.th = +b.dataset.t; SFX.tick(); smSide(); });
+  const box = $('smInfo'), wait = sm.wait, c = course(), go = $('smGo');
+  if (sm.view === 'front') {
+    const hot = WORLDS.flatMap(w => hotOn(w.id)).sort((a, b) => a.end - b.end), st = WORLDS.filter(w => repOf(w.id) > 0).sort((a, b) => repOf(b.id) - repOf(a.id));
+    box.innerHTML = `<small>Course</small><h3>${worldOf(c.w).n}</h3><p>${c.m.n} · ${c.t ? 'Threat ' + ROMAN_[c.t] : 'Standard'}, starts at level ${startLv(c)}</p><div class="smh ha">High alert</div><div class="smlist">${hot.map(m => `<button type="button" data-hk="${m.k}"><b>${m.n.replace('Operation ', '')}</b><span>${worldOf(m.w).n}</span><u data-end="${m.end}">${clock_(misLeft(m))}</u></button>`).join('') || '<p>The front is calm. For now.</p>'}</div><div class="smh">Standing</div>${st.map(w => `<button type="button" class="smst" data-sw="${w.id}"><b>${FOLK[w.id]}</b><span>${REPN[repRank(repOf(w.id))]}</span><i><s style="width:${(repK(repOf(w.id)) * 100).toFixed(1)}%"></s></i></button>`).join('') || '<p>Nobody down there knows your name yet. Hold a few waves for them.</p>'}`;
+    go.textContent = `Go to ${worldOf(sm.w).n}`; go.disabled = false; for (const b of box.querySelectorAll('[data-hk]')) b.addEventListener('click', () => smWorld(misOf(b.dataset.hk).w, b.dataset.hk)); for (const b of box.querySelectorAll('[data-sw]')) b.addEventListener('click', () => { smWorld(b.dataset.sw); sm.tab = 'p'; smSide(); }); return;
+  }
+  const w = worldOf(sm.w), m = misOf(sm.k) || sm.list[0], p = repOf(w.id), rk = repRank(p), paid = (prog.gd && prog.gd[m.k]) || [], lv = startLv({ t: sm.th, m });
+  box.innerHTML = `<div class="smtab"><button type="button" data-tab="m" class="${sm.tab === 'm' ? 'on' : ''}">Mission</button><button type="button" data-tab="p" class="${sm.tab === 'p' ? 'on' : ''}">The people</button></div>` + (sm.tab === 'p' ? `<h3>${FOLK[w.id]}</h3><p>${w.t}</p><div class="smlib"><span>${REPN[rk]}</span><b>${rk === 5 ? p.toLocaleString('en-GB') : `${p.toLocaleString('en-GB')} / ${REPT[rk + 1].toLocaleString('en-GB')}`}</b><i><s style="width:${(repK(p) * 100).toFixed(1)}%"></s></i><small>Every wave you hold here earns their trust. Later waves, objectives, higher threat and high alerts earn more.</small></div><div class="smrk">${REPN.slice(1).map((n, i) => `<div class="${rk > i ? 'got' : ''}"><b>${n}</b><span>${REPR[i + 1]}</span></div>`).join('')}</div>`
+    : `${m.hot ? '<small class="ha">High alert</small>' : `<small>${m.k === c.k ? 'Course set' : 'Holdout'}</small>`}<h3>${m.n}</h3>
+    <div class="smrow"><span>Ends in</span><b><u data-end="${m.end}">${clock_(misLeft(m))}</u></b></div><div class="smrow"><span>Landing site</span><b>${w.map === 'dune' ? 'Dunebreak' : 'Vesper Point'}</b></div><div class="smrow"><span>Hour</span><b>${TODN[m.tod]}</b></div>${m.hot ? '' : `<div class="smrow"><span>Held by</span><b class="${w.foe === 'Synths' ? 'syn' : 'hol'}">${w.foe}</b></div>`}
+    ${m.hot ? `<div class="smgl"><span>Enemies are ${HOT_LV * 10} levels stronger. Each of these pays extra credits and standing:</span>${m.goals.map((g, i) => `<div class="${paid.includes(i) ? 'got' : ''}"><b>${g.m === 'wave' ? g.t : `${g.t}: ${g.n}`}</b><em>${paid.includes(i) ? 'Paid' : CR(g.cr)}</em></div>`).join('')}</div>` : ''}
+    <div class="smthr"><span>Threat</span><div>${Array.from({ length: 10 }, (_, i) => `<button type="button" data-t="${i}" aria-label="${i ? 'Threat ' + ROMAN_[i] : 'Standard'}${i > prog.tmax && !wait ? ', locked' : ''}" class="${i === sm.th ? 'on' : ''}" ${i > prog.tmax || wait ? 'disabled' : ''}>${i ? ROMAN_[i] : '0'}</button>`).join('')}</div><small>${sm.th ? 'Threat ' + ROMAN_[sm.th] : 'Standard'} · starts at level ${lv}${sm.th ? ` · pays ${35 * sm.th}% more` : ''}${sm.th === prog.tmax && prog.tmax < 9 && !wait ? ` · hold wave 10 to unlock ${ROMAN_[prog.tmax + 1]}` : ''}</small></div>`);
+  go.textContent = wait ? 'The host sets the course' : 'Set course'; go.disabled = wait;
+  for (const b of box.querySelectorAll('[data-t]')) b.addEventListener('click', () => { sm.th = +b.dataset.t; SFX.tick(); smSide(); }); for (const b of box.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { sm.tab = b.dataset.tab; SFX.tick(); smSide(); box.scrollTop = 0; });
 }
 function smGo() {
-  if (sm.wait) return; const w = worldOf(sm.w); prog.world = w.id; prog.tsel = sm.th; saveProg(); play('objective', { bus: 'ui', g: 0.7 });
+  if (sm.view === 'front') { smWorld(sm.w); return; } if (sm.wait) return; const m = misOf(sm.k); if (!m) return; const w = worldOf(m.w); prog.world = w.id; prog.ms = m.k; prog.msE = m.end; prog.tsel = sm.th; saveProg(); play('objective', { bus: 'ui', g: 0.7 });
   if (w.map !== MAP) { if (NET.on) netSend({ t: 'map', map: w.map }); const code = NET.on ? NET.room : ''; $('smGo').textContent = 'Plotting course…'; $('smGo').disabled = true; setTimeout(() => goMap(w.map, code), 250); return; }
-  sendCourse(); hubBack(); toast_(`Course set for ${w.n}. Board the dropship when you are ready.`);
+  sendCourse(); hubBack(); toast_(`${m.n}, ${w.n}. Board the dropship when you are ready.`);
 }
 function smTick(dt) {
-  sm.t += dt; if ((sm.bt -= dt) > 0) return; sm.bt = 0.08; const c = $('smMap'), g = c.getContext('2d'); if (c.width !== SMW) { c.width = SMW; c.height = SMH; } g.drawImage(sm.base, 0, 0); const at = id => { const w = worldOf(id); return [w.x * SMW, w.y * SMH, w.r]; };
+  sm.t += dt; const mv = sm.view === 'world' ? sm.z < 1 : sm.z > 0; if (mv) { sm.z = Math.max(0, Math.min(1, sm.z + (sm.view === 'world' ? dt : -dt) / 0.42)); if (sm.z === 0 || sm.z === 1) $('smPins').classList.remove('mv'); }
+  // the clocks; a mission that runs out is replaced on the spot
+  if ((sm.st -= dt) <= 0) { sm.st = 0.5; const now = WORLDS.map(w => misNow(w.id).map(m => m.k).join()).join('|'); if (sm.sig !== now) { const first = !sm.sig, gone = sm.view === 'world' && sm.k && !misNow(sm.w).some(m => m.k === sm.k) && sm.k !== course().k; sm.sig = now; if (!first) { if (gone) { sm.k = ''; toast_('That mission is over. Another has come up.'); } smPaint(); } } for (const u of $('starmap').querySelectorAll('u[data-end]')) u.textContent = clock_(+u.dataset.end - srvNow() / 1000); for (const b of $('smPins').querySelectorAll('.node')) { const m = misOf(b.dataset.k); b.querySelector('u').textContent = clock_(misLeft(m)); b.classList.toggle('soon', misLeft(m) < 120); } }
+  if (!mv && (sm.bt -= dt) > 0) return; sm.bt = 0.08; const c = $('smMap'), g = c.getContext('2d'); if (c.width !== SMW) { c.width = SMW; c.height = SMH; } g.imageSmoothingEnabled = false;
+  if (sm.z > 0) {   // close up, or on the way in or out
+    const w = worldOf(sm.w), R0 = GR(w), k = sm.z * sm.z * (3 - 2 * sm.z), rot = 0.4 + Math.sin(sm.t * 0.22) * 0.12, s = Math.pow(R0 / w.r, k), x = w.x * SMW + (GX - w.x * SMW) * k, y = w.y * SMH + (GY - w.y * SMH) * k;
+    g.fillStyle = '#08080e'; g.fillRect(0, 0, SMW, SMH); g.globalAlpha = Math.max(0.03, 1 - 1.2 * k); g.drawImage(sm.base, x - w.x * SMW * s, y - w.y * SMH * s, SMW * s, SMH * s); g.globalAlpha = 1; for (let i = 0; i < 90; i++) { g.fillStyle = i % 6 ? '#39415a' : '#9fb4c8'; g.globalAlpha = k; g.fillRect(smNoise(i * 3.3, 1.7, 8) * SMW * 1.3 - 70 | 0, smNoise(i * 5.1, 9.2, 2) * SMH * 1.3 - 40 | 0, 1, 1); } g.globalAlpha = 1;
+    drawGlobe(g, x, y, sm.z === 1 ? R0 : Math.max(4, Math.round(w.r * s)), w, rot); if (sm.z === 1) { smPlace(); const a = sm.t * 0.35, ox = GX + Math.cos(a) * R0 * 1.32, oy = GY + Math.sin(a) * R0 * 0.34; if (Math.sin(a) > 0 || Math.hypot(ox - GX, oy - GY) > R0) { const sx = Math.round(ox), sy = Math.round(oy); g.fillStyle = '#0b0a12'; g.fillRect(sx - 6, sy - 2, 13, 5); g.fillRect(sx - 2, sy - 5, 5, 10); g.fillStyle = '#f4f0e2'; g.fillRect(sx - 5, sy - 1, 11, 3); g.fillRect(sx - 1, sy - 4, 3, 8); } } return;
+  }
+  g.drawImage(sm.base, 0, 0); const at = id => { const w = worldOf(id); return [w.x * SMW, w.y * SMH, w.r]; };
   // supply lanes: dots that crawl along
   for (const [a, b] of LANES) { const [x0, y0, r0] = at(a), [x1, y1, r1] = at(b), L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L; for (let d = r0 + 6 + (sm.t * 7) % 7; d < L - r1 - 5; d += 7) { g.fillStyle = 'rgba(190,208,226,.42)'; g.fillRect(Math.round(x0 + ux * d), Math.round(y0 + uy * d), 2, 1); } }
   // the ship waits off the world you last set course for, and the plotted jump runs to the one you are looking at
@@ -8943,10 +9048,12 @@ function smTick(dt) {
   g.fillStyle = '#0b0a12'; for (const [a, b, q, e] of [[-6, -2, 13, 5], [-2, -5, 5, 10]]) g.fillRect(sx + a, sy + b, q, e); g.fillStyle = '#f4f0e2'; g.fillRect(sx - 5, sy - 1, 11, 3); g.fillRect(sx - 1, sy - 4, 3, 8); g.fillStyle = '#e89a48'; g.fillRect(sx - 5, sy, 2, 1);
   // brackets round the choice, and a slow sweep
   const R0 = r + 6 + Math.round(1.5 + 1.5 * Math.sin(sm.t * 4)); g.fillStyle = '#f8c56c'; for (const a of [-1, 1]) for (const b of [-1, 1]) { g.fillRect(Math.round(x + a * R0) - (a > 0 ? 5 : 0), Math.round(y + b * R0), 6, 2); g.fillRect(Math.round(x + a * R0), Math.round(y + b * R0) - (b > 0 ? 4 : 0), 2, 6); } const sw = (sm.t * 46) % (SMW + 120) - 60; g.fillStyle = 'rgba(150,215,255,.05)'; g.fillRect(sw, 0, 22, SMH); g.fillRect(sw + 16, 0, 6, SMH);
-  const q = $('smBall'), k = q.getContext('2d'); if (q.width !== 160) { q.width = 160; q.height = 112; } k.fillStyle = '#0b0b14'; k.fillRect(0, 0, 160, 112); for (let i = 0; i < 46; i++) { const v = smNoise(i * 3.3, 1.7, 8), u = smNoise(i * 5.1, 9.2, 2); k.fillStyle = i % 5 ? '#39415a' : '#9fb4c8'; k.fillRect(v * 160 | 0, u * 112 | 0, 1, 1); } const W_ = worldOf(sm.w); drawWorld(k, 80, 56, W_.ring ? 34 : 44, W_, sm.t * 0.16, true);
 }
-$('smGo').addEventListener('click', smGo); $('smBack').addEventListener('click', () => hubBack());
-addEventListener('keydown', e => { if ($('starmap').hidden) return; const k = e.key.toLowerCase(), i = WORLDS.findIndex(w => w.id === sm.w); if (k === 'arrowright' || k === 'd') smPick(WORLDS[(i + 1) % WORLDS.length].id); else if (k === 'arrowleft' || k === 'a') smPick(WORLDS[(i + WORLDS.length - 1) % WORLDS.length].id); else if (k === 'enter' && !e.repeat && document.activeElement.tagName !== 'BUTTON') smGo(); });
+$('smGo').addEventListener('click', smGo); $('smBack').addEventListener('click', () => { if (sm.view === 'world') smFront(); else hubBack(); });
+addEventListener('keydown', e => {
+  if ($('starmap').hidden) return; const k = e.key.toLowerCase(), d = k === 'arrowright' || k === 'd' ? 1 : k === 'arrowleft' || k === 'a' ? -1 : 0;
+  if (d && sm.view === 'front') { sm.w = WORLDS[(WORLDS.findIndex(w => w.id === sm.w) + d + WORLDS.length) % WORLDS.length].id; SFX.tick(); smPaint(); } else if (d) { sm.k = sm.list[(sm.list.findIndex(m => m.k === sm.k) + d + MIS_N) % MIS_N].k; sm.tab = 'm'; SFX.tick(); smPaint(); } else if (k === 'enter' && !e.repeat && document.activeElement.tagName !== 'BUTTON') smGo();
+});
 
 // ================= the Aster Vale: the deck you walk around between missions =================
 // Its own small scene, in third person. Stations open the same screens the menus use; the dropship at the far end starts the run.
@@ -9051,7 +9158,7 @@ function buildHub() {
     { id: 'crates', x: -12, z: -4, r: 3.2, n: 'Quartermaster', hot: () => !prog.freed, why: () => 'A free crate is waiting' },
     { id: 'board', x: 12.4, z: 9, r: 3.2, n: 'Contracts', hot: () => prog.con.length < 3, why: () => `${3 - prog.con.length} free ${prog.con.length === 2 ? 'slot' : 'slots'}` },
     { id: 'squad', x: 12, z: -4, r: 3.2, n: 'Squad comms', why: () => NET.on ? `Room ${NET.room} · ${NET.peers.size + 1} of 4` : '' },
-    { id: 'mission', x: 0, z: 2.5, r: 3.6, n: 'Mission table', why: () => `${MAPN()} · ${THRN()}` },
+    { id: 'mission', x: 0, z: 2.5, r: 3.6, n: 'Mission table', why: () => course().m.n },
     { id: 'suit', x: -7, z: 17, r: 2.9, n: 'Suit locker' }, { id: 'class', x: 7.4, z: 16.6, r: 2.8, n: 'Training', hot: () => tPoints() > 0, why: () => `${tPoints()} talent ${tPoints() > 1 ? 'points' : 'point'} to spend` },
     { id: 'ship', x: 0, z: -18.6, r: 3.4, n: 'Dropship' }
   ];
@@ -9093,9 +9200,9 @@ function hubLaunch() {
 }
 // ---- the pages in the corner
 function hubPanel() {
-  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), MAPN(), THRN(), prog.con.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
+  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), course().k, THRN(), prog.con.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
   $('hhMe').innerHTML = `<span>${badgeSVG(prog.level, 44)}</span><div><b></b><small>Level ${prog.level} · ${rk.title}</small><small>Gear level <u>${Math.floor(PK.gl || 0)}</u> · <i>${CR(prog.cr)}</i></small></div>`; $('hhMe').querySelector('b').textContent = callsign;
-  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${THRN()} · starts at level ${10 + course().t * 50}</span>${prog.con.length ? '<small>Contracts</small>' + prog.con.map(c => `<div><span>${c.t}</span><em>${c.v.toLocaleString('en-GB')} / ${c.n.toLocaleString('en-GB')}</em></div>`).join('') : ''}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
+  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${course().m.n}</span>${course().m.hot ? '<span class="ha">High alert</span>' : ''}<span>${THRN()} · starts at level ${startLv(course())}</span>${prog.con.length ? '<small>Contracts</small>' + prog.con.map(c => `<div><span>${c.t}</span><em>${c.v.toLocaleString('en-GB')} / ${c.n.toLocaleString('en-GB')}</em></div>`).join('') : ''}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
 }
 function hubToast(a, b, f, g) { const e = $('hhAsk'); e.innerHTML = `<b></b><div><button class="go" type="button">${b}${isTouch ? '' : ' · Y'}</button><button class="ghost" type="button">No${isTouch ? '' : ' · N'}</button></div>`; e.querySelector('b').textContent = a; e.hidden = false; hub.ask = [f, g]; const [y, n] = e.querySelectorAll('button'); y.onclick = () => hubAnswer(1); n.onclick = () => hubAnswer(0); clearTimeout(hub.askT); hub.askT = setTimeout(() => hubAnswer(0), 20000); play('objective', { bus: 'ui', g: 0.6 }); }
 function hubAnswer(y) { if (!hub.ask) return; const [f, g] = hub.ask; hub.ask = null; $('hhAsk').hidden = true; clearTimeout(hub.askT); if (y) f(); else if (g) g(); }
@@ -9160,6 +9267,7 @@ function hubMove(dt) {
   const n = Math.floor(hub.me.ph / Math.PI); if (n !== hub.step && hub.sp > 0.6 && hub.y === 0) play('step.metal', { bus: 'foley', g: hub.sp > 5 ? 0.3 : 0.2 }); hub.step = n;
 }
 function renderHub(dt) {
+  if ((hub.fq = (hub.fq || 0) - dt) <= 0) { hub.fq = 1; frontTick(); }
   hub.t += dt; if (!$('hubMenu').hidden) { hubMenu(); if ((hubWho.t -= dt) <= 0) { hubWho.t = 4; hubLoad(); } } const walk = mode === 'hub' && !hub.ui; if (walk) hubMove(dt); else { hub.sp = 0; hub.vx = hub.vz = 0; } hubPose(hub.me, hub.x, hub.y, hub.z, hub.face, hub.sp, dt); hubNetTick(dt);
   for (const M of hub.folk) {
     if (M.path) { const t = M.path[M.pi], dx = t[0] - M.x, dz = t[1] - M.z, d = Math.hypot(dx, dz), block = Math.hypot(hub.x - M.x - dx / (d || 1) * 0.7, hub.z - M.z - dz / (d || 1) * 0.7) < 0.8; let sp = 0; if (M.wait > 0) M.wait -= dt; else if (d < 0.25) { M.pi = (M.pi + 1) % M.path.length; M.wait = 1.5 + Math.random() * 5; } else if (!block) { sp = 1.7; M.x += dx / d * sp * dt; M.z += dz / d * sp * dt; M.f = Math.atan2(dx, dz); } M.sp_ = (M.sp_ || 0) + (sp - (M.sp_ || 0)) * Math.min(1, dt * 6); hubPose(M, M.x, 0, M.z, M.f, M.sp_, dt); }
@@ -9169,7 +9277,7 @@ function renderHub(dt) {
   // what is within reach
   let near = null, bd = 9; if (walk && !hub.boarding) { const fx = -Math.sin(hub.yaw), fz = -Math.cos(hub.yaw); for (const p of HN.peers.values()) { if (!p.M) continue; const dx = p.x - hub.x, dz = p.z - hub.z, d = Math.hypot(dx, dz); if (d < 2.6 && (dx * fx + dz * fz) / (d || 1) > 0.3 && d < bd) { bd = d; near = { p }; } } if (!near) for (const s of hub.stations) { const d = Math.hypot(s.x - hub.x, s.z - hub.z); if (d < s.r && d < bd) { bd = d; near = s; } } }
   for (const s of hub.stations) if (s.mk) { s.mk.visible = s.hot(); s.mk.position.set(s.x * (Math.abs(s.x) > 10 ? 1.1 : 1), 3.1 + Math.sin(hub.t * 3 + s.x) * 0.08, s.z); }
-  hub.near = near; const e = $('hhUse'); let msg = ''; if (near) msg = near.p ? (NET.on && near.p.q === NET.room ? `${near.p.name} · in your squad` : !NET.on && near.p.q ? `Join ${near.p.name}'s squad` : `Invite ${near.p.name} to your squad`) : near.id === 'ship' ? (NET.on && !NET.host ? 'The host launches the ship' : `Launch · ${MAPN()}, ${THRN()}`) : near.n; const sub = near && !near.p && near.why ? (near.hot && !near.hot() ? '' : near.why()) : '';
+  hub.near = near; const e = $('hhUse'); let msg = ''; if (near) msg = near.p ? (NET.on && near.p.q === NET.room ? `${near.p.name} · in your squad` : !NET.on && near.p.q ? `Join ${near.p.name}'s squad` : `Invite ${near.p.name} to your squad`) : near.id === 'ship' ? (NET.on && !NET.host ? 'The host launches the ship' : `Launch · ${course().m.n}`) : near.n; const sub = near && !near.p && near.why ? (near.hot && !near.hot() ? '' : near.why()) : '';
   if (hub.msg !== msg + sub) { hub.msg = msg + sub; e.hidden = !msg; e.innerHTML = `${isTouch ? '' : '<kbd>X</kbd>'}<span></span>${sub ? '<small></small>' : ''}`; e.querySelector('span').textContent = msg; if (sub) e.querySelector('small').textContent = sub; }
   $('hhLook').hidden = isTouch || lookMode !== 'lock' || !!document.pointerLockElement || !walk; if ((hub.pt = (hub.pt || 0) - dt) <= 0) { hub.pt = 0.5; if (walk) hubPanel(); }
   // camera over the right shoulder, pulled in when something is in the way
@@ -9179,7 +9287,7 @@ function renderHub(dt) {
   for (; D < far; D += 0.12) { const x = px + bx * D, y = py + by * D, z = pz + bz * D; if (Math.abs(x) > HX - 0.35 || z > HZ1 - 0.2 || z < HZ0 || y < 0.2 || y > 9.2 || hub.cols.some(b => !b.c && y < b.h && x > b.x0 - 0.15 && x < b.x1 + 0.15 && z > b.z0 - 0.15 && z < b.z1 + 0.15)) break; } hub.D = Math.min(D, (hub.D || far) + dt * 5);
   hubCam.position.set(px + bx * hub.D, py + by * hub.D, pz + bz * hub.D); hubCam.rotation.set(hub.pitch, hub.yaw, 0, 'YXZ'); hub.me.g.visible = hub.D > 0.9;
   setMenuSun(0.86, 0.38, -0.34); planet.position.set(-78, -46, -390); planet.scale.setScalar(2); planet.rotation.set(1.1, 2.3 + hub.t * 0.004, 0.3); menuAtmo.position.copy(planet.position); menuAtmo.scale.copy(planet.scale); menuAtmo.material.uniforms.power.value = 1; stars.rotation.y = hub.t * 0.002;
-  if (POST && POST.comp && POST.comp.uniforms.hurt) POST.comp.uniforms.hurt.value = 0; if (GFX && POST) POST.render(false, hubScene, hubCam); else { R.clear(); R.render(hubScene, hubCam); }
+  if (POST && POST.comp && POST.comp.uniforms.hurt) POST.comp.uniforms.hurt.value = 0; if (!$('starmap').hidden) return; if (GFX && POST) POST.render(false, hubScene, hubCam); else { R.clear(); R.render(hubScene, hubCam); }
 }
 // ---- controls
 const hubLook = (dx, dy, s) => { if (hub.boarding) return; hub.yaw -= dx * s; hub.pitch = Math.max(-0.95, Math.min(0.6, hub.pitch - (CFG.invertY ? -dy : dy) * s)); };
@@ -9190,7 +9298,7 @@ document.addEventListener('pointerlockchange', () => { if (document.pointerLockE
 addEventListener('keydown', e => {
   if (!hub.on) return; const k = e.key.toLowerCase(); if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) { if (k === 'escape') e.target.blur(); else return; } if (k === 'escape' && (e.repeat || performance.now() - (hub.shut || 0) < 300)) return; if (hub.ask && !e.repeat && (k === 'y' || k === 'n')) { hubAnswer(k === 'y'); return; }
   if (mode === 'hub') { if (k === ' ' || k.startsWith('arrow')) e.preventDefault(); if ((k === 'x' || k === 'e' || k === 'enter') && !e.repeat) hubUse(); if (k === 'escape' && performance.now() - unlockedAt > 300) hubOpen('menu'); }
-  else if (k === 'escape' && hub.ui) { if (!$('settings').hidden) closeSettings(); else if (!$('crate').hidden) { const b = $('crDone'); if (b && !b.hidden) b.click(); } else if (!$('loadout').hidden && detailOpen) $('detailBack').click(); else hubBack('esc'); }
+  else if (k === 'escape' && hub.ui) { if (!$('settings').hidden) closeSettings(); else if (!$('crate').hidden) { const b = $('crDone'); if (b && !b.hidden) b.click(); } else if (!$('loadout').hidden && detailOpen) $('detailBack').click(); else if (!$('starmap').hidden && sm.view === 'world') { hub.shut = performance.now(); smFront(); } else hubBack('esc'); }
 });
 { const pad = $('hhTouch'); let mv = null, lk = null; pad.addEventListener('pointerdown', e => { initAudio(); if (e.clientX < W * 0.45 && !mv) { mv = { id: e.pointerId, x: e.clientX, y: e.clientY }; $('hhStick').hidden = false; $('hhStick').style.left = e.clientX + 'px'; $('hhStick').style.top = e.clientY + 'px'; } else if (!lk) lk = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { pad.setPointerCapture(e.pointerId); } catch (q) {} e.preventDefault(); });
   pad.addEventListener('pointermove', e => { if (mv && mv.id === e.pointerId) { let dx = e.clientX - mv.x, dy = e.clientY - mv.y; const d = Math.hypot(dx, dy), m = 50; if (d > m) { dx *= m / d; dy *= m / d; } hub.stick = [dx / m, -dy / m]; $('hhStick').firstElementChild.style.transform = `translate(${dx}px, ${dy}px)`; } else if (lk && lk.id === e.pointerId) { hubLook(e.clientX - lk.x, e.clientY - lk.y, 0.0058 * CFG.touchSens); lk.x = e.clientX; lk.y = e.clientY; } });
@@ -9251,7 +9359,7 @@ function recordRun() {
   S.recorded = true;
   const cleared = S.exResult ? S.wave : Math.max(0, S.wave - 1);
   if (S.exResult === 'out') stats.exfils = (stats.exfils || 0) + 1;
-  { prog.ws = prog.ws || {}; const q = prog.ws[runWorld.id] || (prog.ws[runWorld.id] = { w: 0, b: 0, r: 0 }); q.w += cleared; q.r++; q.b = Math.max(q.b, cleared); saveProg(); }
+  if (S.rep > 0) S.repR = repGain(runWorld.id, S.rep); { const m = misOf(prog.ms); if (m && misLeft(m) < 0) prog.ms = ''; } saveProg();
   stats.matches++; stats.kills += S.kills; stats.waves += cleared; stats.bestWave = Math.max(stats.bestWave, cleared); stats.xp += S.xp; stats.time += S.t;
   try { localStorage.setItem('vp-stats', JSON.stringify(stats)); } catch (e) {}
   queueSync();
@@ -9291,7 +9399,7 @@ function renderThreat() {
   }
 }
 function start(tod, seed, wx, thr = 0, wid = '') {
-  runWorld = worldOf(wid || course().w); if (runWorld.map !== MAP) runWorld = worldFor(MAP); if (tod === undefined && runWorld.tod !== undefined) tod = runWorld.tod;
+  { const m = misOf(wid) || course().m; runMis = worldOf(m.w).map === MAP ? m : misNow(worldFor(MAP).id)[0]; } runWorld = worldOf(runMis.w); if (tod === undefined && MAP !== 'dune') tod = runMis.tod;
   leaveHub(); runThr = thr | 0;
   initAudio(); syncLoadout(); applySuit(); S.running = false;
   if (wx === undefined || MAP !== 'dune') wx = 'clear';   // missions start with clear skies; the weather can turn later
@@ -9305,7 +9413,7 @@ function start(tod, seed, wx, thr = 0, wid = '') {
   try { $('hbGun').src = thumb(curW); } catch (e) {}
   curW = loadout.primary !== 'none' ? loadout.primary : loadout.sidearm; applyLoadout();
   $('npName').textContent = callsign;
-  newGame(); lastHud = ''; S.tod = tod; S.seed = seed;
+  newGame(); lastHud = ''; S.rep = 0; { const had = (prog.gd && prog.gd[runMis.k]) || []; S.goals = runMis.goals.map((c, i) => ({ ...c, v: 0, done: had.includes(i) ? 1 : 0, old: had.includes(i) })); } $('obMapName').textContent = $('sbMapName').textContent = runMis.n; $('obMapName').classList.toggle('ha', runMis.hot); S.tod = tod; S.seed = seed;
   setWeather(wx, true); env.nextChange = MAP === 'dune' ? 1e9 : rnd(150, 240); env.flash = 0;
   if (MAP === 'dune') { S.sweep = 0; S.intermission = 9; }
   NET.lastW = 0; NET.lastI = 0;
@@ -9315,13 +9423,13 @@ function start(tod, seed, wx, thr = 0, wid = '') {
     for (const p of NET.peers.values()) if (p.model) p.model.g.visible = true;
   }
   if (!isTouch && navigator.userActivation && navigator.userActivation.isActive) lockPointer();   // lock now, while the click still counts as a user gesture
-  if (MAP === 'dune') startTravel('approach', 'Holdout: Dunebreak', `${runWorld.n} · ${SECT[runWorld.s].n}`, () => {
+  if (MAP === 'dune') startTravel('approach', runMis.n, `${runWorld.n} · Dunebreak`, () => {
     mode = 'game'; lastHud = ''; S.calmT = 3; $('hud').hidden = false;
     const P = S.p; P.x = NET.on ? P.x : 0; P.y = 0; P.z = 44; P.yaw = 0; P.pitch = 0;
     banner('Dunebreak', 'Hold the garrison · buy gates to push into the town', 3); omen('The sun is merciless. Something stirs in the streets..');
     if (!isTouch && lookMode === 'lock' && document.pointerLockElement !== cv) openPause('Click Resume to take control');
   });
-  else startTravel('approach', 'Holdout: Vesper Point', `${runWorld.n} · ${SECT[runWorld.s].n}`, () => {
+  else startTravel('approach', runMis.n, `${runWorld.n} · Vesper Point`, () => {
     mode = 'game'; lastHud = '';
     startIntro();
   });
@@ -9347,7 +9455,7 @@ $('profileBack').addEventListener('click', () => { if (hubBack()) return; mode =
 $('mpBtn').addEventListener('click', () => { initAudio(); mode = 'menu'; showOnly('lobby'); renderLobby(); if (!NET.on) lobbyStatus(serverUrl ? 'Create a room and send the code to your squad, or type a code and join.' : 'Enter the server address you set up, then create or join a room.'); });
 $('backBtn').addEventListener('click', () => { if (armoryFrom === 'hub' && hubBack()) return; mode = 'menu'; if (armoryFrom === 'lobby') { showOnly('lobby'); renderLobby(); } else if (armoryFrom === 'solo') showOnly('playMenu'); else showOnly('menu'); });
 $('deployBtn').addEventListener('click', () => { if (armoryFrom === 'lobby') { mode = 'menu'; showOnly('lobby'); renderLobby(); } else start(undefined, undefined, undefined, prog.tsel); });
-$('againBtn').addEventListener('click', () => { if (NET.on) toLobby(); else if (S && S.wasNet) { const c = S.wasNet; toLobby(); $('roomCode').value = c; toast_('You left room ' + c + '. The comms desk can put you back in.'); } else start(undefined, undefined, undefined, runThr); });
+$('againBtn').addEventListener('click', () => { if (NET.on) toLobby(); else if (S && S.wasNet) { const c = S.wasNet; toLobby(); $('roomCode').value = c; toast_('You left room ' + c + '. The comms desk can put you back in.'); } else start(undefined, undefined, undefined, runThr, runMis ? runMis.k : ''); });
 $('overMenuBtn').addEventListener('click', toLobby);
 // leaving early still gets you the report; in a squad the others play on
 $('quitBtn').addEventListener('click', () => { if (mode !== 'game' || !S || !S.running || S.intro) { if (NET.on) netLeave(); toLobby(); return; } const code = NET.on ? NET.room : ''; S.quit = 1; if (NET.on) netLeave(); S.wasNet = code; gameOver(); });
@@ -9365,7 +9473,7 @@ setTimeout(() => {
   } catch (e) {}
   newGame(); S.running = false; refreshRank();
   $('loading').hidden = true; $('playBtn').hidden = false; $('mpBtn').hidden = false;
-  if (MAP === 'dune') { $('obMapName').textContent = 'Holdout: Dunebreak'; $('sbMapName').textContent = 'Holdout: Dunebreak'; }
+  
   // map cards: the level is built once per page load, so picking another map reloads straight back into this menu
   for (const b of document.querySelectorAll('.mapc[data-map]')) {
     const on = b.dataset.map === MAP; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');

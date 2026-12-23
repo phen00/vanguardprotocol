@@ -20,6 +20,7 @@ function roster(set) { return [...set].filter(c => !c.dead).map(c => ({ id: c.id
 
 const metas = new Map(), SILENT = +process.env.SILENT || 100000;
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/api/front')) { const now = Date.now(), R = n => Math.floor(Math.random() * n), F = global.FRONT = global.FRONT || {}, W = ['kessa', 'ashara', 'wick', 'tallis', 'orrin', 'halden', 'cinder', 'bells', 'rest', 'unlit'], life = +process.env.LIFE || 0; for (const w of W) for (let k = 0; k < 5; k++) { const m = (F[w] = F[w] || [])[k]; if (!m || m.e <= now) F[w][k] = { i: 1 + R(999999999), h: R(100) < 12 ? 1 : 0, e: now + (life || (20 + R(40)) * 60000) }; } res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' }); res.end(JSON.stringify({ now, front: F })); return; }
   if (req.url.startsWith('/api/rooms')) { const out = []; for (const [code, set] of rooms) { const ps = roster(set), m = metas.get(code), h = ps.find(p => p.id === hostOf(set)); if (ps.length && m && m.pub) out.push({ code, n: ps.length, max: MAX_PLAYERS, names: ps.map(p => p.name), host: h && h.name, lvl: h && h.lvl, map: m.map, st: m.st, w: m.w }); } res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' }); const deck = {}; for (const [code, set] of rooms) { const d = /^ASTERVALE(\d)$/.exec(code); if (d && roster(set).length) deck[d[1]] = roster(set).map(p => p.name); } res.end(JSON.stringify({ deck, rooms: out })); return; }
   res.end('Vanguard Protocol local relay is running.');
 });
