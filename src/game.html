@@ -1077,7 +1077,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.31.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.31.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -3976,11 +3976,8 @@ const EARS = { step: 0, air: 0, vy: 0, hb: 0, far: 12 };
 function surfaceAt(P) { if (MAP === 'dune') return (P.y > 0.4 || inRoom(P)) ? 'rock' : 'sand'; if (RUN) return DUNE.ch[DUNE.c] && DUNE.ch[DUNE.c].A.roof || LAND.train || LAND.steel || inRoom(P) || P.y > 0.4 ? 'metal' : LAND.surf; return P.z > 206 ? (Math.abs(P.x) < 3.8 || P.z > 304 ? 'metal' : 'rock') : 'metal'; }
 const inRoom = P => boxes.some(b => b.y0 > P.y + 1.9 && P.x > b.x0 && P.x < b.x1 && P.z > b.z0 && P.z < b.z1);   // a roof overhead
 // a boot, not a tap: the sole, the weight that comes down behind it, and only a touch of whatever you are walking on
-function footfall(sf, g, pan, run) {
-  if (!AC || AC.state !== 'running' && !AC.startRendering) return; const m = sf === 'metal', o = { bus: 'foley', pan, vary: 0.05 };
-  play(m || sf === 'rock' ? 'step.rock' : 'step.' + sf, { ...o, g: g * (m ? 0.72 : 0.62), rate: m ? 0.74 : 0.86, lp: m ? 2600 : 4200, rev: 0.05 }); if (m) { play('step.metal', { ...o, g: g * 0.12, rate: 0.62, lp: 3400, delay: 0.012, rev: 0.12 }); play('heavy.step', { ...o, g: g * 0.17, rate: 1.35, lp: 1100, rev: 0.06 }); } if (run) play('vk9.land', { ...o, g: g * 0.07, rate: 1.15, delay: 0.05, rev: 0 });
-  const t = AC.currentTime, w = AC.createOscillator(), a = AC.createGain(), v = g * (m ? 0.26 : 0.2) * (0.92 + Math.random() * 0.16); w.frequency.setValueAtTime(m ? 92 : 84, t); w.frequency.exponentialRampToValueAtTime(46, t + 0.08); a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(v, t + 0.005); a.gain.exponentialRampToValueAtTime(0.0001, t + 0.13); w.connect(a); a.connect(MX_.foley); w.start(t); w.stop(t + 0.15);
-}
+const STEPS = { metal: 'step.deck', rock: 'step.stone', sand: 'step.dune' };   // recordings of boots; nothing synthetic on top
+function footfall(sf, g, pan, run) { play(STEPS[sf] || 'step.stone', { bus: 'foley', pan, vary: 0.045, g: g * (sf === 'metal' ? 0.62 : 0.55) * (0.88 + Math.random() * 0.2), rate: run ? 0.97 : 0.92, rev: sf === 'metal' ? 0.1 : 0.03 }); }
 function audioTick(dt) {
   if (!AC) return; const e = cam.matrixWorld.elements; EAR.x = cam.position.x; EAR.y = cam.position.y; EAR.z = cam.position.z; const l = Math.hypot(e[0], e[2]) || 1; EAR.rx = e[0] / l; EAR.rz = e[2] / l;
   const live = mode === 'game' && S && S.running, P = S && S.p, hall = live && !RUN && EAR.z < 108 ? 1 : 0; if (hall !== EARS.hall) { EARS.hall = hall; MX_.r_open.gain.setTargetAtTime(1 - hall * 0.65, AC.currentTime, 0.6); MX_.r_hall.gain.setTargetAtTime(hall, AC.currentTime, 0.6); }
@@ -6046,15 +6043,15 @@ function useVisor() {
 // How forgiving depends on the gun: generous from the hip and up close, tight on anything with a big scope
 const _mg = new T.Vector3(), _mh = new T.Vector3(), _mb = new T.Vector3();
 function headAt(e, out) { const m = e.hdm === undefined ? (e.hdm = e.hit.find(q => q.userData.head) || null) : e.hdm; if (!m || !m.geometry) return out.set(e.x, e.y + 1.72 * e.D.scale, e.z); if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); m.updateWorldMatrix(true, false); return m.localToWorld(out.copy(m.geometry.boundingSphere.center)); }
-const magTol = () => { const P = S.p, a = P.ads > 0.5; return GS.sniper || GS.bolt ? (a ? 0.013 : 0.026) : GS.pellets > 1 ? 0.03 : GS.heavy ? (a ? 0.024 : 0.032) : a ? 0.021 : 0.03; };
+const magTol = () => { const P = S.p, a = P.ads > 0.5; return GS.sniper || GS.bolt ? (a ? 0.0155 : 0.03) : GS.pellets > 1 ? 0.035 : GS.heavy ? (a ? 0.028 : 0.037) : a ? 0.025 : 0.035; };
 // what a ray would bend towards, if anything: { e, p, head }
 function magnet(o, dir, tol) {
   let best = null, bs = 1; for (const e of enemies) {
     if (e.dead || e.climb && e.y < -2.5 || e.type === 'walker') continue; const dx = e.x - o.x, dz = e.z - o.z, D = Math.hypot(dx, dz); if (D > 75 || D < 0.6 || dx * dir.x + dz * dir.z < 0) continue; const s = e.D.scale, fade = D > 45 ? 1 - (D - 45) / 60 : 1;
-    headAt(e, _mh); let t = (_mh.x - o.x) * dir.x + (_mh.y - o.y) * dir.y + (_mh.z - o.z) * dir.z, m = Math.hypot(_mh.x - o.x - dir.x * t, _mh.y - o.y - dir.y * t, _mh.z - o.z - dir.z * t), r = 0.13 * s + Math.min(0.24, t * tol * 0.75 * fade), q = m / r * 0.9;
+    headAt(e, _mh); let t = (_mh.x - o.x) * dir.x + (_mh.y - o.y) * dir.y + (_mh.z - o.z) * dir.z, m = Math.hypot(_mh.x - o.x - dir.x * t, _mh.y - o.y - dir.y * t, _mh.z - o.z - dir.z * t), r = 0.145 * s + Math.min(0.28, t * tol * 0.75 * fade), q = m / r * 0.9;
     if (t > 0 && q < bs && m < r) { bs = q; best = { e, head: 1, p: best ? best.p : new T.Vector3() }; best.p.copy(_mh); }
     // the body: the nearest point on a line from the knees to the chest
-    const y0 = e.y + (e.D.fly ? -0.2 : 0.55 * s), y1 = e.y + (e.D.fly ? 0.3 : 1.38 * s); t = dx * dir.x + ((y0 + y1) / 2 - o.y) * dir.y + dz * dir.z; const y = Math.max(y0, Math.min(y1, o.y + dir.y * t)), m2 = Math.hypot(e.x - o.x - dir.x * t, y - o.y - dir.y * t, e.z - o.z - dir.z * t), r2_ = 0.24 * s + Math.min(0.5, t * tol * fade), q2 = 0.35 + m2 / r2_ * 0.65;
+    const y0 = e.y + (e.D.fly ? -0.2 : 0.55 * s), y1 = e.y + (e.D.fly ? 0.3 : 1.38 * s); t = dx * dir.x + ((y0 + y1) / 2 - o.y) * dir.y + dz * dir.z; const y = Math.max(y0, Math.min(y1, o.y + dir.y * t)), m2 = Math.hypot(e.x - o.x - dir.x * t, y - o.y - dir.y * t, e.z - o.z - dir.z * t), r2_ = 0.26 * s + Math.min(0.58, t * tol * fade), q2 = 0.35 + m2 / r2_ * 0.65;
     if (t > 0 && m2 < r2_ && q2 < bs) { bs = q2; best = { e, head: 0, p: best ? best.p : new T.Vector3() }; best.p.set(e.x, y, e.z); }
   } return best;
 }
@@ -9260,7 +9257,7 @@ function updatePeers(dt) {
     const sp = Math.hypot(p.x - ox, p.z - oz) / Math.max(dt, 0.001);
     p.phase += dt * sp * 2.2; if (p.hc > 3 && sp > 4.5 && p.a && Math.random() < dt * (p.hc - 3) * 1.3) noteFx(p.x + Math.sin(p.yw) * 0.4, p.y + 1.2, p.z + Math.cos(p.yw) * 0.4, 1, 0.5, 1.2); if (p.dn && !p.wasDn && p.hc) noteFx(p.x, p.y + 0.9, p.z, p.hc * 5, 2.2, 3.4); p.wasDn = p.dn;
     const sw = sp > 0.4 ? Math.sin(p.phase) * 0.6 : 0;
-    p.model.legs[0].rotation.x = sw - 0.05; p.model.legs[1].rotation.x = -sw - 0.05; { const c = sp > 0.4 ? Math.cos(p.phase) : 0; p.model.knees[0].rotation.x = 0.08 + Math.max(0, -c) * 1.05; p.model.knees[1].rotation.x = 0.08 + Math.max(0, c) * 1.05; const n = Math.floor(p.phase / Math.PI); if (sp > 0.4 && n !== p.stepN && p.a && !p.dn) play('step.' + surfaceAt(p), { at: { x: p.x, y: p.y, z: p.z }, g: 0.5, ref: 5, max: 25, bus: 'world', cap: 4 }); p.stepN = n; }
+    p.model.legs[0].rotation.x = sw - 0.05; p.model.legs[1].rotation.x = -sw - 0.05; { const c = sp > 0.4 ? Math.cos(p.phase) : 0; p.model.knees[0].rotation.x = 0.08 + Math.max(0, -c) * 1.05; p.model.knees[1].rotation.x = 0.08 + Math.max(0, c) * 1.05; const n = Math.floor(p.phase / Math.PI); if (sp > 0.4 && n !== p.stepN && p.a && !p.dn) play(STEPS[surfaceAt(p)] || 'step.stone', { at: { x: p.x, y: p.y, z: p.z }, g: 0.5, ref: 5, max: 25, bus: 'world', cap: 4 }); p.stepN = n; }
     const pw = p.dn ? 'wasp' : p.w;
     if (pw && p.model.gunId !== pw && WSTATS[pw]) {
       p.model.up.remove(p.model.gun); const gm_ = makeGun(pw, {}); gm_.rotation.y = Math.PI;
