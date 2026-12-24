@@ -19,9 +19,10 @@ Runs are put together from a seed, with different routes, objectives, twists and
 ## The ship, exotics and prestige
 
 - **The ship** starts nearly empty. Hire people and pay for eight rooms, and they open the rest of the game: planets, gun types, crates, talent rings, the workbench, medgel, contracts and trophies.
-- **Exotics** are 38 one-of-a-kind guns and pieces of gear, one worn at a time. Each comes from a single boss or set piece, with a tiny chance to drop and a trail that makes one certain in the end.
+- **The season** is a free 50-tier track you climb by playing, with a second lane that costs in-game credits.
+- **Exotics** are 40 one-of-a-kind guns and pieces of gear, one worn at a time. Each comes from a single boss or set piece, with a tiny chance to drop and a trail that makes one certain in the end.
 - **Prestige** at level 100 takes you back to level 1. Gear level is its own climb and stays, along with the ship and credits.
-- **Character screen**: press C on the ship or in the middle of a mission to change what you are wearing.
+- **Character screen**: press I on the ship or in the middle of a mission to change what you are wearing.
 
 ## Play
 
