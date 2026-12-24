@@ -850,6 +850,11 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
 .icard .ktx { color: var(--gold); } .il.kc { font-size: 19px; } .ab.pop, .abil.pop { animation: abpop .7s; } @keyframes abpop { 30% { transform: scale(1.35); filter: brightness(1.8); } }
 @media (max-width: 760px) { .tthd { flex-wrap: wrap; } .tthd #tCls { order: -1; width: 100%; } #tPtsL { flex: 1 1 0; min-width: 0; } }
 #ab3 .t { font-size: 17px !important; } #ab3:not(.ready) svg { opacity: .22; }
+#oxHud { position: absolute; inset: 0; pointer-events: none; } #oxHud:not([hidden]) ~ * .hb-l, #oxHud:not([hidden]) ~ .hb-l { visibility: hidden; } #oxHud::before { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 18px #14161c, inset 0 0 0 22px #b0622a, inset 0 0 120px 30px rgba(0,0,0,.65); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 3% 9%, 3% 80%, 17% 97%, 83% 97%, 97% 80%, 97% 9%, 82% 3%, 18% 3%, 3% 9%); background: #1a1d25; }
+#oxHud .ob { position: absolute; left: 50%; top: calc(3% + 14px); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 7px 14px; background: rgba(13,15,24,.88); box-shadow: 0 0 0 3px #0b0a12; font: 17px/1 var(--mono); color: var(--bone); } #oxHud .ob > i { display: block; width: min(24vw, 260px); height: 12px; background: #2b3145; } #oxHud .ob > i s { display: block; height: 100%; background: #ff7a5a; transform-origin: 0 50%; } #oxHud .ob b { font: 26px/1 var(--display); color: #ffd24a; min-width: 34px; text-align: right; } #oxHud .ob span { padding: 3px 7px; background: #2b3145; color: var(--k6); } #oxHud .ob span.on { background: #ffd24a; color: #14161c; }
+#ultFx { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; } #ultFx.cou { opacity: 1; box-shadow: inset 0 0 90px 12px rgba(125,110,255,.75); animation: ufx .22s steps(2) infinite; } #ultFx.med { opacity: 1; box-shadow: inset 0 0 100px 14px rgba(255,130,175,.55); } @keyframes ufx { 50% { box-shadow: inset 0 0 70px 8px rgba(125,200,255,.6); } }
+#dartLk { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; pointer-events: none; border: 3px solid rgba(93,255,150,.55); border-radius: 50%; } #dartLk.on { border-color: #5dff96; width: 42px; height: 42px; margin: -21px 0 0 -21px; box-shadow: 0 0 0 3px #0b0a12, inset 0 0 14px rgba(93,255,150,.7); }
+.ab.no { animation: abno .3s; } @keyframes abno { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } } @media (prefers-reduced-motion: reduce) { #ultFx.cou, .ab.no { animation: none; } }
 </style>
 <style id="skin">
 /* ==================== 0.2: the pixel skin ==================== */
@@ -1051,6 +1056,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="interhud" id="interHud" hidden></div>
   <div class="interhud mhud" id="missionHud" hidden></div>
   <div class="areacard" id="areaCard" hidden><i></i><b></b><span></span><i></i></div>
+  <div id="ultFx"></div><div id="oxHud" hidden><div class="ob"><b id="oxT">26</b><i><s id="oxHp"></s></i><span id="oxR">Rockets</span><span id="oxS">Stomp</span></div></div><div id="dartLk" hidden></div>
   <div class="visor" id="visor" hidden><div class="vscan"></div><div class="vtxt"><b>WRAITH SIGHT</b><span>TARGET LOCK ACTIVE · <em id="visT">6.0</em>s</span></div><div id="vtags"></div></div>
   <div class="streakbar" id="streakBar"></div>
   <div class="downed" id="downed" hidden><div><b>DOWNED</b><span id="dnTxt">Crawl to cover · a squadmate can revive you</span><i id="dnBar"></i></div></div>
@@ -1123,7 +1129,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.36.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.37.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1223,7 +1229,7 @@ body, button, input { font-weight: 400 !important; }
       </div>
       <details class="ctrl"><summary>Controls</summary>
         <dl class="controls">
-          <span class="mouse-only"><dt>WASD</dt><dd>Move · Shift sprint · Space jump · Hold C to crouch, or tap it in a sprint to slide</dd><dt>Mouse</dt><dd>Look · Left click fire · Right click aim</dd><dt>R · Q · E · F · X</dt><dd>Reload · Shoulder launcher · Ability 2 · Ability 3 · Use ammo box</dd><dt>I</dt><dd>Character and gear</dd></span>
+          <span class="mouse-only"><dt>WASD</dt><dd>Move · Shift sprint · Space jump · Hold C to crouch, or tap it in a sprint to slide</dd><dt>Mouse</dt><dd>Look · Left click fire · Right click aim</dd><dt>R · Q · E · F · X</dt><dd>Reload · Your class's three abilities · Use</dd><dt>I</dt><dd>Character and gear</dd></span>
           <span class="touch-only"><dt>Left thumb</dt><dd>Drag to move</dd><dt>Right thumb</dt><dd>Drag to look. Hold FIRE and slide it to aim while shooting.</dd></span>
           <dt>Health</dt><dd>Shields recharge, health does not. Heal at the green medical station on the main plaza.</dd>
         </dl>
@@ -5270,7 +5276,7 @@ function creditKill(type, headshot, cause, e) {
     S.streak++;
   } else S.streak = 1;
   S.lastKill = S.t; if (headshot && !cause) headChain();
-  sideKill(e, headshot, cause); killCash(e, type, headshot, cause); if (S.streak === 3) tally('multi', 1);
+  ce('kill', type, headshot, cause, e); sideKill(e, headshot, cause); killCash(e, type, headshot, cause); if (S.streak === 3) tally('multi', 1);
   SFX.kill();
 }
 // by: the id of the player who scored the kill (undefined = this player)
@@ -5900,6 +5906,7 @@ function splash(p, r, dmg) {
 let S = null;
 let best = 0; try { best = +localStorage.getItem('kessa-fps-best') || 0; } catch (e) {}
 function newGame() {
+  clsClear();
   sideClear();
   clearFoeFx();
   for (const e of enemies) scene.remove(e.g);
@@ -5952,7 +5959,7 @@ function damagePlayer(d, fromX, fromZ) {
   P.sinceHit = 0;
   if (hasT('s3')) d *= 0.8;
   d *= PK.m.hurt; if (P.visT > 0 && hasT('kw1')) d *= 0.4;
-  d *= (1 - Math.min(0.5, PK.dr || 0)) * (PK.leg.guard && P.hp < 40 ? 0.5 : 1) * (PK.leg.light && P.sprinting ? 0.67 : 1) * dealV('hurt') * waveDm() / (PK.tou || 1) * exHurtK();   // the wave's strength against what you are wearing
+  d *= (1 - Math.min(0.5, PK.dr || 0)) * (PK.leg.guard && P.hp < 40 ? 0.5 : 1) * (PK.leg.light && P.sprinting ? 0.67 : 1) * dealV('hurt') * waveDm() / (PK.tou || 1) * exHurtK() * cm('hurt') * allHurt(); if (cAB().block && (d = cAB().block(d, fromX, fromZ)) <= 0) return;   // the wave's strength against what you are wearing
   if (P.swT > 0) d *= 0.5; acc('soak', d);
   const s = Math.min(P.shield, d); P.shield -= s; d -= s;
   if (s > 0 && P.shield <= 0 && hasT('s4') && !(P.swCd > 0)) { P.swT = 2; P.swCd = 20; d *= 0.5; }
@@ -5963,6 +5970,7 @@ function damagePlayer(d, fromX, fromZ) {
   addShake(Math.min(1, 0.25 + d / 25));
   if (d > 0) { P.lagT = 0.45; P.hp -= d; P.hurt = Math.min(1, P.hurt + d / 25); SFX.hurt(); }
   if (s > 0 && P.shield <= 0) exBroke(); if (P.hp < 25 && medgel()) return; if (P.hp <= 0 && exSave()) return;
+  if (P.hp <= 0 && P.scT > 0) { P.hp = 1; P.lagHp = Math.max(P.lagHp, 1); return; } if (P.hp <= 0 && hasT('m_kc2') && ultUp()) { P.hp = 1; medChance(); return; }
   if (P.hp <= 0 && hasT('s5') && S.lastStand !== S.wave) { S.lastStand = S.wave; P.hp = 1; P.lagHp = Math.max(P.lagHp, 1); P.shield = P.shMax; banner('Last Stand', 'Shields restored', 1.8); SFX.recharge(); return; }
   if (P.hp <= 0) { if (NET.on) goDown(); else gameOver(); }
 }
@@ -6000,7 +6008,7 @@ function updateDowned(dt) {
   const held = S.revPeer && (input.keys.x || input.useHeld);
   S.revHold = held ? (S.revHold || 0) + dt : 0;
   if (held) { S.revNt = (S.revNt || 0) - dt; if (S.revNt <= 0) { S.revNt = 0.2; netSend({ t: 'revp', to: S.revPeer.id, p: r2(S.revHold / revT()) }); } }
-  if (held && S.revHold >= revT()) { netSend({ t: 'rev', to: S.revPeer.id, n: callsign }); S.revHold = 0; cnt('rev'); earn(300 * wavePay(), 'squad', { tag: 'Squadmate back up' }); }
+  if (held && S.revHold >= revT()) { netSend({ t: 'rev', to: S.revPeer.id, n: callsign }); if (hasT('m_t3')) { const to = S.revPeer.id; setTimeout(() => caOut({ k: 'heal', to, h: 400, o: { s: 150 } }), 400); } S.revHold = 0; cnt('rev'); earn(300 * wavePay(), 'squad', { tag: 'Squadmate back up' }); }
 }
 function playerDown() {
   const P = S.p; goldLost(); P.cell = 0; P.dead = true; P.hp = 0; P.lagHp = 0; input.fire = false; P.ads = 0;
@@ -6032,14 +6040,14 @@ function crowdShot(on) {
   if (GS.bolt && n) { ringFx(o.x + d.x * 3, S.p.y, o.z + d.z * 3, 1.6, 0xffe0a0, 0.25); }
 }
 function tryFire() {
-  const P = S.p;
+  const P = S.p; if (P.ox || P.oxIn || ce('fire')) return;
   if (GS.shell && P.reloadT > 0 && P.mag > 0) P.reloadT = 0;   // firing interrupts a shell-by-shell reload
   if (P.dead || P.downed || P.reloadT > 0 || P.fireCd > 0) return;
   if (P.mag <= 0) { P.fireCd = 0.25; SFX.empty(); if (P.reserve > 0) startReload(); return; }
   S.noise = { x: P.x, z: P.z, t: S.t };
-  acc('shots', 1); exPre(); P.fireCd = GS.rate * exRate() * domeRate() * (P.odT > 0 ? 0.7 : 1) * (PK.leg.hot ? 1 - 0.04 * (P.hot || 0) : 1); if (!(P.odT > 0) && !(P.visT > 0)) P.mag--; P.pumped = false; P.trigT = 0.08;
+  acc('shots', 1); exPre(); P.fireCd = GS.rate * exRate() * domeRate() * cm('rate') * allRate() * (P.odT > 0 ? 0.7 : 1) * (PK.leg.hot ? 1 - 0.04 * (P.hot || 0) : 1); if (!(P.odT > 0) && !(P.visT > 0)) P.mag--; P.pumped = false; P.trigT = 0.08;
   // recoil moves your aim: part of the climb stays (pull down to compensate), part springs back
-  let climb = GS.recoil * (1 - 0.35 * P.ads) * (1 - 0.25 * P.ch);
+  let climb = GS.recoil * (hasT('h_s3') && P.ads > 0.6 && P.gsH > 0 ? 0.75 : 1) * (1 - 0.35 * P.ads) * (1 - 0.25 * P.ch);
   // the view kicks as hard as the gun does, so the crosshair jumps with the muzzle
   if (P.visT > 0) climb *= 0.1;
   P.pitch = Math.min(1.45, P.pitch + climb * 0.5); P.recoil += climb * (GS.pellets > 1 ? 0.6 : 0.25) + GS.kick * (GS.pellets > 1 ? 0.42 : 0.08) * (1 - 0.4 * P.ads);
@@ -6077,7 +6085,7 @@ function tryFire() {
         // pellets lose power with distance; a single rifle round does not
         const rg = GS.range || 1, fall = GS.pellets > 1 ? (h.distance < 7 ? 1.25 : h.distance < 14 * rg ? 1 : h.distance < 26 * rg ? 1 - 0.5 * (h.distance - 14 * rg) / (12 * rg) : 0.35) * (en.type === 'heavy' && !head && h.distance < 10 && en.act !== ACT.vent && en.act !== ACT.stag ? 1.39 : 1) : 1;   // close up, a blast goes through a Heavy's plate
         const rec = hitsOn.get(en) || { d: 0, head: false, dir }, deep = GS.pellets > 1 && GS.fx !== 'nail' ? [1, 0.75, 0.55, 0.4][Math.min(3, hits.indexOf(h))] : 1;
-        rec.n = (rec.n || 0) + (i < full && hits[0] === h ? 1 : 0); rec.at = h.distance; rec.d += GS.dmg * fall * (GS.pellets > 1 && head ? 1.6 : 1) * dmgMul(h.distance) * gearHitMul(head) * foeMul(en, head) * exFoe(en) * xm * deep; if (lk > 1) spark(end.x, end.y, end.z, 0xffe04a, 22, 7, 5); rec.head = rec.head || head;
+        rec.n = (rec.n || 0) + (i < full && hits[0] === h ? 1 : 0); rec.at = h.distance; rec.d += GS.dmg * fall * (GS.pellets > 1 && head ? 1.6 : 1) * dmgMul(h.distance) * gearHitMul(head) * foeMul(en, head) * exFoe(en) * (cAB().foe ? cAB().foe(en) : 1) * xm * deep; if (lk > 1) spark(end.x, end.y, end.z, 0xffe04a, 22, 7, 5); rec.head = rec.head || head;
         hitsOn.set(en, rec);
         FX.bleed(end.x, end.y, end.z, dir, head ? 4 : 2, !!en.D.zombie); if (!en.D.zombie) spark(end.x, end.y, end.z, head ? 0xffffff : 0xffc070, head ? 8 : 5, 3, 2);
       } else { wall = wall || { x: end.x - dir.x * 0.15, y: end.y - dir.y * 0.15, z: end.z - dir.z * 0.15 }; spark(end.x, end.y, end.z, 0xffd890, GS.pellets > 1 ? 3 : 5, 2.5, 2); if (i < 3) fxPuff('dust', end.x - dir.x * 0.1, end.y, end.z - dir.z * 0.1, { s: 0.12, s1: 0.5, life: 0.35, vy: 0.7, bright: 0.8 }); }
@@ -6099,7 +6107,7 @@ function tryFire() {
     killed = killed || en.dead;
   }
   { let q = 0; for (const [e, r] of hitsOn) if (e.D.zombie && (e.dead || (!isAuth() && e.hp <= r.d * (r.head ? 2.2 : 1)))) q++; if (q >= 2 && (GS.bolt || GS.pellets > 1)) { const back = Math.min(q - 1, 3, GS.mag - P.mag); if (back > 0) { P.mag += back; pickNote(`${q} at once · +${back} ${GS.bolt ? 'round' : 'shell'}${back > 1 ? 's' : ''}`); } if (GS.bolt) P.fireCd *= 0.6; } }
-  gearHits(hitsOn); fxShot(hitsOn, wall, P.mag === 0); exShot(hitsOn, wall);
+  gearHits(hitsOn); ce('hits', hitsOn); fxShot(hitsOn, wall, P.mag === 0); exShot(hitsOn, wall);
   if (hitsOn.size) { showHit(killed); if (!killed) SFX.hit([...hitsOn.values()].some(r => r.head)); }
   if (P.mag === 0 && P.reserve > 0) setTimeout(() => S && S.p.mag === 0 && startReload(), GS.pellets > 1 ? 600 : 150);
 }
@@ -6126,7 +6134,7 @@ function updateAltWidget(anim) {
 const primW = () => loadout.primary === 'none' ? null : loadout.primary;
 const sideW = () => loadout.sidearm;
 function switchWeapon() {
-  const P = S && S.p; if (!P || P.dead || !S.running || !sideW() || sideW() === 'none' || !primW() || primW() === 'none' || P.swapT > 0) return;
+  const P = S && S.p; if (P && (P.ox || P.dart > 0)) { if (P.dart > 0) dartAway(); return; } if (!P || P.dead || !S.running || !sideW() || sideW() === 'none' || !primW() || primW() === 'none' || P.swapT > 0) return;
   P.store = P.store || {};
   P.store[curW] = { mag: P.mag, reserve: P.reserve };
   P.reloadT = 0; 
@@ -6313,7 +6321,7 @@ function useOverdrive() {
   P.odCd = OD_CD; P.odT = 6; P.mag = Math.max(P.mag, 1);
   banner('Overdrive', 'Bottomless magazine', 1.2); SFX.overdrive();
 }
-const nadeUp = () => { const P = S.p; return !PK.tube || PK.tube.f !== '2' ? P.nadeCd : Math.min(P.nadeCd, P.spCd || 0); };
+const nadeUp = () => qUp();
 function fireNade() {
   const P = S.p;
   if (!S.running || P.dead || P.glT >= 0) return;
@@ -6359,6 +6367,7 @@ function updateNades(dt) {
     for (const e of enemies) if (!e.dead && Math.hypot(e.x - p.x, e.z - p.z) < e.D.r + 0.35 && p.y > e.y && p.y < e.y + 2 * e.D.scale) { touch = true; on = e; break; }
     if (gv && n.t > 0.25) { if (isAuth()) for (const e of enemies) { if (e.dead || e.type === 'turret' || e.type === 'walker') continue; const dx = p.x - e.x, dz = p.z - e.z, d = Math.hypot(dx, dz); if (d < 8 && d > 0.9) { const f = (e.D.hp > 300 ? 14 : 34) * dt / d; e.kx += dx * f; e.kz += dz * f; } } if (Math.random() < dt * 40) { const a = Math.random() * 6.283; spark(p.x + Math.cos(a) * 2.4, p.y + 0.5, p.z + Math.sin(a) * 2.4, 0xb48bff, 1, 0.3, 0); } }
     if (gv && !sg) touch = false; if (n.sub && n.t < 0.22) touch = false;
+    if (kitHas(n, 'B')) { if (on || n.bounces || n.t > 3) { n.done = true; scene.remove(n.m); dropAt(p.x, groundAt(p.x, p.z, p.y + 0.4), p.z, n.kit, n.owner); } continue; }
     if (!n.sub) {
       if (kitHas(n, 'y') && (on || n.bounces)) { n.stk = { e: on, x: on ? p.x - on.x : 0, y: on ? p.y - on.y : 0, z: on ? p.z - on.z : 0 }; n.stT = 1; bounce(n); continue; }
       if (kitHas(n, 'b')) { if ((on || n.bounces > (n.bn || 0)) && n.t - (n.skT || -1) > 0.22) { n.skN = (n.skN || 0) + 1; n.skT = n.t; n.bn = n.bounces; if (n.skN > 2) { explode(n); continue; } blast(n); n.vy = Math.max(n.vy, 5.4); const h = Math.hypot(n.vx, n.vz) || 1, g = Math.min(3.4, h) / h; n.vx *= g; n.vz *= g; } if (n.t > 4) explode(n); continue; }
@@ -6454,9 +6463,9 @@ function update(dt) {
     if (k.a || k.arrowleft) ix -= 1; if (k.d || k.arrowright) ix += 1;
   }
   const il = Math.hypot(ix, iy); if (il > 1) { ix /= il; iy /= il; }
-  const duck = !P.dead && !P.downed && (!!k.c || input.crouchToggle);
+  const duck = !P.dead && !P.downed && !P.ox && (!!k.c || input.crouchToggle);
   if (duck && !P.duck0 && (P.sprinting || isTouch && il > 0.9 && iy > 0.5) && P.onGround && !P.sl && !(P.slCd > 0) && !P.climbing && !P.wade && !(P.wet > 0) && !(P.carry || P.gold || P.cell)) slideGo(ix, iy); P.duck0 = duck;
-  const crouching = !P.dead && (P.downed || !!k.c || input.crouchToggle);
+  const crouching = !P.dead && !P.ox && (P.downed || !!k.c || input.crouchToggle);
   P.ch += ((crouching ? 1 : 0) - P.ch) * Math.min(1, dt * 12);
   const sprint = (k.shift && iy > 0 && !input.fire && !crouching) ? 1.5 : 1;
   P.sprinting = sprint > 1;
@@ -6469,14 +6478,16 @@ function update(dt) {
     P.adsHold = P.autoOn ? 0.35 : Math.max(0, (P.adsHold || 0) - dt);
     P.assistAds = CFG.autoFire !== false && P.adsHold > 0 && !(P.visT > 0);
   }
-  const adsOn = input.ads || input.adsToggle || !!P.assistAds;
-  const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (P.runT > 0 ? 1.3 : 1) * (P.slipT > 0 ? 1.3 : 1) * exSpeed() * (P.visT > 0 && hasT('kw1') ? 1.25 : 1) * (GS.move || 1) * (P.carry || P.gold || P.cell ? 0.76 : 1) * (P.wet > 0 ? 0.55 : 1) * (P.wade ? (P.wade > 1 ? 0.62 : 0.8) : 1);
+  const adsOn = (input.ads || input.adsToggle || !!P.assistAds) && !ce('noAds');
+  const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (P.runT > 0 ? 1.3 : 1) * (P.slipT > 0 ? 1.3 : 1) * exSpeed() * cm('speed') * (P.visT > 0 && hasT('kw1') ? 1.25 : 1) * (GS.move || 1) * (P.carry || P.gold || P.cell ? 0.76 : 1) * (P.wet > 0 ? 0.55 : 1) * (P.wade ? (P.wade > 1 ? 0.62 : 0.8) : 1);
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   const air = P.launch ? 0.25 : 1;
-  const ox_ = P.x, oz_ = P.z; if (P.sl) slideTick(dt, duck, ix); else { P.x += (fx * iy + rx * ix) * speed * dt * air; P.z += (fz * iy + rz * ix) * speed * dt * air; }
+  const ox_ = P.x, oz_ = P.z; if (P.sl) slideTick(dt, duck, ix); else if (P.gr && !P.gr.pull) grapTick(dt); else { P.x += (fx * iy + rx * ix) * speed * dt * air; P.z += (fz * iy + rz * ix) * speed * dt * air; }
   if (P.launch) { P.x += P.launch.vx * dt; P.z += P.launch.vz * dt; P.launch.t += dt; }
-  collide(P, P.r, P.y, 1.75 - 0.55 * P.ch); { const m = Math.hypot(P.x - ox_, P.z - oz_); if (m < 2) acc('dist', m); }
-  if (input.jump && P.onGround && !P.dead && !P.downed) { acc('jump', 1); P.vy = 6.6 * exJump(); P.onGround = false; play('jump', { bus: 'foley', g: 0.6 }); }
+  collide(P, P.r, P.y, 1.75 - 0.55 * P.ch); { const m = Math.hypot(P.x - ox_, P.z - oz_); if (m < 2) acc('dist', m); P.spd = (P.spd || 0) + (Math.min(30, m / Math.max(dt, 0.001)) - (P.spd || 0)) * Math.min(1, dt * 12); }
+  if (prog.cls === 'cou') wallTick(dt, iy);
+  if (input.jump && !P.onGround && cAB().jump && !P.dead && !P.downed && !P.climbing) cAB().jump();
+  if (input.jump && P.onGround && !P.dead && !P.downed && !ce('noJump')) { acc('jump', 1); P.vy = 6.6 * exJump(); P.onGround = false; play('jump', { bus: 'foley', g: 0.6 }); }
   input.jump = false;
   // climbing: facing a ladder and pushing forward (or standing on it) moves you up or down
   P.climbing = false;
@@ -6495,7 +6506,7 @@ function update(dt) {
   }
   if (!P.climbing) { P.vy -= GRAV() * dt; P.y += P.vy * dt; }
   const g = groundAt(P.x, P.z, P.y);
-  if (P.y <= g) { P.y = g; P.vy = 0; P.onGround = true; if (P.launch && P.launch.t > 0.15) P.launch = null; } else if (P.y > g + 0.05) P.onGround = false;
+  if (P.y <= g) { P.y = g; P.vy = 0; P.onGround = true; P.airJ = 0; if (P.launch && P.launch.t > 0.15) P.launch = null; } else if (P.y > g + 0.05) P.onGround = false;
   updatePads(dt);
 
   // weapon
@@ -6630,7 +6641,7 @@ function update(dt) {
     st.mat.color.setHex(st.active ? (Math.sin(S.t * 14) > 0 ? 0xffffff : 0x5dff96) : free ? 0x5dff96 : 0xff4b3a);
   }
   S.nearStation = near;
-  updateGear(dt); updateEvents(dt);
+  updateGear(dt); ce('tick', dt); clsWorld(dt); updateEvents(dt);
   updateTerminal();
   updateExfil(dt);
   areaCheck();
@@ -6664,7 +6675,7 @@ function update(dt) {
     if (GS.pellets > 1 && P.fireCd > 0) { const t = 1 - P.fireCd / GS.rate; if (t > 0.25 && t < 0.8) { off = Math.sin((t - 0.25) / 0.55 * Math.PI) * 0.11; if (!P.pumped) { P.pumped = true; SFX.pump(); } } }
     gunModel.userData.pump.position.z = gunModel.userData.pumpZ + off;
   }
-  animateArms(P, dt, vr, venting);
+  animateArms(P, dt, vr, venting); gun.visible = !ce('noGun');
   // weight: the weapon lags behind the view, breathes when still, drops into a carry when sprinting, and swings up when drawn
   const hipK = 1 - P.ads, dYaw = Math.atan2(Math.sin(P.yaw - (P.swY ?? P.yaw)), Math.cos(P.yaw - (P.swY ?? P.yaw))), dPit = P.pitch - (P.swP ?? P.pitch); P.swY = P.yaw; P.swP = P.pitch;
   const lag = Math.min(1, dt * 9), clampS = v => Math.max(-0.09, Math.min(0.09, v)); P.swX = clampS((P.swX || 0) + dYaw * 0.35) * (1 - lag); P.swV = clampS((P.swV || 0) + dPit * 0.35) * (1 - lag);
@@ -6715,8 +6726,8 @@ function placeCamera() {
   const bob = reduceMotion ? 0 : Math.sin(P.bob * 2) * 0.03 * (1 - P.ads);
   const sh = reduceMotion ? 0 : P.shake * P.shake;
   P.eyeY = P.eyeY === undefined || !P.onGround || Math.abs(P.eyeY - P.y) > 0.7 ? P.y : P.eyeY + (P.y - P.eyeY) * 0.3;
-  cam.position.set(P.x + rnd(-1, 1) * sh * 0.018, P.eyeY + 1.62 - 0.58 * P.ch - 0.14 * (P.slK = (P.slK || 0) + ((P.sl ? 1 : 0) - (P.slK || 0)) * 0.2) - (P.downed ? 0.6 : 0) + bob + rnd(-1, 1) * sh * 0.018, P.z);
-  cam.rotation.set(P.pitch + P.recoil + P.punchP + rnd(-1, 1) * sh * 0.006, P.yaw + P.punchY + rnd(-1, 1) * sh * 0.006, rnd(-1, 1) * sh * 0.012 + (reduceMotion ? 0 : 0.045 * (P.slK || 0)));
+  cam.position.set(P.x + rnd(-1, 1) * sh * 0.018, P.eyeY + 1.62 + (ce('eye') || 0) - 0.58 * P.ch - 0.14 * (P.slK = (P.slK || 0) + ((P.sl ? 1 : 0) - (P.slK || 0)) * 0.2) - (P.downed ? 0.6 : 0) + bob + rnd(-1, 1) * sh * 0.018, P.z);
+  cam.rotation.set(P.pitch + P.recoil + P.punchP + rnd(-1, 1) * sh * 0.006, P.yaw + P.punchY + rnd(-1, 1) * sh * 0.006, rnd(-1, 1) * sh * 0.012 + (reduceMotion ? 0 : 0.045 * (P.slK || 0) + 0.13 * (P.wrR = (P.wrR || 0) + ((P.wr || 0) - (P.wrR || 0)) * 0.16)));
   const fov = CFG.fov - (CFG.fov - GS.fov * CFG.fov / 72) * P.ads;
   const fv = isScoped() ? 2 * Math.atan(Math.tan(GS.fov * CFG.fov / 72 * Math.PI / 360) / (GS.zoom || 2)) * 180 / Math.PI : fov;   // the whole picture zooms, so a scope gets the same outlines and filter as everything else
   if (Math.abs(cam.fov - fv) > 0.01) { cam.fov = fv; cam.updateProjectionMatrix(); }
@@ -6826,13 +6837,94 @@ const TDEF = {
   h3: ['Engineer', 'Launcher and dome recharge 12% sooner.', { nade: .12, dcd: .12 }], h4: ['Bastion', '20 more shield and 15 more health.', { sh: 20, hp: 15 }], h5: ['Deep Pockets', '30% more spare ammo and 10% larger magazines.', { res: .3, mag: .1 }]
 };
 const TSTAT = { dmg: 'weapon damage', crit: 'headshot damage', reload: 'faster reloads', mag: 'magazine size', recoil: 'less recoil', rate: 'fire rate', sh: 'shield', hp: 'health', dr: 'less damage taken', mv: 'move speed', shRate: 'faster shield recharge', nade: 'faster launcher recharge', ab: 'ability damage', dcd: 'faster dome recharge', vcd: 'faster Sight charge', xp: 'XP', cr: 'credits', res: 'spare ammo' };
-const tStat = (k, v) => k === 'sh' || k === 'hp' ? `${v < 0 ? '−' : '+'}${Math.abs(Math.round(v))} ${TSTAT[k]}` : `${v < 0 ? '−' : ''}${+Math.abs(v * 100).toFixed(1)}% ${/^(faster|less)/.test(TSTAT[k]) ? '' : v < 0 ? '' : 'more '}${TSTAT[k]}`;
-const TREE = {}, TEDGE = [];
-(() => {
+const tStat = (k, v) => k === 'sh' || k === 'hp' ? `${v < 0 ? '−' : '+'}${Math.abs(Math.round(v))} ${TSTAT[k]}` : `${v < 0 ? '−' : ''}${+Math.abs(v * 100).toFixed(1)}% ${/^(faster|less)/.test(TSTAT[k]) ? '' : v < 0 ? '' : 'more '}${((TREES[prog.cls] || TREES.van).lab || {})[k] || TSTAT[k]}`;
+// ---- the other classes' trees. Same shape, their own nodes. A sixth field borrows the effect of a Vanguard node under another name
+const HGEN = { h0: TDEF.h0, h1: TDEF.h1, h2: ['Heavy Hitter', 'Ability damage up by 25%.', { ab: .25 }], h3: ['Tight Schedule', 'Your Q and E abilities recharge 12% sooner.', { nade: .12, dcd: .12 }], h4: TDEF.h4, h5: TDEF.h5 };
+const TREES = { van: { arms: TARM, def: TDEF },
+  cou: { arms: [
+    { k: 'G', g: 'hook', n: 'Line', c: '#7fdcff', n5: ['c_l1', 'c_l2', 'c_l3', 'c_l4', 'c_l5'], key: ['c_kl1', 'c_kl2'], s: [{ nade: .03 }, { mv: .01 }, { nade: .03 }, { nade: .03 }, { ab: .05 }, { dmg: .02 }, { nade: .04 }, { mv: .015 }, { ab: .06 }] },
+    { k: 'W', g: 'bolt', n: 'Current', c: '#9d8bff', n5: ['c_u1', 'c_u2', 'c_u3', 'c_u4', 'c_u5'], key: ['c_ku1', 'c_ku2'], s: [{ vcd: .03 }, { ab: .05 }, { vcd: .04 }, { ab: .05 }, { vcd: .05 }, { ab: .05 }, { vcd: .04 }, { mv: .01 }, { ab: .08 }] },
+    { k: 'B', g: 'B', n: 'Momentum', c: '#ff6a58', n5: ['c_m1', 'c_m2', 'c_m3', 'c_m4', 'c_m5'], key: ['c_km1', 'c_km2'], s: [{ mv: .01 }, { dmg: .02 }, { mv: .01 }, { mv: .015 }, { dmg: .02 }, { rate: .015 }, { dmg: .02 }, { mv: .01 }, { dmg: .03 }] },
+    { k: 'L', g: 'box', n: 'Supply', c: '#5dff96', n5: ['c_s1', 'c_s2', 'c_s3', 'c_s4', 'c_s5'], key: ['c_ks1', 'c_ks2'], s: [{ dcd: .04 }, { hp: 5 }, { res: .05 }, { dcd: .04 }, { hp: 6 }, { dcd: .04 }, { sh: 5 }, { dcd: .05 }, { hp: 10 }] },
+    { k: 'D', g: 'shoe', n: 'Overdrive', c: '#ffd24a', n5: ['c_o1', 'c_o2', 'c_o3', 'c_o4', 'c_o5'], key: ['c_ko1', 'c_ko2'], s: [{ mv: .015 }, { sh: 5 }, { mv: .01 }, { reload: .03 }, { mv: .015 }, { sh: 6 }, { dr: .015 }, { mv: .015 }, { mv: .02 }] },
+    { k: 'V', g: 'G', n: 'Sidearms', c: '#f8b04c', n5: ['c_p1', 'c_p2', 'c_p3', 'c_p4', 'c_p5'], key: ['c_kp1', 'c_kp2'], s: [{ reload: .02 }, { crit: .04 }, { reload: .03 }, { crit: .04 }, { mag: .04 }, { dmg: .02 }, { crit: .05 }, { reload: .03 }, { crit: .06 }] }
+  ], lab: { nade: 'faster grapple recharge', dcd: 'faster crate recharge', vcd: 'faster Live Current charge' }, def: { ...HGEN,
+    c_l1: ['Long Line', 'The grapple reaches 46 metres instead of 34.'], c_l2: ['Quick Reel', 'The grapple recharges 20% sooner.', { nade: .2 }], c_l3: ['Reel Them In', 'Anybody small enough to be pulled arrives stunned.'], c_l4: ['Swing Shift', '25% more weapon damage while the line is out and for 2 seconds after.'], c_l5: ['No Slack', 'A kill within 3 seconds of using the grapple makes it ready again.'],
+    c_kl1: ['Harpoon', 'The hook hits like two grenades.', 0, 0, 'The line only reaches 20 metres.'], c_kl2: ['Two Lines', 'You carry a second line.', 0, { ncd: 1.3 }, 'Each one takes 30% longer to come back.'],
+    c_u1: ['Long Shift', 'Live Current lasts 3 seconds longer.'], c_u2: ['Wide Load', 'It reaches 5 metres instead of 3.5.'], c_u3: ['Daisy Chain', 'Every strike jumps to two more enemies.'], c_u4: ['Static Charge', 'Every strike gives you 8 shield.'], c_u5: ['Overtime', 'Every kill while it runs adds half a second, up to 6 seconds.'],
+    c_ku1: ['Ground Out', 'When it runs out, everything you had left goes off around you like three grenades.', 0, 0, 'It lasts 2 seconds less.'], c_ku2: ['Short Circuit', 'Live Current needs less than half the damage to charge.', 0, 0, 'It lasts half as long.', 'kw2'],
+    c_m1: ['Full Tilt', 'The faster you are moving, the harder you hit: up to 20% more weapon damage at a full run.'], c_m2: ['Second Breath', 'Move 12% faster for 4 seconds after a kill.', 0, 0, '', 'b2'], c_m3: ['Drive-By', '20% more damage to enemies within 8 metres.', 0, 0, '', 'b3'], c_m4: ['On To The Next', 'Every kill takes half a second off your grapple and crate.', 0, 0, '', 'b4'], c_m5: ['Running on Fumes', 'Below 35 health you deal 35% more damage and kills heal 5 health.', 0, 0, '', 'b5'],
+    c_km1: ['Downhill', 'Every kill adds 4% weapon damage, up to 40%.', 0, 0, 'It is all lost after 5 seconds without a kill.', 'kb2'], c_km2: ['Dead Run', 'Move 12% faster.', { mv: .12, shDelay: -1.5 }, 0, 'Your shield starts recharging a second and a half later.'],
+    c_s1: ['Bigger Box', 'The crate lasts 10 seconds longer and reaches 6.5 metres.'], c_s2: ['Stims', 'The crate heals twice as fast.'], c_s3: ['Hot Loads', 'Anybody shooting from beside the crate deals 15% more damage.'], c_s4: ['Dug In', 'Anybody beside the crate takes 25% less damage.'], c_s5: ['Restock', 'Abilities recharge half as fast again beside the crate.'],
+    c_ks1: ['Fire Sale', 'The crate explodes when it runs out, like two grenades.', 0, 0, 'It lasts half as long.'], c_ks2: ['Open Bar', 'Magazines refill themselves beside the crate.', 0, 0, 'It no longer heals.'],
+    c_o1: ['Long Strides', 'Move 6% faster.', { mv: .06 }], c_o2: ['Air Time', 'The second jump goes 30% higher.'], c_o3: ['Wall Shooter', '20% more weapon damage while running along a wall.'], c_o4: ['Rolling Start', 'Slides go 40% further and put a third of the magazine back.'], c_o5: ['Hard to Hit', 'Take 30% less damage in the air or on a wall.'],
+    c_ko1: ['Third Step', 'You can jump a third time.', { hp: -15 }, 0, '15 less health.'], c_ko2: ['Feather', 'Aim in the air and you hang there.', { dmg: -.08 }, 0, '8% less weapon damage.'],
+    c_p1: ['Off Hand', 'Pistols deal 25% more damage.'], c_p2: ['Sleight of Hand', 'Change guns in half the time.'], c_p3: ['Both Hands', 'Putting a gun away reloads a third of it.'], c_p4: ['Marksman', 'Headshots deal 25% more damage.', { crit: .25 }], c_p5: ['Spare Change', 'A kill with a pistol finds 12 rounds for your other gun.'],
+    c_kp1: ['Only Need One', 'Pistols deal 70% more damage.', 0, 0, 'Everything else deals 25% less.'], c_kp2: ['Lead Rain', 'You fire 20% faster.', { recoil: -.4 }, { rate: .8 }, '40% more recoil.'] } },
+  hau: { arms: [
+    { k: 'G', g: 'gun2', n: 'Weapons', c: '#ff9a3c', n5: ['h_w1', 'h_w2', 'h_w3', 'h_w4', 'h_w5'], key: ['h_kw1', 'h_kw2'], s: [{ vcd: .03 }, { ab: .05 }, { vcd: .03 }, { ab: .05 }, { ab: .06 }, { vcd: .04 }, { ab: .05 }, { vcd: .04 }, { ab: .08 }] },
+    { k: 'W', g: 'ox', n: 'Frame', c: '#ff7a5a', n5: ['h_f1', 'h_f2', 'h_f3', 'h_f4', 'h_f5'], key: ['h_kf1', 'h_kf2'], s: [{ hp: 5 }, { vcd: .03 }, { hp: 6 }, { vcd: .04 }, { hp: 6 }, { dr: .01 }, { vcd: .04 }, { hp: 8 }, { dr: .02 }] },
+    { k: 'B', g: 'radio', n: 'Autopilot', c: '#9be4e6', n5: ['h_a1', 'h_a2', 'h_a3', 'h_a4', 'h_a5'], key: ['h_ka1', 'h_ka2'], s: [{ vcd: .03 }, { ab: .04 }, { vcd: .03 }, { ab: .05 }, { dmg: .02 }, { vcd: .04 }, { dmg: .02 }, { ab: .05 }, { vcd: .06 }] },
+    { k: 'L', g: 'L', n: 'Ordnance', c: '#ffd24a', n5: ['h_o1', 'h_o2', 'h_o3', 'h_o4', 'h_o5'], key: ['h_ko1', 'h_ko2'], s: [{ nade: .03 }, { ab: .05 }, { nade: .03 }, { ab: .05 }, { nade: .03 }, { ab: .06 }, { nade: .04 }, { ab: .05 }, { ab: .08 }] },
+    { k: 'D', g: 'V', n: 'Arm Shield', c: '#5cc8ff', n5: ['h_s1', 'h_s2', 'h_s3', 'h_s4', 'h_s5'], key: ['h_ks1', 'h_ks2'], s: [{ sh: 5 }, { recoil: .04 }, { sh: 5 }, { dcd: .04 }, { sh: 6 }, { recoil: .05 }, { dmg: .02 }, { dcd: .05 }, { sh: 8 }] },
+    { k: 'V', g: 'D', n: 'Thick Skin', c: '#6fe08a', n5: ['h_t1', 'h_t2', 'h_t3', 'h_t4', 'h_t5'], key: ['h_kt1', 'h_kt2'], s: TARM[5].s }
+  ], lab: { nade: 'faster beacon recharge', dcd: 'faster Pile Driver recharge', vcd: 'faster Ox charge' }, def: { ...HGEN,
+    h_w1: ['Bigger Shells', 'The Ox\'s cannon hits 25% harder.'], h_w2: ['Full Racks', 'It fires six rockets at a time instead of four.'], h_w3: ['Canister', 'Cannon shells burst and hurt whoever is standing close.'], h_w4: ['Quick Rack', 'Rockets reload 40% faster.'], h_w5: ['Thermite Load', 'Everything the rockets catch burns for 3 seconds.'],
+    h_kw1: ['Siege Mode', 'The cannon hits 60% harder.', 0, 0, 'The Ox walks 35% slower.'], h_kw2: ['On Call', 'The Ox needs less than half the damage to call.', 0, 0, 'It stays half as long.', 'kw2'],
+    h_f1: ['Thick Plate', 'The Ox can take 40% more.'], h_f2: ['Long Haul', 'The battery lasts 8 seconds longer.'], h_f3: ['Field Welds', 'Every kill you make from inside mends 3% of the Ox.'], h_f4: ['Wide Stance', 'The stomp reaches half as far again.'], h_f5: ['Big Exit', 'Getting out goes off twice as hard.'],
+    h_kf1: ['Wrecking Ball', 'Walking the Ox into people hurts them.', 0, 0, 'The battery lasts 4 seconds less.'], h_kf2: ['Stripped Down', 'The Ox moves 40% faster.', 0, 0, 'It can take 35% less.'],
+    h_a1: ['Stay', 'When you get out, the Ox fights on by itself for 8 seconds.'], h_a2: ['Double Shift', 'It fights on for 7 seconds longer.'], h_a3: ['Good Dog', 'Its guns hit 40% harder when nobody is driving.'], h_a4: ['In Its Shadow', 'Take 25% less damage within 6 metres of an Ox that is working alone.'], h_a5: ['Last Orders', 'It goes off like three grenades when it stops.'],
+    h_ka1: ['Never Gets In', 'The Ox does the whole job by itself, for half as long again.', 0, 0, 'You stay outside.'], h_ka2: ['Radio Silence', 'Your own weapons deal 12% more damage.', { dmg: .12 }, { vcd: 1.25 }, 'The Ox needs 25% more damage to call.'],
+    h_o1: ['Wide Load', 'The drop hits 30% further out.', 0, 0, '', 'l1'], h_o2: ['Express', 'The beacon recharges 20% sooner.', { nade: .2 }], h_o3: ['Loose Cargo', 'The drop throws out three smaller charges, each 40% as strong.', 0, 0, '', 'l2'], h_o4: ['Some Left Over', 'There is ammunition in what is left of the container.'], h_o5: ['Bulk Order', 'Each enemy a drop kills takes a second off the beacon, up to five a time.', 0, 0, '', 'l5'],
+    h_ko1: ['Double Delivery', 'You carry a second beacon.', 0, { ncd: 1.25 }, 'Each one takes 25% longer to come back.'], h_ko2: ['Direct Mail', 'The drop lands the moment the beacon does.', 0, { nd: .75 }, 'It hits 25% softer.'],
+    h_s1: ['Riveted', 'The arm shield can take half as much again.'], h_s2: ['Fresh Welds', 'It starts to mend a second and a half sooner.'], h_s3: ['Rested', '12% more weapon damage and 25% less recoil with the gun resting on it.'], h_s4: ['Counterweight', 'Pile Driver hits 50% harder for 3 seconds after the shield blocks something.'], h_s5: ['Capacitor', 'A quarter of what the arm shield stops goes into your own shield.'],
+    h_ks1: ['Wraparound', 'The arm shield covers your sides as well.', 0, 0, 'It can take 30% less.'], h_ks2: ['Pressure Valve', 'When the arm shield breaks it goes off like a grenade and a half.', 0, 0, 'It takes 3 seconds longer to come back.'],
+    h_t1: ['Quick Recovery', TDEF.s2[1], 0, 0, '', 's2'], h_t2: ['Hard Hat', TDEF.s3[1], 0, 0, '', 's3'], h_t3: ['Second Wind', TDEF.s4[1], 0, 0, '', 's4'], h_t4: ['Lift With Your Knees', 'Revive squadmates in half the time. 20 more shield.', { sh: 20 }, 0, '', 'v1'], h_t5: ['Last Stand', TDEF.s5[1], 0, 0, '', 's5'], h_kt1: TDEF.kv1, h_kt2: TDEF.kv2 } },
+  eng: { arms: [
+    { k: 'G', g: 'tur', n: 'Turret', c: '#ffd24a', n5: ['e_t1', 'e_t2', 'e_t3', 'e_t4', 'e_t5'], key: ['e_kt1', 'e_kt2'], s: [{ nade: .03 }, { ab: .05 }, { nade: .03 }, { ab: .05 }, { ab: .06 }, { nade: .03 }, { ab: .05 }, { nade: .04 }, { ab: .08 }] },
+    { k: 'W', g: 'fac', n: 'Foundry', c: '#ff9a3c', n5: ['e_o1', 'e_o2', 'e_o3', 'e_o4', 'e_o5'], key: ['e_ko1', 'e_ko2'], s: [{ vcd: .03 }, { ab: .05 }, { vcd: .04 }, { ab: .05 }, { vcd: .05 }, { ab: .05 }, { vcd: .04 }, { ab: .05 }, { vcd: .06 }] },
+    { k: 'B', g: 'nut', n: 'Scrap', c: '#c8b090', n5: ['e_s1', 'e_s2', 'e_s3', 'e_s4', 'e_s5'], key: ['e_ks1', 'e_ks2'], s: [{ res: .05 }, { cr: .01 }, { res: .05 }, { cr: .01 }, { sh: 5 }, { res: .06 }, { cr: .015 }, { sh: 6 }, { cr: .02 }] },
+    { k: 'L', g: 'G', n: 'Heavy Tools', c: '#ff6a58', n5: ['e_h1', 'e_h2', 'e_h3', 'e_h4', 'e_h5'], key: ['e_kh1', 'e_kh2'], s: TARM[0].s },
+    { k: 'D', g: 'bolt', n: 'Arc Fence', c: '#5cc8ff', n5: ['e_f1', 'e_f2', 'e_f3', 'e_f4', 'e_f5'], key: ['e_kf1', 'e_kf2'], s: [{ dcd: .04 }, { ab: .05 }, { dcd: .04 }, { ab: .05 }, { dcd: .04 }, { sh: 5 }, { ab: .05 }, { dcd: .05 }, { ab: .08 }] },
+    { k: 'V', g: 'V', n: 'Fortify', c: '#6fe08a', n5: ['e_v1', 'e_v2', 'e_v3', 'e_v4', 'e_v5'], key: ['e_kv1', 'e_kv2'], s: TARM[5].s }
+  ], lab: { nade: 'faster turret recharge', dcd: 'faster fence recharge', vcd: 'faster Foundry charge' }, def: { ...HGEN,
+    e_t1: ['Heavier Rounds', 'Turrets hit 30% harder.'], e_t2: ['Spare Battery', 'Turrets last 12 seconds longer.'], e_t3: ['Better Bearings', 'Turrets see 8 metres further and fire 25% faster.'], e_t4: ['Coolant Rounds', 'Whatever a turret hits is slowed.'], e_t5: ['Recycler', 'Every kill you or a turret makes takes a second off the next turret.'],
+    e_kt1: ['Twin Mount', 'You can have two turrets out, and carry the second one with you.', 0, 0, 'Each hits 30% softer.'], e_kt2: ['Big Gun', 'Turrets fire explosive shells.', 0, 0, 'They fire a quarter as often.'],
+    e_o1: ['Second Shift', 'Everything the Foundry makes lasts 6 seconds longer.'], e_o2: ['Four of a Kind', 'It makes a fourth turret.'], e_o3: ['No Warranty', 'Foundry turrets explode when they stop.'], e_o4: ['Clean Slate', 'Using it makes your turret and your fence ready again.'], e_o5: ['Shop Floor', 'You fire 25% faster while Foundry turrets are out.'],
+    e_ko1: ['Rush Job', 'The Foundry needs less than half the damage to charge.', 0, 0, 'What it makes lasts half as long.', 'kw2'], e_ko2: ['Prototype', 'Instead of several turrets it makes one, four times as strong.', 0, 0, 'There is only one of it.'],
+    e_s1: ['Salvage', 'Every fifth kill finds a tenth of your spare ammunition.'], e_s2: ['Good Eye', '15% better chance of rare gear and 5% more credits.', { luck: .15, cr: .05 }], e_s3: ['Efficient', 'Every kill takes half a second off your turret and fence.', 0, 0, '', 'b4'], e_s4: ['Patch Kit', 'Kills restore 10 shield.', 0, 0, '', 'b1'], e_s5: ['Spare Parts', 'Every tenth kill makes your turret ready.'],
+    e_ks1: ['Blood and Oil', TDEF.kb1[1], 0, { sh: .6 }, TDEF.kb1[4], 'kb1'], e_ks2: ['Overcharge the Client', '20% more credits.', { cr: .2, dmg: -.1 }, 0, '10% less weapon damage.'],
+    e_h1: ['Steady Hands', TDEF.g1[1], 0, 0, '', 'g1'], e_h2: ['Quick Hands', TDEF.g2[1], 0, 0, '', 'g2'], e_h3: ['Bigger Hopper', TDEF.g3[1], 0, 0, '', 'g3'], e_h4: ['Armour Piercing', TDEF.g4[1], 0, 0, '', 'g4'], e_h5: ['Precision Work', TDEF.g6[1], { crit: .25 }], e_kh1: TDEF.kg1, e_kh2: TDEF.kg2,
+    e_f1: ['More Cable', 'The wire is 11 metres long instead of 7.'], e_f2: ['Better Insulation', 'The fence stays up 8 seconds longer.'], e_f3: ['Trip Hazard', 'The first touch knocks people down.'], e_f4: ['Conductive', 'Whoever touches the wire takes 20% more damage from you for 5 seconds.'], e_f5: ['Feedback', 'Every shock gives you 4 shield.'],
+    e_kf1: ['Death Trap', 'The wire hits twice as hard.', 0, 0, 'It stays up half as long.'], e_kf2: ['Perimeter', 'Four posts go up in a square around you instead of two in a line.', 0, 0, 'The wire hits 35% softer.'],
+    e_v1: ['Quick Recovery', TDEF.s2[1], 0, 0, '', 's2'], e_v2: ['Hard Hat', TDEF.s3[1], 0, 0, '', 's3'], e_v3: ['Second Wind', TDEF.s4[1], 0, 0, '', 's4'], e_v4: ['Quick Fix', TDEF.v1[1], { sh: 20 }, 0, '', 'v1'], e_v5: ['Last Stand', TDEF.s5[1], 0, 0, '', 's5'], e_kv1: TDEF.kv1, e_kv2: TDEF.kv2 } },
+  med: { arms: [
+    { k: 'G', g: 'dart', n: 'Darts', c: '#5dff96', n5: ['m_d1', 'm_d2', 'm_d3', 'm_d4', 'm_d5'], key: ['m_kd1', 'm_kd2'], s: [{ nade: .03 }, { hp: 5 }, { nade: .03 }, { ab: .05 }, { nade: .03 }, { hp: 6 }, { ab: .05 }, { nade: .04 }, { ab: .08 }] },
+    { k: 'W', g: 'heart', n: 'Second Chance', c: '#ff8ab0', n5: ['m_c1', 'm_c2', 'm_c3', 'm_c4', 'm_c5'], key: ['m_kc1', 'm_kc2'], s: [{ vcd: .03 }, { hp: 5 }, { vcd: .04 }, { hp: 5 }, { vcd: .05 }, { sh: 5 }, { vcd: .04 }, { sh: 6 }, { vcd: .06 }] },
+    { k: 'B', g: 'skull', n: 'Toxins', c: '#b8ff3a', n5: ['m_x1', 'm_x2', 'm_x3', 'm_x4', 'm_x5'], key: ['m_kx1', 'm_kx2'], s: [{ ab: .04 }, { dmg: .02 }, { ab: .05 }, { dmg: .02 }, { ab: .05 }, { dmg: .02 }, { ab: .05 }, { rate: .015 }, { dmg: .03 }] },
+    { k: 'L', g: 'med', n: 'Triage', c: '#7fdcff', n5: ['m_t1', 'm_t2', 'm_t3', 'm_t4', 'm_t5'], key: ['m_kt1', 'm_kt2'], s: TARM[5].s },
+    { k: 'D', g: 'drone', n: 'Drone', c: '#9be4e6', n5: ['m_r1', 'm_r2', 'm_r3', 'm_r4', 'm_r5'], key: ['m_kr1', 'm_kr2'], s: [{ dcd: .04 }, { sh: 5 }, { dcd: .04 }, { hp: 5 }, { dcd: .04 }, { sh: 6 }, { dcd: .04 }, { hp: 6 }, { sh: 8 }] },
+    { k: 'V', g: 'G', n: 'Morale', c: '#f8b04c', n5: ['m_m1', 'm_m2', 'm_m3', 'm_m4', 'm_m5'], key: ['m_km1', 'm_km2'], s: TARM[0].s }
+  ], lab: { nade: 'faster dart recharge', dcd: 'faster drone recharge', vcd: 'faster Second Chance charge' }, def: { ...HGEN,
+    m_d1: ['Strong Stuff', 'Darts heal half as much again.'], m_d2: ['Loaded Hand', 'Darts recharge 25% sooner.', { nade: .25 }], m_d3: ['Pep', 'Whoever you heal with a dart deals 20% more damage for 6 seconds.'], m_d4: ['Side Effects', 'A dart carries on to one more target close by.'], m_d5: ['Clean Exit', 'If a poisoned enemy dies, the dart gun is ready again.'],
+    m_kd1: ['Two Chambers', 'You carry a second dart.', 0, { ncd: 1.25 }, 'Each takes 25% longer to come back.'], m_kd2: ['Wrong Dose', 'Poison hits twice as hard.', 0, 0, 'Darts heal half as much.'],
+    m_c1: ['Long Goodbye', 'Nobody can fall for 4 seconds longer.'], m_c2: ['House Call', 'It reaches everybody, wherever they are.'], m_c3: ['Get Up', 'Everybody deals 25% more damage while it lasts.'], m_c4: ['Full Service', 'It fills shields as well.'], m_c5: ['Clear!', 'It goes off around you like two grenades.'],
+    m_kc1: ['Quick Rounds', 'It needs less than half the damage to charge.', 0, 0, 'It lasts half as long.', 'kw2'], m_kc2: ['Living Will', 'If it is ready when you would fall, it uses itself.', 0, { vcd: 1.3 }, 'It needs 30% more damage to charge.'],
+    m_x1: ['Concentrate', 'Poison hits 40% harder.'], m_x2: ['Contagious', 'When a poisoned enemy dies, it spreads to two more.'], m_x3: ['Muscle Relaxant', 'Poisoned enemies are slowed.'], m_x4: ['Weak Spot', 'You deal 18% more weapon damage to poisoned enemies.'], m_x5: ['Tainted Rounds', 'One bullet in ten carries poison.'],
+    m_kx1: ['Black Vial', 'Poisoned enemies burst when they die, hurting everybody close.', { hp: -20 }, 0, '20 less health.'], m_kx2: ['Fever', TDEF.kb2[1], 0, 0, TDEF.kb2[4], 'kb2'],
+    m_t1: ['Field Medic', TDEF.v1[1], { sh: 20 }, 0, '', 'v1'], m_t2: ['Shared Relief', 'Healing somebody else heals you half as much.'], m_t3: ['On Your Feet', 'Whoever you revive gets full health and shields.'], m_t4: ['Bedside Manner', 'You mend 2 health a second when nothing has hit you for 5 seconds.'], m_t5: ['Last Stand', TDEF.s5[1], 0, 0, '', 's5'], m_kt1: TDEF.kv1, m_kt2: ['Hippocratic Oath', 'Take 30% less damage.', { dmg: -.12 }, { hurt: .7 }, '12% less weapon damage.'],
+    m_r1: ['Long Leash', 'The drone reaches 10 metres instead of 7.'], m_r2: ['Fresh Cells', 'It stays out 6 seconds longer.'], m_r3: ['Defibrillator', 'Once a second it shocks the nearest enemy.'], m_r4: ['Shield Tap', 'It fills shields too, 10 a second.'], m_r5: ['Watchful', 'Anybody it can reach takes 20% less damage.'],
+    m_kr1: ['Resident', 'The drone never leaves.', 0, 0, 'It heals a third as much.'], m_kr2: ['Intensive Care', 'It heals two and a half times as fast.', 0, 0, 'It only reaches you.'],
+    m_m1: ['Armour Piercing', TDEF.g4[1], 0, 0, '', 'g4'], m_m2: ['Good News', 'Move 12% faster for 4 seconds after a kill.', 0, 0, '', 'b2'], m_m3: ['Quick Hands', TDEF.g2[1], 0, 0, '', 'g2'], m_m4: ['Adrenaline', 'Kills restore 10 shield.', 0, 0, '', 'b1'], m_m5: ['Steady Aim', TDEF.g6[1], { crit: .25 }], m_km1: TDEF.kg1, m_km2: TDEF.kg2 } }
+};
+const TROOT = { van: 'Vanguard', cou: 'Courier', eng: 'Engineer', med: 'Medic', hau: 'Hauler' };
+const TREE = {}, TEDGE = [], ARMS_ = () => (TREES[prog.cls] || TREES.van).arms; let treeFor = '';
+function treeBuild() {
+  const cl_ = TREES[prog.cls] ? prog.cls : 'van', TARM = TREES[cl_].arms, TDEF = TREES[cl_].def; treeFor = cl_; for (const k in TREE) delete TREE[k]; TEDGE.length = 0;
   const put = (id, r, a, o) => { const q = a * Math.PI / 180; TREE[id] = { id, x: Math.cos(q) * r * 68, y: Math.sin(q) * r * 68, to: [], ...o }; return id; };
   const tie = (...L) => { for (let i = 1; i < L.length; i++) { TEDGE.push([L[i - 1], L[i]]); TREE[L[i - 1]].to.push(L[i]); TREE[L[i]].to.push(L[i - 1]); } };
-  const named = (id, r, a, t, i) => { const d = TDEF[id]; return put(id, r, a, { t, n: d[0], d: d[1], st: d[2] || null, m: d[3] || null, dn: d[4] || '', arm: i }); };
-  put('0', 0, 0, { t: 'root', n: 'Vanguard' });
+  const named = (id, r, a, t, i) => { const d = TDEF[id]; return put(id, r, a, { t, n: d[0], d: d[1], st: d[2] || null, m: d[3] || null, dn: d[4] || '', as: d[5] || '', arm: i }); };
+  put('0', 0, 0, { t: 'root', n: TROOT[cl_] });
   TARM.forEach((A, i) => {
     const a = A.a = -90 + i * 60, S_ = (j, r, o) => put(A.k + j, r, a + o, { t: 'small', st: A.s[j], arm: i });
     const a0 = A.s[0] ? S_(0, 1.2, 0) : named('s1', 1.2, 0 + a, 'big', i), a1 = S_(1, 2, 0), n = A.n5.map((id, j) => named(id, [2.95, 4.6, 4.6, 5.45, 7.5][j], a + [0, -14, 14, 0, 0][j], 'big', i)), k = A.key.map((id, j) => named(id, 7.8, a + (j ? 15 : -15), 'key', i));
@@ -6847,7 +6939,8 @@ const TREE = {}, TEDGE = [];
     tie('o' + i, put('p' + i, 7.45, a + 30, { t: 'small', st: outer[i], arm: -1 }), named('h' + i, 8.4, a + 30, 'big', -1));
   });
   for (const n of Object.values(TREE)) if (n.t === 'small') { const [k, v] = Object.entries(n.st)[0]; n.n = tStat(k, v); n.n = n.n[0].toUpperCase() + n.n.slice(1); n.d = ''; }
-})();
+}
+treeBuild();
 // Cores: a strong upside that rolls somewhere in its range, and a downside that never changes. One of each kind at a time.
 const pc = x => Math.round(x * 100) + '%';
 const CORES = {
@@ -6865,8 +6958,8 @@ const CORES = {
   exec: { n: 'Executioner', c: '#f4f0e2', x: [.5, 1], up: x => `Headshots deal ${pc(x)} more damage`, dn: 'Every other shot deals 25% less', f: (a, m, x) => { a('crit', x); PK.body = .25; } }
 };
 const CORE_MAX = 40, coreX = c => { const [a, b] = CORES[c.k].x; return a + (b - a) * c.v / 100; };
-let TS = new Set();
-const hasT = id => TS.has(id);
+let TS = new Set(), TA = new Set();   // TA: effects borrowed from the Vanguard's nodes
+const hasT = id => TS.has(id) || TA.has(id), taSync = () => { TA = new Set(); for (const id of TS) if (TREE[id] && TREE[id].as) TA.add(TREE[id].as); };
 const tPoints = () => prog.level + prog.tree.b - prog.tree.n.length;
 // everything still joined to the middle, leaving out one node
 const tJoined = (set, skip) => { const seen = new Set(['0']), q = ['0']; while (q.length) for (const o of TREE[q.pop()].to) if (!seen.has(o) && o !== skip && set.has(o)) { seen.add(o); q.push(o); } seen.delete('0'); return seen; };
@@ -6878,7 +6971,7 @@ function tPath(id) {   // the cheapest way there from what you own
 function treeSync() {
   if (!prog.tree) { prog.tree = { n: [], s: {}, b: prog.tal ? Math.min(15, prog.tal.earned | 0) : 0 }; if (prog.tal && prog.tal.picks && prog.tal.picks.length) prog.tree.nw = 1; }   // talents used to have their own XP: those points stay yours, unspent
   delete prog.tal; if (!Array.isArray(prog.cores)) prog.cores = []; prog.cores = prog.cores.filter(c => CORES[c.k]);
-  const T_ = prog.tree; T_.n = [...tJoined(new Set(T_.n.filter(i => TREE[i])))]; if (T_.n.length > prog.level + T_.b) T_.n = [...tJoined(new Set(T_.n.slice(0, prog.level + T_.b)))]; TS = new Set(T_.n);
+  const T_ = prog.tree; T_.n = [...tJoined(new Set(T_.n.filter(i => TREE[i])))]; if (T_.n.length > prog.level + T_.b) T_.n = [...tJoined(new Set(T_.n.slice(0, prog.level + T_.b)))]; TS = new Set(T_.n); taSync();
   const used = new Set(); for (const s in T_.s) { const c = prog.cores.find(q => q.i === T_.s[s]); if (!c || !hasT(s) || used.has(c.k)) delete T_.s[s]; else used.add(c.k); }
 }
 const PM = () => ({ dmg: 1, hurt: 1, nd: 1, ncd: 1, dcd: 1, dl: 1, vcd: 1, mag: 1, rate: 1, sh: 1 });
@@ -6977,17 +7070,17 @@ function shipDress() {
 // Each class has a level, a tree, a prestige and two pieces of kit of its own. The one you are playing lives in prog itself; the others wait in prog.cl
 const CLASSES = [
   { id: 'van', n: 'Vanguard', live: 1, c: '#f8a13c', g: 'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5z', r: 'Frontline', a: ['Q · Shoulder launcher', 'E · Bubble shield', 'F · Wraith Sight'] },
-  { id: 'cou', n: 'Courier', c: '#7fdcff', g: 'M3 13l6-8v5h5l-3-6 10 9-10 8 2-6H9v4z', r: 'Speed', a: ['Always on · Faster, double jump, wall running', 'Q · Grapple', 'E · Supply crate, ammo and health', 'F · Live Current'] },
-  { id: 'eng', n: 'Engineer', c: '#ffd24a', g: 'M4 18h16v3H4zM8 11h8v6H8zM11 5h9v3h-9zM10 8h4v3h-4z', r: 'Holding ground', a: ['Q · Turret', 'E · Arc Fence', 'F · Foundry'] },
-  { id: 'med', n: 'Medic', c: '#5dff96', g: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z', r: 'Keeping people up', a: ['Q · Dart gun', 'E · Drone', 'F · Second Chance'] },
-  { id: 'hau', n: 'Hauler', c: '#ff7a5a', g: 'M6 3h12v8H6zM2 6h3v9H2zM19 6h3v9h-3zM7 12h4v9H6zM13 12h4l1 9h-5z', r: 'Heavy machinery', a: ['Aim · Arm shield', 'E · Pile Driver', 'F · Call the Ox'] }
+  { id: 'cou', n: 'Courier', live: 1, c: '#7fdcff', g: 'M3 13l6-8v5h5l-3-6 10 9-10 8 2-6H9v4z', r: 'Speed', a: ['Always · Faster, double jump, runs on walls', 'Q · Grapple', 'E · Supply crate', 'F · Live Current'] },
+  { id: 'eng', n: 'Engineer', live: 1, c: '#ffd24a', g: 'M4 18h16v3H4zM8 11h8v6H8zM11 5h9v3h-9zM10 8h4v3h-4z', r: 'Holding ground', a: ['Q · Turret', 'E · Arc Fence', 'F · Foundry'] },
+  { id: 'med', n: 'Medic', live: 1, c: '#5dff96', g: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z', r: 'Keeping people up', a: ['Q · Dart gun', 'E · Drone', 'F · Second Chance'] },
+  { id: 'hau', n: 'Hauler', live: 1, c: '#ff7a5a', g: 'M6 3h12v8H6zM2 6h3v9H2zM19 6h3v9h-3zM7 12h4v9H6zM13 12h4l1 9h-5z', r: 'Heavy machinery', a: ['Aim · Arm shield', 'Q · Drop beacon', 'E · Pile Driver', 'F · Call the Ox'] }
 ];
 const clsOf = id => CLASSES.find(c => c.id === id) || CLASSES[0], clsNow = () => clsOf(prog.cls), prAll = () => (prog.pr | 0) + Object.entries(prog.cl || {}).reduce((a, [k, q]) => a + (k === prog.cls ? 0 : q.pr | 0), 0);
 function clsSet(id) {
   if (id === prog.cls || NET.on && S && S.running || S && S.running) return false; const eq = prog.gear.eq;
   prog.cl[prog.cls] = { level: prog.level, xp: prog.xp, tree: prog.tree, pr: prog.pr | 0, kit: [eq.kita || 0, eq.kitb || 0] }; const q = prog.cl[id] || { level: 1, xp: 0, pr: 0, kit: [0, 0] }; delete prog.cl[id]; prog.cls = id;
   prog.level = q.level; prog.xp = q.xp; prog.pr = q.pr | 0; prog.tree = q.tree || null; ['kita', 'kitb'].forEach((s, i) => { if (q.kit[i] && prog.gear.it.some(o => o.i === q.kit[i])) eq[s] = q.kit[i]; else delete eq[s]; });
-  treeSync(); tv.sel = null; applyLoadout(); saveProg(); updateXpBar(); updateTalBar(); if (tv.E) { tSum(); tPaint(); } return true;
+  treeBuild(); treeSync(); tv.sel = tv.hov = null; if (hub.built) hubDress(); applyLoadout(); saveProg(); updateXpBar(); updateTalBar(); if (tv.E) { tBuild(); tSum(); tPaint(); } return true;
 }
 function clsPaint(open) {
   const C = clsNow(), b = $('tCls'), ic = c => `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="color:${c.c}"><path fill="currentColor" d="${c.g}"/></svg>`; b.innerHTML = `${ic(C)}<b>${C.n}</b><span>Level ${prog.level}</span><i>▾</i>`; const s = $('clsSheet'); if (open !== undefined) s.hidden = !open; b.setAttribute('aria-expanded', !s.hidden); if (s.hidden) return;
@@ -6995,29 +7088,281 @@ function clsPaint(open) {
   for (const e of s.querySelectorAll('button[data-c]')) e.addEventListener('click', () => { if (e.dataset.c !== prog.cls && clsSet(e.dataset.c)) SFX.level(); clsPaint(false); });
 }
 // ---- ultimates fill up from the damage you deal. Counted in what an ordinary trooper can take right now, so it costs the same effort at any level
-const ULT_N = 50, ultNeed = () => ULT_N * (hasT('kw2') ? 0.42 : 1) * PK.m.vcd * Math.max(0.35, 1 - (PK.vcd || 0)) / (NET.on ? 1 + 0.25 * liveN() : 1), ultP = () => S ? Math.min(1, (S.p.ult || 0) / ultNeed()) : 0, ultUp = () => ultP() >= 1;
+const ULT_N = 50, ultNeed = () => ULT_N * (hasT('kw2') ? 0.42 : 1) * PK.m.vcd * Math.max(0.35, 1 - (PK.vcd || 0)) * (1 - kB('u')) / (NET.on ? 1 + 0.25 * liveN() : 1), ultP = () => S ? Math.min(1, (S.p.ult || 0) / ultNeed()) : 0, ultUp = () => ultP() >= 1;
 const ultOut = new Map(); let ultT = 0;
-function ultAdd(v) { const P = S && S.p; if (!P || !(v > 0) || P.visT > 0 && !P.visFree) return; const was = ultUp(); P.ult = Math.min(ultNeed(), (P.ult || 0) + v); if (!was && ultUp()) { play('sh.up', { bus: 'ui', g: 0.6 }); const e = ui.ab3; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
+function ultAdd(v) { const P = S && S.p; if (!P || !(v > 0) || ultBusy()) return; const was = ultUp(); P.ult = Math.min(ultNeed(), (P.ult || 0) + v); if (!was && ultUp()) { play('sh.up', { bus: 'ui', g: 0.6 }); const e = ui.ab3; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
 function ultHit(e, d, by) { if (e.decoy || !(d > 0)) return; const v = d / (ENEMY.trooper.hp * TOUGH(ENEMY.trooper) * waveHp()); if (!by || by === NET.id) ultAdd(v); else ultOut.set(by, (ultOut.get(by) || 0) + v); }
 function ultTick(dt) { if ((ultT -= dt) > 0 || !ultOut.size) return; ultT = 0.5; for (const [to, v] of ultOut) netSend({ t: 'uc', to, v: +v.toFixed(3) }); ultOut.clear(); }
 // ---- sliding: crouch out of a sprint
-const SLT = 0.9;
+const SLT = 0.9, slt = () => SLT * (hasT('c_o4') ? 1.4 : 1);
 function slideGo(ix, iy) {
-  const P = S.p, s = Math.sin(P.yaw), c = Math.cos(P.yaw), x = -s * iy + c * ix, z = -c * iy - s * ix, l = Math.hypot(x, z) || 1, v = 5.4 * 1.5 * 1.3 * exSpeed() * (GS.move || 1) * (P.runT > 0 ? 1.15 : 1) * (P.slipT > 0 ? 1.15 : 1); P.sl = { x: x / l, z: z / l, v, t: 0, d: 0 }; cnt('slide');
+  const P = S.p, s = Math.sin(P.yaw), c = Math.cos(P.yaw), x = -s * iy + c * ix, z = -c * iy - s * ix, l = Math.hypot(x, z) || 1, v = 5.4 * 1.5 * 1.3 * exSpeed() * (GS.move || 1) * (P.runT > 0 ? 1.15 : 1) * (P.slipT > 0 ? 1.15 : 1); P.sl = { x: x / l, z: z / l, v, t: 0, d: 0 }; cnt('slide'); if (hasT('c_o4') && P.reloadT <= 0) { const n = Math.min(Math.ceil(GS.mag / 3), GS.mag - P.mag, P.reserve); P.mag += n; P.reserve -= n; }
   play('whoosh', { bus: 'foley', g: 0.3, rate: 1.45 }); play(MAP === 'dune' ? 'step.dune' : 'step.stone', { bus: 'foley', g: 0.7, rate: 0.62 }); if (!reduceMotion) P.punchP -= 0.012;
 }
 function slideTick(dt, duck, ix) {
-  const P = S.p, q = P.sl; q.t += dt; const v = q.v * (1 - 0.66 * Math.pow(Math.min(1, q.t / SLT), 1.7)); if (!duck || q.t >= SLT || P.wade || P.dead || P.downed || P.climbing || P.launch) { P.sl = null; P.slCd = 0.35; if (isTouch && input.crouchToggle) { input.crouchToggle = false; $('tCrouch').classList.remove('on'); } return; }
+  const P = S.p, q = P.sl; q.t += dt; const v = q.v * (1 - 0.66 * Math.pow(Math.min(1, q.t / slt()), 1.7)); if (!duck || q.t >= slt() || P.wade || P.dead || P.downed || P.climbing || P.launch) { P.sl = null; P.slCd = 0.35; if (isTouch && input.crouchToggle) { input.crouchToggle = false; $('tCrouch').classList.remove('on'); } return; }
   if (input.jump && P.onGround) { P.launch = { vx: q.x * v * 0.8, vz: q.z * v * 0.8, t: 0 }; P.sl = null; P.slCd = 0.35; return; }
   P.x += (q.x * v + Math.cos(P.yaw) * ix * 1.4) * dt; P.z += (q.z * v - Math.sin(P.yaw) * ix * 1.4) * dt; if ((q.d -= dt) <= 0 && P.onGround) { q.d = 0.07; fxPuff('smoke', P.x + rnd(-0.2, 0.2), P.y + 0.1, P.z + rnd(-0.2, 0.2), { s: 0.25, s1: 0.9, life: 0.5, vy: 0.5 }); }
 }
 let gearRdy = 0;   // set once the gear tables further down exist
+// ================= what each class can do =================
+// AB[id] holds a class's three abilities and whatever it changes about moving, shooting and getting hurt.
+// Q runs on P.nadeCd and E on P.bubCd, so talents, sets and gear that speed those up work for everybody; F runs on damage (P.ult)
+const AB = {}, cAB = () => AB[prog.cls] || AB.van, cm = (k, ...a) => { const f = cAB()[k]; return f ? f(...a) : 1; }, ce = (k, ...a) => { const f = cAB()[k]; return f ? f(...a) : undefined; };
+const kA = f => PK.tube && PK.tube.f === f ? PK.tube.q : 0, kB = f => PK.core && PK.core.f === f ? PK.core.q : 0;
+const qCd = b => Math.max(b * 0.3, b * (1 - (PK.nade || 0)) * PK.m.ncd), eCd = b => b * PK.m.dcd * Math.max(0.3, 1 - (PK.dcd || 0)), NR = () => 140 * exA();   // NR: a full grenade
+const spareK = () => { const a = kA('2'), t = hasT('c_kl2') || hasT('h_ko1') || hasT('m_kd1') || hasT('e_kt1'); return a || t ? Math.min(a || 9, t ? 1 : 9) : 0; };
+const qUp = () => { const P = S.p; return spareK() ? Math.min(P.nadeCd, P.spCd || 0) : P.nadeCd; };
+function qGo(base) { const P = S.p, s = spareK(); if (P.nadeCd > 0) { if (!s || P.spCd > 0) return false; P.spCd = qCd(base) * s; } else P.nadeCd = P.nadeMax = qCd(base); cnt('nadeF'); P.l5n = 0; P.rfN = 0; return true; }
+function eGo(base) { const P = S.p; if (P.bubCd > 0) return false; P.bubCd = P.bubMax = eCd(base); return true; }
+const ultBusy = () => { const P = S.p; return P.visT > 0 && !P.visFree || P.ulT > 0 || !!P.ox; }, ultGo = () => { if (!ultUp() || ultBusy()) return false; S.p.ult = 0; cnt('visor'); return true; }, ultLen = t => Math.max(2, t * (hasT('kw2') ? 0.5 : 1));
+const canAct = () => { const P = S.p; return S.running && !P.dead && !P.downed && !P.aboard && !S.missile && !S.intro; }, caOut = o => { if (NET.on) netSend({ t: 'ca', ...o }); };
+// damage and knocks that work from any machine
+const clsHit = (e, d, by, chill) => { if (!by || by === NET.id) strike(e, d, chill); else if (isAuth()) { if (chill) e.chill = 2; hurtEnemy(e, d, false, 'gear', by); } };
+const clsStun = e => { if (e.boss) return; if (isAuth()) { e.stCd = 0; stagger(e, big_(e) ? 0.9 : 1.2); } else netSend({ t: 'hit', to: NET.hostId, n: e.nid, d: 0.01, h: 0, kx: 0, kz: 0, b: 1 }); };
+function boomFx(x, y, z, k, c) { if (Math.hypot(S.p.x - x, S.p.y + 1 - y, S.p.z - z) > 2.4) FX.boom({ x, y, z }, k); else { for (let i = 0; i < 10; i++) { const a = i * 0.628; fxPuff('dust', x + Math.cos(a) * 3, S.p.y + 0.2, z + Math.sin(a) * 3, { s: 0.6, s1: 2, life: 0.6, vx: Math.cos(a) * 4, vz: Math.sin(a) * 4, vy: 0.6 }); } flashLight(x, y + 1, z, 0xffb060, 6, 0.25); } play('boom', { at: { x, y, z }, g: 0.9, ref: 12, max: 90, bus: 'world', cap: 3 }); if (c) ringFx(x, y - 0.3, z, 3 + k * 3, c, 0.4); addShake(Math.max(0, 0.9 - Math.hypot(S.p.x - x, S.p.z - z) / 22)); }
+function clsBlast(x, y, z, r, k, f = '', c) { boomFx(x, y, z, r / 5, c); if (isAuth()) applyBlast(x, y, z, undefined, { r, k, f, q: 0 }); caOut({ k: 'bl', x: r2(x), y: r2(y), z: r2(z), r: r2(r), m: r2(k), f, c }); }
+const segD = (px, pz, a, b) => { const dx = b[0] - a[0], dz = b[2] - a[2], t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (pz - a[2]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(px - a[0] - dx * t, pz - a[2] - dz * t); };
+const aheadOf = (d, r = 0.5) => { const P = S.p, fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw); for (let q = d; q > 0.4; q -= 0.3) { const x = P.x + fx * q, z = P.z + fz * q, y = groundAt(x, z, P.y + 0.6); if (Math.abs(y - P.y) < 1.3 && inWorld(x, z) && ![[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].some(([a, b]) => inSolid(x + a, y + 0.6, z + b)) && lineOfSight(P.x, P.y + 1, P.z, x, y + 0.7, z)) return [x, y, z]; } return [P.x, groundAt(P.x, P.z, P.y + 0.3), P.z]; };
+const bakeG = B => { const b = B.bake(), g = new T.Group(); if (b.s) { const m = new T.MeshLambertMaterial({ vertexColors: true, color: 0xffffff }); if (m.roughness !== undefined) { m.roughness = 0.6; m.metalness = 0.15; } const q = new T.Mesh(b.s, m); q.castShadow = true; g.add(q); } if (b.l) { const m = new T.MeshBasicMaterial({ vertexColors: true }); if (GFX) m.color.multiplyScalar(1.8); g.add(new T.Mesh(b.l, m)); } return g; };
+const GEO_ = {}, once = (k, f) => { const g = GEO_[k] || (GEO_[k] = f()); return g.clone(); };
+AB.van = { q: fireNade, e: useBubble, f: useVisor, tag: ['NADE', 'DOME', 'ULT'], ic: ['<rect x="7" y="8" width="10" height="12" rx="4" fill="currentColor"/><rect x="9.5" y="4" width="5" height="4" fill="currentColor"/><path d="M14.5 5.5 L19 3" stroke="currentColor" stroke-width="2"/>', '<path d="M3 18 A9 9 0 0 1 21 18 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 18 A5 5 0 0 1 17 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>', '<path d="M2 11c3-4 6-6 10-6s7 2 10 6c-3 4-6 6-10 6s-7-2-10-6z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="3.2" fill="currentColor"/><path d="M12 2v2M12 18v2M3 3l2 2M21 3l-2 2" stroke="currentColor" stroke-width="1.6"/>'] };
+const hasE = () => prog.cls !== 'van' || hasDome(), LOCKI = '<rect x="6" y="11" width="12" height="9" rx="1.5" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2"/>';
+function abIcons() {
+  const k = prog.cls + hasE(); if (abIcons.k === k) return; abIcons.k = k; const A = cAB(); [ui.ab1, ui.ab2, ui.ab3].forEach((e, i) => { const on = i !== 1 || hasE(); e.classList.toggle('locked', !on); e.querySelector('svg').innerHTML = on ? A.ic[i] : LOCKI; if (!e.querySelector('.cd')) e.insertAdjacentHTML('afterbegin', '<i class="cd"></i><b class="t"></b>'); });
+  ui.tPulse.hidden = !hasE() || !isTouch; const st = document.documentElement.style; st.setProperty('--cls', clsNow().c);
+}
+// ================= Courier =================
+// The line: point, press, go. Small things come to you instead. Jump lets go and keeps the speed
+const ROPES = []; let ropeM = null;
+const ropeGo = (o, a, b, c = 0x7fdcff) => { if (!o.r) { o.r = new T.Mesh(beamGeo, new T.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.9 })); scene.add(o.r); } o.r.position.copy(a); o.r.lookAt(b); o.r.scale.set(0.025, 0.025, a.distanceTo(b)); };
+function couLine() {
+  const P = S.p; if (!canAct()) return; if (P.gr) { grapEnd(1); return; } if (qUp() > 0) return; cam.updateMatrixWorld();
+  const reach = hasT('c_kl1') ? 20 : 34 + (hasT('c_l1') ? 12 : 0) + kA('r'), dir = cam.getWorldDirection(new T.Vector3()), T_ = [].concat(...enemies.map(e => e.hit)); let h = shotHit(cam.position, dir, reach, T_); h = bendShot(cam.position, dir.clone(), h, T_, reach, 0.045) || h; if (!h) { SFX.deny(); const e = ui.ab1; e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); return; }
+  if (!qGo(9)) return; cnt('hook'); const en = h.object.userData.enemy, big = en && (big_(en) || en.boss || en.type === 'walker' || en.type === 'turret'); play('launch', { bus: 'foley', g: 0.5, rate: 1.5 }); play('whoosh', { bus: 'foley', g: 0.5, rate: 1.7 }); P.gunK = 0.3; P.grA = 3;
+  if (en) { const d = NR() * ((hasT('c_kl1') ? 2 : 0) + kA('b')); if (d) strike(en, d); }
+  if (en && !big && !en.dead) { const dx = P.x - en.x, dz = P.z - en.z, l = Math.hypot(dx, dz) || 1, v = Math.min(30, 6 + l * 1.5); exPush(en, dx / l * v, dz / l * v); if (isAuth()) en.vy = 3.4; if (hasT('c_l3')) clsStun(en); P.gr = { e: en, p: h.point.clone(), t: 0, pull: 1 }; P.nadeCd *= 0.6; }
+  else P.gr = { e: big ? en : null, p: h.point.clone().addScaledVector(dir, -0.4), t: 0, st: 0, lx: P.x, ly: P.y, lz: P.z };
+}
+function grapEnd(jump) {
+  const P = S.p, G = P.gr; if (!G) return; P.gr = null; if (G.r) scene.remove(G.r); P.grT = 2; P.grF = 4; P.grA = 3; if (G.pull) return; const dx = G.p.x - P.x, dz = G.p.z - P.z, l = Math.hypot(dx, dz) || 1, v = jump ? 13 : 7; P.launch = { vx: dx / l * v * Math.min(1, l / 2 + 0.3), vz: dz / l * v * Math.min(1, l / 2 + 0.3), t: 0.2 }; P.vy = jump ? 7.4 : Math.max(5.2, Math.min(8, (G.p.y - P.y) * 4)); P.airJ = 0; P.onGround = false;
+  if (kA('s') && !jump) clsBlast(P.x, P.y + 0.6, P.z, 5, kA('s'), '', 0x7fdcff);
+}
+function grapTick(dt) {   // in place of walking, while the line is pulling you
+  const P = S.p, G = P.gr; G.t += dt; if (G.e && !G.e.dead) G.p.set(G.e.x, G.e.y + 1.2 * G.e.D.scale, G.e.z); const dx = G.p.x - P.x, dy = G.p.y - (P.y + 1.1), dz = G.p.z - P.z, D = Math.hypot(dx, dy, dz), v = (kA('r') ? 36 : 27) * Math.min(1, 0.35 + G.t * 3);
+  if (input.jump) { input.jump = false; grapEnd(1); return; } if (D < 1.5 || G.t > 1.9) { grapEnd(0); return; }
+  P.x += dx / D * v * dt; P.z += dz / D * v * dt; P.vy = dy / D * v; P.onGround = false; const m = Math.hypot(P.x - G.lx, P.y - G.ly, P.z - G.lz); G.st = m < v * dt * 0.35 ? (G.st || 0) + dt : 0; G.lx = P.x; G.ly = P.y; G.lz = P.z; if (G.st > 0.14) grapEnd(0);
+}
+function wallTick(dt, iy) {
+  const P = S.p, W_ = 1.7 * (1 + kB('w')); P.wrCd = Math.max(0, (P.wrCd || 0) - dt); if (P.onGround) { P.wrT = 0; P.wr = 0; return; } const was = P.wr; P.wr = 0;
+  if (iy <= 0 || P.gr || P.wrCd > 0 || P.climbing || P.downed || P.dead || P.wrT > W_ || P.y - groundAt(P.x, P.z, P.y) < 0.45) return;
+  const c = Math.cos(P.yaw), s = Math.sin(P.yaw), q = P.r + 0.38; for (const m of was ? [was, -was] : [1, -1]) { const x = P.x + c * m * q, z = P.z - s * m * q; if (inSolid(x, P.y + 0.5, z) && inSolid(x, P.y + 1.4, z)) { P.wr = m; break; } } if (!P.wr) return;
+  if (!was) { play('land', { bus: 'foley', g: 0.35, rate: 1.3 }); P.vy = Math.max(P.vy, 3.9); } P.wrT = (P.wrT || 0) + dt; P.launch = null; const k = P.wrT / W_; P.vy = Math.max(P.vy - 9 * dt, 1.4 - 3 * k); P.airJ = 0; if ((P.wrS = (P.wrS || 0) - dt) <= 0) { P.wrS = 0.24; footfall('metal', 0.5, P.wr * 0.4, true); }
+  if (input.jump) { input.jump = false; P.launch = { vx: -c * P.wr * 7.5 - s * 5, vz: s * P.wr * 7.5 - c * 5, t: 0 }; P.vy = 7; P.wr = 0; P.wrCd = 0.3; P.wrT = Math.max(0, P.wrT - W_ * 0.6); play('jump', { bus: 'foley', g: 0.7, rate: 1.1 }); }
+}
+// the crate: ammunition and medicine for whoever stands by it
+const sups = [];
+const supGeo = () => { const B = new Bone(), b = (x, y, z, w, h, d, c, l) => B.add(new T.BoxGeometry(w, h, d), c, { x, y, z }, l); b(0, 0.32, 0, 1, 0.6, 0.66, 0x3c4a5a); b(0, 0.32, 0, 1.04, 0.12, 0.7, 0x7fdcff, true); b(0, 0.66, 0, 1.06, 0.1, 0.72, 0xc3c7ca); for (const s of [-1, 1]) { b(s * 0.44, 0.32, 0, 0.1, 0.7, 0.74, 0x23282e); b(0, 0.36, s * 0.34, 0.1, 0.32, 0.03, 0x5dff96, true); b(0, 0.36, s * 0.34, 0.32, 0.1, 0.03, 0x5dff96, true); } b(0, 0.76, 0, 0.3, 0.1, 0.12, 0x23282e); return bakeG(B); };
+function supAdd(x, y, z, f, l, by) { const g = once('sup', supGeo); g.position.set(x, y + 9, z); scene.add(g); const r = flatRing(0x5dff96, 1, 0.35); r.position.set(x, y + 0.07, z); const R = f.includes('b') ? 6.5 : 4.6; r.scale.setScalar(R); scene.add(r); sups.push({ g, r, x, y, z, f, t: l, R, by, k: 0, v: 0 }); play('whoosh', { at: { x, y: y + 3, z }, g: 0.7, rate: 0.7 }); }
+function couCrate() { const P = S.p; if (!canAct() || !eGo(48)) { return; } cnt('dome'); const [x, y, z] = aheadOf(2.3), f = (hasT('c_s1') ? 'b' : '') + (hasT('c_s2') ? 's' : '') + (hasT('c_s3') ? 'd' : '') + (hasT('c_s4') ? 'a' : '') + (hasT('c_s5') ? 'c' : '') + (hasT('c_ks1') ? 'x' : '') + (hasT('c_ks2') ? 'o' : ''), l = (25 + (hasT('c_s1') ? 10 : 0)) * (hasT('c_ks1') ? 0.5 : 1); supAdd(x, y, z, f, l); caOut({ k: 'sup', x: r2(x), y: r2(y), z: r2(z), f, l }); P.gunK = 0.3; }
+const bySup = f => sups.some(q => q.t > 0 && (!f || q.f.includes(f)) && Math.hypot(S.p.x - q.x, S.p.z - q.z) < q.R && Math.abs(S.p.y - q.y) < 3);
+function supTick(dt) {
+  const P = S.p; for (const q of sups) {
+    if (q.g.position.y > q.y) { q.v += 30 * dt; q.g.position.y = Math.max(q.y, q.g.position.y - q.v * dt); if (q.g.position.y === q.y) { play('boom', { at: q, g: 0.35, rate: 1.6, ref: 8, max: 50 }); for (let i = 0; i < 6; i++) fxPuff('dust', q.x + rnd(-0.8, 0.8), q.y + 0.1, q.z + rnd(-0.8, 0.8), { s: 0.4, s1: 1.4, life: 0.6, vy: 0.5 }); } continue; }
+    q.t -= dt; q.r.material.opacity = (0.28 + 0.1 * Math.sin(S.t * 3)) * Math.min(1, q.t); if (!P.dead && !P.downed && Math.hypot(P.x - q.x, P.z - q.z) < q.R && Math.abs(P.y - q.y) < 3) {
+      if (!q.f.includes('o')) { P.hp = Math.min(P.hpMax, P.hp + 9 * (q.f.includes('s') ? 2 : 1) * dt); P.lagHp = Math.max(P.lagHp, P.hp); } if (q.f.includes('c')) { P.nadeCd = Math.max(0, P.nadeCd - dt * 0.5); P.bubCd = Math.max(0, (P.bubCd || 0) - dt * 0.5); }
+      q.k -= dt; if (q.k <= 0) { q.k = 1; const mx = Math.max(GS.maxRes, GS.reserve); if (P.reserve < mx) { P.reserve = Math.min(mx, P.reserve + Math.ceil(mx * 0.07)); ammoSnd(0.3); } const w = sideW() === curW ? primW() : sideW(), s = P.store && P.store[w], W_ = WSTATS[w]; if (s && W_) s.reserve = Math.min(W_.maxRes, s.reserve + Math.ceil(W_.maxRes * 0.07)); if (q.f.includes('o') && P.reloadT <= 0) P.mag = Math.min(GS.mag, P.mag + Math.ceil(GS.mag * 0.34)); }
+    }
+    if (q.t <= 0) { scene.remove(q.g, q.r); if (q.f.includes('x') && (!q.by || q.by === NET.id)) clsBlast(q.x, q.y + 0.6, q.z, 6, 2, '', 0x5dff96); else for (let i = 0; i < 5; i++) fxPuff('smoke', q.x, q.y + 0.4, q.z, { s: 0.4, s1: 1.2, life: 0.6, vy: 0.8 }); q.done = 1; }
+  } for (let i = sups.length - 1; i >= 0; i--) if (sups[i].done) sups.splice(i, 1);
+}
+function couCurrent() { const P = S.p; if (!canAct() || !ultGo()) return; P.ulT = P.ulM = Math.max(3, ultLen(8 + (hasT('c_u1') ? 3 : 0)) - (hasT('c_ku1') ? 2 : 0)); P.ulX = 0; P.ulH = 0; SFX.overdrive(); banner('Live Current', '', 1.2); flashLight(P.x, P.y + 1, P.z, 0x9d8bff, 7, 0.4); }
+AB.cou = { q: couLine, e: couCrate, f: couCurrent, tag: ['HOOK', 'CRATE', 'ULT'],
+  ic: ['<path d="M4 20 15 9" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><path d="M14 4c4 0 6 2 6 6m-9-3 6 6m-3-9 3 3m3 3-3-3" fill="none" stroke="currentColor" stroke-width="2.2"/>', '<path d="M3 8h18v11H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 5h18v3H3zM11 10h2v7h-2zM8.5 12.500h7v2h-7z" fill="currentColor"/>', '<path d="M13 1 4 13h6l-2 10L19 9h-6z" fill="currentColor"/>'],
+  speed: () => { const P = S.p; return 1.12 * (1 + kB('m')) * (P.ulT > 0 ? 1.25 : 1) * (P.wr ? 1.25 : 1); },
+  dmg: () => { const P = S.p, sd = curW === sideW(); return (hasT('c_m1') ? 1 + 0.2 * Math.min(1, (P.spd || 0) / 8.5) : 1) * (hasT('c_l4') && (P.gr || P.grT > 0) ? 1.25 : 1) * (hasT('c_o3') && P.wr ? 1.2 : 1) * (sd ? (hasT('c_p1') ? 1.25 : 1) * (hasT('c_kp1') ? 1.7 : 1) : hasT('c_kp1') ? 0.75 : 1); },
+  hurt: () => { const P = S.p; return (hasT('c_o5') && !P.onGround ? 0.7 : 1) * (kA('a') && (P.gr || P.grA > 0) ? 1 - kA('a') : 1); }, rate: () => kA('q') && S.p.grF > 0 ? 1 - kA('q') : 1,
+  kill: () => { const P = S.p; if (hasT('c_l5') && P.grA > 0) P.nadeCd = 0; if (hasT('c_u5') && P.ulT > 0 && (P.ulX || 0) < 6) { P.ulX = (P.ulX || 0) + 0.5; P.ulT += 0.5; } if (hasT('c_p5') && curW === sideW()) { const s = P.store && P.store[primW()], W_ = WSTATS[primW()]; if (s && W_) s.reserve = Math.min(W_.maxRes, s.reserve + 12); } },
+  jump: () => { const P = S.p, n = 1 + (kB('j') ? 1 : 0) + (hasT('c_ko1') ? 1 : 0); if ((P.airJ || 0) >= n || P.gr || P.wr) return; P.airJ = (P.airJ || 0) + 1; P.vy = 6.5 * exJump() * (hasT('c_o2') ? 1.14 : 1) * (P.airJ > 1 && kB('j') ? Math.sqrt(kB('j')) : 1); if (P.launch) { P.launch.vx *= 0.7; P.launch.vz *= 0.7; } play('jump', { bus: 'foley', g: 0.7, rate: 1.25 }); play('jet', { bus: 'foley', g: 0.25, rate: 1.8 }); ringFx(P.x, P.y - 0.05, P.z, 1.1, 0x7fdcff, 0.3); },
+  tick: dt => {
+    const P = S.p; for (const k of ['grT', 'grF', 'grA']) if (P[k] > 0) P[k] -= dt; if (P.gr && P.gr.pull) { P.gr.t += dt; if (P.gr.t > 0.4 || P.gr.e.dead) grapEnd(0); } if (P.gr) { const a = new T.Vector3(-0.28, -0.3, -0.6).applyQuaternion(cam.quaternion).add(cam.position), e = P.gr.e; ropeGo(P.gr, a, e && !e.dead ? new T.Vector3(e.x, e.y + 1.1 * e.D.scale, e.z) : P.gr.p); if (P.dead || P.downed) grapEnd(0); }
+    const run = P.onGround && (P.spd || 0) > 6.5; if (run && kB('c')) P.shield = Math.min(P.shMax, P.shield + kB('c') * dt); if (run && kB('l') && P.mag < GS.mag && P.reserve > 0 && P.reloadT <= 0) { P.ldK = (P.ldK || 0) + GS.mag * kB('l') * dt; const n = Math.min(Math.floor(P.ldK), P.reserve, GS.mag - P.mag); if (n > 0) { P.ldK -= n; P.mag += n; P.reserve -= n; } }
+    if (hasT('c_ko2') && !P.onGround && P.ads > 0.4 && P.vy < 0) P.vy = Math.max(P.vy, -1.1);
+    if (P.sl && kB('k')) for (const e of enemies) if (!e.dead && !(e.slH > S.t) && Math.hypot(e.x - P.x, e.z - P.z) < 1.5 && Math.abs(e.y - P.y) < 1.5) { e.slH = S.t + 1; strike(e, NR() * kB('k')); clsStun(e); play('land', { at: bodyAt(e), g: 1, rate: 0.8 }); }
+    if (P.ulT > 0) {
+      const R = hasT('c_u2') ? 5 : 3.5; P.ulT -= dt; if (Math.random() < dt * 26) { const a = Math.random() * 6.283, r = 0.5 + Math.random() * 0.9; spark(P.x + Math.cos(a) * r, P.y + Math.random() * 1.7, P.z + Math.sin(a) * r, 0x9d8bff, 2, 2, 2); } P.ulH -= dt; if (P.ulH <= 0) { P.ulH = 0.5; ringFx(P.x, P.y, P.z, R, 0x7a6aff, 0.45); fxNet('r', [P.x, P.y, P.z, R]); }
+      for (const e of enemies) if (!e.dead && !(e.cuH > S.t) && Math.hypot(e.x - P.x, e.z - P.z) < R + e.D.r && Math.abs(e.y - P.y) < 3) { e.cuH = S.t + 0.65; const d = NR() * 0.62, a = new T.Vector3(P.x, P.y + 1, P.z); zap(a, e, d); if (hasT('c_u3')) for (const o of nearFoes(e, 7, 2)) zap(mid(e), o, d * 0.6); if (hasT('c_u4')) P.shield = Math.min(P.shMax, P.shield + 8); }
+      if (P.ulT <= 0 || P.dead) { P.ulT = 0; if (hasT('c_ku1') && !P.dead) clsBlast(P.x, P.y + 0.8, P.z, 8, 3, '', 0x9d8bff); }
+    }
+  }, reset: () => { const P = S && S.p; if (P && P.gr && P.gr.r) scene.remove(P.gr.r); } };
+// ================= Hauler =================
+// A steel plate on the left arm. Aim, and it comes up in front of you with the gun resting on top
+const gsMax = () => 130 * (1 + 0.5 * hasT('h_s1')) * (1 + kB('s')) * (hasT('h_ks1') ? 0.7 : 1);
+let gsM = null; function gsMesh() {
+  if (gsM) return gsM; const B = new Bone(), b = (x, y, z, w, h, d, c, o, l) => B.add(new T.BoxGeometry(w, h, d), c, { x, y, z, ...o }, l); for (const s of [-1, 1]) { b(s * 0.29, -0.06, 0, 0.34, 0.5, 0.03, 0xc8772a, { ry: -s * 0.34 }); b(s * 0.3, 0.1, 0.02, 0.32, 0.05, 0.03, 0x23282e, { ry: -s * 0.34 }); b(s * 0.3, -0.24, 0.02, 0.32, 0.05, 0.03, 0x23282e, { ry: -s * 0.34 }); for (const y of [-0.17, 0.03]) B.add(new T.CylinderGeometry(0.014, 0.014, 0.02, 8), 0xd8dce0, { x: s * 0.38, y, z: 0.045, rx: Math.PI / 2 }); for (let i = 0; i < 3; i++) b(s * (0.21 + i * 0.08), 0.1, 0.037 - i * 0.026, 0.035, 0.052, 0.012, 0xffd24a, { ry: -s * 0.34, rz: 0.5 }); }
+  b(0, -0.1, -0.02, 0.28, 0.42, 0.035, 0xa8602a); b(0, 0.1, -0.005, 0.24, 0.045, 0.04, 0x4a5058); b(0, 0.127, 0.02, 0.13, 0.03, 0.1, 0x23282e); for (const s of [-1, 1]) b(s * 0.075, 0.15, 0.02, 0.022, 0.05, 0.1, 0x4a5058); b(0, -0.05, 0.05, 0.05, 0.3, 0.05, 0x4a5058); const g = gsM = bakeG(B); g.traverse(o => { if (o.isMesh) o.castShadow = false; }); g.visible = false; gunScene.add(g); return g;
+}
+function hauBeacon() { const P = S.p; if (!canAct() || P.ox || qUp() > 0 || !qGo(18)) return; cam.updateMatrixWorld(); const o = new T.Vector3(-0.3, 0, -0.7).applyQuaternion(cam.quaternion).add(cam.position), v = cam.getWorldDirection(new T.Vector3()).multiplyScalar(17).add(new T.Vector3(0, 4, 0)), kit = { r: r2(5.4 * (hasT('l1') ? 1.3 : 1)), k: r2(PK.m.nd * 1.5 * (1 + kA('k'))), q: hasT('h_ko2') ? 0.12 : 1.1, f: 'B' + (hasT('l2') ? 'c' : '') + (hasT('h_o4') ? 'A' : '') }; spawnNade(o.x, o.y, o.z, v.x, v.y, v.z, null, kit); if (NET.on) netSend({ t: 'gl', ...kit, o: [r2(o.x), r2(o.y), r2(o.z)], v: [r2(v.x), r2(v.y), r2(v.z)] }); P.gunK = 0.35; play('whoosh', { bus: 'foley', g: 0.5, rate: 1.3 }); }
+const drops = [], boxGeo_ = () => { const B = new Bone(), b = (x, y, z, w, h, d, c, l) => B.add(new T.BoxGeometry(w, h, d), c, { x, y, z }, l); b(0, 1, 0, 2.4, 1.9, 1.6, 0xb0562a); for (let i = 0; i < 6; i++) { b(-1 + i * 0.4, 1, 0, 0.1, 1.94, 1.68, 0x8a4220); } for (const s of [-1, 1]) for (const y of [0.1, 1.9]) b(0, y, s * 0.78, 2.5, 0.16, 0.16, 0x23282e); for (const s of [-1, 1]) b(s * 1.2, 1, 0, 0.14, 1.96, 1.7, 0x23282e); b(0, 2.05, 0, 0.7, 0.2, 0.5, 0xffd24a); return bakeG(B); };
+function dropAt(x, y, z, kit, by) { const g = once('box', boxGeo_); g.position.set(x, y + 60, z); g.rotation.y = Math.random() * 6; scene.add(g); const r = flatRing(0xffb040, kit.r, 0.8); r.position.set(x, y + 0.08, z); scene.add(r); const w = Math.max(0.12, kit.q || 1.1); drops.push({ g, r, x, y, z, kit, by, t: 0, w }); play('missile', { at: { x, y: y + 14, z }, g: 0.6, rate: 1.5, ref: 18, max: 140 }); }
+function dropTick(dt) {
+  for (const d of drops) { d.t += dt; const k = d.t / d.w; if (k < 1) { d.g.position.y = d.y + 60 * (1 - k * k); d.r.material.opacity = 0.5 + 0.4 * Math.sin(d.t * 24); } else if (!d.hit) { d.hit = 1; d.g.position.y = d.y; scene.remove(d.r); boomFx(d.x, d.y + 0.7, d.z, 1.3, 0xffb040); play('boom.big', { at: d, g: 0.7, rate: 1.2, ref: 14, max: 120 }); if (isAuth()) applyBlast(d.x, d.y + 0.6, d.z, d.by, { r: d.kit.r, k: d.kit.k, f: '' }); if (d.kit.f.includes('c')) for (let i = 0; i < 3; i++) { const a = i * 2.094 + d.x; spawnNade(d.x, d.y + 2.2, d.z, Math.cos(a) * 5.5, 5, Math.sin(a) * 5.5, d.by, { r: d.kit.r * 0.7, k: d.kit.k * 0.3, f: '' }, i + 1); } if (d.kit.f.includes('A') && !d.by) for (let i = 0; i < 2; i++) dropLoot('ammo', d.x + (i ? 1.8 : -1.8), d.y, d.z); } else if (d.t > d.w + 5) { d.g.position.y -= dt * 0.9; if (d.t > d.w + 8) { scene.remove(d.g); d.done = 1; } } }
+  for (let i = drops.length - 1; i >= 0; i--) if (drops[i].done) drops.splice(i, 1);
+}
+// everybody in front goes down, and wards crack
+function pileHit(x, y, z, yaw, r, k, all, by) {
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw); for (const e of enemies.slice()) { if (e.dead || Math.abs(e.y - y) > 3) continue; const dx = e.x - x, dz = e.z - z, d = Math.hypot(dx, dz); if (d > r + e.D.r || !all && d > 0.8 && (dx * fx + dz * fz) / d < 0.42) continue; if (e.ward > 0) wardBreak(e); if (e.shp > 0) shieldHit(e, 1e9); if (!e.boss) { e.kx += dx / (d || 1) * (big_(e) ? 4 : 11); e.kz += dz / (d || 1) * (big_(e) ? 4 : 11); e.vy = big_(e) ? 1 : 4; e.stCd = 0; stagger(e, big_(e) ? 1.2 : 1.8); } hurtEnemy(e, 140 * abilOf(by) * k * (1 - 0.35 * d / r), false, 'nade', by); }
+}
+function pileFx(x, y, z, yaw, r, all) { play('boom.big', { at: { x, y, z }, g: 0.8, rate: 1.5, ref: 12, max: 90 }); ringFx(x, y, z, r, 0xffb040, 0.4); for (let i = 1; i < 6; i++) for (let j = -2; j <= 2; j++) { const a = yaw + (all ? i * 1.25 + j * 0.25 : j * 0.24), q = all ? r * 0.6 : r * i / 5.5; fxPuff('dust', x - Math.sin(a) * q, y + 0.15, z - Math.cos(a) * q, { s: 0.4, s1: 1.7, life: 0.6, vy: 1.1, delay: all ? 0 : i * 0.03 }); } addShake(Math.max(0, 0.9 - Math.hypot(S.p.x - x, S.p.z - z) / 20)); }
+function hauPile() {
+  const P = S.p; if (!canAct()) return; const ox = !!P.ox; if (ox) { if (P.ox.st > 0) return; P.ox.st = 5; } else { if (!eGo(14 * (1 - kB('e')))) return; } cnt('dome'); const r = (ox ? 7 * (hasT('h_f4') ? 1.5 : 1) : 7 * (kA('p') ? 1.2 : 1)), k = ox ? 1.6 : 1.15 * (1 + kA('p')) * (hasT('h_s4') && P.gsB > S.t ? 1.5 : 1); P.punchP -= ox ? 0.05 : 0.09; P.gunK = 0.4; P.pdT = 0.35; if (!ox && P.onGround) { P.launch = null; }
+  setTimeout(() => { if (!S || !S.running) return; pileFx(P.x, P.y, P.z, P.yaw, r, ox); if (isAuth()) pileHit(P.x, P.y, P.z, P.yaw, r, k, ox); caOut({ k: 'pd', x: r2(P.x), y: r2(P.y), z: r2(P.z), a: r2(P.yaw), r: r2(r), m: r2(k), o: ox ? 1 : 0 }); }, 150);
+}
+// ---- the Ox: a cargo walker with the cargo taken off and the guns put on
+const OXO = 0xd07a28, OXK = 0x23282e, OXM = 0x5a626c;
+function oxModel() {
+  const g = new T.Group(), P_ = (n, x, y, z, f) => { const B = new Bone(); f(B, (a, b, c, w, h, d, col, o, l) => B.add(new T.BoxGeometry(w, h, d), col, { x: a, y: b, z: c, ...o }, l), (a, b, c, r, h, col, o) => B.add(new T.CylinderGeometry(r, r, h, 12), col, { x: a, y: b, z: c, ...o })); const q = once('ox' + n, () => bakeG(B)); const p = new T.Group(); p.position.set(x, y, z); p.add(q); g.add(p); return p; };
+  const hull = P_('h', 0, 1.75, 0, (B, b, c) => { b(0, 0.55, 0, 1.25, 0.95, 1.05, OXO); b(0, 0.62, 0.52, 0.86, 0.5, 0.2, 0x1a2430); b(0, 0.66, 0.63, 0.74, 0.3, 0.03, 0x7fdcff, {}, true); b(0, 0.22, 0.58, 1, 0.22, 0.2, OXK); for (let i = 0; i < 5; i++) b(-0.4 + i * 0.2, 0.22, 0.69, 0.09, 0.2, 0.02, 0xffd24a, { rz: 0.5 }); b(0, 1.08, -0.05, 1.05, 0.14, 0.9, OXK); b(0, 0.55, -0.68, 1.1, 0.9, 0.35, OXM); for (const s of [-1, 1]) { c(s * 0.34, 0.95, -0.72, 0.1, 0.7, OXK); b(s * 0.68, 0.8, 0, 0.2, 0.4, 0.6, OXM); b(s * 0.45, 1.2, 0.3, 0.16, 0.12, 0.12, 0xfff0c0, {}, true); } b(0, -0.02, 0, 0.7, 0.3, 0.7, OXK); c(0, 1.3, -0.5, 0.02, 0.7, OXK); });
+  const legs = [-1, 1].map(s => P_('l' + s, s * 0.45, 1.75, 0, (B, b, c) => { c(0, 0, 0, 0.2, 0.34, OXK, { rz: Math.PI / 2 }); b(0, -0.42, 0.08, 0.3, 0.8, 0.36, OXO, { rx: -0.18 }); c(0, -0.85, 0.14, 0.17, 0.36, OXK, { rz: Math.PI / 2 }); b(0, -1.22, 0.02, 0.24, 0.72, 0.3, OXM, { rx: 0.16 }); b(0, -1.66, 0.08, 0.5, 0.18, 0.8, OXK); b(0, -1.6, 0.4, 0.42, 0.14, 0.2, 0xffd24a); }));
+  const arms = [-1, 1].map(s => P_('a' + s, s * 0.86, 2.45, 0.05, (B, b, c) => { b(0, 0, 0, 0.3, 0.44, 0.5, OXO); if (s < 0) { b(s * 0.05, -0.18, 0.4, 0.3, 0.32, 0.8, OXM); for (let i = 0; i < 3; i++) { const a = i * 2.094; c(s * 0.05 + Math.cos(a) * 0.08, -0.18 + Math.sin(a) * 0.08, 1.05, 0.05, 0.8, OXK, { rx: Math.PI / 2 }); } c(s * 0.05, -0.18, 1.3, 0.16, 0.08, OXK, { rx: Math.PI / 2 }); } else { b(s * 0.06, 0.06, 0.24, 0.5, 0.5, 0.8, OXM); for (let i = 0; i < 4; i++) c(s * 0.06 + (i % 2 ? 0.12 : -0.12), 0.06 + (i > 1 ? 0.12 : -0.12), 0.62, 0.085, 0.08, OXK, { rx: Math.PI / 2 }); b(s * 0.06, 0.33, 0.24, 0.5, 0.05, 0.8, 0xffd24a); } }));
+  g.userData = { hull, legs, arms, ph: 0 }; return g;
+}
+function oxPose(g, sp, dt) { const u = g.userData; u.ph += dt * Math.min(8, sp * 1.5); const s = Math.sin(u.ph) * Math.min(1, sp / 2) * 0.42; u.legs[0].rotation.x = s; u.legs[1].rotation.x = -s; u.hull.position.y = 1.75 + Math.abs(Math.cos(u.ph)) * 0.07 * Math.min(1, sp / 2) + Math.sin((S ? S.t : 0) * 2) * 0.01; u.hull.rotation.z = Math.sin(u.ph) * 0.03 * Math.min(1, sp / 2); for (const a of u.arms) a.position.y = u.hull.position.y + 0.7; }
+// what you see from the seat: the two guns and the frame round the glass
+let oxV = null; function oxView() { if (oxV) return oxV; oxV = new T.Group(); for (const s of [-1, 1]) { const B = new Bone(), b = (x, y, z, w, h, d, c, o, l) => B.add(new T.BoxGeometry(w, h, d), c, { x, y, z, ...o }, l), c = (x, y, z, r, h, k, o) => B.add(new T.CylinderGeometry(r, r, h, 14), k, { x, y, z, rx: Math.PI / 2, ...o }); if (s < 0) { b(0, 0, 0, 0.2, 0.2, 0.62, OXO); b(0, 0.11, 0, 0.12, 0.03, 0.5, OXK); for (let i = 0; i < 3; i++) { const a = i * 2.094 + 0.5; c(Math.cos(a) * 0.045, Math.sin(a) * 0.045, -0.62, 0.028, 0.7, OXK); } c(0, 0, -0.42, 0.085, 0.07, OXM); c(0, 0, -0.9, 0.085, 0.05, OXM); b(0, 0.02, 0.1, 0.21, 0.05, 0.2, 0xffd24a); } else { b(0, 0, -0.1, 0.32, 0.3, 0.6, OXO); b(0, 0.17, -0.1, 0.3, 0.03, 0.5, 0xffd24a); for (let i = 0; i < 4; i++) c(i % 2 ? 0.075 : -0.075, i > 1 ? 0.07 : -0.07, -0.42, 0.055, 0.08, OXK); b(0, 0, -0.38, 0.33, 0.31, 0.03, OXM); } const g = bakeG(B); g.traverse(o => { if (o.isMesh) o.castShadow = false; }); g.position.set(s * 0.56, -0.44, -0.85); oxV.add(g); } gunScene.add(oxV); oxV.visible = false; return oxV; }
+const oxMax = () => 420 * (1 + 0.4 * hasT('h_f1')) * (1 + kB('h')) * (hasT('h_kf2') ? 0.65 : 1) * (1 + 0.004 * (PK.hp || 0)), oxLen = () => ultLen(26 + (hasT('h_f2') ? 8 : 0) + kB('t') - (hasT('h_kf1') ? 4 : 0));
+function hauOx() {
+  const P = S.p; if (!canAct()) return; if (P.ox) { if (P.ox.t0 > 1) oxOut(); return; } if (!ultGo()) return; const [x, y, z] = hasT('h_ka1') ? aheadOf(3.4, 1) : [P.x, P.y, P.z];
+  const g = oxModel(); g.position.set(x, y + 70, z); g.rotation.y = P.yaw + Math.PI; scene.add(g); const r = flatRing(0xff7a5a, 5, 0.9); r.position.set(x, y + 0.08, z); scene.add(r); P.oxIn = { g, r, x, y, z, t: 0 }; caOut({ k: 'oxd', x: r2(x), y: r2(y), z: r2(z), a: r2(P.yaw) }); play('missile', { bus: 'world', g: 0.9, rate: 1.2 }); banner('The Ox', hasT('h_ka1') ? '' : 'Stand still', 1.2);
+}
+function oxLand() { const P = S.p, q = P.oxIn; P.oxIn = null; scene.remove(q.g, q.r); clsBlast(q.x, q.y + 0.8, q.z, 6.5, 2.2, '', 0xff7a5a); play('boom.big', { bus: 'world', g: 1, rate: 0.9 }); addShake(1); if (P.dead || P.downed) return; if (hasT('h_ka1')) { oxAuto(q.x, q.y, q.z, oxLen() * 1.5); return; } P.ox = { hp: oxMax(), max: oxMax(), t: oxLen(), t0: 0, cd: 0, rk: 0, rq: 0, st: 0, heat: 0 }; P.reloadT = 0; P.sl = null; input.ads = input.adsToggle = false; play('door', { bus: 'foley', g: 0.9, rate: 0.7 }); }
+function oxOut(broke) { const P = S.p; if (!P.ox) return; const k = 2.6 * (hasT('h_f5') ? 2 : 1) * (broke ? 0.8 : 1), stay = hasT('h_a1') && !broke; P.ox = null; P.swapT = 0.4; if (stay) oxAuto(P.x, P.y, P.z, 8 + (hasT('h_a2') ? 7 : 0)); else clsBlast(P.x, P.y + 1, P.z, 7, k, '', 0xff7a5a); P.vy = stay ? 5 : 8.5; P.onGround = false; const s = Math.sin(P.yaw), c = Math.cos(P.yaw); P.launch = { vx: s * 5, vz: c * 5, t: 0 }; P.grA = 0; play('jump', { bus: 'foley', g: 0.9 }); }
+function oxAuto(x, y, z, l) { const kit = { d: r2(0.2 * (hasT('h_w1') ? 1.25 : 1) * (hasT('h_kw1') ? 1.6 : 1) * (1 + kA('c')) * (hasT('h_a3') ? 1.4 : 1)), r: 0.16, R: 30, f: 'o' + (hasT('h_a5') ? 'x' : '') + (hasT('h_w3') ? 's' : ''), x: 3, l: r2(l) }; turAdd(x, y, z, kit); caOut({ k: 'tur', x: r2(x), y: r2(y), z: r2(z), q: kit }); }
+function oxFire() {   // the trigger, while you are sitting in it
+  const P = S.p, O = P.ox; if (O.cd > 0) return; O.cd = 0.115; cam.updateMatrixWorld(); const dir = new T.Vector3(rnd(-0.012, 0.012), rnd(-0.012, 0.012), -1).normalize().applyQuaternion(cam.quaternion), T_ = [].concat(...enemies.map(e => e.hit)), h = bendShot(cam.position, dir, shotHit(cam.position, dir, 120, T_), T_, 120, 0.03), a = new T.Vector3(-0.56, -0.42, -1.8).applyQuaternion(cam.quaternion).add(cam.position), b = h ? h.point : dir.clone().multiplyScalar(80).add(cam.position);
+  tracer(a, b, 0xffc060); flashLight(a.x, a.y, a.z, 0xffb050, 5, 0.08); play('longshot.shot', { bus: 'sfx', g: 0.34, rate: 1.35 + Math.random() * 0.1, cap: 4 }); O.kick = 1; addShake(0.18); P.bloom = 0; S.noise = { x: P.x, z: P.z, t: S.t }; if (O.nt = !O.nt) fxNet('t', [a.x, a.y, a.z, b.x, b.y, b.z]);
+  const d = NR() * 0.21 * (hasT('h_w1') ? 1.25 : 1) * (hasT('h_kw1') ? 1.6 : 1) * (1 + kA('c')), e = h && h.object.userData.enemy; if (e) { if (h.object.userData.shield) { if (isAuth()) shieldHit(e, d * 2); else netSend({ t: 'hit', to: NET.hostId, n: e.nid, d: r2(d * 2), h: 0, kx: 0, kz: 0, s: 1 }); } else { strike(e, d * (h.object.userData.head ? 1.6 : 1)); showHit(e.dead); SFX.hit(!!h.object.userData.head); spark(b.x, b.y, b.z, 0xffc070, 7, 4, 3); } } else if (h) { spark(b.x, b.y, b.z, 0xffd890, 6, 3, 3); fxPuff('dust', b.x, b.y, b.z, { s: 0.2, s1: 0.8, life: 0.4, vy: 0.6 }); } if (h && hasT('h_w3')) for (const o of enemies) if (o !== e && !o.dead && Math.hypot(o.x - b.x, o.y + 1 - b.y, o.z - b.z) < 2.2) strike(o, d * 0.4);
+}
+function oxTick(dt) {
+  const P = S.p, O = P.ox, V = oxView(); if (P.oxIn) { const q = P.oxIn; q.t += dt; const k = q.t / 0.95; q.g.position.y = q.y + 70 * Math.max(0, 1 - k * k); q.r.material.opacity = 0.5 + 0.45 * Math.sin(q.t * 26); if (!hasT('h_ka1')) { P.x += (q.x - P.x) * Math.min(1, dt * 6); P.z += (q.z - P.z) * Math.min(1, dt * 6); } if (k >= 1) oxLand(); }
+  V.visible = !!O; $('oxHud').hidden = !O; if (!O) return; O.t0 += dt; O.t -= dt; O.cd -= dt; O.rk -= dt; O.st -= dt; O.kick = Math.max(0, (O.kick || 0) - dt * 9);
+  if (input.fire && !P.oxIn) oxFire(); if ((input.ads || input.adsToggle) && O.rk <= 0) { input.adsToggle = false; O.rk = 6 * (hasT('h_w4') ? 0.6 : 1); O.rq = hasT('h_w2') ? 6 : 4; O.rt = 0; }
+  if (O.rq > 0 && (O.rt -= dt) <= 0) { O.rt = 0.11; O.rq--; cam.updateMatrixWorld(); const i = O.rq, o = new T.Vector3(0.56 + (i % 2 ? 0.08 : -0.08), -0.4 + (i % 4 > 1 ? 0.08 : -0.08), -1.4).applyQuaternion(cam.quaternion).add(cam.position), v = new T.Vector3(rnd(-0.03, 0.03), rnd(-0.02, 0.03), -1).normalize().applyQuaternion(cam.quaternion).multiplyScalar(46), kit = { r: 3.8, k: r2(0.62 * (1 + kA('r'))), f: 's' + (hasT('h_w5') ? 't' : '') }; spawnNade(o.x, o.y, o.z, v.x, v.y, v.z, null, kit); if (NET.on) netSend({ t: 'gl', ...kit, o: [r2(o.x), r2(o.y), r2(o.z)], v: [r2(v.x), r2(v.y), r2(v.z)] }); SFX.thump(); O.kr = 1; addShake(0.3); }
+  O.kr = Math.max(0, (O.kr || 0) - dt * 6); const mv = (P.spd || 0) > 0.8 && P.onGround; O.ph = (O.ph || 0) + dt * Math.min(9, (P.spd || 0) * 1.7); const n = Math.floor(O.ph / Math.PI); if (mv && n !== O.n) { play('walker.step', { bus: 'foley', g: 0.34, rate: 1.35 }); addShake(0.13); fxPuff('dust', P.x + rnd(-0.6, 0.6), P.y + 0.1, P.z + rnd(-0.6, 0.6), { s: 0.4, s1: 1.4, life: 0.5, vy: 0.4 }); } O.n = n;
+  V.children[0].position.set(-0.56 + Math.sin(O.ph) * 0.012, -0.44 + Math.abs(Math.cos(O.ph)) * 0.014, -0.85 + O.kick * 0.07); V.children[1].position.set(0.56 + Math.sin(O.ph) * 0.012, -0.44 + Math.abs(Math.cos(O.ph)) * 0.014, -0.85 + O.kr * 0.1); V.children[0].children.forEach(c => c.rotation.z = O.sp = (O.sp || 0) + (input.fire ? dt * 9 : 0));
+  if (hasT('h_kf1')) for (const e of enemies) if (!e.dead && !(e.wbH > S.t) && Math.hypot(e.x - P.x, e.z - P.z) < 1.5 + e.D.r && Math.abs(e.y - P.y) < 2) { e.wbH = S.t + 0.7; strike(e, NR() * 0.7); clsStun(e); }
+  { const h = $('oxHud'), k = Math.round(O.hp / O.max * 50) + '|' + Math.ceil(O.t) + '|' + (O.rk <= 0) + (O.st <= 0); if (h.dataset.k !== k) { h.dataset.k = k; $('oxHp').style.transform = `scaleX(${Math.max(0, O.hp / O.max).toFixed(3)})`; $('oxT').textContent = Math.ceil(O.t); $('oxR').className = O.rk <= 0 ? 'on' : ''; $('oxS').className = O.st <= 0 ? 'on' : ''; } } if (O.t <= 0 || O.hp <= 0) oxOut(O.hp <= 0);
+}
+AB.hau = { q: hauBeacon, e: hauPile, f: hauOx, tag: ['DROP', 'PILE', 'OX'],
+  ic: ['<path d="M5 13h14v8H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v8m-4-3 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 13v8M12 13v8M16 13v8" stroke="currentColor" stroke-width="1.4"/>', '<path d="M8 2h8v9H8z" fill="currentColor"/><path d="M10 11h4v6h-4zM3 19l4-2M21 19l-4-2M12 18v4M7 22l2-2M17 22l-2-2" stroke="currentColor" stroke-width="2" fill="none"/>', '<path d="M6 3h12v8H6zM2 6h3v9H2zM19 6h3v9h-3zM7 12h4v9H6zM13 12h4l1 9h-5z" fill="currentColor"/>'],
+  speed: () => { const P = S.p; return P.ox ? 0.92 * (hasT('h_kw1') ? 0.65 : 1) * (hasT('h_kf2') ? 1.4 : 1) / (S.p.sprinting ? 1.12 : 1) : P.oxIn && !hasT('h_ka1') ? 0 : 1; },
+  dmg: () => hasT('h_s3') && S.p.ads > 0.6 && S.p.gsH > 0 ? 1.12 : 1, hurt: () => hasT('h_a4') && turs.some(q => q.kit.f[0] === 'o' && Math.hypot(q.x - S.p.x, q.z - S.p.z) < 6) ? 0.75 : 1,
+  block: (d, x, z) => {   // the arm shield, or the walls of the Ox
+    const P = S.p; if (P.ox) { P.ox.hp -= d; P.hitF = 1; addShake(Math.min(0.4, d / 60)); play('scrap', { bus: 'sfx', g: 0.45, rate: 0.8, cap: 3 }); return 0; }
+    if (!(P.ads > 0.45) || !(P.gsH > 0) || x === undefined) return d; const a = Math.atan2(-(x - P.x), -(z - P.z)) - P.yaw, t = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); if (t > (hasT('h_ks1') ? 1.85 : 1.05)) return d;
+    const m = Math.min(P.gsH, d); P.gsH -= m; P.gsT = hasT('h_s2') ? 1.5 : 3; P.gsB = S.t + 3; P.gsF = 1; if (hasT('h_s5')) P.shield = Math.min(P.shMax, P.shield + m * 0.25); play('sh.hit', { bus: 'sfx', g: 0.5, rate: 0.6, cap: 3 }); play('scrap', { bus: 'sfx', g: 0.4, rate: 1.3, cap: 3 }); addShake(0.12); acc('soak', m);
+    if (P.gsH <= 0) { P.gsH = 0; P.gsT = 5 + (hasT('h_ks2') ? 3 : 0); play('sh.break', { bus: 'sfx', g: 0.8, rate: 0.7 }); if (hasT('h_ks2')) clsBlast(P.x, P.y + 0.8, P.z, 6, 1.5, '', 0xffb040); } return d - m;
+  },
+  kill: () => { const O = S.p.ox; if (O && hasT('h_f3')) O.hp = Math.min(O.max, O.hp + O.max * 0.03); },
+  noAds: () => !!S.p.ox, noGun: () => !!S.p.ox, noJump: () => !!(S.p.ox || S.p.oxIn), eye: () => { const P = S.p; P.oxE = (P.oxE || 0) + ((P.ox ? 1 : 0) - (P.oxE || 0)) * 0.12; if (P.oxE < 0.01) return 0; let h = 1.35; while (h > 0 && inSolid(P.x, P.y + 1.75 + h, P.z)) h -= 0.25; P.oxH = (P.oxH ?? h) + (h - (P.oxH ?? h)) * 0.15; return P.oxE * P.oxH + (P.ox ? Math.abs(Math.sin(P.ox.ph || 0)) * 0.05 : 0); },
+  tick: dt => {
+    const P = S.p, m = gsMax(), M = gsMesh(); if (P.gsH === undefined) P.gsH = m; if (P.gsT > 0) P.gsT -= dt; else P.gsH = Math.min(m, P.gsH + m * 0.4 * dt); P.gsH = Math.min(P.gsH, m); P.gsF = Math.max(0, (P.gsF || 0) - dt * 5); const up = P.ads > 0.05 && P.gsH > 0 && !P.ox && !P.dead && !P.downed ? P.ads : 0; P.gsU = (P.gsU || 0) + (up - (P.gsU || 0)) * Math.min(1, dt * 14); M.visible = P.gsU > 0.03 && gun.visible !== false && !isScoped(); if (M.visible) { M.position.set(0, -0.3 - 0.5 * (1 - P.gsU) + (P.recoil || 0) * 0.05, -0.56 + P.gsF * 0.03); M.rotation.set(-0.06 - (1 - P.gsU) * 0.5, 0, 0); const w = P.gsH / m; M.children[0].material.color.setRGB(1, 0.35 + 0.65 * w, 0.3 + 0.7 * w); if (M.children[0].material.emissive) M.children[0].material.emissive.setRGB(P.gsF * 0.5, P.gsF * 0.3, P.gsF * 0.1); }
+    oxTick(dt);
+  }, reset: () => { const P = S && S.p; if (P && P.oxIn) scene.remove(P.oxIn.g, P.oxIn.r); if (oxV) oxV.visible = false; if (gsM) gsM.visible = false; $('oxHud').hidden = true; } };
+// ================= turrets: the Engineer's, the Foundry's, and an Ox left to its own devices =================
+const turs = [];
+const turGeo = (big, c) => { const B = new Bone(), b = (x, y, z, w, h, d, k, o, l) => B.add(new T.BoxGeometry(w, h, d), k, { x, y, z, ...o }, l), H = new Bone(), h = (x, y, z, w, e, d, k, o, l) => H.add(new T.BoxGeometry(w, e, d), k, { x, y, z, ...o }, l); for (let i = 0; i < 3; i++) { const a = i * 2.094 + 0.5; b(Math.sin(a) * 0.3, 0.24, Math.cos(a) * 0.3, 0.1, 0.62, 0.1, 0x3a4048, { rx: Math.cos(a) * 0.7, rz: -Math.sin(a) * 0.7 }); b(Math.sin(a) * 0.52, 0.04, Math.cos(a) * 0.52, 0.2, 0.08, 0.2, 0x23282e, { ry: a }); } B.add(new T.CylinderGeometry(0.11, 0.15, 0.3, 10), 0x5a626c, { y: 0.58 }); h(0, 0.12, -0.02, 0.36, 0.3, 0.5, c); h(0, 0.3, -0.05, 0.2, 0.08, 0.3, 0x23282e); h(0.24, 0.1, -0.04, 0.14, 0.24, 0.3, 0x3a4048); h(0, 0.16, 0.24, 0.2, 0.08, 0.03, 0x7fdcff, {}, true); for (const s of big ? [0] : [-1, 1]) H.add(new T.CylinderGeometry(big ? 0.07 : 0.03, big ? 0.07 : 0.03, 0.6, 10), 0x23282e, { x: s * 0.08, y: 0.06, z: 0.5, rx: Math.PI / 2 }); for (let i = 0; i < 3; i++) h(-0.185, 0.03 + i * 0.09, -0.02, 0.01, 0.04, 0.3, 0xffd24a); const g = new T.Group(), hd = bakeG(H); hd.position.y = 0.74; g.add(bakeG(B), hd); return g; };
+function turAdd(x, y, z, kit, by) { const ox = kit.f[0] === 'o', big = kit.f.includes('g'); let g, hd; if (ox) { g = oxModel(); hd = null; } else { g = once('tur' + big + (kit.f[0] === 'F'), () => turGeo(big, kit.f[0] === 'F' ? 0xe0622a : 0xd8a020)); hd = g.children[1]; const s = kit.x > 2 ? 1.7 : 1; g.scale.setScalar(s); } g.position.set(x, y, z); g.rotation.y = S.p.yaw + Math.PI; scene.add(g); const q = { g, hd, x, y, z, t: kit.l, T: 0, kit, by, cd: 0.5, ox, yaw: ox ? g.rotation.y : 0, n: 0 }; turs.push(q); play(ox ? 'boom' : 'unfold', { at: { x, y, z }, g: 0.8, rate: 1.1, ref: 9, max: 60 }); return q; }
+const turMine = () => turs.filter(q => !q.by && !q.ox), turNear = r => turs.some(q => q.t > 0 && Math.hypot(q.x - S.p.x, q.z - S.p.z) < r);
+function turTick(dt) {
+  for (const q of turs) {
+    q.T += dt; q.t -= dt; const K = q.kit, f = K.f, hy = q.ox ? 2.3 : 0.9 * (q.g.scale.x); if ((q.lk = (q.lk || 0) - dt) <= 0 || q.e && q.e.dead) { q.lk = 0.3; let b = null, bd = K.R; for (const e of enemies) { if (e.dead || e.decoy) continue; const d = Math.hypot(e.x - q.x, e.z - q.z); if (d < bd && lineOfSight(q.x, q.y + hy, q.z, e.x, e.y + 1.1 * e.D.scale, e.z)) { bd = d; b = e; } } q.e = b; }
+    const e = q.e; if (e) { const w = Math.atan2(e.x - q.x, e.z - q.z), base = q.ox ? 0 : q.g.rotation.y; let d = w - base - q.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); q.yaw += d * Math.min(1, dt * 9); q.cd -= dt; if (q.cd <= 0 && Math.abs(d) < 0.3) { const sl = f.includes('g'); q.cd = K.r * (sl ? 4 : 1); q.n++; const s = q.g.scale.x, wy = base + q.yaw, m = q.n % 2 ? 1 : -1, a = new T.Vector3(q.x + Math.sin(wy) * 0.8 * s + Math.cos(wy) * m * (q.ox ? -0.85 : 0.08), q.y + hy, q.z + Math.cos(wy) * 0.8 * s - Math.sin(wy) * m * (q.ox ? -0.85 : 0.08)), b = mid(e); b.x += rnd(-0.15, 0.15); b.y += rnd(-0.25, 0.25); tracer(a, b, q.ox ? 0xffc060 : f[0] === 'F' ? 0xff9a3c : 0xffe08a); if (q.n % 2) flashLight(a.x, a.y, a.z, 0xffb050, 2.4, 0.07); play(q.ox ? 'longshot.shot' : sl ? 'launch' : 'hail.quiet', { at: a, g: sl ? 0.8 : q.ox ? 0.3 : 0.5, rate: 1.1 + Math.random() * 0.1, ref: 8, max: 60, bus: 'world', cap: 4 }); q.kk = 1; spark(b.x, b.y, b.z, 0xffc070, 3, 3, 2);
+        if (!q.by) { const dm = NR() * K.d * (sl ? 4 : 1); e.turH = S.t; if (sl || f.includes('s')) { for (const o of enemies.slice()) if (!o.dead && Math.hypot(o.x - e.x, o.z - e.z) < (sl ? 3.2 : 1.8)) strike(o, o === e ? dm : dm * 0.5, f.includes('c')); if (sl) boomFx(b.x, b.y, b.z, 0.5); } else strike(e, dm, f.includes('c')); if (K.b && Math.random() < 0.2) e.brn = { t: 3, k: 0.3, d: NR() * K.b / 7 }; } } }
+    if (q.hd) { q.hd.rotation.y = q.yaw + (e ? 0 : Math.sin(q.T * 0.9) * 0.5); q.kk = Math.max(0, (q.kk || 0) - dt * 10); q.hd.position.z = -0.04 * q.kk; } else { q.g.rotation.y = q.yaw; oxPose(q.g, 0, dt); } if (q.t < 2 && !q.ox && q.hd) q.hd.position.y = 0.74 + Math.sin(q.t * 40) * 0.01;
+    if (q.t <= 0) { q.done = 1; scene.remove(q.g); if (K.e && !q.by) clsBlast(q.x, q.y + 0.6, q.z, 5, K.e, '', 0xffb040); else if (f.includes('x') && !q.by) clsBlast(q.x, q.y + 1, q.z, 6.5, q.ox ? 3 : 1.2, '', 0xff7a5a); else for (let i = 0; i < 6; i++) fxPuff('smoke', q.x + rnd(-0.3, 0.3), q.y + 0.5, q.z + rnd(-0.3, 0.3), { s: 0.4, s1: 1.4, life: 0.8, vy: 0.9 }); }
+  } for (let i = turs.length - 1; i >= 0; i--) if (turs[i].done) turs.splice(i, 1);
+}
+// ================= Engineer =================
+const turKit = (F, l) => { const e = (hasT('e_o3') && F ? 1.2 : 0) + kB('x'); return { d: r2(0.062 * (hasT('e_t1') ? 1.3 : 1) * (hasT('e_kt1') && !F ? 0.7 : 1) * (1 + kA('d')) * (F ? 1.35 : 1) * 1000) / 1000, r: r2(0.17 * (hasT('e_t3') ? 0.75 : 1) * (1 - kB('r'))), R: 22 + (hasT('e_t3') ? 8 : 0), f: (F ? 'F' : 'e') + (hasT('e_t4') ? 'c' : '') + (hasT('e_kt2') ? 'g' : ''), l: r2(l), e: r2(e) || undefined, b: kA('b') || undefined }; };
+function engTurret() { const P = S.p; if (!canAct() || qUp() > 0 || !qGo(26)) return; const [x, y, z] = aheadOf(1.9, 0.45), kit = turKit(0, 22 + (hasT('e_t2') ? 12 : 0) + kB('t')), M = turMine().filter(q => q.kit.f[0] === 'e'), max = spareK() ? 2 : 1; while (M.length >= max) M.shift().t = 0; turAdd(x, y, z, kit); caOut({ k: 'tur', x: r2(x), y: r2(y), z: r2(z), q: kit }); P.gunK = 0.4; cnt('nadeF'); }
+const fences = [];
+function fenceAdd(L, l, k, f, by) { const g = new T.Group(), W_ = []; const post = ([x, y, z]) => { const q = once('post', () => { const B = new Bone(); B.add(new T.CylinderGeometry(0.06, 0.1, 1.5, 8), 0x3a4048, { y: 0.75 }).add(new T.CylinderGeometry(0.2, 0.26, 0.12, 8), 0x23282e, { y: 0.06 }).add(new T.CylinderGeometry(0.1, 0.1, 0.12, 8), 0xd8a020, { y: 1.2 }).add(new T.SphereGeometry(0.09, 10, 8), 0x7fdcff, { y: 1.55 }, true); for (const h of [0.4, 0.85]) B.add(new T.TorusGeometry(0.11, 0.02, 5, 14), 0x7fdcff, { y: h, rx: Math.PI / 2 }, true); return bakeG(B); }); q.position.set(x, y, z); g.add(q); }; L.forEach(post); const S_ = []; for (let i = 0; i < (L.length > 2 ? L.length : 1); i++) S_.push([L[i], L[(i + 1) % L.length]]); for (const [a, b] of S_) for (const h of [0.4, 0.85, 1.35]) { const m = new T.Mesh(beamGeo, new T.MeshBasicMaterial({ color: 0x7fc4ff, transparent: true, opacity: 0.85, blending: T.AdditiveBlending, depthWrite: false })); m.position.set(a[0], a[1] + h, a[2]); m.lookAt(b[0], b[1] + h, b[2]); m.scale.set(0.03, 0.03, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])); g.add(m); W_.push(m); } scene.add(g); fences.push({ g, W: W_, S: S_, t: l, k, f, by }); const c = L[0]; play('unfold', { at: { x: c[0], y: c[1], z: c[2] }, g: 0.9, rate: 1.2 }); play('sh.up', { at: { x: c[0], y: c[1], z: c[2] }, g: 0.6, rate: 0.8 }); }
+function engFence() {
+  const P = S.p; if (!canAct() || !eGo(24)) return; cnt('dome'); const at = (fw, sd) => { const s = Math.sin(P.yaw), c = Math.cos(P.yaw); for (let q = 1; q > 0.15; q -= 0.1) { const x = P.x - s * fw + c * sd * q, z = P.z - c * fw - s * sd * q, y = groundAt(x, z, P.y + 0.8); if (inWorld(x, z) && Math.abs(y - P.y) < 1.6 && !inSolid(x, y + 0.6, z) && lineOfSight(P.x, P.y + 1, P.z, x, y + 0.8, z)) return [r2(x), r2(y), r2(z)]; } return [r2(P.x + c * sd * 0.2), r2(P.y), r2(P.z - s * sd * 0.2)]; }, w = hasT('e_f1') ? 5.5 : 3.5, L = hasT('e_kf2') ? [at(3.4, -3.4), at(3.4, 3.4), at(-3.4, 3.4), at(-3.4, -3.4)] : [at(3.2, -w), at(3.2, w)], l = (14 + (hasT('e_f2') ? 8 : 0) + kB('f')) * (hasT('e_kf1') ? 0.5 : 1), k = 0.34 * (hasT('e_kf1') ? 2 : 1) * (hasT('e_kf2') ? 0.65 : 1) * (1 + kA('w')), f = (hasT('e_f3') ? 's' : '') + (hasT('e_f4') ? 'm' : ''); fenceAdd(L, l, k, f); caOut({ k: 'fen', L, l: r2(l) }); P.gunK = 0.3;
+}
+function fenceTick(dt) {
+  for (const q of fences) { q.t -= dt; const o = Math.min(1, q.t) * (0.55 + 0.4 * Math.random()); for (const m of q.W) { m.material.opacity = o; const w = 0.02 + Math.random() * 0.03; m.scale.x = m.scale.y = w; } if (!q.by) for (const e of enemies) if (!e.dead && !(e.feH > S.t) && !e.D.fly && q.S.some(([a, b]) => segD(e.x, e.z, a, b) < 0.55 + e.D.r && Math.abs(e.y - a[1]) < 1.6)) { const first = !e.feH; e.feH = S.t + 0.45; const b = mid(e); jag(new T.Vector3(e.x + rnd(-0.6, 0.6), e.y + 0.3, e.z + rnd(-0.6, 0.6)), b, undefined, null, e); play('sh.hit', { at: b, g: 0.6, rate: 1.6, ref: 9, max: 60, cap: 3 }); if (q.f.includes('m')) e.fmT = S.t + 5; strike(e, NR() * q.k, 1); if (first && q.f.includes('s')) clsStun(e); if (hasT('e_f5')) S.p.shield = Math.min(S.p.shMax, S.p.shield + 4); } if (q.t <= 0) { scene.remove(q.g); q.done = 1; } }
+  for (let i = fences.length - 1; i >= 0; i--) if (fences[i].done) fences.splice(i, 1);
+}
+function engFoundry() { const P = S.p; if (!canAct() || !ultGo()) return; const l = ultLen(13 + (hasT('e_o1') ? 6 : 0)), one = hasT('e_ko2'), n = one ? 1 : hasT('e_o2') ? 4 : 3; P.ulT = P.ulM = l; if (hasT('e_o4')) P.nadeCd = P.bubCd = P.spCd = 0; SFX.overdrive(); banner('Foundry', '', 1.2); for (let i = 0; i < n; i++) { const a = P.yaw + (one ? 0 : (i / n) * 6.283), s = Math.sin(a), c = Math.cos(a); let x = P.x - s * 2.3, z = P.z - c * 2.3, y = groundAt(x, z, P.y + 0.8); if (Math.abs(y - P.y) > 1.4 || inSolid(x, y + 0.6, z)) { x = P.x - s * 0.9; z = P.z - c * 0.9; y = P.y; } const kit = turKit(1, l); if (one) { kit.d *= 4; kit.x = 3; } setTimeout(() => { if (!S || !S.running) return; turAdd(x, y, z, kit); spark(x, y + 0.6, z, 0xff9a3c, 24, 5, 4); caOut({ k: 'tur', x: r2(x), y: r2(y), z: r2(z), q: kit }); }, i * 140); } }
+AB.eng = { q: engTurret, e: engFence, f: engFoundry, tag: ['TURRET', 'FENCE', 'ULT'],
+  ic: ['<path d="M4 7h11v7H4zM15 8.500h7v2.500h-7zM8 14h3v3H8zM4 22l5-5h1l5 5" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>', '<path d="M4 3v19M20 3v19" stroke="currentColor" stroke-width="3"/><path d="M4 8l4 2 4-3 4 3 4-2M4 15l4 2 4-3 4 3 4-2" fill="none" stroke="currentColor" stroke-width="1.8"/>', '<path d="M2 21V9l6 4V9l6 4V4h7v17z" fill="currentColor"/>'],
+  dmg: () => (kA('m') && turNear(10) ? 1 + kA('m') : 1), rate: () => hasT('e_o5') && S.p.ulT > 0 ? 0.75 : 1, hurt: () => kB('s') && turNear(6) ? 1 - kB('s') : 1, foe: e => hasT('e_f4') && e.fmT > S.t ? 1.2 : 1,
+  kill: () => { const P = S.p; P.ek = (P.ek || 0) + 1; if (hasT('e_t5')) P.nadeCd = Math.max(0, P.nadeCd - 1); if (hasT('e_s1') && P.ek % 5 === 0) P.reserve = Math.min(Math.max(GS.maxRes, GS.reserve), P.reserve + Math.ceil(GS.maxRes * 0.1)); if (hasT('e_s5') && P.ek % 10 === 0) P.nadeCd = 0; }, tick: dt => { const P = S.p; if (P.ulT > 0) P.ulT = Math.max(0, P.ulT - dt); } };
+// ================= Medic =================
+let dartV = null; function dartView() { if (dartV) return dartV; const B = new Bone(), b = (x, y, z, w, h, d, c, o, l) => B.add(new T.BoxGeometry(w, h, d), c, { x, y, z, ...o }, l); b(0, 0, 0, 0.05, 0.07, 0.26, 0xd8dee2); b(0, -0.09, 0.08, 0.045, 0.14, 0.06, 0x2f6a5a, { rx: -0.25 }); b(0, 0.045, -0.02, 0.03, 0.025, 0.2, 0x2f6a5a); B.add(new T.CylinderGeometry(0.014, 0.014, 0.2, 10), 0x3a4048, { y: 0.015, z: -0.22, rx: Math.PI / 2 }); B.add(new T.CylinderGeometry(0.03, 0.03, 0.1, 12), 0x5dff96, { y: 0.075, z: 0.03 }, true); B.add(new T.CylinderGeometry(0.034, 0.034, 0.02, 12), 0xd8dee2, { y: 0.13, z: 0.03 }); dartV = bakeG(B); dartV.traverse(o => { if (o.isMesh) o.castShadow = false; }); dartV.visible = false; gunScene.add(dartV); return dartV; }
+const healMe = (n, l, o = {}) => { const P = S.p; if (P.dead) return; P.hot_ = { r: n / l, t: l }; if (o.p) P.pepT = 6; if (o.r) { P.pepR = 6; P.pepV = o.r; } if (o.s) P.shield = Math.min(P.shMax, P.shield + o.s); SFX.heal(); };
+const poisonD = () => NR() * 0.95 * (hasT('m_x1') ? 1.4 : 1) * (hasT('m_kd2') ? 2 : 1) * (1 + kB('p')), poisonL = () => 5 + kB('t');
+function poison(e, k = 1) { if (!e || e.dead) return; const l = poisonL(); e.brn = { t: l, k: 0.3, d: poisonD() * k / (l / 0.4), g: 1 }; e.psT = S.t + l; e.psM = 1; if (hasT('m_x3')) e.psS = 1; const b = mid(e); spark(b.x, b.y, b.z, 0xb8ff3a, 10, 3, 2); if (hasT('m_x3')) strike(e, 0.01, 1); }
+function medDart() {
+  const P = S.p; if (!canAct()) return; if (P.dart) { medSelf(); return; } if (qUp() > 0) return; P.dart = 0.001; P.dlk = null; P.reloadT = 0; input.ads = input.adsToggle = false; play('wasp.draw', { bus: 'foley', g: 0.8 });
+}
+const dartPow = () => 55 * (hasT('m_d1') ? 1.5 : 1) * (hasT('m_kd2') ? 0.5 : 1) * (1 + kA('h')), dartO = () => ({ p: hasT('m_d3') ? 1 : 0, r: kA('r') || 0, s: kA('s') || 0 }), dartAway = () => { const P = S.p; P.dart = 0; P.dlk = null; P.swapT = 0.3; $('dartLk').hidden = true; if (dartV) dartV.visible = false; input.ads = false; };
+function medSelf() { const P = S.p; if (!qGo(9)) return; healMe(dartPow() * 0.75, 3, dartO()); spark(P.x, P.y + 1, P.z, 0x5dff96, 10, 2, 2); dartAway(); }
+function medFire() {   // the trigger, with the dart gun out
+  const P = S.p; if (P.dart < 0.25 || P.fdT > S.t) return; P.fdT = S.t + 0.3; cam.updateMatrixWorld(); const o = new T.Vector3(0.12, -0.12, -0.7).applyQuaternion(cam.quaternion).add(cam.position); let p = P.dlk, e = null, end;
+  if (!p) { const dir = cam.getWorldDirection(new T.Vector3()), T_ = [].concat(...enemies.map(q => q.hit)), h = bendShot(cam.position, dir, shotHit(cam.position, dir, 70, T_), T_, 70, 0.05); const far = h ? h.distance : 70; p = allyAt(0.07, far); e = !p && h && h.object.userData.enemy || null; end = h ? h.point : dir.clone().multiplyScalar(60).add(cam.position); }
+  if (!qGo(9)) { dartAway(); return; } if (p) end = new T.Vector3(p.x, p.y + 1.2, p.z); tracer(o, end, 0x5dff96); fxNet('t', [o.x, o.y, o.z, end.x, end.y, end.z]); play('wasp.quiet', { bus: 'sfx', g: 0.9, rate: 1.25 }); play('whoosh', { bus: 'sfx', g: 0.3, rate: 2.2 }); P.recoil += 0.02;
+  if (p) { allyHeal(p); if (hasT('m_d4')) { const n = [...NET.peers.values()].find(q => q !== p && q.a && Math.hypot(q.x - p.x, q.z - p.z) < 9); if (n) allyHeal(n); } } else if (e) { poison(e); if (kB('x')) clsBlast(e.x, e.y + 1, e.z, 3.6, kB('x'), '', 0xb8ff3a); const n = (hasT('m_d4') ? 1 : 0) + Math.round(kB('b')); if (n) for (const q of nearFoes(e, 8, n)) { jag(mid(e), mid(q), 0x6aff3a, null, q); poison(q); } showHit(false); } dartAway();
+}
+function allyHeal(p) { caOut({ k: 'heal', to: p.id, h: r2(dartPow()), o: dartO() }); spark(p.x, p.y + 1.2, p.z, 0x5dff96, 14, 3, 2); play('heal', { bus: 'ui', g: 0.5, rate: 1.2 }); cnt('healed'); if (hasT('m_t2')) { const P = S.p; P.hp = Math.min(P.hpMax, P.hp + dartPow() * 0.5); } }
+function allyAt(tol, far) { if (!NET.on) return null; const o = cam.position, d = cam.getWorldDirection(new T.Vector3()); let b = null, bs = tol; for (const p of NET.peers.values()) { if (!p.live || !p.a) continue; const x = p.x - o.x, y = p.y + 1.1 - o.y, z = p.z - o.z, D = Math.hypot(x, y, z); if (D > Math.min(60, far + 1.5)) continue; const a = Math.acos(Math.min(1, (x * d.x + y * d.y + z * d.z) / D)) - 0.5 / D; if (a < bs && (lineOfSight(o.x, o.y, o.z, p.x, p.y + 1.3, p.z) || lineOfSight(o.x, o.y, o.z, p.x, p.y + 0.6, p.z))) { bs = a; b = p; } } return b; }
+const meds = [], medGeo = () => { const B = new Bone(); B.add(new T.SphereGeometry(0.17, 14, 10), 0xd8dee2, {}).add(new T.CylinderGeometry(0.3, 0.3, 0.05, 18), 0x2f6a5a, {}).add(new T.TorusGeometry(0.3, 0.02, 6, 26), 0x5dff96, { rx: Math.PI / 2 }, true).add(new T.BoxGeometry(0.1, 0.03, 0.02), 0x5dff96, { y: 0.03, z: 0.17 }, true).add(new T.BoxGeometry(0.03, 0.1, 0.02), 0x5dff96, { y: 0.03, z: 0.17 }, true); return bakeG(B); };
+function medAdd(kit, by) { for (const m of meds) if ((m.by || '') === (by || '')) m.t = 0; const g = once('med', medGeo); scene.add(g); const q = by ? evPeer(by) : S.p; g.position.set(q.x, q.y + 2, q.z); const r = flatRing(0x5dff96, 1, 0.28); r.scale.setScalar(kit.R); scene.add(r); meds.push({ g, r, kit, by, t: kit.l, k: 0 }); }
+function medDrone() { const P = S.p; if (!canAct() || !eGo(32)) return; cnt('dome'); const kit = { h: r2(9 * (1 + kA('d')) * (hasT('m_kr1') ? 1 / 3 : 1) * (hasT('m_kr2') ? 2.5 : 1)), R: hasT('m_r1') ? 10 : 7, l: hasT('m_kr1') ? 9999 : 12 + (hasT('m_r2') ? 6 : 0), f: (hasT('m_r3') ? 'z' : '') + (hasT('m_r4') ? 's' : '') + (hasT('m_r5') ? 'a' : '') + (hasT('m_kr2') ? 'm' : '') }; medAdd(kit); caOut({ k: 'med', q: kit }); play('unfold', { bus: 'foley', g: 0.8, rate: 1.3 }); }
+const byMed = f => meds.some(m => { if (f && !m.kit.f.includes(f)) return false; if (m.kit.f.includes('m') && m.by) return false; const p = m.g.position; return Math.hypot(S.p.x - p.x, S.p.z - p.z) < m.kit.R; });
+function medTick(dt) {
+  const P = S.p; for (const m of meds) { m.t -= dt; const q = m.by ? evPeer(m.by) : P; if (!q || m.by && !q.ok) { if (m.by) m.t = Math.min(m.t, 0); } else { const p = m.g.position, a = S.t * 0.9; p.x += (q.x + Math.cos(a) * 0.9 - p.x) * Math.min(1, dt * 3); p.z += (q.z + Math.sin(a) * 0.9 - p.z) * Math.min(1, dt * 3); p.y += (q.y + 2.1 + Math.sin(S.t * 2.3) * 0.12 - p.y) * Math.min(1, dt * 4); m.g.rotation.y += dt * 2; m.r.position.set(p.x, groundAt(p.x, p.z, q.y + 0.4) + 0.07, p.z); m.r.material.opacity = 0.16 + 0.08 * Math.sin(S.t * 4);
+      if (!P.dead && !P.downed && !(m.by && m.kit.f.includes('m')) && Math.hypot(P.x - p.x, P.z - p.z) < m.kit.R) { if (P.hp < P.hpMax) { P.hp = Math.min(P.hpMax, P.hp + m.kit.h * dt); P.lagHp = Math.max(P.lagHp, P.hp); } if (m.kit.f.includes('s')) P.shield = Math.min(P.shMax, P.shield + 10 * dt); }
+      if (!m.by && m.kit.f.includes('z') && (m.k -= dt) <= 0) { m.k = 1; const e = enemies.filter(o => !o.dead && Math.hypot(o.x - p.x, o.z - p.z) < 13 && lineOfSight(p.x, p.y, p.z, o.x, o.y + 1, o.z)).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; if (e) zap(p, e, NR() * 0.24); } } if (m.t <= 0) { scene.remove(m.g, m.r); m.done = 1; } }
+  for (let i = meds.length - 1; i >= 0; i--) if (meds[i].done) meds.splice(i, 1);
+}
+const scOn = (l, f) => { const P = S.p; if (P.dead) return; P.scT = l; P.scD = f.includes('d'); P.hp = Math.max(P.hp, P.hpMax); P.lagHp = P.hp; if (f.includes('s')) P.shield = P.shMax; SFX.heal(); };
+function medChance() { const P = S.p; if (!S.running || P.dead || P.aboard || !ultGo()) return; const l = ultLen(8 + (hasT('m_c1') ? 4 : 0)), f = (hasT('m_c3') ? 'd' : '') + (hasT('m_c4') ? 's' : ''), R = hasT('m_c2') ? 1e4 : 40; P.ulT = P.ulM = l; scOn(l, f); banner('Second Chance', '', 1.4); ringFx(P.x, P.y, P.z, 16, 0xff8ab0, 0.8); play('heal', { bus: 'ui', g: 1, rate: 0.8 }); if (NET.on) for (const p of NET.peers.values()) if (p.live && Math.hypot(p.x - P.x, p.z - P.z) < R) { if (p.dn) { netSend({ t: 'rev', to: p.id, n: callsign }); cnt('rev'); } caOut({ k: 'sc', to: p.id, l: r2(l), f }); } if (hasT('m_c5')) clsBlast(P.x, P.y + 0.8, P.z, 8, 2, '', 0xff8ab0); }
+AB.med = { q: medDart, e: medDrone, f: medChance, tag: ['DART', 'DRONE', 'ULT'],
+  ic: ['<path d="M3 9h13v5H9l-1 7H4l1-7H3z" fill="currentColor"/><path d="M16 11.500h6M9 5h4v4H9z" stroke="currentColor" stroke-width="2" fill="currentColor"/>', '<circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M1 8h6M17 8h6M4 8v4M20 8v4M4 12h16M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" fill="none"/>', '<path d="M12 21 3 12a5.500 5.500 0 0 1 9-6 5.500 5.500 0 0 1 9 6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.500 8h3v3h3v3h-3v3h-3v-3h-3v-3h3z" fill="currentColor"/>'],
+  noAds: () => S.p.dart > 0, noGun: () => S.p.dart > 0, fire: () => { if (!(S.p.dart > 0)) return false; medFire(); return true; }, foe: e => hasT('m_x4') && e.psT > S.t ? 1.18 : 1,
+  hits: H => { if (hasT('m_x5')) for (const [e] of H) if (!e.dead && Math.random() < 0.1) poison(e, 0.5); },
+  tick: dt => {
+    const P = S.p, V = dartView(); if (P.ulT > 0) P.ulT = Math.max(0, P.ulT - dt); if (hasT('m_t4') && P.sinceHit > 5 && P.hp > 0 && P.hp < P.hpMax && !P.downed) P.hp = Math.min(P.hpMax, P.hp + 2 * dt); if (P.dart > 0 && (P.dead || P.downed)) dartAway();
+    for (const e of enemies) if (e.psM && e.dead) { e.psM = 0; if (e.psT > S.t - 0.6) { if (hasT('m_d5')) { P.nadeCd = 0; } if (hasT('m_x2')) for (const q of nearFoes(e, 8, 2)) { jag(mid(e), mid(q), 0x6aff3a, null, q); poison(q, 0.8); } if (hasT('m_kx1')) clsBlast(e.x, e.y + 0.8, e.z, 4.5, 0.8, '', 0xb8ff3a); } } if (kB('l')) { let n = 0; for (const e of enemies) if (e.brn && e.brn.g && !e.brn.by) n += e.brn.d / 0.4 * dt; if (n && P.hp > 0 && !P.downed) P.hp = Math.min(P.hpMax, P.hp + Math.min(20 * dt, n * kB('l') / Math.max(1, abil() * 0.4))); }
+    V.visible = P.dart > 0; const L = $('dartLk'); if (!V.visible) { if (!L.hidden) L.hidden = true; return; } P.dart = Math.min(1, P.dart + dt * 4); const k = easeIO(P.dart); V.position.set(0.17, -0.17 - 0.25 * (1 - k) + Math.sin(P.bob) * 0.006, -0.46 + P.recoil * 0.4); V.rotation.set(-0.5 * (1 - k) + P.recoil, 0.06, 0);
+    // right-click holds on to whoever you are looking at, for as long as you can see them
+    const want = input.ads || input.adsToggle; if (P.dlk) { const p = P.dlk, o = cam.position; if (!p.live || !p.a || !want) P.dlk = null; else if (!lineOfSight(o.x, o.y, o.z, p.x, p.y + 1.3, p.z) && !lineOfSight(o.x, o.y, o.z, p.x, p.y + 0.6, p.z)) { P.dlB = (P.dlB || 0) + dt; if (P.dlB > 0.15) { P.dlk = null; SFX.tick(); } } else P.dlB = 0; } if (!P.dlk && want) { const p = allyAt(0.16, 60); if (p) { P.dlk = p; P.dlB = 0; play('ui.click', { bus: 'ui', g: 0.7, rate: 1.4 }); } }
+    const see = P.dlk || allyAt(0.07, 60); L.hidden = !see; if (see) { _ta.set(see.x, see.y + 1.1, see.z).project(cam); L.className = P.dlk ? 'on' : ''; L.style.left = ((_ta.x * 0.5 + 0.5) * 100).toFixed(2) + '%'; L.style.top = ((-_ta.y * 0.5 + 0.5) * 100).toFixed(2) + '%'; if (_ta.z > 1) L.hidden = true; }
+  }, reset: () => { if (dartV) dartV.visible = false; $('dartLk').hidden = true; } };
+// ================= for everybody =================
+function clsWorld(dt) {   // whatever anybody in the squad has put down, and what their medic has done to you
+  const P = S.p; supTick(dt); dropTick(dt); turTick(dt); fenceTick(dt); medTick(dt); if (P.gunK > 0) P.gunK = Math.max(0, P.gunK - dt);
+  if (P.hot_) { P.hot_.t -= dt; if (!P.dead && !P.downed) { P.hp = Math.min(P.hpMax, P.hp + P.hot_.r * dt); P.lagHp = Math.max(P.lagHp, P.hp); } if (P.hot_.t <= 0) P.hot_ = null; } for (const k of ['pepT', 'pepR', 'scT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt); { const n = P.ulT > 0 || P.scT > 0 ? prog.cls === 'cou' && P.ulT > 0 ? 'cou' : P.scT > 0 ? 'med' : '' : ''; if (clsWorld.f !== n) { clsWorld.f = n; $('ultFx').className = n; } }
+}
+const allDmg = () => { const P = S.p; return (bySup('d') ? 1.15 : 1) * (P.pepT > 0 ? 1.2 : 1) * (P.scT > 0 && P.scD ? 1.25 : 1); }, allHurt = () => (bySup('a') ? 0.75 : 1) * (byMed('a') ? 0.8 : 1), allRate = () => S.p.pepR > 0 ? 1 - S.p.pepV : 1;
+function clsClear() { for (const c in AB) if (AB[c].reset) AB[c].reset(); for (const L of [sups, turs, fences, drops, meds]) { for (const q of L) scene.remove(q.g, ...(q.r ? [q.r] : [])); L.length = 0; } if (clsWorld.f) { clsWorld.f = ''; $('ultFx').className = ''; } abIcons.k = ''; }
+function caIn(m) {
+  if (!S || !S.running) return; const by = m.from, n = (v, a, b, d = 0) => Math.max(a, Math.min(b, Number.isFinite(+v) ? +v : d)), x = n(m.x, -999, 9999), y = n(m.y, -99, 199), z = n(m.z, -9999, 9999);
+  if (m.k === 'bl') { const r = n(m.r, 1, 12), k = n(m.m, 0, 9); boomFx(x, y, z, r / 5, m.c ? m.c & 0xffffff : 0); if (isAuth()) applyBlast(x, y, z, by, { r, k, f: '' }); }
+  else if (m.k === 'sup') supAdd(x, y, z, String(m.f || '').slice(0, 8), n(m.l, 1, 60, 20), by); else if (m.k === 'pd') { const r = n(m.r, 1, 14); pileFx(x, y, z, +m.a || 0, r, !!m.o); if (isAuth()) pileHit(x, y, z, +m.a || 0, r, n(m.m, 0, 9), !!m.o, by); }
+  else if (m.k === 'tur' && m.q) { const q = m.q; turAdd(x, y, z, { d: 0, r: n(q.r, 0.05, 2, 0.17), R: n(q.R, 5, 50, 22), f: String(q.f || 'e').slice(0, 8), l: n(q.l, 1, 90, 20), x: q.x > 2 ? 3 : 0 }, by); } else if (m.k === 'fen' && Array.isArray(m.L)) fenceAdd(m.L.slice(0, 4).map(p => p.map(Number)), n(m.l, 1, 60, 14), 0, '', by);
+  else if (m.k === 'med' && m.q) medAdd({ h: n(m.q.h, 0, 80), R: n(m.q.R, 2, 14, 7), l: n(m.q.l, 1, 9999, 12), f: String(m.q.f || '').slice(0, 6) }, by); else if (m.k === 'heal' && m.to === NET.id) healMe(n(m.h, 0, 400), 3, { p: m.o && m.o.p, r: n(m.o && m.o.r, 0, 0.5), s: n(m.o && m.o.s, 0, 150) }); else if (m.k === 'sc' && m.to === NET.id) scOn(n(m.l, 1, 20, 8), String(m.f || ''));
+  else if (m.k === 'oxd') { const g = oxModel(); g.position.set(x, y + 70, z); g.rotation.y = (+m.a || 0) + Math.PI; scene.add(g); const t0 = S.t, go = () => { const k = (S.t - t0) / 0.95; if (k >= 1 || !S.running) { scene.remove(g); return; } g.position.y = y + 70 * (1 - k * k); requestAnimationFrame(go); }; go(); }
+}
 // ================= starting over at a hundred =================
 // Level and talents go back to nothing. Gear, ship, credits, exotics and licences stay where they are: gear is its own climb
 const PFINS = [['Second Skin', [0x2f6fb0, 0x10202e, 0xffffff, 0x7fc4ff], 4], ['Verdigris', [0x2f9a7a, 0x3a2a1a, 0xe0a850, 0x7ad8b8], 3], ['Nightshade', [0x5a2f9a, 0x14101e, 0xff7ae0, 0x9a6ae0], 1], ['Gilt', [0xd8a020, 0x2a1c0a, 0xfff0b0, 0xffd860], 0], ['Rosewater', [0xd85a8a, 0x2a1420, 0xffe0ea, 0xff9ac0], 5], ['Undertow', [0x1a8a9a, 0x0a1c24, 0x9affff, 0x3ad0d8], 4], ['Bone China', [0xe8e4d8, 0x2a2c34, 0x3a7ae0, 0xffffff], 5], ['Blackout', [0x16181e, 0x08090c, 0xff3a2a, 0x2a2e38], 2], ['Wildfire', [0xf0501a, 0x2a0c08, 0xffe04a, 0xff9a2a], 1], ['Last Light', [0xffd070, 0x3a1a5a, 0xffffff, 0xff7ab0], 4]];
 const pfin = n => { if (n > 100) { const f = SFINS[n - 101]; return f ? { id: 910000 + n, c: f[1], pat: f[2], n: f[0] } : null; } const q = PFINS[Math.min(PFINS.length, n) - 1]; return q ? { id: 900000 + n, c: q[1], pat: q[2], n: q[0] } : null; }, prT = () => prog.pr ? `Prestige ${prog.pr} · ` : '';
 function prestige() {
-  if (prog.level < MAX_LEVEL) return; prog.pr = (prog.pr | 0) + 1; prog.level = 1; prog.xp = 0; prog.tree = { n: [], s: {}, b: 0 }; TS = new Set(); cnt('pres'); tv.sel = null; saveProg(); applyLoadout(); updateXpBar(); updateTalBar(); shipDress(); if (tv.E) { tSum(); tPaint(); }
+  if (prog.level < MAX_LEVEL) return; prog.pr = (prog.pr | 0) + 1; prog.level = 1; prog.xp = 0; prog.tree = { n: [], s: {}, b: 0 }; TS = new Set(); TA = new Set(); cnt('pres'); tv.sel = null; saveProg(); applyLoadout(); updateXpBar(); updateTalBar(); shipDress(); if (tv.E) { tSum(); tPaint(); }
   lootMoment(4, 0, -900, 0); play('cash.big', { bus: 'ui', g: 0.8 }); const f = PFINS[Math.min(PFINS.length, prAll()) - 1]; toast_(`Prestige ${prog.pr}. ${prAll() <= PFINS.length ? `The ${f[0]} finish is yours, at the workbench.` : 'There is nothing left to prove. You did it anyway.'}`);
 }
 function profInit() {
@@ -7030,7 +7375,7 @@ function profInit() {
   if (!prog.rep) { prog.rep = {}; for (const [k, q] of Object.entries(prog.ws || {})) if (q && q.w > 0) prog.rep[k] = q.w * 35; delete prog.ws; }   // waves held before standing existed count towards it
   if (!prog.mat) prog.mat = [0, 0, 0];
   if (prog.xv !== 2) { prog.xp = Math.round(Math.min(1, (prog.xp || 0) / (prog.xv ? xpFull : xpOld)(prog.level)) * xpNeed(prog.level)); prog.xv = 2; }   // same place on the bar as before XP became money
-  if (!CLASSES.some(c => c.id === prog.cls)) prog.cls = 'van'; if (!prog.cl) prog.cl = {};
+  if (!CLASSES.some(c => c.id === prog.cls)) prog.cls = 'van'; if (!prog.cl) prog.cl = {}; if (treeFor !== prog.cls) { treeBuild(); if (tv.E) tBuild(); }
   treeSync(); if (gearRdy) gearFix();
 }
 profInit();
@@ -7162,7 +7507,65 @@ const KSLOTS = ['kita', 'kitb'], ROLLK = [1, 2, 3, 6, 7, 8], isKit = it => it.k 
 const kitCls = () => { const L = CLASSES.filter(c => c.live && KITS[c.id] && c.id !== prog.cls); return !KITS[prog.cls] || L.length && Math.random() < 0.12 ? (L[Math.random() * L.length | 0] || CLASSES[0]).id : prog.cls; };
 const kitDup = it => prog.gear.it.some(o => o !== it && o.k === it.k && o.c === it.c && o.b === it.b && !o.e && (o.r > it.r || o.r === it.r && (isEq(o) || o.i < it.i)));   // a better one of the same is already here
 const worth_ = it => isKit(it) ? bestLvl() - 4 + it.r * 5 : glv(it);
-const hasDome = () => hasT('s1') || !!PK.core;
+const hasDome = () => prog.cls === 'van' && (hasT('s1') || !!PK.core);
+Object.assign(KITN, { cou: ['Grappling hook', 'Running shoes', 'Hook', 'Shoes'], hau: ['Ox weapons', 'Ox parts', 'Weapons', 'Parts'], eng: ['Tools', 'Turret parts', 'Tools', 'Parts'], med: ['Syringes', 'Vials', 'Syringes', 'Vials'] });
+const secs = v => fx1(v) + ' seconds';
+Object.assign(KITS, {
+  cou: [[
+    { n: 'Twin Reel', L: 'Plan B', f: '2', lo: 0.05, x: [1.6, 1.45, 1.3, 1.15, 1], d: v => `Holds a second line. The spare takes ${pc(v)} of the usual time to come back.` },
+    { n: 'Barbed Hook', L: 'Catch of the Day', f: 'b', x: [0.6, 0.8, 1.05, 1.4, 1.9], d: v => `Whoever you hook takes ${pc(v)} of a grenade.` },
+    { n: 'Crash Line', L: 'Hard Landing Gear', f: 's', x: [0.6, 0.8, 1.05, 1.4, 1.9], d: v => `Getting where the line takes you sets off a blast worth ${pc(v)} of a grenade.` },
+    { n: 'Long Spool', L: 'Long Way Round', f: 'r', x: [6, 8, 11, 15, 20], d: v => `The line reaches ${Math.round(v)} metres further and pulls a third faster.` },
+    { n: 'Loaded Spring', L: 'Off the Leash', f: 'q', x: [0.12, 0.16, 0.21, 0.27, 0.35], d: v => `You fire ${pc(v)} faster for 4 seconds after letting go of the line.` },
+    { n: 'Rubber Line', L: 'Bounce Back', f: 'a', x: [0.15, 0.2, 0.27, 0.35, 0.45], d: v => `Take ${pc(v)} less damage while the line is out and for 3 seconds after.` }
+  ], [
+    { n: 'Third Soles', L: 'Three Left Feet', f: 'j', x: [0.7, 0.8, 0.9, 1, 1.15], d: v => `One more jump in the air, ${pc(v)} as high as the last.` },
+    { n: 'Grip Soles', L: 'Wall to Wall', f: 'w', x: [0.4, 0.55, 0.75, 1, 1.4], d: v => `You can run along a wall for ${pc(v)} longer.` },
+    { n: 'Slick Soles', L: 'Wet Floor', f: 'k', x: [0.4, 0.55, 0.75, 1, 1.35], d: v => `Sliding into people knocks them down for ${pc(v)} of a grenade.` },
+    { n: 'Track Soles', L: 'Personal Best', f: 'm', x: [0.05, 0.07, 0.09, 0.12, 0.16], d: v => `You move ${pc(v)} faster.` },
+    { n: 'Charged Soles', L: 'Static Cling', f: 'c', x: [2, 3, 4, 5.5, 8], d: v => `Running charges your shield: ${fx1(v)} a second, whatever has just hit you.` },
+    { n: 'Loader Soles', L: 'Hands Free', f: 'l', x: [0.05, 0.07, 0.1, 0.13, 0.18], d: v => `Running loads your gun: ${pc(v)} of the magazine a second.` }
+  ]],
+  hau: [[
+    { n: 'Belt Cannon', L: 'Overtime Pay', f: 'c', x: [0.12, 0.18, 0.26, 0.36, 0.5], d: v => `The Ox's cannon hits ${pc(v)} harder.` },
+    { n: 'Rocket Pods', L: 'Fragile', f: 'r', x: [0.2, 0.28, 0.38, 0.5, 0.7], d: v => `The Ox's rockets hit ${pc(v)} harder.` },
+    { n: 'Flat-Pack Beacon', L: 'Some Assembly', f: '2', lo: 0.05, x: [1.6, 1.45, 1.3, 1.15, 1], d: v => `Holds a second beacon. The spare takes ${pc(v)} of the usual time to come back.` },
+    { n: 'Heavy Container', L: 'Return Freight', f: 'k', x: [0.2, 0.3, 0.42, 0.58, 0.8], d: v => `Whatever you call down hits ${pc(v)} harder.` },
+    { n: 'Pile Head', L: 'Foundations', f: 'p', x: [0.25, 0.35, 0.5, 0.7, 1], d: v => `Pile Driver hits ${pc(v)} harder and further.` }
+  ], [
+    { n: 'Ox Plating', L: 'Bull Bar', f: 'h', x: [0.15, 0.22, 0.3, 0.42, 0.6], d: v => `The Ox can take ${pc(v)} more.` },
+    { n: 'Ox Battery', L: 'All Nighter', f: 't', x: [3, 4, 5.5, 7.5, 10], d: v => `The Ox runs for ${secs(v)} longer.` },
+    { n: 'Arm Plate', L: 'Talk to the Hand', f: 's', x: [0.2, 0.3, 0.42, 0.58, 0.8], d: v => `Your arm shield can take ${pc(v)} more.` },
+    { n: 'Winch', L: 'Quick Lift', f: 'e', x: [0.12, 0.17, 0.23, 0.31, 0.42], d: v => `Pile Driver recharges ${pc(v)} sooner.` },
+    { n: 'Dispatcher', L: 'Priority Mail', f: 'u', x: [0.1, 0.14, 0.18, 0.24, 0.32], d: v => `The Ox needs ${pc(v)} less damage to call.` }
+  ]],
+  eng: [[
+    { n: 'Rivet Driver', L: 'Measure Twice', f: 'd', x: [0.12, 0.18, 0.26, 0.36, 0.5], d: v => `Turrets hit ${pc(v)} harder.` },
+    { n: 'Folding Kit', L: 'Two for One', f: '2', lo: 0.05, x: [1.7, 1.55, 1.4, 1.25, 1.1], d: v => `Holds a second turret. The spare takes ${pc(v)} of the usual time to come back.` },
+    { n: 'Wire Spool', L: 'Extension Lead', f: 'w', x: [0.2, 0.3, 0.42, 0.58, 0.8], d: v => `The Arc Fence hits ${pc(v)} harder.` },
+    { n: 'Blowtorch', L: 'House Fire', f: 'b', x: [0.1, 0.14, 0.18, 0.24, 0.32], d: v => `One turret round in five sets its target alight for ${pc(v)} of a grenade.` },
+    { n: 'Multimeter', L: 'Within Tolerance', f: 'm', x: [0.1, 0.14, 0.18, 0.24, 0.32], d: v => `You deal ${pc(v)} more weapon damage within 10 metres of a turret.` }
+  ], [
+    { n: 'Turret Battery', L: 'Night Shift', f: 't', x: [4, 6, 8, 11, 15], d: v => `Turrets last ${secs(v)} longer.` },
+    { n: 'Turret Feed', L: 'Chatterbox', f: 'r', x: [0.1, 0.15, 0.21, 0.29, 0.4], d: v => `Turrets fire ${pc(v)} faster.` },
+    { n: 'Turret Shield', L: 'Behind Me', f: 's', x: [0.12, 0.16, 0.21, 0.28, 0.38], d: v => `Take ${pc(v)} less damage within 6 metres of a turret.` },
+    { n: 'Turret Charge', L: 'Planned Obsolescence', f: 'x', x: [0.8, 1.1, 1.5, 2, 2.8], d: v => `Turrets explode when they stop, for ${pc(v)} of a grenade.` },
+    { n: 'Fence Capacitor', L: 'Keep Off', f: 'f', x: [3, 4, 5.5, 7.5, 10], d: v => `The Arc Fence stays up ${secs(v)} longer.` }
+  ]],
+  med: [[
+    { n: 'Wide Bore Syringe', L: 'This May Sting', f: 'h', x: [0.2, 0.28, 0.38, 0.5, 0.7], d: v => `Darts heal ${pc(v)} more.` },
+    { n: 'Twin Syringe', L: 'Twice Daily', f: '2', lo: 0.05, x: [1.6, 1.45, 1.3, 1.15, 1], d: v => `Holds a second dart. The spare takes ${pc(v)} of the usual time to come back.` },
+    { n: 'Stimulant', L: 'Black Coffee', f: 'r', x: [0.1, 0.14, 0.18, 0.24, 0.32], d: v => `Whoever you heal with a dart fires ${pc(v)} faster for 6 seconds.` },
+    { n: 'Booster', L: 'Second Opinion Pending', f: 's', x: [15, 22, 30, 42, 60], d: v => `Darts give ${Math.round(v)} shield as well.` },
+    { n: 'Drone Reservoir', L: 'House Rounds', f: 'd', x: [0.2, 0.28, 0.38, 0.5, 0.7], d: v => `The drone heals ${pc(v)} more.` }
+  ], [
+    { n: 'Nerve Vial', L: 'Nothing Personal', f: 'p', x: [0.2, 0.3, 0.42, 0.58, 0.8], d: v => `Poison hits ${pc(v)} harder.` },
+    { n: 'Slow Vial', L: 'Take It Easy', f: 't', x: [2, 3, 4, 5.5, 7.5], d: v => `Poison lasts ${secs(v)} longer.` },
+    { n: 'Volatile Vial', L: 'Do Not Shake', f: 'x', x: [0.4, 0.55, 0.75, 1, 1.4], d: v => `A poison dart bursts where it lands, for ${pc(v)} of a grenade.` },
+    { n: 'Leech Vial', L: 'House Red', f: 'l', x: [0.03, 0.04, 0.055, 0.075, 0.1], d: v => `${pc(v)} of what your poison does comes back to you as health.` },
+    { n: 'Bloom Vial', L: 'Going Around', f: 'b', x: [1, 1, 2, 2, 3], d: v => `A poison dart spreads to ${Math.round(v)} more ${Math.round(v) === 1 ? 'enemy' : 'enemies'} close by.` }
+  ]]
+});
 // helmets and gloves came off in 0.34: what was in those slots carries on as armour and boots, with whatever it could do
 
 function gearFix() {
@@ -7175,8 +7578,8 @@ const GBASE = [null, ['Lattice Cell', 'Mirror Cell', 'Bulwark Cell'], ['Weave Ve
 const AFF = {   // label, prefix, size of a common roll, how it reads
   dmg: ['damage', 'Savage', 0.04], rate: ['fire rate', 'Restless', 0.055], mag: ['magazine', 'Deep', 0.13], reload: ['reload speed', 'Slick', 0.08], recoil: ['recoil', 'Level', 0.11, -1], crit: ['headshot damage', 'Cold-eyed', 0.09],
   sh: ['shield', 'Thick', 0], shRate: ['shield recharge', 'Eager', 0.14], shDelay: ['recharge delay', 'Ready', 0.35, 's'], hp: ['hull', 'Stout', 0], dr: ['damage taken', 'Stubborn', 0.03, -1], mv: ['move speed', 'Fleet', 0.028],
-  cr: ['credits', 'Greedy', 0.03], xp: ['XP from credits', 'Studious', 0.07], luck: ['rare gear chance', 'Lucky', 0.12], nade: ['launcher cooldown', 'Loud', 0.07, -1], res: ['spare ammo', 'Hoarding', 0.11],
-  dcd: ['dome cooldown', 'Quick', 0.06, -1], ab: ['ability damage', 'Heavy', 0.06], br: ['blast size', 'Wide', 0.06], dz: ['dome size', 'Broad', 0.06]
+  cr: ['credits', 'Greedy', 0.03], xp: ['XP from credits', 'Studious', 0.07], luck: ['rare gear chance', 'Lucky', 0.12], nade: ['Q cooldown', 'Loud', 0.07, -1], res: ['spare ammo', 'Hoarding', 0.11],
+  dcd: ['E cooldown', 'Quick', 0.06, -1], vcd: ['F charge', 'Restless', 0.05], ab: ['ability damage', 'Heavy', 0.06], br: ['blast size', 'Wide', 0.06], dz: ['dome size', 'Broad', 0.06]
 };
 const ELEM = { burn: ['Incendiary', 'Sets targets on fire', '#f0693f'], shock: ['Arc', 'Every fourth hit jumps to two more targets', '#9be4e6'], chill: ['Cryo', 'Slows whatever it hits', '#8fc4ff'] };
 const LEG = {
@@ -7216,7 +7619,7 @@ function gearOf(it) {
     if (it.k === 4) { main = 'crit'; st.crit = [0.05, 0.09, 0.15, 0.22, 0.3][r] * q + up * 0.015; pool = ['dr', 'shRate', 'nade', 'xp', 'luck']; }
     if (it.k === 5) { main = 'reload'; st.reload = [0.04, 0.07, 0.11, 0.16, 0.22][r] * q + up * 0.01; pool = ['mag', 'recoil', 'rate', 'dmg', 'nade']; }
     if (it.k === 6) { main = 'mv'; st.mv = [0.02, 0.035, 0.05, 0.07, 0.09][r] * q + up * 0.005; pool = ['dr', 'res', 'shDelay', 'shRate']; if (it.z) pool.push('reload'); }
-    if (it.k > 6) { const X = (KITS[it.c] || KITS.van)[it.k - 7], K_ = X[it.b % X.length]; g.type = (KITN[it.c] || KITN.van)[it.k - 7]; g.base = K_.n; const v = K_.lo ? K_.x[r] - K_.lo * up : K_.x[r] * (1 + 0.06 * up); g.kit = { f: K_.f, q: v, n: K_.n, L: K_.L, d: K_.d(v) }; pool = ['nade', 'dcd', 'ab', 'br', 'dz']; }
+    if (it.k > 6) { const X = (KITS[it.c] || KITS.van)[it.k - 7], K_ = X[it.b % X.length]; g.type = (KITN[it.c] || KITN.van)[it.k - 7]; g.base = K_.n; const v = K_.lo ? K_.x[r] - K_.lo * up : K_.x[r] * (1 + 0.06 * up); g.kit = { f: K_.f, q: v, n: K_.n, L: K_.L, d: K_.d(v) }; pool = (it.c || 'van') === 'van' ? ['nade', 'dcd', 'ab', 'br', 'dz'] : ['nade', 'dcd', 'ab', 'vcd', 'mv']; }
   }
   const picks = []; for (let n = [0, 1, 2, 3, 3][r]; n > 0; n--) { const a = pool.splice(R() * pool.length | 0, 1)[0]; st[a] = AFF[a][2] * rf * (0.8 + R() * 0.45); picks.push(a); }
   if (r === 4 && g.kit) g.name = g.kit.L; else if (r === 4) { const l2 = it.k && it.z ? [...LEG[g.slot], ...(LEG[g.slot + '2'] || [])] : LEG[g.slot], q_ = R(), L = it.lg ? Object.values(LEG).flat().find(q => Array.isArray(q) && q[0] === it.lg) : it.k ? l2[q_ * l2.length | 0] : LEG[g.gun]; g.leg = L[0]; g.name = L[1]; g.legT = L[2]; }
@@ -7344,7 +7747,7 @@ function addLava(x, y, z, d, r = 1.5, life = 4) {
   lavas.push({ m, x, y, z, d, r, t: life, k: 0 }); const mine = lavas.filter(q => q.d > 0); if (mine.length > 9) mine[0].t = Math.min(mine[0].t, 0.2); if (d > 0) fxNet('l', [x, y, z, r, life]); play('ignite', { at: { x, y, z }, g: 0.3, ref: 6, max: 40, cap: 2 });
 }
 function addWell(x, y, z) { const m = flatRing(0xb48bff, 1); m.position.set(x, y + 0.1, z); scene.add(m); wells.push({ m, x, y, z, t: 1.8 }); }
-function fxIn(m) { const p = (Array.isArray(m.p) ? m.p : []).map(v => +v || 0); if (!S || !S.running) return; if (m.k === 'l') addLava(p[0], p[1], p[2], 0, Math.min(3, p[3] || 1.5), Math.min(5, p[4] || 4)); else if (m.k === 'z') jag(new T.Vector3(p[0], p[1], p[2]), new T.Vector3(p[3], p[4], p[5]), undefined, null, enemies.find(e => !e.dead && Math.hypot(e.x - p[3], e.z - p[5]) < 1.4)); else if (m.k === 'w') addWell(p[0], p[1], p[2]); }
+function fxIn(m) { const p = (Array.isArray(m.p) ? m.p : []).map(v => +v || 0); if (!S || !S.running) return; if (m.k === 'l') addLava(p[0], p[1], p[2], 0, Math.min(3, p[3] || 1.5), Math.min(5, p[4] || 4)); else if (m.k === 'z') jag(new T.Vector3(p[0], p[1], p[2]), new T.Vector3(p[3], p[4], p[5]), undefined, null, enemies.find(e => !e.dead && Math.hypot(e.x - p[3], e.z - p[5]) < 1.4)); else if (m.k === 'w') addWell(p[0], p[1], p[2]); else if (m.k === 'r') ringFx(p[0], p[1], p[2], Math.min(12, p[3] || 3), 0x7a6aff, 0.45); else if (m.k === 't') tracer(new T.Vector3(p[0], p[1], p[2]), new T.Vector3(p[3], p[4], p[5]), 0xffc060); }
 function clearFx2() { exClear(); for (const L of [lavas, wells, sparks_, zaps]) { for (const q of L) scene.remove(q.m); L.length = 0; } for (const h of halos) scene.remove(h.m, h.n); halos.length = 0; later.length = 0; if (droneM) { scene.remove(droneM); droneM = null; } }
 // called for every shot, with where it landed first and whom it hit
 function fxShot(hits, wall, emptied) {
@@ -7571,7 +7974,7 @@ function exHurt(s, h, fx, fz) {
 function exSave() {   // true when you should have gone down and didn't
   const P = S.p; if (!exW('phoenix') || P.phT > S.t) return false; P.phT = S.t + 180 / exK(); P.hp = P.lagHp = P.hpMax / 2; P.shield = P.shMax / 2; burst(P.x, P.y + 0.8, P.z, 9, 400 * exA()); for (const e of enemies) if (!e.dead && Math.hypot(e.x - P.x, e.z - P.z) < 9) exStag(e); addShake(0.8); banner('Not Today', 'Back in three minutes', 2.2); SFX.recharge(); return true;
 }
-function exSwap() { const P = S.p; if (!exW('quick')) return; const w = Object.keys(P.store || {}).find(k => k !== curW), q = w && P.store[w]; if (q) { const n = Math.min((q.max || WSTATS[w].mag) - q.mag, q.reserve); if (n > 0) { q.mag += n; q.reserve -= n; } } P.qkT = 3 * exK(); }
+function exSwap() { const P = S.p; if (hasT('c_p3')) { const w = Object.keys(P.store || {}).find(k => k !== curW), q = w && P.store[w]; if (q) { const n = Math.min(Math.ceil(WSTATS[w].mag / 3), Math.max(0, WSTATS[w].mag - q.mag), q.reserve); q.mag += n; q.reserve -= n; } } if (hasT('c_p2')) setTimeout(() => { if (S && S.p.swapT > 0) S.p.swapT *= 0.5; }, 0); if (!exW('quick')) return; const w = Object.keys(P.store || {}).find(k => k !== curW), q = w && P.store[w]; if (q) { const n = Math.min((q.max || WSTATS[w].mag) - q.mag, q.reserve); if (n > 0) { q.mag += n; q.reserve -= n; } } P.qkT = 3 * exK(); }
 function exTick(dt) {
   const P = S.p, ok = S.running && !P.dead && !P.downed && !P.aboard && mode === 'game', v = Math.hypot(P.x - (P.ex0 ?? P.x), P.z - (P.ez0 ?? P.z)) / Math.max(dt, 0.001); P.ex0 = P.x; P.ez0 = P.z;
   P.hum = exG('hum') && input.fire && P.mag > 0 && P.reloadT <= 0 ? Math.min(1, (P.hum || 0) + dt * 0.4) : Math.max(0, (P.hum || 0) - dt * 1.6); if (P.qkT > 0) P.qkT -= dt; P.stT = v < 0.4 && P.onGround ? (P.stT || 0) + dt : 0; if (P.reloadT > 0 && exW('live')) P.lvW = 1;
@@ -7605,6 +8008,7 @@ const GSPR = { gun: ['..............', '...........22.', '.#############', '.#22
   helmet: ['...#####...', '..#22####..', '.#22######.', '.#2#######.', '.#########.', '.#3333333#.', '.#32333333.', '.##33333##.', '..###.###..', '...##.##...'],
   gloves: ['.....#.#....', '...#.#.#.#..', '...#2#2#2#..', '...#2#2#2#..', '.#.#######..', '.##2######..', '..#2#####3..', '...######3..', '....####3...', '....#33#....', '....####....'],
   van7: ['.........##.', '........#22#', '.......#2##3', '......#2##3.', '..##.#2##3..', '.#22#2##3...', '.#2####3....', '..#####.....', '.#33.##.....', '.##...#.....'], van8: ['....###....', '..##222##..', '.#22###22#.', '.#2#...#3#.', '#2#.222.#3#', '#2#.222.#3#', '#2#.222.#3#', '.#2#...#3#.', '.#33###33#.', '..##333##..', '....###....'],
+  cou7: ['..###.......', '.#222#......', '#2#.#2#.....', '#2#..#......', '.#2#........', '..#2#.......', '...#2#......', '....#2##....', '.....#22#...', '......#33#..', '.......##...'], cou8: ['..####......', '..#22#......', '..#2##......', '..#2##......', '.##2###.....', '#2#2######..', '#22#######2#', '.##########3', '#3333333333#', '.##.##.##.#.'], eng7: ['.##......##.', '#22#....#22#', '#2##....##2#', '.###2..2###.', '...##22##...', '....#22#....', '...##22##...', '.###3..3###.', '#3##....##3#', '#33#....#33#', '.##......##.'], eng8: ['...######...', '..#222222#..', '.#2######2#.', '#2##....##2#', '#2#..##..#2#', '#2#..##..#2#', '#2##....##3#', '.#2######3#.', '..#333333#..', '...######...'], med7: ['.........##.', '........#22#', '.......#2##.', '....#.#2##..', '...###2##...', '...#22##....', '..#2###.....', '.#2##.#.....', '#2##........', '.##.........'], med8: ['...####...', '...#22#...', '...#22#...', '..######..', '.#22###3#.', '.#2####3#.', '.#2##2#3#.', '.#2#22#3#.', '.#2####3#.', '.#333333#.', '..######..'], hau7: ['..........##', '.########2##', '#222222222##', '############', '#33333333333', '.###.###.##.', '..##..##....', '.########2##', '#222222222##', '############', '.33333333333'], hau8: ['...######...', '..#222222#..', '..#2####3#..', '.##2####3##.', '#2#2####3#3#', '#2#333333#3#', '#3#.####.#3#', '.#..#..#..#.', '...##..##...', '..#22..22#..', '..###..###..'],
   boots: ['.####.......', '.#22#.......', '.#2##.......', '.#2##.......', '.#3##..##...', '.#2######2#.', '.#2########.', '.##########.', '.3333333333.', '.##..###.##.'] };
 function gSprite(kind, r) { const key = kind + r; if (gTex[key]) return gTex[key]; const s = GSPR[kind], w = s[0].length + 2, h = s.length + 2, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), C = new T.Color(RCOL[r]), sh = '#' + C.clone().multiplyScalar(0.55).getHexString(), hi = '#' + C.clone().lerp(new T.Color('#fffbe8'), 0.6).getHexString(), at = (i, j) => (s[j] || '')[i] || '.';
   for (let j = -1; j <= s.length; j++) for (let i = -1; i <= s[0].length; i++) { const v = at(i, j); if (v !== '.') g.fillStyle = v === '2' ? hi : v === '3' ? sh : RCOL[r]; else if ([at(i - 1, j), at(i + 1, j), at(i, j - 1), at(i, j + 1)].some(q => q !== '.')) g.fillStyle = '#0b0a12'; else continue; g.fillRect(i + 1, j + 1, 1, 1); }
@@ -7676,7 +8080,7 @@ function updateGear(dt) {
   if (P.mend) { P.hp = Math.min(P.hpMax, P.hp + 45 * dt); P.lagHp = Math.max(P.lagHp, P.hp); if (P.hp >= P.hpMax || P.downed || P.dead) P.mend = 0; }
   if (PK.leg.mend && P.hp > 0 && P.hp < P.hpMax / 2) P.hp = Math.min(P.hpMax / 2, P.hp + 3 * dt);
   for (const e of enemies) {
-    if (e.brn && !e.dead) { const b = e.brn; b.t -= dt; b.k -= dt; if (b.k <= 0) { b.k = 0.4; if (b.by) hurtEnemy(e, b.d, false, 'gear', b.by); else strike(e, b.d); fxPuff('fire', e.x + rnd(-0.2, 0.2), e.y + rnd(0.6, 1.5) * e.D.scale, e.z + rnd(-0.2, 0.2), { s: 0.35, s1: 0.8, life: 0.4, vy: 1.4 }); } if (b.t <= 0) e.brn = null; }
+    if (e.brn && !e.dead) { const b = e.brn; b.t -= dt; b.k -= dt; if (b.k <= 0) { b.k = 0.4; if (b.by) hurtEnemy(e, b.d, false, 'gear', b.by); else strike(e, b.d, e.psS && e.psT > S.t); if (b.g) spark(e.x + rnd(-0.2, 0.2), e.y + rnd(0.6, 1.5) * e.D.scale, e.z + rnd(-0.2, 0.2), 0xb8ff3a, 3, 1, 1); fxPuff(b.g ? 'mist' : 'fire', e.x + rnd(-0.2, 0.2), e.y + rnd(0.6, 1.5) * e.D.scale, e.z + rnd(-0.2, 0.2), { s: 0.35, s1: 0.8, life: 0.4, vy: 1.4 }); } if (b.t <= 0) e.brn = null; }
     plateOff(e); if (e.mag && !e.dead) magFx(e, dt); if (e.chill > 0) { e.chill -= dt; if (Math.random() < dt * 9) spark(e.x + rnd(-0.3, 0.3), e.y + rnd(0.2, 1.6), e.z + rnd(-0.3, 0.3), 0xbfe4ff, 1, 0.6, 0.4); }
     if (e.btyB) { e.btyB.rotation.y = Math.atan2(cam.position.x - e.x, cam.position.z - e.z) - e.g.rotation.y; e.btyS.position.y = 2.45 * e.D.scale + Math.sin(S.t * 4) * 0.08; }
   }
@@ -8214,7 +8618,7 @@ function renderOver() {
   let rt = 1900; for (let i = fold - 1; i >= 0; i--) if (hid.has(L[i])) { const j = i; setTimeout(() => reveal(j), rt); rt += 380 + L[i].r * 120; }
 }
 function dmgMul(dist) {
-  return (hasT('g4') ? 1.12 : 1) * (hasT('b3') && dist < 8 ? 1.2 : 1) * (hasT('b5') && S.p.hp < 35 ? 1.35 : 1) * (hasT('w4') && S.p.visT > 0 ? 1.3 : 1) * (1 + 0.04 * (S.p.avN || 0)) * (domes.length && inDome('o') ? 1.2 : 1);
+  return (hasT('g4') ? 1.12 : 1) * (hasT('b3') && dist < 8 ? 1.2 : 1) * (hasT('b5') && S.p.hp < 35 ? 1.35 : 1) * (hasT('w4') && S.p.visT > 0 ? 1.3 : 1) * (1 + 0.04 * (S.p.avN || 0)) * (domes.length && inDome('o') ? 1.2 : 1) * cm('dmg', dist) * allDmg();
 }
 function updateTalBar() {
   const tc = $('tChip'); tc.hidden = tPoints() <= 0; tc.textContent = `${tPoints()} talent point${tPoints() > 1 ? 's' : ''}`;
@@ -8361,19 +8765,14 @@ function hud() {
   updateParty();
   if (!$('score').hidden && (scoreT = (scoreT || 0) + 1) % 15 === 0) renderScore();
   arcFill(ui.aSh, Math.min(1, P.shield / P.shMax)); arcFill(ui.aHp, Math.max(0, P.hp) / P.hpMax); arcFill(ui.aHpLag, Math.max(0, P.lagHp) / P.hpMax);
-  for (const [el, id] of [[ui.ab2, 's1']]) if (el.classList.contains('locked') === hasDome()) {
-    el.classList.toggle('locked', !hasDome());
-    el.querySelector('svg').innerHTML = hasDome() ? (id === 's1' ? '<path d="M3 18 A9 9 0 0 1 21 18 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 18 A5 5 0 0 1 17 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>' : '<path d="M13 2 L5 13 H11 L9 22 L19 9 H13 Z" fill="currentColor"/>') : '<rect x="6" y="11" width="12" height="9" rx="1.5" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2"/>';
-    if (!el.querySelector('.cd')) el.insertAdjacentHTML('afterbegin', '<i class="cd"></i><b class="t"></b>');
-    if (id === 's1') ui.tPulse.hidden = !hasDome() || !isTouch;
-  }
-  for (const [el, cd, max] of [[ui.ab1, nadeUp(), P.nadeMax || NADE_CD], ...(hasDome() ? [[ui.ab2, P.bubCd || 0, P.bubMax || BUB_CD]] : []), [ui.ab3, P.visT > 0 || ultUp() ? 0 : 1 - ultP(), 1]]) {
+  abIcons();
+  for (const [el, cd, max] of [[ui.ab1, nadeUp(), P.nadeMax || NADE_CD], ...(hasE() ? [[ui.ab2, P.ox ? Math.max(0, P.ox.st) : P.bubCd || 0, P.ox ? 5 : P.bubMax || BUB_CD]] : []), [ui.ab3, ultBusy() || ultUp() ? 0 : 1 - ultP(), 1]]) {
     el.classList.toggle('ready', cd <= 0 && !P.dead);
     el.style.setProperty('--p', (cd / max).toFixed(3));
     const t = el.querySelector('.t'), txt = cd > 0 ? el === ui.ab3 ? Math.floor(ultP() * 100) + '%' : String(Math.ceil(cd)) : '';
     if (t.textContent !== txt) t.textContent = txt;
   }
-  if (isTouch) for (const [id, cd, label] of [['tUlt', P.visT > 0 || ultUp() ? 0 : 1 - ultP(), 'ULT'], ['tPulse', P.bubCd || 0, 'DOME']]) {
+  if (isTouch) for (const [id, cd, label] of [['tUlt', ultBusy() || ultUp() ? 0 : 1 - ultP(), cAB().tag[2]], ['tPulse', P.bubCd || 0, cAB().tag[1]]]) {
     const b = $(id); if (!b) continue; const txt = cd > 0 ? id === 'tUlt' ? Math.floor(ultP() * 100) + '%' : String(Math.ceil(cd)) : label;
     if (b.textContent !== txt) b.textContent = txt; b.classList.toggle('cool', cd > 0); b.classList.toggle('ready', cd <= 0);
   }
@@ -8431,7 +8830,7 @@ function hud() {
     ui.ammo.classList.toggle('low', !venting && P.mag <= Math.ceil(GS.mag * 0.2));
     ui.ammoRes.textContent = P.reserve;
     ui.mAmmo.innerHTML = venting ? 'LOAD' : `${P.mag} <small>/ ${P.reserve}</small>`;
-    { const c = nadeUp(); $('tNade').classList.toggle('cool', c > 0); $('tNade').textContent = c > 0 ? Math.ceil(c) : 'NADE'; }
+    { const c = nadeUp(); $('tNade').classList.toggle('cool', c > 0); $('tNade').textContent = c > 0 ? Math.ceil(c) : cAB().tag[0]; }
   }
   ui.vig.style.opacity = Math.max(P.hurt, P.hp < 30 ? 0.35 + Math.sin(S.t * 6) * 0.1 : 0);
   ui.lowsh.style.opacity = Math.max(0, P.shFlash || 0).toFixed(3);
@@ -8586,15 +8985,15 @@ addEventListener('keydown', e => {
   if (k === 'e' || k === 'q' || k === 'x' || k === 'f') {   // a held key counts once, and a key that answered the finds card does nothing else until it is let go
     if (e.repeat) return; if (S.fOpen && k !== 'x' && k !== 'f') { findsPick(k === 'e'); return; }
   }
-  if (k === 'q') fireNade();
+  if (k === 'q') cAB().q();
   if (k === '1' && curW !== primW()) switchWeapon();
   if (k === '2' && curW === primW()) switchWeapon();
   if (k === 'x') input.use = true;
   if (k === 'v') voteSkip();
   if (k === '6' || k === '7' || k === '8') evVote(+k - 6);
   if (k === '3' || k === '4' || k === '5') useStreak(+k - 3);
-  if (k === 'e') useBubble();
-  if (k === 'f') useVisor();
+  if (k === 'e') cAB().e();
+  if (k === 'f') cAB().f();
 });
 addEventListener('keyup', e => {
   if (e.key === 'Tab') { e.preventDefault(); showScore(false); return; }
@@ -8740,9 +9139,9 @@ function act(name, down, el) {
   if (down && name === 'jump') input.jump = true;
   if (down && name === 'fnEq') findsPick(1); if (down && name === 'fnSt') findsPick(0); if (down && name === 'fnCl') findsShow(0); if (down && name === 'finds') findsShow(1);
   if (down && name === 'reload') startReload();
-  if (down && name === 'pulse') useBubble();
-  if (down && name === 'nade') fireNade();
-  if (down && name === 'ult') useVisor();
+  if (down && name === 'pulse') cAB().e();
+  if (down && name === 'nade') cAB().q();
+  if (down && name === 'ult') cAB().f();
   if (down && name === 'swap') switchWeapon();
   if (down && name === 'crouch') { input.crouchToggle = !input.crouchToggle; $('tCrouch').classList.toggle('on', input.crouchToggle); }
   if (down && name === 'use') input.use = true;
@@ -8951,14 +9350,14 @@ let detailOpen = false;
 // ---------------- the tree on screen ----------------
 const tv = { x: 0, y: 0, z: 0, sel: null, hov: null, pt: new Map(), mv: 0 };
 const gem = (c, s = 26) => `<svg viewBox="0 0 13 13" width="${s}" height="${s}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0a12" d="M4 0h5v1h2v2h1v1h1v5h-1v1h-1v2h-2v1h-5v-1h-2v-2h-1v-1h-1v-5h1v-1h1v-2h2z"/><path fill="${c}" d="M4 1h5v1h1v1h1v1h1v5h-1v1h-1v1h-1v1h-5v-1h-1v-1h-1v-1h-1v-5h1v-1h1v-1h1z"/><path fill="#fff" opacity=".55" d="M4 2h3v1h-2v1h-1v2h-1v-3h1z"/><path fill="#0b0a12" opacity=".35" d="M10 5h1v4h-1v1h-1v1h-4v-1h3v-1h1v-1h1z"/><path fill="#fff" opacity=".25" d="M5 5h3v3h-3z"/></svg>`;
-const TGL = { G: 'M4 10h13v3H4zM8 13h4v5H8zM17 9h3v3h-3z', W: 'M3 12l5-5h8l5 5-5 5H8zM10 10v4h4v-4z', B: 'M12 2l5 9a6 6 0 1 1-10 0z', L: 'M12 6a7 7 0 1 0 .1 0zM15 2h5v3h-3v3h-2z', D: 'M3 18a9 9 0 0 1 18 0zM8 18a4 4 0 0 1 8 0z', V: 'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5z' };
+const TGL = { G: 'M4 10h13v3H4zM8 13h4v5H8zM17 9h3v3h-3z', W: 'M3 12l5-5h8l5 5-5 5H8zM10 10v4h4v-4z', B: 'M12 2l5 9a6 6 0 1 1-10 0z', L: 'M12 6a7 7 0 1 0 .1 0zM15 2h5v3h-3v3h-2z', D: 'M3 18a9 9 0 0 1 18 0zM8 18a4 4 0 0 1 8 0z', V: 'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5z', hook: 'M11 2h2v9h-2zM5 11h3v4a4 4 0 0 0 8 0v-4h3v4a7 7 0 0 1-14 0z', bolt: 'M13 1 4 13h6l-2 10L19 9h-6z', box: 'M3 5h18v4H3zM4 10h16v10H4zM11 12v2H9v2h2v2h2v-2h2v-2h-2v-2z', shoe: 'M3 7h6l2 5 8 2c2 0 3 2 3 4H3zM3 19h19v2H3z', gun2: 'M2 6h9v5H2zM13 7h9v3h-9zM2 14h9v5H2zM13 15h9v3h-9z', ox: 'M6 3h12v8H6zM2 6h3v9H2zM19 6h3v9h-3zM7 12h4v9H6zM13 12h4l1 9h-5z', radio: 'M4 9h16v12H4zM16 1h2v8h-2zM7 12h5v5H7zM14 12h3v2h-3z', tur: 'M4 6h11v7H4zM15 8h7v2h-7zM8 13h3v3H8zM3 22l5-6h3l5 6h-3l-3-4-4 4z', fac: 'M2 21V9l6 4V9l6 4V4h7v17z', nut: 'M8 2h8l5 10-5 10H8L3 12zM12 8a4 4 0 1 0 .1 0z', dart: 'M2 10l12-1 8 3-8 3-12-1zM2 6l4 3H2zM2 18l4-3H2z', heart: 'M12 21 3 12a5 5 0 0 1 9-6 5 5 0 0 1 9 6z', skull: 'M12 2a8 8 0 0 0-5 14v5h10v-5a8 8 0 0 0-5-14zM7 9h4v4H7zM13 9h4v4h-4z', med: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z', drone: 'M8 9h8v6H8zM1 5h8v2H1zM15 5h8v2h-8zM4 7h2v3H4zM18 7h2v3h-2zM10 16h4v4h-4z' };
 function tBuild() {
   const E_ = TEDGE.map(([a, b], i) => { const p = TREE[a], q = TREE[b], ra = Math.hypot(p.x, p.y), same = Math.abs(ra - Math.hypot(q.x, q.y)) < 3 && ra > 20; return `<path data-e="${i}" d="M${p.x.toFixed(1)} ${p.y.toFixed(1)}${same ? `A${ra.toFixed(1)} ${ra.toFixed(1)} 0 0 1 ` : 'L'}${q.x.toFixed(1)} ${q.y.toFixed(1)}"/>`; }).join('');
   const N_ = Object.values(TREE).map(n => {
-    const A = TARM[n.arm], c = A ? A.c : '#d3d6d0', g = n.t === 'root' ? '' : A ? A.k : 'V', ic = (s, k) => `<path class="ic" transform="translate(${-12 * s} ${-12 * s}) scale(${s})" d="${TGL[k]}" fill-rule="evenodd"/>`;
+    const A = ARMS_()[n.arm], c = A ? A.c : '#d3d6d0', g = n.t === 'root' ? '' : A ? A.g || A.k : 'V', ic = (s, k) => `<path class="ic" transform="translate(${-12 * s} ${-12 * s}) scale(${s})" d="${TGL[k]}" fill-rule="evenodd"/>`;
     const w = { root: 34, small: 11, big: 22, key: 27, sock: 23 }[n.t], sh = n.t === 'key' ? `<path class="bg" d="M0 ${-w * 1.3}L${w * 1.3} 0L0 ${w * 1.3}L${-w * 1.3} 0Z"/>` : n.t === 'sock' ? `<path class="bg" d="M-10 -24H10L24 -10V10L10 24H-10L-24 10V-10Z"/><g class="gm"></g>` : `<rect class="bg" x="${-w}" y="${-w}" width="${w * 2}" height="${w * 2}"/>`;
-    return `<g class="tk ${n.t}" data-n="${n.id}" style="--c:${c}" transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})" ${n.t === 'root' ? '' : `role="button" tabindex="0" aria-label="${n.n}"`}><circle r="${w + 9}" fill="transparent"/>${sh}${n.t === 'small' ? '<rect class="pip" x="-4" y="-4" width="8" height="8"/>' : n.t === 'sock' ? '' : n.t === 'root' ? ic(1.7, 'V') : n.t === 'key' ? ic(1.2, g) : A ? ic(1.05, g) : '<path class="ic" d="M0 -11L4 -4L11 0L4 4L0 11L-4 4L-11 0L-4 -4Z"/>'}</g>`; }).join('');
-  $('talents').innerHTML = `<g id="tG">${TARM.map(A => { const q = A.a * Math.PI / 180, r = A.a % 180 === 90 || A.a === -90 ? 580 : 640; return `<text x="${(Math.cos(q) * r).toFixed(0)}" y="${(Math.sin(q) * r + 10).toFixed(0)}" fill="${A.c}" text-anchor="middle">${A.n}</text>`; }).join('')}<g id="tE">${E_}</g>${N_}</g>`;
+    return `<g class="tk ${n.t}" data-n="${n.id}" style="--c:${c}" transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})" ${n.t === 'root' ? '' : `role="button" tabindex="0" aria-label="${n.n}"`}><circle r="${w + 9}" fill="transparent"/>${sh}${n.t === 'small' ? '<rect class="pip" x="-4" y="-4" width="8" height="8"/>' : n.t === 'sock' ? '' : n.t === 'root' ? `<path class="ic" transform="translate(-20.4 -20.4) scale(1.7)" d="${clsNow().g}" fill-rule="evenodd"/>` : n.t === 'key' ? ic(1.2, g) : A ? ic(1.05, g) : '<path class="ic" d="M0 -11L4 -4L11 0L4 4L0 11L-4 4L-11 0L-4 -4Z"/>'}</g>`; }).join('');
+  $('talents').innerHTML = `<g id="tG">${ARMS_().map(A => { const q = A.a * Math.PI / 180, r = A.a % 180 === 90 || A.a === -90 ? 580 : 640; return `<text x="${(Math.cos(q) * r).toFixed(0)}" y="${(Math.sin(q) * r + 10).toFixed(0)}" fill="${A.c}" text-anchor="middle">${A.n}</text>`; }).join('')}<g id="tE">${E_}</g>${N_}</g>`;
   tv.E = [...$('tE').children]; tv.N = {}; for (const g of $('talents').querySelectorAll('.tk')) { tv.N[g.dataset.n] = g; if (g.dataset.n !== '0') g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tPick(g.dataset.n); } }); }
 }
 function tFit() { const b = $('tWrap').getBoundingClientRect(); if (!b.width) return; tv.min = Math.min(b.width, b.height) / 1240; tv.z = Math.max(tv.min, b.width < 700 ? .56 : 0); tv.y = 0; tv.x = b.width < 700 ? 0 : Math.min(190, Math.max(0, (b.width - 1310 * tv.z) / 2)); tMove(); }
@@ -8980,14 +9379,14 @@ function tSee() {   // slide the chosen node out from under its own card
 function tInfoBox() {
   const n = TREE[tv.hov || tv.sel], box = $('tInfo'); box.hidden = false;
   if (!n || n.id === '0') { box.innerHTML = prog.tree.nw ? '<b>The tree has changed</b><p>Your old talents have been handed back as points, and every level you have gained is worth one more. Spend them as you like.</p>' : isTouch ? '<p>Drag to look around, pinch to zoom. Tap a node to read it.</p>' : '<p>Drag to look around, scroll to zoom. Click a node to read it, double-click to take it.</p>'; return; }
-  const A = TARM[n.arm], got = hasT(n.id), way = got ? [] : tPath(n.id), pts = tPoints(), drop = got && tJoined(TS, n.id).size === TS.size - 1, c = n.t === 'sock' && prog.cores.find(q => q.i === prog.tree.s[n.id]);
+  const A = ARMS_()[n.arm], got = hasT(n.id), way = got ? [] : tPath(n.id), pts = tPoints(), drop = got && tJoined(TS, n.id).size === TS.size - 1, c = n.t === 'sock' && prog.cores.find(q => q.i === prog.tree.s[n.id]);
   box.innerHTML = `<b style="color:${c ? CORES[c.k].c : A ? A.c : 'var(--bone)'}">${c ? CORES[c.k].n : n.n}</b><small>${n.t === 'key' ? 'Keystone · ' : ''}${A ? A.n : n.t === 'sock' ? 'Socket' : 'Shared'}</small>${c ? `<p>${CORES[c.k].up(coreX(c))}.</p><p class="tdn">${CORES[c.k].dn}.</p>` : (n.d ? `<p>${n.d}</p>` : '') + (n.dn ? `<p class="tdn">${n.dn}</p>` : '')}`
-    + (n.arm === 4 && n.t !== 'small' && n.id !== 's1' && !hasDome() ? '<p class="hint">Does nothing until you have Bubble Shield, or a dome core.</p>' : '')
+    + (prog.cls === 'van' && n.arm === 4 && n.t !== 'small' && n.id !== 's1' && !hasDome() ? '<p class="hint">Does nothing until you have Bubble Shield, or a dome core.</p>' : '')
     + (got ? (n.t === 'sock' && !c ? `<p class="hint">${prog.cores.length ? 'Choose a core from your collection.' : 'You have no cores yet.'}</p>` : '') + `<div class="tb2">${c ? '<button type="button" class="ghost" data-t="out">Take the core out</button>' : ''}${drop ? '<button type="button" class="ghost" data-t="drop">Take the point back</button>' : '<small>Other nodes hang on this one</small>'}</div>`
       : !tOpen(n.id) || !way.length ? `<p class="hint">Taught at training deck tier ${romT(tNeed(n.id))}.</p>${hub.on ? '<button type="button" class="ghost" data-t="ship">Upgrade the ship</button>' : ''}` : way.length <= pts ? `<button type="button" class="go" data-t="take">${way.length > 1 ? `Take · ${way.length} points` : 'Take · 1 point'}</button>` : `<small>${pts ? `${way.length} points away, you have ${pts}` : `${way.length} ${way.length === 1 ? 'point' : 'points'} away`}</small>`);
   for (const b of box.querySelectorAll('[data-t]')) b.addEventListener('click', () => ({ ship: () => openShip('class'), take: () => tTake(n.id), drop: () => tDrop(n.id), out: () => coreOut(n.id) })[b.dataset.t]());
 }
-const tDone = snd => { saveProg(); applyLoadout(); updateTalBar(); tSum(); tPaint(); if (snd) snd(); };
+const tDone = snd => { taSync(); saveProg(); applyLoadout(); updateTalBar(); tSum(); tPaint(); if (snd) snd(); };
 function tTake(id) { const L = tPath(id); if (!L.length || L.length > tPoints()) return; delete prog.tree.nw; for (const n of L) { prog.tree.n.push(n); TS.add(n); } tv.sel = id; tDone(L.length > 1 || TREE[id].t !== 'small' ? SFX.level : SFX.tick); }
 function tDrop(id) { if (!hasT(id) || tJoined(TS, id).size !== TS.size - 1) return; delete prog.tree.s[id]; TS.delete(id); prog.tree.n = prog.tree.n.filter(n => n !== id); tDone(SFX.tick); }
 function tPick(id) { tv.sel = tv.sel === id && !tv.hov ? null : id; tPaint(); SFX.tick(); }
@@ -9463,7 +9862,7 @@ function onNet(m) {
     case 'p': {
       let p = NET.peers.get(m.from); if (!p) { addPeer({ id: m.from, name: m.n || 'Freelancer', lvl: m.l }); p = NET.peers.get(m.from); if (!p) break; }
       p.live = true; p.seen = performance.now(); p.w = m.w || 'vk9';
-      if ((m.su || 'std') !== p.su || (m.fc | 0) !== p.fc || (m.tg || '000000') !== p.tg) { p.su = m.su || 'std'; p.fc = m.fc | 0; p.tg = /^[0-3]{6}$/.test(m.tg) ? m.tg : '000000'; if (p.model) { scene.remove(p.model.g); p.model = null; } } p.gl = m.gl | 0; p.ti = Object.prototype.hasOwnProperty.call(TITLES, m.ti) ? TITLES[m.ti] : ''; p.ap = +m.ap || 1; Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, yw: m.yw, pt: m.pt, a: m.a, f: m.f, ab: m.ab, hp: m.hp ?? 100, sh: m.sh ?? 100, hl: m.hl, dn: m.dn || 0, c: m.dn ? 1 : m.c || 0, kills: m.k || 0, xpRun: m.xr || 0 });
+      if ((m.su || 'std') !== p.su || (m.fc | 0) !== p.fc || (m.tg || '000000') !== p.tg) { p.su = m.su || 'std'; p.fc = m.fc | 0; p.tg = /^[0-3]{6}[0-4]?$/.test(m.tg) ? m.tg : '000000'; if (p.model) { scene.remove(p.model.g); p.model = null; } } p.ox = !!m.ox; p.gl = m.gl | 0; p.ti = Object.prototype.hasOwnProperty.call(TITLES, m.ti) ? TITLES[m.ti] : ''; p.ap = +m.ap || 1; Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, yw: m.yw, pt: m.pt, a: m.a, f: m.f, ab: m.ab, hp: m.hp ?? 100, sh: m.sh ?? 100, hl: m.hl, dn: m.dn || 0, c: m.dn ? 1 : m.c || 0, kills: m.k || 0, xpRun: m.xr || 0 });
       p.hc = Math.max(0, Math.min(6, m.hc | 0)); if (m.n) p.name = m.n;
       if (m.l) p.lvl = m.l;
       break;
@@ -9480,6 +9879,7 @@ function onNet(m) {
       if (!NET.host) { const e = enemies.find(x => x.nid === m.n && !x.dead); if (e) killEnemy(e, !!m.h, m.c, m.by); else if (m.by === NET.id) creditKill(ETYPES[m.ty] || 'trooper', !!m.h, m.c); else if (S && S.running) squadCash(ETYPES[m.ty] || 'trooper', !!m.h, isBounty(m.n, ETYPES[m.ty])); }
       break;
     case 'fx': fxIn(m); break;
+    case 'ca': caIn(m); break;
     case 'rt': if (S && S.running && !NET.host && LAND.raid) { if (TASKT[m.k] && Array.isArray(m.p)) taskShow(m.k, m.p.slice(0, 4).map(q => q.map(Number)), +m.s || 0); else taskClear(); } break;
     case 'rtu': if (rtask && !NET.host) { rtask.v = +m.v || 0; if (m.s !== undefined) rtask.t = +m.s || 0; (m.o || []).forEach((v, i) => { if (rtask.p[i]) rtask.p[i][3] = v; }); } break;
     case 'rtb': if (S && S.running && !NET.host) kilnBlast(+m.x || 0, +m.z || 0); break;
@@ -9589,7 +9989,7 @@ function netTick(dt) {
     NET.sendT = 1 / 12;
     netSend({ t: 'p', x: r2(P.x), y: r2(P.y), z: r2(P.z), yw: r2(P.yaw), pt: r2(P.pitch), a: P.dead ? 0 : 1,
       dn: P.downed ? 1 : 0, f: (input.fire || P.autoOn) && !P.dead && !P.downed && P.reloadT <= 0 && P.mag > 0 ? 1 : 0, n: callsign, l: prog.level, gl: Math.floor(PK.gl || LV_NONE), ap: r2(abil()), ti: myTitle(), su: loadout.suit, fc: faceOf(), tg: gearLook(), hc: P.gold ? 4 : caseLvl(S.score), w: curW,
-      hp: Math.round(Math.max(0, P.hp) / P.hpMax * 100), sh: Math.min(100, Math.round(P.shield / P.shMax * 100)), hl: P.mend ? 1 : 0, ab: P.aboard ? 1 : 0, k: S.kills, xr: S.xp, c: r2(P.ch) });
+      hp: Math.round(Math.max(0, P.hp) / P.hpMax * 100), sh: Math.min(100, Math.round(P.shield / P.shMax * 100)), hl: P.mend ? 1 : 0, ab: P.aboard ? 1 : 0, k: S.kills, xr: S.xp, c: r2(P.ch), ox: P.ox ? 1 : 0 });
   }
   if (NET.host) {
     NET.snapT -= dt;
@@ -9610,7 +10010,7 @@ function netTick(dt) {
 const FOLKS = [{ n: 'Male', s: 0xc99a78, h: 0x3a2a22, c: 'crop', e: 0x4a3a2e }, { n: 'Female', s: 0xc99a78, h: 0x3a2a22, c: 'pony', e: 0x4a3a2e, f: 1 }];
 const faceOf = () => { if (prog.fc !== undefined && FOLKS[prog.fc]) return prog.fc | 0; let h = 7; for (const c of callsign || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % FOLKS.length; };
 // how far you have gone down each arm of the tree: 0 nothing, 1 started, 2 most of it, 3 all of it and a keystone
-const gearLook = () => TARM.map(A => { const n = A.n5.filter(hasT).length, k = A.key.some(hasT); return n >= 5 && k ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; }).join('');
+const gearLook = () => prog.cls !== 'van' && TREES[prog.cls] ? '00000' + Math.min(3, prog.tree.n.length / 14 | 0) + CLASSES.findIndex(c => c.id === prog.cls) : TARM.map(A => { const n = A.n5.filter(hasT).length, k = A.key.some(hasT); return n >= 5 && k ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; }).join('');
 // the shape of a head, as a radius in every direction; hair is grown off the same surface
 function headPt(u, v, f, k = 1) {   // u: round from the front, v: 0 crown .. 1 chin
   const a = u * Math.PI * 2, t = v * Math.PI, y = Math.cos(t), r = Math.sin(t), x = Math.sin(a) * r, z = Math.cos(a) * r, g = (dx, dy, w, h) => Math.exp(-(dx * dx) / (w * w) - (dy * dy) / (h * h)), fr = Math.max(0, Math.cos(a));
@@ -9660,7 +10060,7 @@ function headFor(i) {
 }
 const ALLY_GEO = new Map();
 function allyGeo(pal, f, gear) {
-  const [M, W, O] = pal || [0x59616a, 0xc3c7ca, 0xc4551c], K = 0x23282e, cl = (a, b, k) => new T.Color(a).lerp(new T.Color(b), k).convertLinearToSRGB().getHex(), S_ = cl(M, 0x4a4c50, 0.22), PT = cl(M, 0x4b4338, 0.86), RG = cl(M, 0x24272c, 0.88), BT = 0x3a2c22, b = {}, N_ = k => b[k] = new Bone(), w = f ? 0.9 : 1, [G, V_, B_, L_, D_, S2] = gear, lit = (bn, geo, c, o) => bn.add(geo, c, o, true), bx = (...a) => new T.BoxGeometry(...a);
+  const [M, W, O] = pal || [0x59616a, 0xc3c7ca, 0xc4551c], K = 0x23282e, cl = (a, b, k) => new T.Color(a).lerp(new T.Color(b), k).convertLinearToSRGB().getHex(), S_ = cl(M, 0x4a4c50, 0.22), PT = cl(M, 0x4b4338, 0.86), RG = cl(M, 0x24272c, 0.88), BT = 0x3a2c22, b = {}, N_ = k => b[k] = new Bone(), w = f ? 0.9 : 1, [G, V_, B_, L_, D_, S2, C_ = 0] = gear, lit = (bn, geo, c, o) => bn.add(geo, c, o, true), bx = (...a) => new T.BoxGeometry(...a);
   // trousers, belt, pouches
   const hip = N_('hip'); hip.L([[-0.12, 0.13 * (f ? 1.03 : 1), 0.105], [-0.04, 0.165 * (f ? 1.02 : 1), 0.12], [0.08, 0.15 * w, 0.108], [0.2, 0.142 * w, 0.1], [0.25, 0.14 * w, 0.1]], PT, { n: 2.3 }).L([[0.07, 0.16 * w, 0.118], [0.075, 0.163 * w, 0.121], [0.125, 0.163 * w, 0.121], [0.13, 0.158 * w, 0.116]], BT, { n: 2.6 }).add(bx(0.055, 0.045, 0.02), 0xb8a070, { y: 0.1, z: 0.122 });
   for (const [x, z, r] of [[0.15, 0.05, 1.2], [0.16, -0.04, 1.75], [-0.15, 0.045, -1.2], [-0.1, -0.105, 3.5], [0.09, -0.108, 2.8]]) hip.add(roundBox(0.075, 0.095, 0.045, 1, 0.012), RG, { x: x * w, y: 0.055, z, ry: r }).add(roundBox(0.08, 0.03, 0.05, 1, 0.01), BT, { x: x * w, y: 0.1, z, ry: r });
@@ -9693,19 +10093,25 @@ function allyGeo(pal, f, gear) {
   if (S2 > 1) { t.P([[0.13, 0.33], [0.165, 0.27], [0.172, 0.2], [0.15, 0.06], [0.132, 0.06], [0.13, 0.2]], 0.27 * w, W, { bev: 0.02 }).P([[0.17, 0.3], [0.182, 0.24], [0.172, 0.21], [0.16, 0.25]], 0.13, O, { bev: 0.006 }); for (const k of ['legL', 'legR']) b[k].P([[0.05, -0.04], [0.118, -0.08], ['q', 0.122, -0.2, 0.09, -0.32], [0.05, -0.32]], 0.13, W, { bev: 0.026 }); }
   if (S2 > 2) { for (const m of [-1, 1]) { t.L([[0.16, 0.05, 0.075, 0, 0], [0.145, 0.1, 0.118, m * 0.01, 0], [0.07, 0.122, 0.13, m * 0.024, 0], [0.066, 0.1, 0.11, m * 0.022, 0]], W, { x: m * (0.255 * w + 0.04), y: 0.38, rz: m * 0.3, n: 3 }).add(bx(0.012, 0.05, 0.13), O, { x: m * (0.36 * w + 0.045), y: 0.44, rz: m * 0.3 }); lit(t, bx(0.012, 0.016, 0.11), 0x5dff96, { x: m * (0.37 * w + 0.035), y: 0.395, rz: m * 0.3 }); } lit(t, new T.CylinderGeometry(0.024, 0.024, 0.02, 14), 0x5dff96, { y: 0.19, z: 0.178, rx: 1.5708 }); for (const k of ['legLk', 'legRk']) b[k].P([[0.06, -0.09], [0.096, -0.13], ['q', 0.092, -0.26, 0.075, -0.34], [0.05, -0.34]], 0.118, W, { bev: 0.026 }); }
   // the launcher rides on the left shoulder, always. It gets longer, then doubles, then turns into a drum
-  { const X = 0.2 * w + 0.045, Y = 0.55, C_ = (r, l, c, o) => t.add(new T.CylinderGeometry(r, r, l, 14), c, { rx: 1.5708, ...o }), br = c => t.add(bx(0.05, 0.12, 0.07), K, { x: X, y: Y - 0.1, z: -0.05 }).add(bx(0.09, 0.03, 0.14), c, { x: X, y: Y - 0.045, z: -0.04 }); br(RG);
+  if (!C_) { const X = 0.2 * w + 0.045, Y = 0.55, C_ = (r, l, c, o) => t.add(new T.CylinderGeometry(r, r, l, 14), c, { rx: 1.5708, ...o }), br = c => t.add(bx(0.05, 0.12, 0.07), K, { x: X, y: Y - 0.1, z: -0.05 }).add(bx(0.09, 0.03, 0.14), c, { x: X, y: Y - 0.045, z: -0.04 }); br(RG);
     if (L_ < 2) { const l = L_ ? 0.36 : 0.27; C_(0.042, l, W, { x: X, y: Y, z: 0.02 }); C_(0.048, 0.05, K, { x: X, y: Y, z: 0.02 + l / 2 }); C_(0.034, 0.055, BT, { x: X, y: Y, z: 0.022 + l / 2 }); C_(0.047, 0.04, O, { x: X, y: Y, z: -0.04 }); if (L_) lit(t, bx(0.012, 0.012, 0.09), 0xffa040, { x: X + 0.044, y: Y, z: 0.06 }); }
     else if (L_ < 3) { for (const m of [-1, 1]) { C_(0.04, 0.38, W, { x: X + m * 0.046, y: Y + 0.01, z: 0.03 }); C_(0.046, 0.05, K, { x: X + m * 0.046, y: Y + 0.01, z: 0.22 }); C_(0.032, 0.056, BT, { x: X + m * 0.046, y: Y + 0.01, z: 0.222 }); } t.add(bx(0.19, 0.035, 0.16), O, { x: X, y: Y + 0.05, z: -0.02 }); lit(t, bx(0.1, 0.01, 0.012), 0xffa040, { x: X, y: Y + 0.07, z: 0.06 }); }
     else { C_(0.092, 0.17, K, { x: X, y: Y + 0.05, z: -0.03 }); C_(0.098, 0.03, O, { x: X, y: Y + 0.05, z: 0.05 }); for (let q = 0; q < 6; q++) { const a = q / 6 * 6.283; C_(0.027, 0.32, W, { x: X + Math.cos(a) * 0.057, y: Y + 0.05 + Math.sin(a) * 0.057, z: 0.13 }); C_(0.02, 0.33, BT, { x: X + Math.cos(a) * 0.057, y: Y + 0.05 + Math.sin(a) * 0.057, z: 0.132 }); } C_(0.093, 0.03, K, { x: X, y: Y + 0.05, z: 0.24 }); lit(t, new T.TorusGeometry(0.094, 0.007, 6, 20), 0xff8a30, { x: X, y: Y + 0.05, z: 0.075 }); lit(t, bx(0.02, 0.04, 0.012), 0xff5030, { x: X, y: Y + 0.17, z: 0.02 }); } }
   // Dome: a cell on the back, then a pack, then a generator with its ring running
   t.L([[0.3, 0.196 * w, 0.128, 0, -0.004], [0.305, 0.2 * w, 0.131, 0, -0.004], [0.325, 0.199 * w, 0.129, 0, -0.004], [0.33, 0.194 * w, 0.125, 0, -0.004]], cl(S_, 0x000000, 0.18), { n: 2.3 });
-  if (+D_ === 0) t.add(roundBox(0.2 * w, 0.2, 0.075, 1, 0.024), cl(PT, 0xffffff, 0.06), { y: 0.23, z: -0.165 }).add(roundBox(0.21 * w, 0.05, 0.085, 1, 0.016), BT, { y: 0.31, z: -0.165 });
+  if (+D_ === 0 && !C_) t.add(roundBox(0.2 * w, 0.2, 0.075, 1, 0.024), cl(PT, 0xffffff, 0.06), { y: 0.23, z: -0.165 }).add(roundBox(0.21 * w, 0.05, 0.085, 1, 0.016), BT, { y: 0.31, z: -0.165 });
   if (+D_ === 1) { t.add(roundBox(0.23, 0.25, 0.09, 1, 0.026), RG, { y: 0.23, z: -0.17 }).C(0.045, 0.2, W, { y: 0.24, z: -0.235 }).C(0.05, 0.03, K, { y: 0.33, z: -0.235 }).C(0.05, 0.03, K, { y: 0.15, z: -0.235 }); lit(t, new T.CylinderGeometry(0.0465, 0.0465, 0.05, 14), 0x50c0ff, { y: 0.24, z: -0.236 }); }
   if (+D_ === 2) { t.add(roundBox(0.29, 0.34, 0.12, 1, 0.034), W, { y: 0.24, z: -0.185 }).add(roundBox(0.3, 0.06, 0.13, 1, 0.02), O, { y: 0.38, z: -0.185 }); for (const m of [-1, 1]) { t.C(0.042, 0.3, K, { x: m * 0.105, y: 0.24, z: -0.265 }); for (let q = 0; q < 3; q++) lit(t, new T.TorusGeometry(0.043, 0.006, 6, 16), 0x50c0ff, { x: m * 0.105, y: 0.15 + q * 0.09, z: -0.265, rx: 1.5708 }); } lit(t, new T.CylinderGeometry(0.034, 0.034, 0.02, 16), 0x9be4ff, { y: 0.25, z: -0.25, rx: 1.5708 }); }
   if (+D_ === 3) { t.add(roundBox(0.32, 0.4, 0.13, 1, 0.04), W, { y: 0.25, z: -0.19 }).add(roundBox(0.24, 0.3, 0.06, 1, 0.02), K, { y: 0.25, z: -0.265 }).add(new T.TorusGeometry(0.115, 0.026, 8, 26), K, { y: 0.26, z: -0.3 }); lit(t, new T.TorusGeometry(0.115, 0.013, 8, 28), 0x50c8ff, { y: 0.26, z: -0.322 }); lit(t, new T.SphereGeometry(0.056, 14, 10), 0xaaeaff, { y: 0.26, z: -0.3, sz: 0.6 }); for (let q = 0; q < 4; q++) t.add(bx(0.022, 0.09, 0.03), O, { x: Math.cos(q * 1.571 + 0.785) * 0.075, y: 0.26 + Math.sin(q * 1.571 + 0.785) * 0.075, z: -0.305, rz: q * 1.571 + 2.356 });
     for (const m of [-1, 1]) { t.P([[-0.17, 0.4], [-0.26, 0.47], [-0.31, 0.66], [-0.27, 0.7], [-0.21, 0.52], [-0.14, 0.43]], 0.05, W, { x: m * 0.15, rz: -m * 0.24, bev: 0.012 }); lit(t, bx(0.012, 0.19, 0.012), 0x50c8ff, { x: m * 0.198, y: 0.585, z: -0.31, rx: 0.2, rz: -m * 0.24 }); t.C(0.035, 0.24, K, { x: m * 0.18, y: 0.2, z: -0.22 }); lit(t, new T.CylinderGeometry(0.0365, 0.0365, 0.05, 12), 0x50c8ff, { x: m * 0.18, y: 0.22, z: -0.22 }); t.C(0.014, 0.16, K, { x: m * 0.13, y: 0.05, z: -0.2, rx: 0.7 }); } }
+  // ---------- what the class carries. Everybody but the Vanguard leaves the launcher at home
+  if (C_ === 1) { fo.L([[0.05, 0.062, 0.062], [0.065, 0.07, 0.07], [0.19, 0.06, 0.06], [0.2, 0.052, 0.052]], K, { rx: 1.5708, n: 3 }).add(new T.CylinderGeometry(0.03, 0.03, 0.05, 14), 0x7fdcff, { y: 0.075, z: 0.1, rz: 1.5708 }).P([[0.17, 0.064], [0.26, 0.07], [0.3, 0.05], [0.26, 0.058], [0.17, 0.05]], 0.02, 0xc3c7ca, { bev: 0.004 }); lit(fo, bx(0.052, 0.008, 0.06), 0x7fdcff, { y: 0.07, z: 0.16 }); t.add(roundBox(0.2, 0.26, 0.07, 1, 0.03), W, { y: 0.24, z: -0.165 }).add(roundBox(0.12, 0.05, 0.08, 1, 0.012), O, { y: 0.34, z: -0.166 }); for (const m of [-1, 1]) { t.C(0.022, 0.2, K, { x: m * 0.075, y: 0.2, z: -0.21 }); lit(t, new T.CylinderGeometry(0.018, 0.012, 0.03, 10), 0x7fdcff, { x: m * 0.075, y: 0.085, z: -0.21 }); }
+    for (const k of ['legLk', 'legRk']) { b[k].P([[-0.1, -0.2], [-0.115, -0.3], [-0.08, -0.44], [-0.05, -0.42], [-0.07, -0.3]], 0.05, W, { bev: 0.01 }); lit(b[k], bx(0.09, 0.014, 0.17), 0x7fdcff, { y: -0.492, z: 0.05 }); lit(b[k], bx(0.012, 0.1, 0.012), 0x7fdcff, { y: -0.3, z: -0.118 }); } }
+  if (C_ === 2) { t.add(roundBox(0.34, 0.3, 0.16, 1, 0.025), 0xc88a1c, { y: 0.24, z: -0.2 }).add(roundBox(0.36, 0.05, 0.18, 1, 0.012), K, { y: 0.31, z: -0.2 }).add(bx(0.12, 0.035, 0.03), K, { y: 0.42, z: -0.2 }).C(0.028, 0.34, 0x8a9098, { x: 0.13, y: 0.4, z: -0.29, rz: 0.35 }).add(new T.TorusGeometry(0.045, 0.018, 6, 12, 4.6), 0x8a9098, { x: 0.066, y: 0.585, z: -0.29, rz: 2.7 }).C(0.03, 0.3, K, { x: -0.13, y: 0.36, z: -0.29 }).add(bx(0.1, 0.09, 0.1), 0x5a626c, { x: -0.13, y: 0.52, z: -0.29 }); lit(t, bx(0.06, 0.02, 0.01), 0xffd24a, { x: -0.06, y: 0.22, z: -0.283 }); for (const m of [-1, 1]) hip.C(0.016, 0.17, 0xd8a020, { x: m * 0.19 * w, y: -0.03, z: 0.02, rx: 0.15 }).add(bx(0.03, 0.05, 0.05), 0x8a9098, { x: m * 0.19 * w, y: 0.07, z: 0.02 }); fo.L([[0.06, 0.06, 0.06], [0.07, 0.068, 0.068], [0.16, 0.06, 0.06], [0.17, 0.052, 0.052]], 0xc88a1c, { rx: 1.5708, n: 3 }); const h = b.head || N_('head'); h.P([[0.09, 0.075], [0.125, 0.07], [0.13, 0.05], [0.09, 0.045]], 0.15, K, { bev: 0.01 }); for (const m of [-1, 1]) lit(h, new T.CylinderGeometry(0.022, 0.022, 0.012, 14), 0xffc24a, { x: m * 0.036, y: 0.06, z: 0.133, rx: 1.5708 }); }
+  if (C_ === 3) { t.add(roundBox(0.28, 0.32, 0.12, 1, 0.035), 0xe4e8ea, { y: 0.23, z: -0.185 }).add(roundBox(0.29, 0.045, 0.13, 1, 0.012), 0x2f6a5a, { y: 0.36, z: -0.185 }); lit(t, bx(0.13, 0.036, 0.01), 0x5dff96, { y: 0.22, z: -0.248 }); lit(t, bx(0.036, 0.13, 0.01), 0x5dff96, { y: 0.22, z: -0.248 }); for (let q = 0; q < 5; q++) { const a = q / 4, x = (-0.13 + a * 0.25) * w, y = 0.34 - a * 0.22; t.C(0.014, 0.06, 0xd8e8e0, { x, y, z: 0.17, rz: 0.75 }); lit(t, new T.CylinderGeometry(0.0145, 0.0145, 0.03, 10), [0x5dff96, 0xb8ff3a, 0xff8ab0][q % 3], { x, y, z: 0.1705, rz: 0.75 }); } fo.L([[0.05, 0.06, 0.06], [0.06, 0.066, 0.066], [0.13, 0.062, 0.062], [0.14, 0.054, 0.054]], 0xe4e8ea, { rx: 1.5708, n: 2.6 }); lit(fo, bx(0.03, 0.006, 0.03), 0x5dff96, { y: 0.066, z: 0.095 }); }
+  if (C_ === 4) { for (const m of [-1, 1]) t.L([[0.15, 0.06, 0.08, 0, 0], [0.13, 0.1, 0.12, m * 0.01, 0], [0.03, 0.12, 0.13, m * 0.024, 0], [-0.02, 0.1, 0.115, m * 0.026, 0]], 0xb0622a, { x: m * (0.25 * w + 0.045), y: 0.375, rz: m * 0.26, n: 3 }).add(bx(0.014, 0.05, 0.14), 0xffd24a, { x: m * (0.36 * w + 0.045), y: 0.42, rz: m * 0.26 }); t.P([[-0.17, 0.52], [-0.2, 0.5], [-0.25, 0.1], [-0.22, -0.14], [-0.18, -0.12], [-0.2, 0.1]], 0.42, 0xb0622a, { bev: 0.014 }).add(bx(0.44, 0.04, 0.03), K, { y: 0.4, z: -0.222, rx: 0.1 }).add(bx(0.44, 0.04, 0.03), K, { y: 0.02, z: -0.245 }); for (let q = 0; q < 5; q++) t.add(bx(0.045, 0.05, 0.02), 0xffd24a, { x: -0.16 + q * 0.08, y: 0.4, z: -0.236, rz: 0.5 }); lit(t, new T.CylinderGeometry(0.02, 0.02, 0.05, 10), 0xff7a3a, { x: 0.2 * w, y: 0.5, z: -0.06 }); for (const [k, m] of [['legL', -1], ['legR', 1]]) { b[k].add(bx(0.03, 0.4, 0.05), 0x5a626c, { x: m * 0.118, y: -0.22 }).C(0.045, 0.04, K, { x: m * 0.118, y: -0.44, rz: 1.5708 }); b[k + 'k'].add(bx(0.03, 0.4, 0.05), 0x5a626c, { x: m * 0.1, y: -0.22 }); lit(b[k], bx(0.008, 0.12, 0.02), 0xff9a3c, { x: m * 0.135, y: -0.2 }); } }
   // Wraith Sight, worn on the head: an eyepiece, then a band, then a full visor with fins
-  { const h = N_('head'), VI = 0xb070ff; if (+V_ === 1) { h.C(0.021, 0.036, K, { x: 0.031, y: 0.008, z: 0.1, rx: 1.5708 }).add(bx(0.012, 0.016, 0.1), K, { x: 0.075, y: 0.012, z: 0.05, ry: -0.2 }).add(roundBox(0.022, 0.05, 0.05, 1, 0.008), O, { x: 0.088, y: 0.004, z: -0.004 }); lit(h, new T.CylinderGeometry(0.016, 0.016, 0.006, 14), VI, { x: 0.031, y: 0.008, z: 0.12, rx: 1.5708 }); }
+  { const h = b.head || N_('head'), VI = 0xb070ff; if (+V_ === 1) { h.C(0.021, 0.036, K, { x: 0.031, y: 0.008, z: 0.1, rx: 1.5708 }).add(bx(0.012, 0.016, 0.1), K, { x: 0.075, y: 0.012, z: 0.05, ry: -0.2 }).add(roundBox(0.022, 0.05, 0.05, 1, 0.008), O, { x: 0.088, y: 0.004, z: -0.004 }); lit(h, new T.CylinderGeometry(0.016, 0.016, 0.006, 14), VI, { x: 0.031, y: 0.008, z: 0.12, rx: 1.5708 }); }
     if (+V_ === 2) { h.P([[0.1, 0.034], ['q', 0.112, 0.01, 0.1, -0.02], [0.03, -0.018], [-0.03, 0.0], [-0.03, 0.022], [0.03, 0.036]], 0.186, K, { bev: 0.012 }); lit(h, plateGeo([[0.108, 0.022], ['q', 0.118, 0.008, 0.107, -0.01], [0.09, -0.008], [0.09, 0.02]], 0.15, 0.003), VI, {}); for (const m of [-1, 1]) h.C(0.03, 0.026, O, { x: m * 0.095, y: 0.004, z: -0.012, rz: 1.5708 }); }
     if (+V_ === 3) { h.P([[0.098, 0.062], ['q', 0.128, 0.02, 0.112, -0.034], [0.06, -0.048], [-0.02, -0.02], [-0.08, 0.004], [-0.08, 0.04], [0.02, 0.07]], 0.196, W, { bev: 0.018 }).P([[0.112, 0.05], ['q', 0.13, 0.015, 0.117, -0.024], [0.08, -0.03], [0.08, 0.05]], 0.176, K, { bev: 0.01 }); for (const [x, y, r] of [[0.036, 0.022, 0.02], [-0.036, 0.022, 0.02], [0.062, -0.004, 0.012], [-0.062, -0.004, 0.012], [0, 0.034, 0.011]]) { h.C(r * 1.25, 0.024, O, { x, y, z: 0.12 - Math.abs(x) * 0.12, rx: 1.5708 }); lit(h, new T.CylinderGeometry(r, r, 0.008, 14), x || y > 0.03 ? VI : 0xffffff, { x, y, z: 0.134 - Math.abs(x) * 0.12, rx: 1.5708 }); } for (const m of [-1, 1]) { h.P([[-0.02, 0.05], [-0.06, 0.09], [-0.17, 0.15], [-0.13, 0.08], [-0.07, 0.02]], 0.014, W, { x: m * 0.102, ry: 0, rz: -m * 0.16, bev: 0.004 }); lit(h, bx(0.006, 0.008, 0.11), VI, { x: m * 0.114, y: 0.094, z: -0.092, rx: 0.52, rz: -m * 0.16 }); } } }
   const o = {}; for (const k in b) o[k] = b[k].bake(); return o;
@@ -9824,6 +10230,7 @@ function updatePeers(dt) {
         SFX.remoteShot(from, p.w);
       }
     } else p.fireT = 0;
+    if (p.ox) { if (!p.oxM) { p.oxM = oxModel(); scene.add(p.oxM); } p.oxM.visible = g.visible && !p.dn; if (p.oxM.visible) g.visible = false; p.oxM.position.set(p.x, p.y, p.z); p.oxM.rotation.y = p.yw + Math.PI; oxPose(p.oxM, sp, dt); } else if (p.oxM) p.oxM.visible = false;
   }
 }
 
@@ -11733,7 +12140,7 @@ function chrDraw() {
   $('chrHead').innerHTML = `<div class="nm">${badgeSVG(prog.level, 52, prog.pr)}<div><b></b><small>${myTitle() ? TITLES[myTitle()] + ' · ' : ''}${prT()}${clsNow().n} · Level ${prog.level}</small></div></div><div class="pw"><small>Gear level</small><b>${Math.floor(PK.gl)}</b></div>`; $('chrHead').querySelector('.nm b').textContent = callsign;
   $('chrL').innerHTML = CHL_.map(s => chrCell(s)).join(''); $('chrR').innerHTML = CHR_.map(s => chrCell(s)).join('');
   $('chrS').innerHTML = st('Health', Math.round(Math.max(20, 100 + (PK.hp || 0)))) + st('Shield', Math.round((100 + (PK.sh || 0)) * PK.m.sh)) + st('Damage', '×' + fx1(lvDmg(gun ? glv(gun) : LV_NONE))) + st('Toughness', '×' + fx1(PK.tou)) + st('Speed', `${Math.round((1 + (PK.mv || 0)) * 100)}%`) + (ex ? `<p><b>${gearOf(ex).name}</b>${EXO[ex.e].d}</p>` : '');
-  const up = bestItems().filter(i => !(chr.live && chrSeal(i))).length; $('chrB').innerHTML = `${up ? `<button class="go" type="button" data-b="best">Equip highest · ${up}</button>` : ''}${chr.live ? '' : '<button class="ghost" type="button" data-b="g">Stash</button><button class="ghost" type="button" data-b="x">Exotics</button>'}<button class="ghost" type="button" data-b="shut">${isTouch ? 'Close' : 'Close · I'}</button>`;
+  const up = bestItems().filter(i => !(chr.live && chrSeal(i))).length; $('chrB').innerHTML = `${up ? `<button class="go" type="button" data-b="best">Equip highest · ${up}</button>` : ''}${chr.live ? '' : (rmT('class') ? '<button class="ghost" type="button" data-b="c">Class</button>' : '') + '<button class="ghost" type="button" data-b="g">Stash</button><button class="ghost" type="button" data-b="x">Exotics</button>'}<button class="ghost" type="button" data-b="shut">${isTouch ? 'Close' : 'Close · I'}</button>`;
   for (const b of $('chrB').querySelectorAll('[data-b]')) b.addEventListener('click', () => { const k = b.dataset.b; if (k === 'shut') chrClose(); else if (k === 'best') { for (const it of bestItems()) if (!(chr.live && chrSeal(it))) chrWear(it, 1); SFX.level(); chrModel(); chrDraw(); } else { chrClose('x'); hubOpen('gear'); showTab(k); } });
   for (const b of $('chr').querySelectorAll('.ch1')) { const s = b.dataset.s; b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') chrFly(s); }); b.addEventListener('click', () => chrFly(s, 1)); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) chrFly(s); }); }
   if (chr.slot) chrFly(chr.slot, 0, 1);
@@ -11814,7 +12221,7 @@ function hubGone(id) { const p = HN.peers.get(id); if (!p) return; HN.peers.dele
 const hubSend = o => { if (HN.ws && HN.ws.readyState === 1) HN.ws.send(JSON.stringify(o)); };
 function hubMsg(m) {
   if (m.t === 'welcome') { HN.on = true; HN.t = 0; HN.last = ''; HN.retry = 0; return; } if (m.t === 'leave') { hubGone(m.id); return; } if (m.t === 'join') { HN.last = ''; return; } if (m.t === 'probe') { hubSend({ t: 'ping', at: Date.now() }); return; }
-  if (m.t === 'h') { let p = HN.peers.get(m.from); if (!p) { p = { x: +m.x || 0, z: +m.z || 0, y: 0, f: +m.r || 0, sp: 0 }; HN.peers.set(m.from, p); HN.last = ''; } p.fc = Math.max(0, Math.min(FOLKS.length - 1, m.fc | 0)); p.tg = /^[0-3]{6}$/.test(m.tg) ? m.tg : '000000'; p.id = m.from; p.seen = performance.now(); p.tx = Math.max(-HX, Math.min(HX, +m.x || 0)); p.tz = Math.max(HZ0, Math.min(HZ1, +m.z || 0)); p.ty = Math.max(0, Math.min(3, +m.y || 0)); p.tf = +m.r || 0; p.name = String(m.n || 'Freelancer').slice(0, 16); p.lvl = m.l | 0; p.gl = m.g | 0; p.w = m.w; p.s = m.s; p.q = typeof m.q === 'string' && /^[A-Z0-9]{3,12}$/.test(m.q) ? m.q : ''; p.c = m.c | 0; p.ui = m.u | 0; return; }
+  if (m.t === 'h') { let p = HN.peers.get(m.from); if (!p) { p = { x: +m.x || 0, z: +m.z || 0, y: 0, f: +m.r || 0, sp: 0 }; HN.peers.set(m.from, p); HN.last = ''; } p.fc = Math.max(0, Math.min(FOLKS.length - 1, m.fc | 0)); p.tg = /^[0-3]{6}[0-4]?$/.test(m.tg) ? m.tg : '000000'; p.id = m.from; p.seen = performance.now(); p.tx = Math.max(-HX, Math.min(HX, +m.x || 0)); p.tz = Math.max(HZ0, Math.min(HZ1, +m.z || 0)); p.ty = Math.max(0, Math.min(3, +m.y || 0)); p.tf = +m.r || 0; p.name = String(m.n || 'Freelancer').slice(0, 16); p.lvl = m.l | 0; p.gl = m.g | 0; p.w = m.w; p.s = m.s; p.q = typeof m.q === 'string' && /^[A-Z0-9]{3,12}$/.test(m.q) ? m.q : ''; p.c = m.c | 0; p.ui = m.u | 0; return; }
   if (m.t === 'inv' && hub.on && typeof m.code === 'string' && /^[A-Z0-9]{3,12}$/.test(m.code) && !(NET.on && NET.room === m.code)) { const n = String(m.n || 'Someone').slice(0, 16); hubToast(`${n} wants you in their squad`, 'Join', () => netConnect(m.code)); }
 }
 function hubNetTick(dt) {

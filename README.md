@@ -57,3 +57,7 @@ Rooms run on a Cloudflare Worker with Durable Objects (`server/worker.js`), depl
 
 - **Game:** the repo is connected to the `vanguard-protocol` Worker through Cloudflare Workers Builds. Every push to `main` runs `npx wrangler deploy`, which uploads `site/` as static assets.
 - **Rooms:** the relay runs on the separate `kessa-relay` Worker. It is not redeployed by pushes; to update it, run `npx wrangler deploy` inside `server/`.
+
+## Classes
+
+Five classes: Vanguard, Courier, Engineer, Medic and Hauler. Each has its own level, talent tree, prestige and two slots of class kit; guns, armour, the ship and credits are shared. F abilities charge from damage dealt. In the source, `AB[id]` holds a class's abilities, `TREES[id]` its tree and `KITS[id]` its kit.
