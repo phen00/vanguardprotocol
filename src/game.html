@@ -970,6 +970,9 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
 @media (max-width: 999px), (max-height: 520px) { #game[data-win=side] #armoryView[data-svc=suit] { width: 58vw; background: rgba(12,13,20,.97); } }
 @media (max-aspect-ratio: 1/1) { #game[data-win=side] #armoryView[data-svc=suit] { width: 100%; top: 40%; height: 60%; } }
 @media (max-aspect-ratio: 1/1) { #game[data-win=full] #shipR { order: 0; } #game[data-win=side] #armoryView[data-svc=suit] .facg .sty { max-width: 92px; } }
+.lvup { display: none; align-items: center; gap: 9px; margin-top: 4px; padding: 5px 14px 5px 7px; width: max-content; max-width: 260px; background: rgba(21,21,31,.9); border-left: 3px solid #ffc84a; animation: lvin .25s ease-out; }
+.lvup.on { display: flex; } .lvup span { line-height: 0; } .lvup b { display: block; font: 700 13px/1.2 var(--mono); color: #fff; } .lvup i { display: block; font: 500 10.5px/1.3 var(--mono); color: #c3c9d6; }
+@keyframes lvin { from { opacity: 0; transform: translateX(-16px); } }
 </style>
 <style id="skin">
 /* ==================== 0.2: the pixel skin ==================== */
@@ -1163,7 +1166,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="tags" id="dnums"></div>
   <div class="tags" id="tags"></div>
 
-  <div class="edge nameplate"><div class="np"><span class="npb" id="npBadge"></span><div class="npt"><div class="npn" id="npName"></div><div class="npr" id="npRank"></div><div class="nps" id="npStatus"><i></i><span></span></div></div></div><div class="party" id="party"></div></div>
+  <div class="edge nameplate"><div class="np"><span class="npb" id="npBadge"></span><div class="npt"><div class="npn" id="npName"></div><div class="npr" id="npRank"></div><div class="nps" id="npStatus"><i></i><span></span></div></div></div><div class="lvup" id="lvUp" role="status"></div><div class="party" id="party"></div></div>
   <div class="edge radar"><canvas id="radar" width="120" height="120"></canvas></div>
   <div class="objhud" id="objHud" hidden><div class="ot"><span class="ol">Objective</span><b id="objTitle"></b><span class="otime" id="objTime">5:00</span></div><div class="obar"><i id="objFill"></i></div><div class="osub" id="objSub"></div></div>
   <div class="sidej" id="sideJ" hidden></div>
@@ -1247,7 +1250,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.44.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.45.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -2546,7 +2549,10 @@ function duneKit(oz, R) {
   const rr = (a, b) => a + R() * (b - a), ri = n => R() * n | 0, pick = a => a[ri(a.length)]; Object.assign(K, { rr, ri, pick });
   const add = (m, x, y, z, ry = 0) => { m.position.set(x, y, z + oz); if (ry) m.rotation.y = ry; G.add(m); return m; }, col = (x0, x1, z0, z1, y0, y1, o) => { const b = { x0, x1, z0: z0 + oz, z1: z1 + oz, y0, y1, ...o }; K.bx.push(b); return b; };
   K.add = add; K.col = col;
-  K.box = (x, z, w, d, h, y = 0, mat = _m.wall, solid = 1, ry = 0, tile = 4) => { if (solid && !K.nof && !ry && y < 0.05 && h >= 1.7 && h < 9 && (mat === _m.metal || mat === _m.wall || mat === _m.plaster || mat === _m.dark)) { K.runs = K.runs || []; if (w > 5 && d > 1.2) K.runs.push(['x', z, x - w / 2, x + w / 2, h, 0, mat, false, d / 2]); if (d > 5 && w > 1.2) K.runs.push(['z', x, z - d / 2, z + d / 2, h, 0, mat, false, w / 2]); } if (solid && !ry && y < 0.05 && h > 2 && h < 4.2 && w > 2 && d > 2 && Math.max(w, d) > 4 && Math.max(w, d) < 15 && (mat === _m.accent || mat === _m.teal || mat === _m.white || mat === _m.metal && Math.min(w, d) < 3.2)) { K.runs = (K.runs || []).filter(q => q[8] === undefined || !(q[0] === 'x' ? q[1] === z && q[2] === x - w / 2 : q[1] === x && q[2] === z - d / 2)); K.runs.push(['x', z, x - w / 2, x + w / 2, h, 0, mat, 2, d / 2], ['z', x, z - d / 2, z + d / 2, h, 0, mat, 2, w / 2]); } add(new T.Mesh(boxGeo(w, h, d, tile), mat), x, y + h / 2, z, ry); if (solid) { const c = Math.abs(Math.cos(ry)), s = Math.abs(Math.sin(ry)), hw = (w * c + d * s) / 2, hd = (w * s + d * c) / 2; col(x - hw, x + hw, z - hd, z + hd, y, y + h); } };
+  K.colR = (x, z, w, d, ry, y0, y1) => { const c = Math.cos(ry), s = Math.sin(ry); if (Math.abs(s * c) < 0.06) { const hw = (w * Math.abs(c) + d * Math.abs(s)) / 2, hd = (w * Math.abs(s) + d * Math.abs(c)) / 2; col(x - hw, x + hw, z - hd, z + hd, y0, y1); return; }
+    const P = [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]].map(([a, b]) => [a * c + b * s, -a * s + b * c]), z0 = Math.min(...P.map(p => p[1])), z1 = Math.max(...P.map(p => p[1])), n = Math.max(2, Math.min(18, Math.ceil((z1 - z0) / 0.55))), at = q => { let lo = 1e9, hi = -1e9; for (let i = 0; i < 4; i++) { const A = P[i], B = P[(i + 1) % 4]; if ((A[1] - q) * (B[1] - q) > 0 || A[1] === B[1]) continue; const u = A[0] + (B[0] - A[0]) * (q - A[1]) / (B[1] - A[1]); lo = Math.min(lo, u); hi = Math.max(hi, u); } return [lo, hi]; };
+    for (let i = 0; i < n; i++) { const a = z0 + (z1 - z0) * i / n, b = z0 + (z1 - z0) * (i + 1) / n, m = at((a + b) / 2); if (m[1] > m[0]) col(x + m[0], x + m[1], z + a, z + b, y0, y1); } };
+  K.box = (x, z, w, d, h, y = 0, mat = _m.wall, solid = 1, ry = 0, tile = 4) => { if (solid && !K.nof && !ry && y < 0.05 && h >= 1.7 && h < 9 && (mat === _m.metal || mat === _m.wall || mat === _m.plaster || mat === _m.dark)) { K.runs = K.runs || []; if (w > 5 && d > 1.2) K.runs.push(['x', z, x - w / 2, x + w / 2, h, 0, mat, false, d / 2]); if (d > 5 && w > 1.2) K.runs.push(['z', x, z - d / 2, z + d / 2, h, 0, mat, false, w / 2]); } if (solid && !ry && y < 0.05 && h > 2 && h < 4.2 && w > 2 && d > 2 && Math.max(w, d) > 4 && Math.max(w, d) < 15 && (mat === _m.accent || mat === _m.teal || mat === _m.white || mat === _m.metal && Math.min(w, d) < 3.2)) { K.runs = (K.runs || []).filter(q => q[8] === undefined || !(q[0] === 'x' ? q[1] === z && q[2] === x - w / 2 : q[1] === x && q[2] === z - d / 2)); K.runs.push(['x', z, x - w / 2, x + w / 2, h, 0, mat, 2, d / 2], ['z', x, z - d / 2, z + d / 2, h, 0, mat, 2, w / 2]); } add(new T.Mesh(boxGeo(w, h, d, tile), mat), x, y + h / 2, z, ry); if (solid) K.colR(x, z, w, d, ry, y, y + h); };
   K.cyl = (x, z, r0, r1, h, y = 0, mat = _m.wall, solid = 1, seg = 16, rot) => { const g = new T.CylinderGeometry(r1, r0, h, seg), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * r0 * 1.57, u.getY(i) * h / 4); const m = add(new T.Mesh(g, mat), x, y + h / 2, z); if (rot) m.rotation.set(...rot); if (solid) { const r = Math.max(r0, r1) * 0.86; col(x - r, x + r, z - r, z + r, y, y + h); } return m; };
   // a volume with cut corners: [w, d] at the foot, narrower at the head
   K.oct = (x, z, w, d, h, y, mat, k = 1, c = 0.7) => { const pts = q => [[-w / 2 + c, -d / 2], [w / 2 - c, -d / 2], [w / 2, -d / 2 + c], [w / 2, d / 2 - c], [w / 2 - c, d / 2], [-w / 2 + c, d / 2], [-w / 2, d / 2 - c], [-w / 2, -d / 2 + c]].map(([a, b]) => [a * q, b * q]), A = pts(1), B = pts(k), P = [], U = []; for (let i = 0; i < 8; i++) { const j = (i + 1) % 8, L = Math.hypot(A[j][0] - A[i][0], A[j][1] - A[i][1]) / 4, q = (p, yy, u) => { P.push(p[0], yy, p[1]); U.push(u, yy / 4); }, o = R.o = (R.o || 0) + 0.37; q(A[i], 0, o); q(B[i], h, o); q(B[j], h, o + L); q(A[i], 0, o); q(B[j], h, o + L); q(A[j], 0, o + L); } for (let i = 1; i < 7; i++) for (const p of [B[0], B[i + 1], B[i]]) { P.push(p[0], h, p[1]); U.push(p[0] / 4, p[1] / 4); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.computeVertexNormals(); return add(new T.Mesh(g, mat), x, y, z); };
@@ -2601,7 +2607,7 @@ function duneKit(oz, R) {
   // a hauler left where it stopped: a cab with a raked nose and a long pod on six wheels
   K.truck = (x, z, ry = 0, k = 0) => { const g = new T.Group(), b = (w, h, d, X, Y, Z, m) => { const q = new T.Mesh(boxGeo(w, h, d, 4), m); q.position.set(X, Y, Z); g.add(q); }, pr = (pts, w, m, X = 0) => { const s = new T.Shape(); pts.forEach(([a, c], i) => i ? s.lineTo(a, c) : s.moveTo(a, c)); const e = new T.ExtrudeGeometry(s, { depth: w, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 1 }); e.translate(0, 0, -w / 2); scaleUV(e, 0.25); e.rotateY(-Math.PI / 2); const q = new T.Mesh(e, m); q.position.x = X; g.add(q); }; b(1.9, 0.35, 8, 0, 0.85, 0, _m.black);
     pr([[-0.9, 1.05], [4, 1.05], [4, 2.9], [3.6, 3.25], [-0.5, 3.25], [-0.9, 2.9]], 2.4, k % 3 === 2 ? _m.teal : _m.metal); pr([[-0.95, 1.5], [4.05, 1.5], [4.05, 1.8], [-0.95, 1.8]], 2.46, _m.accent); pr([[-4, 0.75], [-1.1, 0.75], [-1.1, 2.75], [-2.4, 2.75], [-3.4, 1.85], [-4, 1.7]], 2.2, k % 2 ? _m.white : _m.metal); pr([[-3.3, 1.9], [-2.45, 2.66], [-1.9, 2.66], [-1.9, 1.9]], 2.26, _m.black); for (const X of [-0.8, 0.8]) b(0.42, 0.14, 0.08, X, 1.35, -4.06, k % 2 ? _m.black : _m.glow);
-    for (const X of [-1.12, 1.12]) for (const Z of [-2.8, 1.4, 3]) { const w = new T.Mesh(new T.CylinderGeometry(0.62, 0.62, 0.42, 18), _m.black); w.rotation.z = Math.PI / 2; w.position.set(X, 0.62, Z); g.add(w); const u = new T.Mesh(new T.CylinderGeometry(0.3, 0.34, 0.46, 12), _m.metal); u.rotation.z = Math.PI / 2; u.position.set(X, 0.62, Z); g.add(u); } add(g, x, 0, z, ry); const c = Math.abs(Math.cos(ry)), s = Math.abs(Math.sin(ry)), hw = 1.3 * c + 3.9 * s, hd = 1.3 * s + 3.9 * c; col(x - hw, x + hw, z - hd, z + hd, 0, 3.2); K.drift(x + 1.6, z + 1, 3, 0.5); };
+    for (const X of [-1.12, 1.12]) for (const Z of [-2.8, 1.4, 3]) { const w = new T.Mesh(new T.CylinderGeometry(0.62, 0.62, 0.42, 18), _m.black); w.rotation.z = Math.PI / 2; w.position.set(X, 0.62, Z); g.add(w); const u = new T.Mesh(new T.CylinderGeometry(0.3, 0.34, 0.46, 12), _m.metal); u.rotation.z = Math.PI / 2; u.position.set(X, 0.62, Z); g.add(u); } add(g, x, 0, z, ry); K.colR(x, z, 2.5, 8, ry, 0, 3.2); K.drift(x + 1.6, z + 1, 3, 0.5); };
   // a building you can't enter: cut corners, a set-back upper floor, deep slots of window, and something tall on the roof
   K.block = (x, z, w, d, h, o = {}) => {
     const mat = o.mat || pick([_m.plaster, _m.wall, _m.plaster]), h1 = h > 6.4 ? h * rr(0.52, 0.64) : h, c = Math.min(1, w * 0.14, d * 0.14); col(x - w / 2, x + w / 2, z - d / 2, z + d / 2, 0, h); K.oct(x, z, w + 0.16, d + 0.16, 0.8, 0, o.band === 0 ? _m.wall : pick([_m.teal, _m.trim, _m.wall]), 0.985, c); K.oct(x, z, w, d, h1, 0, mat, 0.985, c); K.oct(x, z, w + 0.5, d + 0.5, 0.3, h1, _m.trim, 1, c); let W_ = w, D_ = d; if (h1 < h) { W_ = w * 0.84; D_ = d * 0.84; K.oct(x, z, W_, D_, h - h1, h1 + 0.3, mat, 0.97, c); K.oct(x, z, W_ + 0.4, D_ + 0.4, 0.26, h + 0.3, _m.trim, 1, c); }
@@ -3382,10 +3388,11 @@ const SAREA = {
     K.fix = [['thump', f * 24, -26, 0, 1.92], ['thump', -f * 23, -37, 0, 1.92], ['thump', f * 18, -62, 0, 2.88]]; K.bones(-f * 11, -19, 10, 3, 0.5); K.bones(f * 30, -46, 12, 3.4, -0.4); K.bones(-f * 14, -76, 6, 2.2, 1.4); for (const [x, z, y] of [[f * 19, -23, 1.92], [-f * 17, -39, 1.92], [f * 12, -59, 2.88], [-f * 6, -51, 0.96]]) kCovUp(K, x, z, y); K.house(-f * 30, -10, 9, 8, [[f > 0 ? 'e' : 'w', 0]], {}); K.house(f * 31, -76, 9, 8, [[f > 0 ? 'w' : 'e', 0]], {}); K.truck(f * 12, -44, 1.1, 1); for (const [x, z] of [[0, -8], [f * 20, -30], [-f * 18, -34], [f * 16, -58], [0, -78]]) K.lantern(x + 1, 4.4, z); K.spots.push([-f * 30, -10], [f * 31, -76], [f * 30, -14], [-f * 34, -52]); K.set = [['shelf', 'supply'], ['supply'], 2]; K.end(-84, 80);
   } },
   arena: { n: 'The Bone Theatre', s: 'Forty thousand seats. Every one of them taken', w: 76, L: 82, tod: 2, tall: 1, jobs: ['rounds'], why: 'They have been waiting years for somebody to walk out on that floor..', build(K) {
-    const { R } = K; void R; K.rim(76, 82, 'city'); const cz = -42; K.floor(-36, -82, 36, cz - 17, DM.floor); K.floor(-36, cz + 17, 36, 0, DM.floor); for (const s of [-1, 1]) K.floor(Math.min(s * 17, s * 36), cz - 17, Math.max(s * 17, s * 36), cz + 17, DM.floor);
+    const { R } = K; void R; K.rim(76, 82, 'city'); const cz = -42; K.floor(-36, -82, 36, cz - 18, DM.floor); K.floor(-36, cz + 18, 36, 0, DM.floor); for (const s of [-1, 1]) K.floor(Math.min(s * 20, s * 36), cz - 18, Math.max(s * 20, s * 36), cz + 18, DM.floor);
     // two rings of seats, the inner one lower, with stairs down to the sand at the four corners
     for (const s of [-1, 1]) { kTier(K, s > 0 ? 24 : -36, s > 0 ? 36 : -24, cz + 28, cz - 28, 3.84, [[s > 0 ? 'w' : 'e', cz + 20, 5], [s > 0 ? 'w' : 'e', cz - 20, 5]], 0, DM.wall); kTier(K, s > 0 ? 24 : -36, s > 0 ? 30 : -30, cz + 12, cz - 12, 1.92, [], 0, DM.wall); for (const z of [cz + 24, cz + 6, cz - 6, cz - 24]) kCovUp(K, s * 25.6, z, 3.84, 'z', 3.4); for (let i = 0; i < 9; i++) for (let q = 0; q < 4; q++) { if (q) K.box(s * (31.9 + q * 0.75), cz - 24 + i * 6, 0.75, 5.4, 0.8 * q + 0.8, 3.84, DM.wall, 0); if (R() < 0.12) continue; const x = s * (31.9 + q * 0.75), z = cz - 24 + i * 6 + (R() - 0.5) * 2.4, y = 4.7 + q * 0.8, m = [DM.dark, DM.cap, DM.teal, DM.wood][R() * 4 | 0]; for (const w of [-1.1, 0.9]) { const h = R() * 0.12; K.box(x, z + w, 0.42, 0.62, 0.8 + h, y, m, 0, (R() - 0.5) * 0.3); K.box(x - s * 0.04, z + w, 0.3, 0.32, 0.34, y + 0.86 + h, DM.bone, 0, (R() - 0.5) * 0.9); } } for (const z of [cz + 27, cz, cz - 27]) { K.column(s * 34.6, z, 9, 3.84); K.lantern(s * 27, 7.8, z); } }
-    K.floor(-17, cz - 17, 17, cz + 17, DM.sand, 0.012); for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283; K.box(Math.sin(a) * 17.4, cz + Math.cos(a) * 17.4, 3.7, 0.4, 0.14, 0, DM.trim, 0, a); } for (const [x, z] of [[-9, 9], [9, 9], [-9, -9], [9, -9]]) { K.oct(x, cz + z, 2.6, 2.6, 6, 0, DM.wall, 0.9, 0.5); K.col(x - 1.3, x + 1.3, cz + z - 1.3, cz + z + 1.3, 0, 6); K.oct(x, cz + z, 3, 3, 0.4, 6, DM.trim, 1, 0.5); K.used.push([x, cz + z, 1.8, 1.8]); }
+    { const h = new T.Shape(), c = new T.Path(), lay = (g, m) => { g.rotateX(-Math.PI / 2); const p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, (p.getX(i) + 36) / 4, -(p.getZ(i) + cz) / 4); g.userData.flat = 1; K.add(new T.Mesh(g, m), 0, 0.02, cz); }; h.moveTo(-20, -18); h.lineTo(20, -18); h.lineTo(20, 18); h.lineTo(-20, 18); h.lineTo(-20, -18); c.absarc(0, 0, 17.4, 0, Math.PI * 2, true); h.holes.push(c); lay(new T.ShapeGeometry(h, 28), DM.floor); lay(new T.CircleGeometry(17.4, 56), DM.sand); }   // the sand stops where the ring does
+    for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283; K.box(Math.sin(a) * 17.4, cz + Math.cos(a) * 17.4, 3.96, 0.4, 0.14, 0, DM.trim, 0, a); } for (const [x, z] of [[-9, 9], [9, 9], [-9, -9], [9, -9]]) { K.oct(x, cz + z, 2.6, 2.6, 6, 0, DM.wall, 0.9, 0.5); K.col(x - 1.3, x + 1.3, cz + z - 1.3, cz + z + 1.3, 0, 6); K.oct(x, cz + z, 3, 3, 0.4, 6, DM.trim, 1, 0.5); K.used.push([x, cz + z, 1.8, 1.8]); }
     K.fix = [['gong', 0, -16, Math.PI, 0]]; K.lair = [0, cz - 8]; K.keep.push([-16, 16, cz - 16, cz + 16]); for (const [x, z] of [[-6, -9], [6, -9], [-7, -74], [7, -74]]) K.cover(x, z); for (const x of [-14, 14]) for (const z of [-7, -76]) K.lantern(x, 4, z); K.spots.push([-20, -8], [20, -8], [-20, -76], [20, -76]); K.set = [[], ['supply', 'pots'], 3]; K.end(-82, 76, 8);
   } },
   lift: { n: 'The Great Lift', s: 'Four hundred metres, and it stops for nobody', w: 58, L: 60, tod: 4, roof: 1, dark: 1, jobs: ['lift'], why: 'The ore lift. Get on, start it, and keep them off it..', build(K) {
@@ -5907,7 +5914,7 @@ function updateEnemies(dt) {
   S.last = !S.queue.length && !S.obj && !(S.pods && S.pods.length) && enemies.filter(e => !e.dead).length <= 4;
   if (S.calmT > 0) { S.calmT -= dt; return; }   // a few seconds to get your bearings after landing
   for (const e of enemies) {
-    if (e.dead) continue;
+    if (e.dead) continue; if (e.held || e.thr) { hauFoe(e, dt); continue; }
     const D = e.D;
     if (e.climb) { climbTick(e, dt); continue; }
     const P = e.mag ? magGoal(e) : pickTarget(e);
@@ -6454,7 +6461,7 @@ const magTol = () => { const P = S.p, a = P.ads > 0.5; return GS.sniper || GS.bo
 // what a ray would bend towards, if anything: { e, p, head }
 function magnet(o, dir, tol) {
   let best = null, bs = 1; for (const e of enemies) {
-    if (e.dead || e.climb && e.y < -2.5 || e.type === 'walker') continue; const dx = e.x - o.x, dz = e.z - o.z, D = Math.hypot(dx, dz); if (D > 75 || D < 0.6 || dx * dir.x + dz * dir.z < 0) continue; const s = e.D.scale, fade = D > 45 ? 1 - (D - 45) / 60 : 1;
+    if (e.dead || e.held || e.climb && e.y < -2.5 || e.type === 'walker') continue; const dx = e.x - o.x, dz = e.z - o.z, D = Math.hypot(dx, dz); if (D > 75 || D < 0.6 || dx * dir.x + dz * dir.z < 0) continue; const s = e.D.scale, fade = D > 45 ? 1 - (D - 45) / 60 : 1;
     headAt(e, _mh); let t = (_mh.x - o.x) * dir.x + (_mh.y - o.y) * dir.y + (_mh.z - o.z) * dir.z, m = Math.hypot(_mh.x - o.x - dir.x * t, _mh.y - o.y - dir.y * t, _mh.z - o.z - dir.z * t), r = 0.145 * s + Math.min(0.28, t * tol * 0.75 * fade), q = m / r * 0.9;
     if (t > 0 && q < bs && m < r) { bs = q; best = { e, head: 1, p: best ? best.p : new T.Vector3() }; best.p.copy(_mh); }
     // the body: the nearest point on a line from the knees to the chest
@@ -6675,7 +6682,7 @@ function update(dt) {
   const P = S.p;
 
   // movement input
-  strTick(dt); if (S.missile) updateMissile(dt);
+  strTick(dt); if (prog.cls !== 'hau' && fists.length) fistTick(dt); if (S.missile) updateMissile(dt);
   // co-op: the run ends when the whole squad is down at once
   updateDowned(dt);
   if (NET.on && (P.dead || P.downed) && S.running) {
@@ -6972,20 +6979,20 @@ const rc = $('radar').getContext('2d');
 // fill an arc from its centre outward (v in 0..1)
 function arcFill(el, v) { const L = Math.max(0, Math.min(1, v)) * 100; el.style.strokeDasharray = `${L.toFixed(2)} 100`; el.style.strokeDashoffset = (-(100 - L) / 2).toFixed(2); }
 // ---------------- ranks & badges ----------------
-const RANKS = ['Stray', 'Drifter', 'Hired Hand', 'Hired Gun', 'Tracker', 'Contractor', 'Enforcer', 'Fixer', 'Breaker', 'Closer',
-  'Specialist', 'Old Hand', 'Crew Boss', 'Warbroker', 'Blacklister', 'Kingmaker', 'Untouchable', 'Last Resort', 'Household Name', 'Any Price'];
-const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
+// three steps to a rank: soldiers' ranks to level 60, senior command after that, and names of their own at the very top
+const RANKS = ['Recruit', 'Private', 'Private First Class', 'Lance Corporal', 'Corporal', 'Master Corporal', 'Sergeant', 'Staff Sergeant', 'Platoon Sergeant', 'Master Sergeant', 'First Sergeant', 'Sergeant Major',
+  'Warrant Officer', 'Chief Warrant Officer', 'Second Lieutenant', 'First Lieutenant', 'Captain', 'Major', 'Lieutenant Colonel', 'Colonel',
+  'Brigadier', 'Major General', 'Lieutenant General', 'General', 'Field Marshal', 'Vanguard', 'Iron Vanguard', 'Void Vanguard', 'Siegebreaker', 'Worldbreaker', 'Starbreaker', 'Warden of the Line', 'Last Light'];
 const MAX_LEVEL = 100;
 function rankOf(l) {
-  if (l >= MAX_LEVEL) return { name: 'Legend', grade: '', title: 'Legend', idx: 20, g: 0 };
-  const i = Math.floor((l - 1) / 5), g = (l - 1) % 5;
-  return { name: RANKS[i], grade: ROMAN[g], title: `${RANKS[i]} ${ROMAN[g]}`, idx: i, g: g + 1 };
+  if (l >= MAX_LEVEL) return { name: 'Legend', title: 'Legend', idx: 33, g: 0 };
+  const i = Math.floor((l - 1) / 3), g = (l - 1) % 3 + 1; return { name: RANKS[i], title: `${RANKS[i]} ${g}`, idx: i, g };
 }
 const TIERS = [['#b9c3cc', '#4b535b'], ['#e09a5c', '#6e3b1c'], ['#e4ebf2', '#7c8a96'], ['#ffd36a', '#a8701a'], ['#5fe4ff', '#123c58']];
 let badgeN = 0;
 function badgeSVG(level, size, pr) {
   const id = 'bdg' + (++badgeN), rk = rankOf(level), r = rk.idx;
-  const [hi, lo] = r >= 20 ? ['#ff8ae0', '#4a1050'] : TIERS[Math.floor(r / 4)];
+  const [hi, lo] = r >= 33 ? ['#ff8ae0', '#4a1050'] : TIERS[r < 6 ? 0 : r < 12 ? 1 : r < 20 ? 2 : r < 25 ? 3 : 4];
   const ink = hi;
   const chev = y => `<path d="M18 ${y} L32 ${y - 8} L46 ${y} L46 ${y + 5} L32 ${y - 3} L18 ${y + 5}Z" fill="${ink}"/>`;
   const rocker = y => `<path d="M18 ${y} Q32 ${y + 8} 46 ${y} L46 ${y + 4} Q32 ${y + 12} 18 ${y + 4}Z" fill="${ink}"/>`;
@@ -6994,15 +7001,12 @@ function badgeSVG(level, size, pr) {
   const star = (cx, cy, s) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? s * .45 : s; d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1); } return `<path d="${d}Z" fill="${ink}"/>`; };
   const wings = `<path d="M32 30 L10 22 L14 28 L8 28 L14 33 L10 36 L32 37Z M32 30 L54 22 L50 28 L56 28 L50 33 L54 36 L32 37Z" fill="${ink}"/>`;
   const wreath = `<path d="M17 20 C12 34 20 45 32 47 M47 20 C52 34 44 45 32 47" fill="none" stroke="${ink}" stroke-width="3" stroke-dasharray="4 2"/>`;
+  const cr = (n, k = 0, top = '') => { const h = n * 7 + k * 6 + (top ? 9 : 0), y = 31 - h / 2; let o = top ? (top === 'd' ? dia(32, y + 3, 5.5) : star(32, y + 3, 5.5)) : ''; for (let i = 0; i < n; i++) o += chev(y + (top ? 14 : 6) + i * 7); for (let i = 0; i < k; i++) o += rocker(y + (top ? 14 : 6) + (n - 1) * 7 + 5 + i * 6); return h > 30 ? `<g transform="translate(32 27) scale(${h > 40 ? 0.72 : 0.8}) translate(-32 -32)">${o}</g>` : o; }, stars = (n, y = 28, s = 5) => { let o = ''; for (let i = 0; i < n; i++) o += star(32 + (i - (n - 1) / 2) * s * 2, y + Math.abs(i - (n - 1) / 2) * 1.6, s); return o; };
   const art = [
-    `<g opacity=".6">${chev(30)}</g>`, chev(30), chev(25) + chev(34), chev(21) + chev(29) + chev(37),
-    chev(18) + chev(26) + chev(34) + rocker(37), chev(17) + chev(24) + chev(31) + rocker(34) + rocker(40),
-    star(32, 19, 5) + chev(31) + chev(39), star(32, 18, 4.5) + chev(29) + chev(36) + rocker(39),
-    bar(28), bar(24) + bar(33), bar(20) + bar(28.5) + bar(37), dia(32, 30, 11), dia(32, 25, 8) + bar(37),
-    dia(24, 30, 8) + dia(40, 30, 8), star(32, 19, 5) + wings, wreath + star(32, 30, 8),
-    wreath + star(25, 30, 6) + star(39, 30, 6), wreath + star(22, 33, 5) + star(32, 26, 5) + star(42, 33, 5),
-    wreath + star(21, 34, 4.5) + star(28, 26, 4.5) + star(36, 26, 4.5) + star(43, 34, 4.5),
-    wreath + star(19, 34, 4) + star(25, 26, 4) + star(32, 22, 4) + star(39, 26, 4) + star(45, 34, 4),
+    `<g opacity=".5">${chev(33)}</g>`, cr(1), cr(1, 1), cr(2), cr(2, 1), cr(2, 2), cr(3), cr(3, 1), cr(3, 2), cr(3, 1, 's'), cr(3, 1, 'd'), cr(3, 2, 's'),
+    bar(29) + dia(20, 21, 5) + dia(44, 21, 5), bar(24) + bar(33) + dia(32, 17, 5), bar(29), bar(24) + bar(33), bar(20) + bar(28.5) + bar(37), dia(32, 30, 12), dia(32, 24, 8) + bar(38), wings + dia(32, 24, 8),
+    wreath + stars(1, 30, 8), wreath + stars(2, 30, 6), wreath + stars(3, 28, 5), wreath + stars(4, 28, 4.4), wreath + stars(5, 27, 3.8),
+    wings + star(32, 24, 7), wings + star(32, 24, 7) + bar(41), wings + star(32, 24, 7) + chev(44), wreath + dia(32, 28, 10), wreath + wings, wreath + star(32, 29, 11), wreath + dia(32, 24, 8) + bar(36), wreath + wings + star(32, 24, 8),
     wings + star(32, 28, 12)
   ][r];
   let pips = '';
@@ -7094,16 +7098,16 @@ const TREES = { van: { arms: TARM, def: TDEF },
     { k: 'L', g: 'L', n: 'Ordnance', c: '#ffd24a', n5: ['h_o1', 'h_o2', 'h_o3', 'h_o4', 'h_o5'], key: ['h_ko1', 'h_ko2'], s: [{ nade: .03 }, { ab: .05 }, { nade: .03 }, { ab: .05 }, { nade: .03 }, { ab: .06 }, { nade: .04 }, { ab: .05 }, { ab: .08 }] },
     { k: 'D', g: 'V', n: 'Arm Shield', c: '#5cc8ff', n5: ['h_s1', 'h_s2', 'h_s3', 'h_s4', 'h_s5'], key: ['h_ks1', 'h_ks2'], s: [{ sh: 5 }, { recoil: .04 }, { sh: 5 }, { dcd: .04 }, { sh: 6 }, { recoil: .05 }, { dmg: .02 }, { dcd: .05 }, { sh: 8 }] },
     { k: 'V', g: 'D', n: 'Thick Skin', c: '#6fe08a', n5: ['h_t1', 'h_t2', 'h_t3', 'h_t4', 'h_t5'], key: ['h_kt1', 'h_kt2'], s: TARM[5].s }
-  ], lab: { nade: 'faster beacon recharge', dcd: 'faster Pile Driver recharge', vcd: 'faster Ox charge' }, def: { ...HGEN,
+  ], lab: { nade: 'faster Rocket Fist recharge', dcd: 'faster Grab recharge', vcd: 'faster Ox charge' }, def: { ...HGEN,
     h_w1: ['Bigger Shells', 'The Ox\'s cannon hits 25% harder.'], h_w2: ['Full Racks', 'It fires six rockets at a time instead of four.'], h_w3: ['Canister', 'Cannon shells burst and hurt whoever is standing close.'], h_w4: ['Quick Rack', 'Rockets reload 40% faster.'], h_w5: ['Thermite Load', 'Everything the rockets catch burns for 3 seconds.'],
     h_kw1: ['Siege Mode', 'The cannon hits 60% harder.', 0, 0, 'The Ox walks 35% slower.'], h_kw2: ['On Call', 'The Ox needs less than half the damage to call.', 0, 0, 'It stays half as long.', 'kw2'],
     h_f1: ['Thick Plate', 'The Ox can take 40% more.'], h_f2: ['Long Haul', 'The battery lasts 8 seconds longer.'], h_f3: ['Field Welds', 'Every kill you make from inside mends 3% of the Ox.'], h_f4: ['Wide Stance', 'The stomp reaches half as far again.'], h_f5: ['Big Exit', 'Getting out goes off twice as hard.'],
     h_kf1: ['Wrecking Ball', 'Walking the Ox into people hurts them.', 0, 0, 'The battery lasts 4 seconds less.'], h_kf2: ['Stripped Down', 'The Ox moves 40% faster.', 0, 0, 'It can take 35% less.'],
     h_a1: ['Stay', 'When you get out, the Ox fights on by itself for 8 seconds.'], h_a2: ['Double Shift', 'It fights on for 7 seconds longer.'], h_a3: ['Good Dog', 'Its guns hit 40% harder when nobody is driving.'], h_a4: ['In Its Shadow', 'Take 25% less damage within 6 metres of an Ox that is working alone.'], h_a5: ['Last Orders', 'It goes off like three grenades when it stops.'],
     h_ka1: ['Never Gets In', 'The Ox does the whole job by itself, for half as long again.', 0, 0, 'You stay outside.'], h_ka2: ['Radio Silence', 'Your own weapons deal 12% more damage.', { dmg: .12 }, { vcd: 1.25 }, 'The Ox needs 25% more damage to call.'],
-    h_o1: ['Wide Load', 'The drop hits 30% further out.', 0, 0, '', 'l1'], h_o2: ['Express', 'The beacon recharges 20% sooner.', { nade: .2 }], h_o3: ['Loose Cargo', 'The drop throws out three smaller charges, each 40% as strong.', 0, 0, '', 'l2'], h_o4: ['Some Left Over', 'There is ammunition in what is left of the container.'], h_o5: ['Bulk Order', 'Each enemy a drop kills takes a second off the beacon, up to five a time.', 0, 0, '', 'l5'],
-    h_ko1: ['Double Delivery', 'You carry a second beacon.', 0, { ncd: 1.25 }, 'Each one takes 25% longer to come back.'], h_ko2: ['Direct Mail', 'The drop lands the moment the beacon does.', 0, { nd: .75 }, 'It hits 25% softer.'],
-    h_s1: ['Riveted', 'The arm shield can take 50% more damage.'], h_s2: ['Fresh Welds', 'It starts to mend a second and a half sooner.'], h_s3: ['Rested', '12% more weapon damage and 25% less recoil with the gun resting on it.'], h_s4: ['Counterweight', 'Pile Driver hits 50% harder for 3 seconds after the shield blocks something.'], h_s5: ['Capacitor', 'A quarter of what the arm shield stops goes into your own shield.'],
+    h_o1: ['Wide Load', 'Rocket Fist goes off 30% wider.', 0, 0, '', 'l1'], h_o2: ['Express', 'Rocket Fist recharges 20% sooner.', { nade: .2 }], h_o3: ['Loose Cargo', 'Rocket Fist throws out three smaller charges, each 40% as strong.', 0, 0, '', 'l2'], h_o4: ['Some Left Over', 'Rocket Fist leaves ammunition where it goes off.'], h_o5: ['Bulk Order', 'Each enemy Rocket Fist kills takes a second off its recharge, up to five a time.', 0, 0, '', 'l5'],
+    h_ko1: ['Double Delivery', 'You carry a second Rocket Fist.', 0, { ncd: 1.25 }, 'Each one takes 25% longer to come back.'], h_ko2: ['Direct Mail', 'Rocket Fist flies 60% faster and further.', 0, { nd: .75 }, 'It hits 25% softer.'],
+    h_s1: ['Riveted', 'The arm shield can take 50% more damage.'], h_s2: ['Fresh Welds', 'It starts to mend a second and a half sooner.'], h_s3: ['Rested', '12% more weapon damage and 25% less recoil with the gun resting on it.'], h_s4: ['Counterweight', 'Whoever you throw lands 50% harder for 3 seconds after your shield blocks something.'], h_s5: ['Capacitor', 'A quarter of what the arm shield stops goes into your own shield.'],
     h_ks1: ['Wraparound', 'The arm shield covers your sides as well.', 0, 0, 'It can take 30% less.'], h_ks2: ['Pressure Valve', 'When the arm shield breaks it goes off like a grenade and a half.', 0, 0, 'It takes 3 seconds longer to come back.'],
     h_t1: ['Quick Recovery', TDEF.s2[1], 0, 0, '', 's2'], h_t2: ['Hard Hat', TDEF.s3[1], 0, 0, '', 's3'], h_t3: ['Second Wind', TDEF.s4[1], 0, 0, '', 's4'], h_t4: ['Lift With Your Knees', 'Revive squadmates in half the time. 20 more shield.', { sh: 20 }, 0, '', 'v1'], h_t5: ['Last Stand', TDEF.s5[1], 0, 0, '', 's5'], h_kt1: TDEF.kv1, h_kt2: TDEF.kv2 } },
   eng: { arms: [
@@ -7302,7 +7306,7 @@ const CLASSES = [
   { id: 'cou', n: 'Courier', live: 1, c: '#7fdcff', g: 'M3 13l6-8v5h5l-3-6 10 9-10 8 2-6H9v4z', r: 'Speed', a: ['Always · Faster, double jump, runs on walls', 'Q · Grapple', 'E · Supply crate', 'F · Live Current'] },
   { id: 'eng', n: 'Engineer', live: 1, c: '#ffd24a', g: 'M4 18h16v3H4zM8 11h8v6H8zM11 5h9v3h-9zM10 8h4v3h-4z', r: 'Holding ground', a: ['Q · Turret', 'E · Arc Fence', 'F · Foundry'] },
   { id: 'med', n: 'Medic', live: 1, c: '#5dff96', g: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z', r: 'Keeping people up', a: ['Q · Dart gun', 'E · Drone', 'F · Second Chance'] },
-  { id: 'hau', n: 'Hauler', live: 1, c: '#ff7a5a', g: 'M6 3h12v8H6zM2 6h3v9H2zM19 6h3v9h-3zM7 12h4v9H6zM13 12h4l1 9h-5z', r: 'Heavy machinery', a: ['Aim · Arm shield', 'Q · Drop beacon', 'E · Pile Driver', 'F · Call the Ox'] }
+  { id: 'hau', n: 'Hauler', live: 1, c: '#ff7a5a', g: 'M6 3h12v8H6zM2 6h3v9H2zM19 6h3v9h-3zM7 12h4v9H6zM13 12h4l1 9h-5z', r: 'Heavy machinery', a: ['Aim · Arm shield', 'Q · Rocket Fist, twice to ride it', 'E · Grab one, then throw them', 'F · Call the Ox'] }
 ];
 const clsOf = id => CLASSES.find(c => c.id === id) || CLASSES[0], clsNow = () => clsOf(prog.cls), prAll = () => (prog.pr | 0) + Object.entries(prog.cl || {}).reduce((a, [k, q]) => a + (k === prog.cls ? 0 : q.pr | 0), 0);
 function clsSet(id) {
@@ -7432,7 +7436,6 @@ let gsM = null; function gsMesh() {
   if (gsM) return gsM; const B = new Bone(), b = (x, y, z, w, h, d, c, o, l) => B.add(new T.BoxGeometry(w, h, d), c, { x, y, z, ...o }, l); for (const s of [-1, 1]) { b(s * 0.29, -0.06, 0, 0.34, 0.5, 0.03, 0xc8772a, { ry: -s * 0.34 }); b(s * 0.3, 0.1, 0.02, 0.32, 0.05, 0.03, 0x23282e, { ry: -s * 0.34 }); b(s * 0.3, -0.24, 0.02, 0.32, 0.05, 0.03, 0x23282e, { ry: -s * 0.34 }); for (const y of [-0.17, 0.03]) B.add(new T.CylinderGeometry(0.014, 0.014, 0.02, 8), 0xd8dce0, { x: s * 0.38, y, z: 0.045, rx: Math.PI / 2 }); for (let i = 0; i < 3; i++) b(s * (0.21 + i * 0.08), 0.1, 0.037 - i * 0.026, 0.035, 0.052, 0.012, 0xffd24a, { ry: -s * 0.34, rz: 0.5 }); }
   b(0, -0.1, -0.02, 0.28, 0.42, 0.035, 0xa8602a); b(0, 0.1, -0.005, 0.24, 0.045, 0.04, 0x4a5058); b(0, 0.127, 0.02, 0.13, 0.03, 0.1, 0x23282e); for (const s of [-1, 1]) b(s * 0.075, 0.15, 0.02, 0.022, 0.05, 0.1, 0x4a5058); b(0, -0.05, 0.05, 0.05, 0.3, 0.05, 0x4a5058); const g = gsM = bakeG(B); g.traverse(o => { if (o.isMesh) o.castShadow = false; }); g.visible = false; gunScene.add(g); return g;
 }
-function hauBeacon() { const P = S.p; if (!canAct() || P.ox || qUp() > 0 || !qGo(18)) return; cam.updateMatrixWorld(); const o = new T.Vector3(-0.3, 0, -0.7).applyQuaternion(cam.quaternion).add(cam.position), v = cam.getWorldDirection(new T.Vector3()).multiplyScalar(17).add(new T.Vector3(0, 4, 0)), kit = { r: r2(5.4 * (hasT('l1') ? 1.3 : 1)), k: r2(PK.m.nd * 1.5 * (1 + kA('k'))), q: hasT('h_ko2') ? 0.12 : 1.1, f: 'B' + (hasT('l2') ? 'c' : '') + (hasT('h_o4') ? 'A' : '') }; spawnNade(o.x, o.y, o.z, v.x, v.y, v.z, null, kit); if (NET.on) netSend({ t: 'gl', ...kit, o: [r2(o.x), r2(o.y), r2(o.z)], v: [r2(v.x), r2(v.y), r2(v.z)] }); P.gunK = 0.35; play('whoosh', { bus: 'foley', g: 0.5, rate: 1.3 }); }
 const drops = [], boxGeo_ = () => { const B = new Bone(), b = (x, y, z, w, h, d, c, l) => B.add(new T.BoxGeometry(w, h, d), c, { x, y, z }, l); b(0, 1, 0, 2.4, 1.9, 1.6, 0xb0562a); for (let i = 0; i < 6; i++) { b(-1 + i * 0.4, 1, 0, 0.1, 1.94, 1.68, 0x8a4220); } for (const s of [-1, 1]) for (const y of [0.1, 1.9]) b(0, y, s * 0.78, 2.5, 0.16, 0.16, 0x23282e); for (const s of [-1, 1]) b(s * 1.2, 1, 0, 0.14, 1.96, 1.7, 0x23282e); b(0, 2.05, 0, 0.7, 0.2, 0.5, 0xffd24a); return bakeG(B); };
 function dropAt(x, y, z, kit, by) { const g = once('box', boxGeo_); g.position.set(x, y + 60, z); g.rotation.y = Math.random() * 6; scene.add(g); const r = flatRing(0xffb040, kit.r, 0.8); r.position.set(x, y + 0.08, z); scene.add(r); const w = Math.max(0.12, kit.q || 1.1); drops.push({ g, r, x, y, z, kit, by, t: 0, w }); play('missile', { at: { x, y: y + 14, z }, g: 0.6, rate: 1.5, ref: 18, max: 140 }); }
 function dropTick(dt) {
@@ -7483,12 +7486,78 @@ function oxTick(dt) {
   if (hasT('h_kf1')) for (const e of enemies) if (!e.dead && !(e.wbH > S.t) && Math.hypot(e.x - P.x, e.z - P.z) < 1.5 + e.D.r && Math.abs(e.y - P.y) < 2) { e.wbH = S.t + 0.7; strike(e, NR() * 0.7); clsStun(e); }
   { const h = $('oxHud'), k = Math.round(O.hp / O.max * 50) + '|' + Math.ceil(O.t) + '|' + (O.rk <= 0) + (O.st <= 0); if (h.dataset.k !== k) { h.dataset.k = k; $('oxHp').style.transform = `scaleX(${Math.max(0, O.hp / O.max).toFixed(3)})`; $('oxT').textContent = Math.ceil(O.t); $('oxR').className = O.rk <= 0 ? 'on' : ''; $('oxS').className = O.st <= 0 ? 'on' : ''; } } if (O.t <= 0 || O.hp <= 0) oxOut(O.hp <= 0);
 }
-AB.hau = { q: hauBeacon, e: hauPile, f: hauOx, tag: ['DROP', 'PILE', 'OX'],
-  ic: ['<path d="M5 13h14v8H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v8m-4-3 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 13v8M12 13v8M16 13v8" stroke="currentColor" stroke-width="1.4"/>', '<path d="M8 2h8v9H8z" fill="currentColor"/><path d="M10 11h4v6h-4zM3 19l4-2M21 19l-4-2M12 18v4M7 22l2-2M17 22l-2-2" stroke="currentColor" stroke-width="2" fill="none"/>', '<path d="M6 3h12v8H6zM2 6h3v9H2zM19 6h3v9h-3zM7 12h4v9H6zM13 12h4l1 9h-5z" fill="currentColor"/>'],
+// ---- Rocket Fist: the arm flies off, takes the first one it meets along for the ride, and goes off where it stops.
+// Press again while it is out and the cable pulls you after it
+const fists = [], fistGeo = () => { const B = new Bone(), b = (x, y, z, w, h, d, c, o, l) => B.add(new T.BoxGeometry(w, h, d), c, { x, y, z, ...o }, l); b(0, 0, 0, 0.62, 0.56, 0.6, OXO); b(0, 0.02, 0.36, 0.7, 0.6, 0.22, OXK); for (let i = 0; i < 4; i++) { b(-0.24 + i * 0.16, 0.06, 0.52, 0.14, 0.32, 0.18, OXM); b(-0.24 + i * 0.16, -0.17, 0.46, 0.14, 0.2, 0.2, OXO); } b(0.4, -0.08, 0.24, 0.18, 0.24, 0.4, OXM, { ry: -0.3 }); b(0, 0, -0.42, 0.5, 0.46, 0.3, OXK); for (const s of [-1, 1]) b(s * 0.34, 0, -0.3, 0.12, 0.3, 0.5, 0xffd24a); for (const s of [-1, 1]) for (const q of [-1, 1]) b(s * 0.14, q * 0.12, -0.6, 0.14, 0.14, 0.08, 0xffa040, {}, true); return bakeG(B); };
+function fistNew(o, d, v, len, r, k, by) { const g = once('fist', fistGeo); g.position.set(o.x, o.y, o.z); g.lookAt(o.x + d.x, o.y + d.y, o.z + d.z); scene.add(g); const c = new T.Mesh(beamGeo, new T.MeshBasicMaterial({ color: 0x1c2630 })); scene.add(c); const f = { g, c, x: o.x, y: o.y, z: o.z, d, v, len, r, k, by, q: 0, t: 0, hit: new Set(), e: null, st: 0 }; fists.push(f); play('missile', { at: o, g: 0.8, rate: 1.7, ref: 12, max: 110 }); return f; }
+const fistMine = () => fists.find(f => !f.by && f.st < 2);
+function hauFist() {
+  const P = S.p, F_ = fistMine(); if (F_ && !P.ox) { if (!F_.ride && F_.t > 0.05 && canAct() && groundAt(F_.x, F_.z, F_.y + 1) > P.y - 14) { F_.ride = 1; P.sl = null; P.launch = null; play('jet', { bus: 'foley', g: 1, rate: 1.2 }); } return; }
+  if (!canAct() || P.ox || P.gb || qUp() > 0 || !qGo(12)) return; cam.updateMatrixWorld(); const d = cam.getWorldDirection(new T.Vector3()), o = new T.Vector3(-0.35, -0.25, -0.8).applyQuaternion(cam.quaternion).add(cam.position), fast = hasT('h_ko2') ? 1.6 : 1, r = 5 * (hasT('l1') ? 1.3 : 1), k = PK.m.nd * 1.9 * (1 + kA('k'));
+  fistNew(o, d, 36 * fast, 38 * fast, r, k); caOut({ k: 'fs', x: r2(o.x), y: r2(o.y), z: r2(o.z), a: r2(d.x), b: r2(d.y), c: r2(d.z), m: r2(36 * fast), r: r2(38 * fast) }); P.gunK = 0.5; P.recoil += 0.05; addShake(0.3); play('whoosh', { bus: 'foley', g: 0.8, rate: 0.8 });
+}
+function fistBoom(f) {
+  if (f.by) { f.st = 2; f.t = 0; return; } const P = S.p, x = f.x, y = f.y, z = f.z; f.st = 2; f.t = 0; clsBlast(x, y, z, f.r, f.k * (f.ride ? 1.25 : 1), '', 0xffa040); if (f.e && !f.e.dead) strike(f.e, NR() * 1.2 * (1 + kA('k'))); f.e = null; play('boom.big', { at: f, g: 0.9, rate: 1.15, ref: 14, max: 130 }); addShake(Math.max(0.15, 0.8 - Math.hypot(P.x - x, P.z - z) / 40));
+  if (hasT('l2')) for (let i = 0; i < 3; i++) { const a = i * 2.094 + x, kit = { r: r2(f.r * 0.7), k: r2(f.k * 0.4), f: '' }, v = [Math.cos(a) * 5.5, 5, Math.sin(a) * 5.5]; spawnNade(x, y + 0.8, z, ...v, null, kit, i + 1); if (NET.on) netSend({ t: 'gl', ...kit, o: [r2(x), r2(y + 0.8), r2(z)], v: v.map(r2) }); } if (hasT('h_o4')) for (let i = 0; i < 2; i++) dropLoot('ammo', x + (i ? 1 : -1), groundAt(x, z, y + 0.5), z);
+}
+function fistTick(dt) {
+  const P = S.p;
+  for (let i = fists.length - 1; i >= 0; i--) {
+    const f = fists[i], d = f.d; f.t += dt; if (!f.by && P.dead && f.st < 2) { f.st = 2; f.t = 0; f.e = null; }
+    if (f.st === 0) {
+      const st = Math.max(1, Math.ceil(f.v * dt / 0.45)); for (let s = 0; s < st && !f.st; s++) { const q = f.v * dt / st, nx = f.x + d.x * q, ny = f.y + d.y * q, nz = f.z + d.z * q; if (f.q > f.len || inSolid(nx, ny, nz) || ny < groundAt(nx, nz, ny + 0.6) + 0.15 || !inWorld(nx, nz)) { if (d.y < 0 && ny < groundAt(nx, nz, ny + 0.6) + 0.15 && d.y > -0.35 && f.q <= f.len) { d.y = 0; const l = Math.hypot(d.x, d.z) || 1; d.x /= l; d.z /= l; f.y = groundAt(nx, nz, ny + 0.6) + 0.5; continue; } f.st = 1; f.t = 0; break; } f.x = nx; f.y = ny; f.z = nz; f.q += q; }
+      if (!f.by) for (const e of enemies) { if (e.dead || f.hit.has(e) || e.held) continue; if (Math.hypot(e.x - f.x, e.z - f.z) > 0.95 + e.D.r || Math.abs(e.y + 1.1 * e.D.scale - f.y) > 1.5 * e.D.scale) continue; f.hit.add(e); const fix = e.boss || e.type === 'turret' || e.type === 'walker' || e.D.fly; strike(e, NR() * 1.4 * (1 + kA('k'))); if (e.ward > 0 && isAuth()) wardBreak(e); play('land', { at: bodyAt(e), g: 1, rate: 0.7, cap: 4 }); spark(e.x, e.y + 1.1, e.z, 0xffc070, 12, 6, 4); addShake(0.18); if (e.type === 'walker') { f.st = 1; f.t = 9; break; } if (!f.e && !fix && !e.dead) f.e = e; else if (!e.dead && !fix) { const sd = Math.random() < 0.5 ? 1 : -1; exPush(e, d.x * 12 - d.z * sd * 9, d.z * 12 + d.x * sd * 9); clsStun(e); } }
+      const e = f.e; if (e) { if (e.dead) f.e = null; else if (isAuth()) { e.x = e.lastX = f.x + d.x * 0.7; e.z = e.lastZ = f.z + d.z * 0.7; const g = groundAt(e.x, e.z, f.y + 0.6); e.y = Math.max(g, f.y - 1.1 * e.D.scale); e.vy = 0; e.kx = e.kz = 0; if ((f.st_ = (f.st_ || 0) - dt) <= 0) { f.st_ = 0.5; clsStun(e); } } else if ((f.st_ = (f.st_ || 0) - dt) <= 0) { f.st_ = 0.12; exPush(e, d.x * 16, d.z * 16); clsStun(e); } }
+      f.g.position.set(f.x, f.y, f.z); f.g.lookAt(f.x + d.x, f.y + d.y, f.z + d.z); f.g.rotation.z = f.t * 9; spark(f.x - d.x * 0.7, f.y - d.y * 0.7, f.z - d.z * 0.7, 0xffa040, 3, 2, 1); if (Math.random() < 0.5) fxPuff('smoke', f.x - d.x, f.y - d.y, f.z - d.z, { s: 0.25, s1: 0.9, life: 0.5, vy: 0.3 });
+    }
+    if (f.st === 1 && (!f.ride || f.t > 1.3 || f.by)) fistBoom(f);
+    if (f.ride && f.st < 2) {   // hang on
+      const dx = f.x - P.x, dy = f.y - 0.6 - P.y, dz = f.z - P.z, l = Math.hypot(dx, dy, dz) || 1, v = Math.min(l / Math.max(dt, 0.001), 46 * dt / Math.max(dt, 0.001)); P.vy = 0; P.onGround = false; P.eo = 0; P.x += dx / l * v * dt; P.z += dz / l * v * dt; P.y = Math.max(groundAt(P.x, P.z, P.y + 0.5), P.y + dy / l * v * dt); collide(P, P.r, P.y + 0.2, 1.2);
+      f.rs = Math.hypot(P.x - (f.px ?? 1e9), P.z - (f.pz ?? 1e9)) < 0.05 ? (f.rs || 0) + dt : 0; f.px = P.x; f.pz = P.z; addShake(0.05); if (f.st === 1 && l < 2.1 || f.rs > 0.25) { f.x = P.x + d.x * 1.2; f.z = P.z + d.z * 1.2; f.y = P.y + 0.7; fistBoom(f); P.vy = 3.4; P.launch = { vx: d.x * 4, vz: d.z * 4, t: 0 }; pileFx(P.x, P.y, P.z, P.yaw, 5, true); addShake(0.6); play('land', { bus: 'foley', g: 1.2, rate: 0.6 }); }
+    }
+    const own = f.by ? NET.peers && NET.peers.get(f.by) : P, hx = own ? own.x - Math.cos(own.yaw || 0) * 0.35 : f.x, hy = own ? own.y + 1.25 : f.y, hz = own ? own.z + Math.sin(own.yaw || 0) * 0.35 : f.z;
+    if (f.st === 2) { const k = Math.min(1, f.t / 0.32); f.g.position.set(f.x + (hx - f.x) * k, f.y + (hy - f.y) * k, f.z + (hz - f.z) * k); if (k >= 1) { scene.remove(f.g, f.c); fists.splice(i, 1); if (!f.by) play('unfold', { bus: 'foley', g: 0.6, rate: 1.5 }); continue; } }
+    const a = f.g.position, L = Math.hypot(a.x - hx, a.y - hy, a.z - hz); f.c.position.set(hx, hy, hz); f.c.lookAt(a.x, a.y, a.z); f.c.scale.set(0.028, 0.028, Math.max(0.01, L - 0.5));
+  }
+}
+// ---- Grab: one of them by the collar. While you hold them up they take what was meant for you, and then you throw them
+let gripM = null; const _grA = new T.Vector3(), _grB = new T.Vector3();
+function gripDraw(e) {   // your own arm, hand on the back of their neck
+  if (!gripM) { const g = once('fist', fistGeo), L = [[0x2a3138, 0.15, 0, 0.42, 0], [0xb0521f, 0.19, 0.12, 0.2, 0], [0xb0521f, 0.19, 0.34, 0.42, 0], [0x14181d, 0.085, 0.4, 0.96, 0], [0x7c858e, 0.04, 0.2, 0.92, 0.095], [0x7c858e, 0.04, 0.2, 0.92, -0.095]].map(([c, ...q]) => { const m = new T.Mesh(beamGeo, new T.MeshLambertMaterial({ color: c })); m.q = q; return m; }); gripM = new T.Group(); gripM.add(g, ...L); gripM.userData = { g, L }; gripM.traverse(o => { o.userData.noHit = true; }); scene.add(gripM); }
+  gripM.visible = !!e; if (!e) return; if (gripM.parent !== scene) scene.add(gripM); const u = gripM.userData, s = e.D.scale; _grA.set(-0.62, -0.62, -0.25).applyQuaternion(cam.quaternion).add(cam.position); _grB.set(e.x, e.y + 1.3 * s, e.z); const dx = _grA.x - _grB.x, dz = _grA.z - _grB.z, l = Math.hypot(dx, dz) || 1; _grB.x += dx / l * 0.34 * s; _grB.z += dz / l * 0.34 * s;
+  u.g.position.copy(_grB); u.g.lookAt(e.x, e.y + 1.36 * s, e.z); u.g.scale.setScalar(0.62); const L = _grA.distanceTo(_grB); for (const m of u.L) { const [w, a, b, o] = m.q; m.position.copy(_grA).lerp(_grB, a); m.lookAt(_grB); m.translateX(o); m.scale.set(w, w, L * (b - a)); }
+}
+function hauGrab() {
+  const P = S.p; if (P.ox) { hauPile(); return; } if (P.gb) { hauThrow(); return; } if (!canAct() || P.bubCd > 0) { if (P.bubCd > 0) SFX.deny(); return; } const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw); let best = null, bs = 1e9;
+  for (const e of enemies) { if (e.dead || e.boss || e.held || e.thr || e.type === 'turret' || e.type === 'walker' || e.D.fly || e.climb) continue; const dx = e.x - P.x, dz = e.z - P.z, l = Math.hypot(dx, dz); if (l > 5 || Math.abs(e.y - P.y) > 2.2) continue; const c = (dx * fx + dz * fz) / (l || 1); if (l > 1.2 && c < 0.62) continue; const s = l * (1.7 - c); if (s < bs && lineOfSight(P.x, P.y + 1.2, P.z, e.x, e.y + 1, e.z)) { bs = s; best = e; } }
+  if (!best) { SFX.deny(); pickNote('Nobody close enough'); return; } cnt('dome'); P.gb = { e: best, t: 7 }; best.held = NET.on ? NET.id : 1; if (best.shp > 0 && isAuth()) shieldHit(best, 1e9); if (best.ward > 0 && isAuth()) wardBreak(best); setAct(best, 0); best.burst = 0; best.od = null; caOut({ k: 'gb', n: best.nid }); play('land', { bus: 'foley', g: 1.1, rate: 0.75 }); SFX.foe(best, 'hurt', { g: 1.3 }); addShake(0.25); P.gunK = 0.4;
+}
+function hauDrop() { const P = S.p, g = P.gb; if (!g) return; P.gb = null; if (!g.e.dead) g.e.held = 0; eGo(9 * (1 - kB('e'))); caOut({ k: 'gt', n: g.e.nid, d: 0 }); }
+function hauThrow() {
+  const P = S.p, g = P.gb; if (!g) return; P.gb = null; const e = g.e; eGo(9 * (1 - kB('e'))); if (e.dead) return; cam.updateMatrixWorld(); const d = cam.getWorldDirection(new T.Vector3()), w = big_(e) ? 19 : 26, v = [r2(d.x * w), r2(d.y * w + 3.2), r2(d.z * w)], k = r2((big_(e) ? 2.4 : 1.7) * (1 + kA('p')) * (hasT('h_s4') && P.gsB > S.t ? 1.5 : 1));
+  e.held = 0; foeThrow(e, v, k); caOut({ k: 'gt', n: e.nid, d: 1, x: v[0], y: v[1], z: v[2], m: k }); P.gunK = 0.6; P.punchP += 0.04; play('whoosh', { bus: 'foley', g: 1, rate: 0.7 }); SFX.foe(e, 'hurt', { g: 1.6, rate: 1.3 });
+}
+function foeThrow(e, v, k, by) { e.held = 0; e.y = Math.max(e.y, groundAt(e.x, e.z, e.y + 1)) + 0.45; e.thr = { v: v.slice(), k, by, t: 0 }; }
+// where somebody being held or thrown is this frame (the host decides, everybody else follows along)
+function hauFoe(e, dt) {
+  if (e.held) { const me = e.held === 1 || e.held === NET.id, p = me ? S.p : NET.peers.get(e.held); if (!p || p.dead || p.a === false) { e.held = 0; return; } const yw = p.yaw || 0, fx = -Math.sin(yw), fz = -Math.cos(yw), b = big_(e) ? 2.5 : 1.75, s = big_(e) ? 1.35 : 0.85; e.x = e.lastX = p.x + fx * b - Math.cos(yw) * s; e.z = e.lastZ = p.z + fz * b + Math.sin(yw) * s; e.y = p.y + (big_(e) ? -0.15 : 0.12); e.vy = e.kx = e.kz = 0; e.g.position.set(e.x, e.y, e.z); e.g.rotation.y = yw + Math.PI + Math.sin(S.t * 9) * 0.09; e.phase += dt * 16; if (e.legs && e.legs[0]) foeGait(e, Math.sin(e.phase) * 0.7, 2); return; }
+  const q = e.thr; q.t += dt; q.v[1] -= GRAV() * 0.55 * dt; let end = q.t > 2.5; const n = 3; for (let i = 0; i < n && !end; i++) { const x = e.x + q.v[0] * dt / n, y = e.y + q.v[1] * dt / n, z = e.z + q.v[2] * dt / n; if (inSolid(x, y + 0.9, z) || !inWorld(x, z)) { end = true; break; } const g = groundAt(x, z, y + 0.4); if (y <= g) { e.y = g; end = true; break; } e.x = e.lastX = x; e.y = y; e.z = e.lastZ = z; for (const o of enemies) if (o !== e && !o.dead && !o.held && Math.hypot(o.x - e.x, o.z - e.z) < 0.7 + o.D.r + e.D.r && Math.abs(o.y - e.y) < 2) { end = true; break; } }
+  e.g.position.set(e.x, e.y + 0.6, e.z); e.g.rotation.x -= dt * 13; if (!end) return; e.thr = null; e.g.rotation.x = 0; e.vy = 0;
+  if (isAuth()) { applyBlast(e.x, e.y + 0.7, e.z, q.by, { r: 5.4, k: q.k, f: '' }); boomFx(e.x, e.y + 0.7, e.z, 1.1, 0xffb040); caOut({ k: 'gz', x: r2(e.x), y: r2(e.y), z: r2(e.z) }); play('boom.big', { at: e, g: 0.8, rate: 1.3, ref: 13, max: 110 }); addShake(Math.max(0, 0.6 - Math.hypot(S.p.x - e.x, S.p.z - e.z) / 30)); if (!e.dead) hurtEnemy(e, big_(e) ? e.max * 0.45 : 1e9, false, 'nade', q.by); }
+}
+function hauTick(dt) {
+  fistTick(dt); const P = S.p, g = P.gb; if (gripM || g) gripDraw(g && !g.e.dead ? g.e : null); if (!g) return; g.t -= dt; if (g.e.dead || P.dead || P.downed || P.ox) { hauDrop(); return; } if (g.t <= 0) { hauThrow(); return; } if (!isAuth()) hauFoe(g.e, dt); if (Math.random() < dt * 5) spark(g.e.x, g.e.y + 1.4, g.e.z, 0xffc070, 2, 1.5, 1);
+}
+function hauIn(m, by) {
+  if (m.k === 'fs') { const d = new T.Vector3(+m.a || 0, +m.b || 0, +m.c || 0); if (d.length() < 0.5) return; fistNew(new T.Vector3(+m.x || 0, +m.y || 0, +m.z || 0), d.normalize(), Math.min(60, +m.m || 36), Math.min(62, +m.r || 38), 5, 0, by); return; } if (m.k === 'gz') { if (!isAuth()) { boomFx(+m.x || 0, (+m.y || 0) + 0.7, +m.z || 0, 1.1, 0xffb040); play('boom.big', { at: { x: +m.x || 0, y: +m.y || 0, z: +m.z || 0 }, g: 0.8, rate: 1.3, ref: 13, max: 110 }); } return; }
+  const e = enemies.find(q => q.nid === m.n && !q.dead); if (!e) return; if (m.k === 'gb') { if (!e.boss && e.type !== 'walker' && e.type !== 'turret') { e.held = by; if (isAuth()) { setAct(e, 0); e.burst = 0; e.od = null; } } } else if (m.k === 'gt' && e.held === by) { e.held = 0; if (m.d) foeThrow(e, [m.x, m.y, m.z].map(v => Math.max(-32, Math.min(32, +v || 0))), Math.min(9, Math.max(0, +m.m || 1)), by); }
+}
+AB.hau = { q: hauFist, e: hauGrab, f: hauOx, tag: ['FIST', 'GRAB', 'OX'],
+  ic: ['<path d="M9 5h11v3h-9v1h10v3H11v1h9v3H11v1h7v3H9l-4-4V9z" fill="currentColor"/><path d="M1 8h3M0 12h4M1 16h3" stroke="currentColor" stroke-width="2"/>', '<path d="M8 21v-7L5 9V5h2v3l2 2V3h2v6h1V2h2v7h1V4h2v6l1-2h2l-2 8-2 5z" fill="currentColor"/>', '<path d="M6 3h12v8H6zM2 6h3v9H2zM19 6h3v9h-3zM7 12h4v9H6zM13 12h4l1 9h-5z" fill="currentColor"/>'],
   speed: () => { const P = S.p; return P.ox ? 0.92 * (hasT('h_kw1') ? 0.65 : 1) * (hasT('h_kf2') ? 1.4 : 1) / (S.p.sprinting ? 1.12 : 1) : P.oxIn && !hasT('h_ka1') ? 0 : 1; },
   dmg: () => hasT('h_s3') && S.p.ads > 0.6 && S.p.gsH > 0 ? 1.12 : 1, hurt: () => hasT('h_a4') && turs.some(q => q.kit.f[0] === 'o' && Math.hypot(q.x - S.p.x, q.z - S.p.z) < 6) ? 0.75 : 1,
-  block: (d, x, z) => {   // the arm shield, or the walls of the Ox
-    const P = S.p; if (P.ox) { P.ox.hp -= d; P.hitF = 1; addShake(Math.min(0.4, d / 60)); play('scrap', { bus: 'sfx', g: 0.45, rate: 0.8, cap: 3 }); return 0; }
+  block: (d, x, z) => {   // the arm shield, the walls of the Ox, or whoever you are holding up
+    const P = S.p; if (P.gb && !P.gb.e.dead && x !== undefined) { const a = Math.atan2(-(x - P.x), -(z - P.z)) - P.yaw; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 1.35) { strike(P.gb.e, d * 3); spark(P.gb.e.x, P.gb.e.y + 1.2, P.gb.e.z, 0xffc070, 5, 3, 2); play('scrap', { bus: 'sfx', g: 0.4, rate: 1.2, cap: 3 }); return 0; } } if (P.ox) { P.ox.hp -= d; P.hitF = 1; addShake(Math.min(0.4, d / 60)); play('scrap', { bus: 'sfx', g: 0.45, rate: 0.8, cap: 3 }); return 0; }
     if (!(P.ads > 0.45) || !(P.gsH > 0) || x === undefined) return d; const a = Math.atan2(-(x - P.x), -(z - P.z)) - P.yaw, t = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); if (t > (hasT('h_ks1') ? 1.85 : 1.05)) return d;
     const m = Math.min(P.gsH, d); P.gsH -= m; P.gsT = hasT('h_s2') ? 1.5 : 3; P.gsB = S.t + 3; P.gsF = 1; if (hasT('h_s5')) P.shield = Math.min(P.shMax, P.shield + m * 0.25); play('sh.hit', { bus: 'sfx', g: 0.5, rate: 0.6, cap: 3 }); play('scrap', { bus: 'sfx', g: 0.4, rate: 1.3, cap: 3 }); addShake(0.12); acc('soak', m);
     if (P.gsH <= 0) { P.gsH = 0; P.gsT = 5 + (hasT('h_ks2') ? 3 : 0); play('sh.break', { bus: 'sfx', g: 0.8, rate: 0.7 }); if (hasT('h_ks2')) clsBlast(P.x, P.y + 0.8, P.z, 6, 1.5, '', 0xffb040); } return d - m;
@@ -7497,8 +7566,8 @@ AB.hau = { q: hauBeacon, e: hauPile, f: hauOx, tag: ['DROP', 'PILE', 'OX'],
   noAds: () => !!S.p.ox, noGun: () => !!S.p.ox, noJump: () => !!(S.p.ox || S.p.oxIn), eye: () => { const P = S.p; P.oxE = (P.oxE || 0) + ((P.ox ? 1 : 0) - (P.oxE || 0)) * 0.12; if (P.oxE < 0.01) return 0; let h = 1.35; while (h > 0 && inSolid(P.x, P.y + 1.75 + h, P.z)) h -= 0.25; P.oxH = (P.oxH ?? h) + (h - (P.oxH ?? h)) * 0.15; return P.oxE * P.oxH + (P.ox ? Math.abs(Math.sin(P.ox.ph || 0)) * 0.05 : 0); },
   tick: dt => {
     const P = S.p, m = gsMax(), M = gsMesh(); if (P.gsH === undefined) P.gsH = m; if (P.gsT > 0) P.gsT -= dt; else P.gsH = Math.min(m, P.gsH + m * 0.4 * dt); P.gsH = Math.min(P.gsH, m); P.gsF = Math.max(0, (P.gsF || 0) - dt * 5); const up = P.ads > 0.05 && P.gsH > 0 && !P.ox && !P.dead && !P.downed ? P.ads : 0; P.gsU = (P.gsU || 0) + (up - (P.gsU || 0)) * Math.min(1, dt * 14); M.visible = P.gsU > 0.03 && gun.visible !== false && !isScoped(); if (M.visible) { M.position.set(0, -0.3 - 0.5 * (1 - P.gsU) + (P.recoil || 0) * 0.05, -0.56 + P.gsF * 0.03); M.rotation.set(-0.06 - (1 - P.gsU) * 0.5, 0, 0); const w = P.gsH / m; M.children[0].material.color.setRGB(1, 0.35 + 0.65 * w, 0.3 + 0.7 * w); if (M.children[0].material.emissive) M.children[0].material.emissive.setRGB(P.gsF * 0.5, P.gsF * 0.3, P.gsF * 0.1); }
-    oxTick(dt);
-  }, reset: () => { const P = S && S.p; if (P && P.oxIn) scene.remove(P.oxIn.g, P.oxIn.r); if (oxV) oxV.visible = false; if (gsM) gsM.visible = false; $('oxHud').hidden = true; } };
+    oxTick(dt); hauTick(dt);
+  }, reset: () => { for (const f of fists) scene.remove(f.g, f.c); fists.length = 0; const P = S && S.p; if (P) P.gb = null; if (gripM) gripM.visible = false; if (P && P.oxIn) scene.remove(P.oxIn.g, P.oxIn.r); if (oxV) oxV.visible = false; if (gsM) gsM.visible = false; $('oxHud').hidden = true; } };
 // ================= turrets: the Engineer's, the Foundry's, and an Ox left to its own devices =================
 const turs = [];
 const turGeo = (big, c) => { const B = new Bone(), b = (x, y, z, w, h, d, k, o, l) => B.add(new T.BoxGeometry(w, h, d), k, { x, y, z, ...o }, l), H = new Bone(), h = (x, y, z, w, e, d, k, o, l) => H.add(new T.BoxGeometry(w, e, d), k, { x, y, z, ...o }, l); for (let i = 0; i < 3; i++) { const a = i * 2.094 + 0.5; b(Math.sin(a) * 0.3, 0.24, Math.cos(a) * 0.3, 0.1, 0.62, 0.1, 0x3a4048, { rx: Math.cos(a) * 0.7, rz: -Math.sin(a) * 0.7 }); b(Math.sin(a) * 0.52, 0.04, Math.cos(a) * 0.52, 0.2, 0.08, 0.2, 0x23282e, { ry: a }); } B.add(new T.CylinderGeometry(0.11, 0.15, 0.3, 10), 0x5a626c, { y: 0.58 }); h(0, 0.12, -0.02, 0.36, 0.3, 0.5, c); h(0, 0.3, -0.05, 0.2, 0.08, 0.3, 0x23282e); h(0.24, 0.1, -0.04, 0.14, 0.24, 0.3, 0x3a4048); h(0, 0.16, 0.24, 0.2, 0.08, 0.03, 0x7fdcff, {}, true); for (const s of big ? [0] : [-1, 1]) H.add(new T.CylinderGeometry(big ? 0.07 : 0.03, big ? 0.07 : 0.03, 0.6, 10), 0x23282e, { x: s * 0.08, y: 0.06, z: 0.5, rx: Math.PI / 2 }); for (let i = 0; i < 3; i++) h(-0.185, 0.03 + i * 0.09, -0.02, 0.01, 0.04, 0.3, 0xffd24a); const g = new T.Group(), hd = bakeG(H); hd.position.y = 0.74; g.add(bakeG(B), hd); return g; };
@@ -7586,6 +7655,7 @@ function caIn(m) {
   else if (m.k === 'sup') supAdd(x, y, z, String(m.f || '').slice(0, 8), n(m.l, 1, 60, 20), by); else if (m.k === 'pd') { const r = n(m.r, 1, 14); pileFx(x, y, z, +m.a || 0, r, !!m.o); if (isAuth()) pileHit(x, y, z, +m.a || 0, r, n(m.m, 0, 9), !!m.o, by); }
   else if (m.k === 'tur' && m.q) { const q = m.q; turAdd(x, y, z, { d: 0, r: n(q.r, 0.05, 2, 0.17), R: n(q.R, 5, 50, 22), f: String(q.f || 'e').slice(0, 8), l: n(q.l, 1, 90, 20), x: q.x > 2 ? 3 : 0 }, by); } else if (m.k === 'fen' && Array.isArray(m.L)) fenceAdd(m.L.slice(0, 4).map(p => p.map(Number)), n(m.l, 1, 60, 14), 0, '', by);
   else if (m.k === 'med' && m.q) medAdd({ h: n(m.q.h, 0, 80), R: n(m.q.R, 2, 14, 7), l: n(m.q.l, 1, 9999, 12), f: String(m.q.f || '').slice(0, 6) }, by); else if (m.k === 'heal' && m.to === NET.id) healMe(n(m.h, 0, 400), 3, { p: m.o && m.o.p, r: n(m.o && m.o.r, 0, 0.5), s: n(m.o && m.o.s, 0, 150) }); else if (m.k === 'sc' && m.to === NET.id) scOn(n(m.l, 1, 20, 8), String(m.f || ''));
+  else if (m.k === 'fs' || m.k === 'gb' || m.k === 'gt' || m.k === 'gz') hauIn(m, by);
   else if (m.k === 'oxd') { const g = oxModel(); g.position.set(x, y + 70, z); g.rotation.y = (+m.a || 0) + Math.PI; scene.add(g); const t0 = S.t, go = () => { const k = (S.t - t0) / 0.95; if (k >= 1 || !S.running) { scene.remove(g); return; } g.position.y = y + 70 * (1 - k * k); requestAnimationFrame(go); }; go(); }
 }
 // ================= starting over at a hundred =================
@@ -7760,14 +7830,14 @@ Object.assign(KITS, {
   hau: [[
     { n: 'Belt Cannon', L: 'Overtime Pay', f: 'c', x: [0.12, 0.18, 0.26, 0.36, 0.5], d: v => `The Ox's cannon hits ${pc(v)} harder.` },
     { n: 'Rocket Pods', L: 'Fragile', f: 'r', x: [0.2, 0.28, 0.38, 0.5, 0.7], d: v => `The Ox's rockets hit ${pc(v)} harder.` },
-    { n: 'Flat-Pack Beacon', L: 'Some Assembly', f: '2', lo: 0.05, x: [1.6, 1.45, 1.3, 1.15, 1], d: v => `Holds a second beacon. The spare takes ${pc(v)} of the usual time to come back.` },
-    { n: 'Heavy Container', L: 'Return Freight', f: 'k', x: [0.2, 0.3, 0.42, 0.58, 0.8], d: v => `Whatever you call down hits ${pc(v)} harder.` },
-    { n: 'Pile Head', L: 'Foundations', f: 'p', x: [0.25, 0.35, 0.5, 0.7, 1], d: v => `Pile Driver hits ${pc(v)} harder and further.` }
+    { n: 'Spare Arm', L: 'Some Assembly', f: '2', lo: 0.05, x: [1.6, 1.45, 1.3, 1.15, 1], d: v => `Holds a second Rocket Fist. The spare takes ${pc(v)} of the usual time to come back.` },
+    { n: 'Knuckle Plate', L: 'Return Freight', f: 'k', x: [0.2, 0.3, 0.42, 0.58, 0.8], d: v => `Rocket Fist hits ${pc(v)} harder.` },
+    { n: 'Throwing Arm', L: 'Foundations', f: 'p', x: [0.25, 0.35, 0.5, 0.7, 1], d: v => `Whoever you throw lands ${pc(v)} harder.` }
   ], [
     { n: 'Ox Plating', L: 'Bull Bar', f: 'h', x: [0.15, 0.22, 0.3, 0.42, 0.6], d: v => `The Ox can take ${pc(v)} more.` },
     { n: 'Ox Battery', L: 'All Nighter', f: 't', x: [3, 4, 5.5, 7.5, 10], d: v => `The Ox runs for ${secs(v)} longer.` },
     { n: 'Arm Plate', L: 'Talk to the Hand', f: 's', x: [0.2, 0.3, 0.42, 0.58, 0.8], d: v => `Your arm shield can take ${pc(v)} more.` },
-    { n: 'Winch', L: 'Quick Lift', f: 'e', x: [0.12, 0.17, 0.23, 0.31, 0.42], d: v => `Pile Driver recharges ${pc(v)} sooner.` },
+    { n: 'Winch', L: 'Quick Lift', f: 'e', x: [0.12, 0.17, 0.23, 0.31, 0.42], d: v => `Grab recharges ${pc(v)} sooner.` },
     { n: 'Dispatcher', L: 'Priority Mail', f: 'u', x: [0.1, 0.14, 0.18, 0.24, 0.32], d: v => `The Ox needs ${pc(v)} less damage to call.` }
   ]],
   eng: [[
@@ -8909,6 +8979,10 @@ function updateXpBar() {
     $('npRank').textContent = `Lv ${prog.level} · ${rk.title}`;
   }
 }
+let lvlNoteT = 0;
+function lvlNote(lv, rk) {   // a small card in the corner: going up a level is never worth covering the fight for
+  const el = $('lvUp'); el.innerHTML = `<span>${badgeSVG(lv, 34)}</span><div><b>${rk.title}</b><i>${rk.g < 2 ? 'Promoted' : 'Level up'} · Level ${lv} · 1 talent point</i></div>`; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(lvlNoteT); lvlNoteT = setTimeout(() => el.classList.remove('on'), 3600);
+}
 function gainXP(amount) {
   amount = Math.round(amount * (1 + (PK.xp || 0)));
   if (S) S.xp += amount; prog.xp += amount; if (rmT('class') > 3) for (const c of CLASSES) if (c.live && c.id !== prog.cls) { const q = prog.cl[c.id] = prog.cl[c.id] || { level: 1, xp: 0, tree: null, pr: 0, kit: [0, 0] }; q.xp += Math.round(amount / 4); while (q.level < MAX_LEVEL && q.xp >= xpNeed(q.level)) { q.xp -= xpNeed(q.level); q.level++; } }
@@ -8916,8 +8990,7 @@ function gainXP(amount) {
     prog.xp -= xpNeed(prog.level); prog.level++;
     const lv = prog.level, rk = rankOf(lv);
     setTimeout(() => {
-      banner(rk.g === 1 || lv >= MAX_LEVEL ? `New name: ${rk.name}` : rk.title, `Level ${lv} · 1 talent point`, 2.6);
-      $('banner').insertAdjacentHTML('afterbegin', `<div class="bb">${badgeSVG(lv, 64)}</div>`);
+      lvlNote(lv, rk);
       SFX.level(); updateTalBar(); if (lv === GIFT_LV && !prog.gift) omen('The quartermaster has a free gun for you..');
     }, 400);
   }
