@@ -1238,7 +1238,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.42.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.43.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -3374,7 +3374,7 @@ const SAREA = {
     K.fix = [['thump', f * 24, -26, 0, 1.92], ['thump', -f * 23, -37, 0, 1.92], ['thump', f * 18, -62, 0, 2.88]]; K.bones(-f * 11, -19, 10, 3, 0.5); K.bones(f * 30, -46, 12, 3.4, -0.4); K.bones(-f * 14, -76, 6, 2.2, 1.4); for (const [x, z, y] of [[f * 19, -23, 1.92], [-f * 17, -39, 1.92], [f * 12, -59, 2.88], [-f * 6, -51, 0.96]]) kCovUp(K, x, z, y); K.house(-f * 30, -10, 9, 8, [[f > 0 ? 'e' : 'w', 0]], {}); K.house(f * 31, -76, 9, 8, [[f > 0 ? 'w' : 'e', 0]], {}); K.truck(f * 12, -44, 1.1, 1); for (const [x, z] of [[0, -8], [f * 20, -30], [-f * 18, -34], [f * 16, -58], [0, -78]]) K.lantern(x + 1, 4.4, z); K.spots.push([-f * 30, -10], [f * 31, -76], [f * 30, -14], [-f * 34, -52]); K.set = [['shelf', 'supply'], ['supply'], 2]; K.end(-84, 80);
   } },
   arena: { n: 'The Bone Theatre', s: 'Forty thousand seats. Every one of them taken', w: 76, L: 82, tod: 2, tall: 1, jobs: ['rounds'], why: 'They have been waiting years for somebody to walk out on that floor..', build(K) {
-    const { R } = K; void R; K.rim(76, 82, 'city'); K.floor(-36, -82, 36, 0, DM.floor); const cz = -42;
+    const { R } = K; void R; K.rim(76, 82, 'city'); const cz = -42; K.floor(-36, -82, 36, cz - 17, DM.floor); K.floor(-36, cz + 17, 36, 0, DM.floor); for (const s of [-1, 1]) K.floor(Math.min(s * 17, s * 36), cz - 17, Math.max(s * 17, s * 36), cz + 17, DM.floor);
     // two rings of seats, the inner one lower, with stairs down to the sand at the four corners
     for (const s of [-1, 1]) { kTier(K, s > 0 ? 24 : -36, s > 0 ? 36 : -24, cz + 28, cz - 28, 3.84, [[s > 0 ? 'w' : 'e', cz + 20, 5], [s > 0 ? 'w' : 'e', cz - 20, 5]], 0, DM.wall); kTier(K, s > 0 ? 24 : -36, s > 0 ? 30 : -30, cz + 12, cz - 12, 1.92, [], 0, DM.wall); for (const z of [cz + 24, cz + 6, cz - 6, cz - 24]) kCovUp(K, s * 25.6, z, 3.84, 'z', 3.4); for (let i = 0; i < 9; i++) for (let q = 0; q < 4; q++) { if (q) K.box(s * (31.9 + q * 0.75), cz - 24 + i * 6, 0.75, 5.4, 0.8 * q + 0.8, 3.84, DM.wall, 0); if (R() < 0.12) continue; const x = s * (31.9 + q * 0.75), z = cz - 24 + i * 6 + (R() - 0.5) * 2.4, y = 4.7 + q * 0.8, m = [DM.dark, DM.cap, DM.teal, DM.wood][R() * 4 | 0]; for (const w of [-1.1, 0.9]) { const h = R() * 0.12; K.box(x, z + w, 0.42, 0.62, 0.8 + h, y, m, 0, (R() - 0.5) * 0.3); K.box(x - s * 0.04, z + w, 0.3, 0.32, 0.34, y + 0.86 + h, DM.bone, 0, (R() - 0.5) * 0.9); } } for (const z of [cz + 27, cz, cz - 27]) { K.column(s * 34.6, z, 9, 3.84); K.lantern(s * 27, 7.8, z); } }
     K.floor(-17, cz - 17, 17, cz + 17, DM.sand, 0.012); for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283; K.box(Math.sin(a) * 17.4, cz + Math.cos(a) * 17.4, 3.7, 0.4, 0.14, 0, DM.trim, 0, a); } for (const [x, z] of [[-9, 9], [9, 9], [-9, -9], [9, -9]]) { K.oct(x, cz + z, 2.6, 2.6, 6, 0, DM.wall, 0.9, 0.5); K.col(x - 1.3, x + 1.3, cz + z - 1.3, cz + z + 1.3, 0, 6); K.oct(x, cz + z, 3, 3, 0.4, 6, DM.trim, 1, 0.5); K.used.push([x, cz + z, 1.8, 1.8]); }
@@ -4144,7 +4144,7 @@ function bed(name, level, rate = 1) {
 const AT = e => ({ x: e.x, y: (e.y || 0) + 1.2, z: e.z });
 const SFX = {
   // the player's gun: full-range up close, with the shot thrown out into the space around you
-  shot() { const id = SBUF[curW + '.shot'] ? curW : 'vk9', q = GS.quiet; play(id + (q ? '.quiet' : '.shot'), { g: q ? 0.42 : { hail: 0.85, wasp: 0.95, vk9: 0.95, lancer: 1.2 }[id] || 1.4, rev: q ? 0.03 : { hail: 0.14, vk9: 0.17, wasp: 0.15 }[id] || 0.32, vary: 0.025, cap: 9 }); const P = S && S.p; if (P && GS.mag > 5 && P.mag <= Math.ceil(GS.mag * 0.25)) play('lowmag', { g: 0.24 + 0.2 * (1 - P.mag / Math.ceil(GS.mag * 0.25)), rate: 0.86 + 0.3 * (1 - P.mag / Math.ceil(GS.mag * 0.25)), rev: 0 }); },
+  shot() { const cr = curW === 'crow', id = cr ? 'breaker' : SBUF[curW + '.shot'] ? curW : 'vk9', q = GS.quiet; play(id + (q ? '.quiet' : '.shot'), { ...(cr ? { rate: 0.86 } : {}), g: q ? 0.42 : { hail: 0.85, wasp: 0.95, vk9: 0.95, lancer: 1.2 }[id] || 1.4, rev: q ? 0.03 : { hail: 0.14, vk9: 0.17, wasp: 0.15 }[id] || 0.32, vary: 0.025, cap: 9 }); const P = S && S.p; if (P && GS.mag > 5 && P.mag <= Math.ceil(GS.mag * 0.25)) play('lowmag', { g: 0.24 + 0.2 * (1 - P.mag / Math.ceil(GS.mag * 0.25)), rate: 0.86 + 0.3 * (1 - P.mag / Math.ceil(GS.mag * 0.25)), rev: 0 }); },
   blast() { this.shot(); if (!GS.quiet && SBUF['breaker.shot']) play('breaker.shot', { g: 0.85, rate: 0.68, lp: 900, rev: 0.1, cap: 4 }); },   // the same recording again, slowed and darkened, for weight
   arm(part, o) { const id = SBUF[curW + '.' + part] ? curW : 'vk9'; return play(id + '.' + part, Object.assign({ bus: 'foley', g: 0.62, rev: 0.05, pan: -0.08 }, o)); },
   unfold() { play('unfold', { bus: 'foley', g: 0.7 }); }, fold() { play('fold', { bus: 'foley', g: 0.6 }); },
@@ -4152,7 +4152,7 @@ const SFX = {
   boom(at, g = 1) { play('boom', { at, g: 1.7 * g, ref: 16, max: 220, rev: 0.35, bus: 'world' }); if (at && at.x !== undefined) FX.boom(at, g); }, bigBoom(at) { play('boom.big', { at, g: 2, ref: 40, max: 500, rev: 0.45, bus: 'world' }); if (at && at.x !== undefined) FX.boom(at, 2.4); },
   bolt() { play('bolt.up', { bus: 'foley', g: 0.6 }); play('bolt.back', { bus: 'foley', g: 0.7, delay: 0.1 }); play('bolt.fwd', { bus: 'foley', g: 0.7, delay: 0.33 }); play('bolt.down', { bus: 'foley', g: 0.65, delay: 0.5 }); },
   pump() { play('pump.back', { bus: 'foley', g: 0.8, rev: 0.1 }); play('pump.fwd', { bus: 'foley', g: 0.85, delay: 0.17, rev: 0.1 }); }, shell() { play('shell', { bus: 'foley', g: 0.7, delay: 0.2 }); },
-  remoteShot(at, w) { const id = w && SBUF[w + '.shot'] ? w : 'vk9', d = Math.hypot(at.x - EAR.x, at.z - EAR.z); play(d > 28 ? 'far.shot' : id + '.shot', { at, g: 0.95, ref: 14, max: 160, rev: 0.15, bus: 'world', cap: 5 }); },
+  remoteShot(at, w) { const id = w === 'crow' ? 'breaker' : w && SBUF[w + '.shot'] ? w : 'vk9', d = Math.hypot(at.x - EAR.x, at.z - EAR.z); play(d > 28 ? 'far.shot' : id + '.shot', { at, g: 0.95, ref: 14, max: 160, rev: 0.15, bus: 'world', cap: 5 }); },
   enemyShot(at) { flashLight(at.x, at.y, at.z, 0xff8a40, 2.4, 0.12); play('bolt.trooper', { at, g: 0.85, ref: 10, rev: 0.12, bus: 'world', cap: 7 }); }, heavyShot(at) { flashLight(at.x, at.y, at.z, 0xff5030, 5, 0.2); play('bolt.heavy', { at, g: 1.25, ref: 15, max: 140, rev: 0.25, bus: 'world' }); },
   hit(head) { play(head ? 'crit' : 'hit', { bus: 'ui', g: head ? 0.62 : 0.5, rev: 0 }); }, kill() { play('kill', { bus: 'ui', g: 0.72, rev: 0.05, delay: 0.015 }); }, impact(e) { play(e.D.zombie || isMerc(e) ? 'imp.flesh' : 'imp.synth', { at: AT(e), g: 0.55, bus: 'world', cap: 4 }); },
   hurt() { play('hurt', { g: 0.8, cap: 3 }); }, shieldHit() { play('sh.hit', { g: 0.42, cap: 4 }); }, shieldBreak() { play('sh.break', { g: 0.9, rev: 0.2 }); }, recharge() { play('sh.up', { g: 0.5, cap: 1 }); }, beep() { play('sh.warn', { g: 0.28, bus: 'ui', rev: 0 }); }, tick() { play('beep', { g: 0.5, bus: 'ui' }); },
@@ -4358,6 +4358,12 @@ const ATT = {
     stock: STOCKS
   }
 };
+ATT.crow = {
+  optic: [OPT_IRON, { id: 'bead', name: 'Lit bead', desc: 'Quicker to bring up', wl: 1, m: { ads: 1.08 } }],
+  muzzle: [{ id: 'none', name: 'Open bore', desc: 'Nothing fitted', wl: 1, m: {} }, { id: 'choke', name: 'Welded choke', desc: 'Tighter, reaches a little further', wl: 1, m: { spread: 0.8, range: 1.18 } }, { id: 'wide', name: 'Flared bore', desc: 'Wider and nastier', wl: 1, m: { spread: 1.25, dmg: 1.06 } }],
+  mag: [{ id: 'std', name: 'Loose shells', desc: 'Two barrels, two shells', wl: 1, m: {} }, { id: 'fast', name: 'Shell loop', desc: 'Quicker to load', wl: 1, m: { reload: 0.7 } }],
+  stock: [{ id: 'none', name: 'Sawn stock', desc: 'As it came', wl: 1, m: {} }, { id: 'strap', name: 'Wrist strap', desc: 'Kicks less', wl: 1, m: { recoil: 0.78 } }]
+};
 // marksman and sniper rifles
 ATT.lancer = {
   optic: [
@@ -4459,6 +4465,7 @@ const STAT_BASE = {
   hail: { dmg: 40, rate: 86, range: 44, ctrl: 64, handling: 78, mobility: 76 },
   lancer: { dmg: 70, rate: 32, range: 82, ctrl: 58, handling: 56, mobility: 70 },
   longshot: { dmg: 96, rate: 8, range: 98, ctrl: 42, handling: 30, mobility: 60 },
+  crow: { dmg: 92, rate: 30, range: 16, ctrl: 22, handling: 80, mobility: 86 },
   breaker: { dmg: 84, rate: 19, range: 32, ctrl: 32, handling: 54, mobility: 62 },
   wasp: { dmg: 62, rate: 54, range: 38, ctrl: 72, handling: 92, mobility: 90 }
 };
@@ -4676,6 +4683,16 @@ function makeGun(id, att = {}) {
     else { sightY = 0.092; K.S([[-0.014, 0], [0.014, 0], [0.006, 0.012], [-0.008, 0.012]], 0.022, gm, { y: 0.068, z: 0.1, bev: 0.003 }); K.ring(0.0175, 0.012, 0.014, gm, 0, 0.092, 0.1); }
     g.userData.adsZ = AT.optic === 'holo' || AT.optic === 'reflex' ? -0.32 : -0.27; g.userData.pump = pump;
     RF = { barrel, barrelZ0: -0.18, barrelY: 0.02, barrelR: 0.021, tips: [cap, post], mag: tube, tube: true, stock, guardY: -0.07, guardZ: -0.4, noGrip: true };
+  } else if (id === 'crow') {
+    // Crowbar-2: two short barrels, a stubby navy frame and a wooden-coloured grip. It breaks open to load
+    S([[-0.095, -0.012], ['q', -0.09, 0.034, -0.055, 0.046], [0.02, 0.05], [0.036, 0.04], [0.036, -0.022], [-0.03, -0.03], ['q', -0.08, -0.03, -0.095, -0.012]], 0.056, gunNavy, { bev: 0.012 }); S([[-0.07, 0.022], [0.028, 0.026], [0.028, 0.012], [-0.066, 0.008]], 0.0575, wh, { bev: 0.002 }); S([[-0.05, 0.02], [0.02, 0.022], [0.02, 0.0165], [-0.048, 0.0145]], 0.059, glow, { bev: 0.0006 });
+    for (const sx of [-1, 1]) S([[-0.07, 0.04], [-0.058, 0.04], [-0.066, 0.053], [-0.078, 0.054]], 0.009, gl, { x: sx * 0.012, bev: 0.0025 });
+    const brk = new T.Group(); brk.position.set(0, -0.012, -0.03); g.add(brk); const put = m => { g.remove(m); brk.add(m); m.position.y += 0.012; m.position.z += 0.03; return m; };
+    for (const sx of [-1, 1]) { put(V([[0.034, 0.0165], [0.29, 0.0162], [0.302, 0.0155], [0.302, 0.0118], [0.292, 0.0112]], gl, 0.022, sx * 0.0172)); put(V([[0.262, 0.0166], [0.264, 0.0188], [0.284, 0.0188], [0.286, 0.0166]], acc, 0.022, sx * 0.0172)); }
+    put(S([[0.036, 0.042], [0.285, 0.0395], [0.285, 0.03], [0.036, 0.03]], 0.012, dk, { bev: 0.002 })); put(S([[0.07, 0.01], [0.2, 0.008], ['q', 0.232, -0.006, 0.205, -0.024], [0.08, -0.028], ['q', 0.052, -0.01, 0.07, 0.01]], 0.062, gunRubber, { bev: 0.014 })); for (let i = 0; i < 4; i++) put(S([[0.095 + i * 0.026, 0.004], [0.105 + i * 0.026, 0.004], [0.099 + i * 0.026, -0.022], [0.089 + i * 0.026, -0.022]], 0.0645, gunNavy, { bev: 0.002 }));
+    put(S([[-0.004, 0], [0.004, 0], [0.002, 0.009], [-0.002, 0.009]], 0.005, acc, { y: 0.039, z: -0.276, bev: 0.001 }));
+    K.grip(-0.062, 0.075, -0.42, rub, 0.95); K.guard(-0.012, -0.026, 0.085); sightY = 0.058; muzzle = -0.305; for (const sx of [-1, 1]) S([[-0.006, 0], [0.006, 0], [0.003, 0.008], [-0.004, 0.008]], 0.006, dk, { x: sx * 0.0075, y: 0.047, z: 0.03, bev: 0.0012 });
+    g.userData.adsZ = -0.36; g.userData.pump = new T.Group(); g.userData.brk = brk; g.userData.hip = new T.Vector3(0.145, -0.135, -0.34);
   } else if (id === 'wasp') {
     // Kestrel P-7: a smooth white slide wrapped over a dark frame, a lit charge line and a swept grip
     const slide = grp([S([[-0.047, 0.008], [0.14, 0.006], ['q', 0.176, 0.008, 0.18, 0.02], ['q', 0.176, 0.036, 0.14, 0.041], [-0.03, 0.0425], ['q', -0.046, 0.041, -0.047, 0.026]], 0.036, wh, { bev: 0.0095 }),
@@ -4747,7 +4764,7 @@ function makeGun(id, att = {}) {
     const top = { talon: 0.06, pike: 0.06, ember: 0.08 }[id], fz = { talon: -0.16, pike: -0.24, ember: -0.16 }[id]; for (const sx of [-1, 1]) S([[-0.008, 0], [0.008, 0], [0.004, 0.012], [-0.005, 0.012]], 0.007, dk, { x: sx * 0.009, y: top - 0.002, z: 0.035, bev: 0.002 }); S([[-0.01, 0], [0.01, 0], [0.003, 0.013], [-0.003, 0.013]], 0.006, G, { y: top - 0.003, z: fz, bev: 0.002 }); sightY = top + 0.01;
   }
   if (RF) muzzle = applyAttVisuals(g, id, AT, RF, K, muzzle);
-  g.userData = { muzzle, sightY, adsZ: g.userData.adsZ, pump: g.userData.pump, pumpZ: g.userData.pump ? g.userData.pump.position.z : 0, mag: g.userData.mag, ch: g.userData.ch, hinge: g.userData.hinge, cellPistol: g.userData.cellPistol, laser: g.userData.laser, sideMag: g.userData.sideMag, magC: g.userData.magC, magO: g.userData.magO, chZ0: g.userData.ch ? g.userData.ch.position.z : 0, hip: id === 'wasp' ? new T.Vector3(0.11, -0.1, -0.33) : g.userData.hip || null };
+  g.userData = { muzzle, sightY, adsZ: g.userData.adsZ, pump: g.userData.pump, pumpZ: g.userData.pump ? g.userData.pump.position.z : 0, mag: g.userData.mag, ch: g.userData.ch, hinge: g.userData.hinge, brk: g.userData.brk, cellPistol: g.userData.cellPistol, laser: g.userData.laser, sideMag: g.userData.sideMag, magC: g.userData.magC, magO: g.userData.magO, chZ0: g.userData.ch ? g.userData.ch.position.z : 0, hip: id === 'wasp' ? new T.Vector3(0.11, -0.1, -0.33) : g.userData.hip || null };
   return g;
 }
 let gunModel = null;
@@ -4781,11 +4798,12 @@ const gsun = new T.DirectionalLight(0xfff1d6, 0.7); gsun.position.set(1, 2, 1); 
 const GUN_HIP = new T.Vector3(0.17, -0.17, -0.4);
 let GUN_ADS = new T.Vector3(0, -0.128, -0.34);
 const WSTATS = {
-  lancer: { mag: 15, reserve: 90, maxRes: 150, rate: 0.27, dmg: 46, pellets: 1, recoil: 0.036, reload: 2.9, shell: 0, pick: 24, wave: 36, kick: 0.1, shake: 0.05, pitch: 0.82, semi: 1, heavy: 1, hipMul: 1.6, spread: 0.45 },
-  longshot: { mag: 5, reserve: 30, maxRes: 45, rate: 1.1, dmg: 215, pellets: 1, recoil: 0.07, reload: 3.0, shell: 0, pick: 8, wave: 14, kick: 0.16, shake: 0.12, pitch: 0.62, semi: 1, heavy: 1, bolt: 1, hipMul: 3.5, spread: 0.1 },
+  lancer: { mag: 15, reserve: 90, maxRes: 150, rate: 0.27, dmg: 66, pellets: 1, recoil: 0.036, reload: 2.9, shell: 0, pick: 24, wave: 36, kick: 0.1, shake: 0.05, pitch: 0.82, semi: 1, heavy: 1, hipMul: 1.6, spread: 0.45 },
+  longshot: { mag: 5, reserve: 30, maxRes: 45, rate: 1.1, dmg: 290, pellets: 1, recoil: 0.07, reload: 3.0, shell: 0, pick: 8, wave: 14, kick: 0.16, shake: 0.12, pitch: 0.62, semi: 1, heavy: 1, bolt: 1, hipMul: 3.5, spread: 0.1 },
   wasp: { mag: 17, reserve: 85, maxRes: 136, rate: 0.14, dmg: 38, pellets: 1, recoil: 0.024, reload: 1.9, shell: 0, pick: 34, wave: 51, kick: 0.115, shake: 0.012, pitch: 1.32, semi: 1 },
-  hail: { mag: 32, reserve: 256, maxRes: 352, rate: 0.068, dmg: 12, pellets: 1, recoil: 0.013, reload: 1.9, shell: 0, pick: 48, wave: 64, kick: 0.04, shake: 0.015, pitch: 1.22 },
-  vk9: { mag: 40, reserve: 240, maxRes: 360, rate: 0.095, dmg: 17, pellets: 1, recoil: 0.019, reload: 2.2, shell: 0, pick: 45, wave: 60, kick: 0.065, shake: 0.025 },
+  hail: { mag: 32, reserve: 256, maxRes: 352, rate: 0.068, dmg: 27, pellets: 1, recoil: 0.013, reload: 1.9, shell: 0, pick: 48, wave: 64, kick: 0.04, shake: 0.015, pitch: 1.22 },
+  vk9: { mag: 40, reserve: 240, maxRes: 360, rate: 0.095, dmg: 27, pellets: 1, recoil: 0.019, reload: 2.2, shell: 0, pick: 45, wave: 60, kick: 0.065, shake: 0.025 },
+  crow: { mag: 2, reserve: 24, maxRes: 36, rate: 0.32, dmg: 29, pellets: 10, recoil: 0.075, reload: 0, shell: 0.5, pick: 6, wave: 10, kick: 0.13, shake: 0.75, spread: 1.4, reach: 0.62 },
   breaker: { mag: 7, reserve: 42, maxRes: 63, rate: 0.7, dmg: 25, pellets: 10, recoil: 0.05, reload: 0, shell: 0.34, pick: 10, wave: 14, kick: 0.09, shake: 0.6 }
 };
 const GS = Object.assign({ spreadMul: 1, fov: 46, sens: 0.45, optic: 'iron' }, WSTATS.vk9);
@@ -4891,6 +4909,7 @@ const HOLD = {};
 const HOLDF = {
   vk9: () => ({ r: gripPose(-0.105, 0.07, -0.3), l: guardPose(-0.33, 0.031, -0.036) }), hail: () => ({ r: gripPose(-0.105, 0.07, -0.25), l: guardPose(-0.275, 0.031, -0.03) }),
   breaker: () => ({ r: gripPose(-0.115, 0.13, -0.3, 0.023), l: guardPose(-0.4, 0.034, -0.073, 0.04), pump: true }), lancer: () => ({ r: gripPose(-0.1, -0.05, -0.28), l: guardPose(-0.34, 0.028, -0.028) }),
+  crow: () => ({ r: gripPose(-0.066, 0.075, -0.42), l: guardPose(-0.14, 0.031, -0.028, 0.04), pump: true }),
   longshot: () => ({ r: gripPose(-0.1, 0.1, -0.32), l: guardPose(-0.31, 0.031, -0.045) }),
   wasp: () => ({ r: gripPose(-0.07, 0.014, 0.1, 0.0165, [14, 30, 22]), l: touch(-1, pose([-0.043, -0.07, -0.004], [0.3, -0.16, -0.95], [0.96, 0.06, 0.28], [[52, 60, 30], [56, 60, 30], [58, 60, 30], [60, 58, 28]], [8, -8, 0, 4, 4]), -1, [-0.0235, -0.004, -0.078], [-0.029, -0.012, -0.052]) })
 };
@@ -5016,7 +5035,7 @@ function equipViewmodel(id, att) {
   gunModel = makeGun(id, att); gun.add(gunModel); try { const it = gunItem(id); if (it) tintGun(gunModel, gearOf(it).fin); } catch (e) {} attachHands(gunModel, id); try { hangCharm(); } catch (e) {}
   try { if (typeof prog !== 'undefined') updateWeaponBar(); } catch (e) {}
   { const t = gunModel.userData.tip = gunTip(gunModel); flash.position.set(t.x, t.y, t.z - 0.05); }
-  GUN_ADS = new T.Vector3(0, -gunModel.userData.sightY - (id === 'breaker' || id === 'hail' || id === 'lancer' || id === 'longshot' || (id === 'wasp' && att.optic !== 'reflex') || ((att.optic || 'iron') === 'iron' && id === 'vk9') ? 0 : 0.012), gunModel.userData.adsZ || (att.optic === 'acog' ? -0.26 : -0.34));
+  GUN_ADS = new T.Vector3(0, -gunModel.userData.sightY - (id === 'breaker' || id === 'crow' || id === 'hail' || id === 'lancer' || id === 'longshot' || (id === 'wasp' && att.optic !== 'reflex') || ((att.optic || 'iron') === 'iron' && id === 'vk9') ? 0 : 0.012), gunModel.userData.adsZ || (att.optic === 'acog' ? -0.26 : -0.34));
 }
 equipViewmodel('vk9', {});
 
@@ -5380,7 +5399,7 @@ function makeEnemy(type, x, z, nid) {
   const D = ENEMY[type], mult = waveHp() * TOUGH(D) * (D.zombie && D.hp < 200 ? 0.6 : RUN ? 0.95 : 1) * (type === 'walker' ? 0.6 + 0.4 * (NET.on ? liveN() : 0) : 1);
   const e = { nid: nid || ++enemySeq, type, body: D.geo || type, act: 0, actT: 0, D, g: new T.Group(), hit: [], hp: D.hp * mult, max: D.hp * mult, x, z, y: 0, vy: 0, kx: 0, kz: 0, cd: rnd(1, 2.5), burst: 0, phase: Math.random() * 6,
     strafe: Math.random() < .5 ? 1 : -1, los: false, losT: 0, stuckT: 0, detour: 0, dx: 0, dz: 0, lastX: x, lastZ: z, flash: 0, mats: [], charge: 0 };
-  const o_ = type === 'turret' || type === 'walker' ? buildEmplaced(e, D, x, z) : buildFoe(e, D, x, z); for (const m of e.mats) m.opacity = FOE_MARK; foeLit(D).opacity = FOE_MARK; const ek_ = eliteKind(e.nid, type); if (e.nid >= BOSS_NID && e.nid < BMEND_NID + 90) { const B = bossOf(e.nid); if (B) markBoss(e, B); else if (e.nid < BMEND_NID) markBoss(e, BOSS[1], 1); } else if (e.nid >= PYL_NID && e.nid < PYL_NID + 4) markPyl(e); else if (e.nid >= DRILL_NID && e.nid < DRILL_NID + 3) markDrill(e); else if (e.nid >= LIEU_NID && e.nid < LIEU_NID + 3) markLieut(e); else if (e.nid === KEY_NID) markForeman(e); else if (e.nid === NEST_NID) { e.nm = 'Signal beacon'; e.hp *= 5; e.max *= 5; addHalo(e, 0xff5a4a); } else if (e.nid >= CORE_NID && e.nid < CORE_NID + 3) markCore(e); else if (e.nid === MAG_NID) markMagpie(e); else if (e.nid === MARK_NID && runMis.mark) markWanted(e); else if (ek_) markElite(e, ek_); else if (isBounty(e.nid, type)) { e.hp *= 1.6; e.max *= 1.6; markBounty(e); } return o_;
+  const o_ = type === 'turret' || type === 'walker' ? buildEmplaced(e, D, x, z) : buildFoe(e, D, x, z); for (const m of e.mats) m.opacity = FOE_MARK; foeLit(D).opacity = FOE_MARK; const ek_ = eliteKind(e.nid, type); if (e.nid >= BOSS_NID && e.nid < BMEND_NID + 90) { const B = bossOf(e.nid); if (B) markBoss(e, B); else if (e.nid < BMEND_NID) markBoss(e, BOSS[1], 1); } else if (e.nid >= PYL_NID && e.nid < PYL_NID + 4) markPyl(e); else if (e.nid >= DRILL_NID && e.nid < DRILL_NID + 3) markDrill(e); else if (e.nid >= LIEU_NID && e.nid < LIEU_NID + 3) markLieut(e); else if (e.nid >= MTUR_NID && e.nid < MTUR_NID + 1000) markMtur(e); else if (e.nid === KEY_NID) markForeman(e); else if (e.nid === NEST_NID) { e.nm = 'Signal beacon'; e.hp *= 5; e.max *= 5; addHalo(e, 0xff5a4a); } else if (e.nid >= CORE_NID && e.nid < CORE_NID + 3) markCore(e); else if (e.nid === MAG_NID) markMagpie(e); else if (e.nid === MARK_NID && runMis.mark) markWanted(e); else if (ek_) markElite(e, ek_); else if (isBounty(e.nid, type)) { e.hp *= 1.6; e.max *= 1.6; markBounty(e); } return o_;
 }
 const ENAMES = { trooper: 'Synth Trooper', stalker: 'Synth Stalker', heavy: 'Synth Heavy', walker: 'Crab Walker', turret: 'Broken Sentry', shambler: 'Hollow', lurcher: 'Hollow Lurcher', brute: 'Hollow Brute', captain: 'Synth Captain', bulwark: 'Synth Bulwark', sniper: 'Synth Longeye', mender: 'Mender', mgun: 'Harrow Gunner', mbre: 'Harrow Breacher', mmed: 'Harrow Medic', msnp: 'Harrow Marksman', mcap: 'Harrow Chief', mshd: 'Harrow Shieldman', spitter: 'Hollow Bloat', howler: 'Hollow Howler' };
 let dnums = [];
@@ -5698,7 +5717,57 @@ function mercFell(e, head, cause) {
   const m = isMerc(e); if (!m) return; if (e.type === 'mcap') for (const o of enemies) if (!o.dead && (o.type === 'mgun' || o.type === 'mbre') && Math.hypot(o.x - e.x, o.z - e.z) < 18 && Math.random() < 0.6) { o.burst = 0; o.cov = null; setAct(o, ACT.panic, rnd(2.2, 3.6)); }
   if (head || e.rv || e.type === 'mmed' || e.type === 'mcap' || /nade|missile|pulse/.test(cause || '') || !enemies.some(o => !o.dead && o.type === 'mmed')) return; (S.mdown = S.mdown || []).push({ x: e.x, y: e.y, z: e.z, ty: e.type, t: 8.5 });
 }
-const mercTick = dt => { if (!S.mdown || !S.mdown.length) return; for (const r of S.mdown) { r.t -= dt; if (r.by && r.by.act === ACT.slam && !r.by.dead) r.t = Math.max(r.t, 0.5); } S.mdown = S.mdown.filter(r => r.t > 0); };
+// ---- how Harrow Company fights. One plan for the whole crew at a time: grenades to get you moving, somebody keeping your head down,
+// and everybody else coming in together from different sides. One of them carries a folding gun and puts it where it covers you
+const MTUR_NID = 6681000, mercUp = () => enemies.filter(e => !e.dead && isMerc(e) && !e.idle && !e.route);
+function markMtur(e) { e.hr = 1; e.nm = 'Harrow gun'; e.hp *= 0.42; e.max = e.hp; e.g.scale.setScalar(0.7); if (e.smoke) e.smoke.visible = false; e.mats[0].color.setHex(0x8f8a70); e.jamT = 99; }
+function mercPlan(dt) {
+  const q = S.mq || (S.mq = { t: rnd(5, 8), k: 0, n: 0, tur: rnd(9, 14), id: 0 }); q.tur -= dt; q.tc = (q.tc || 0) - dt; if (q.tc > 0) return; q.tc = 0.25;
+  const L = mercUp(); for (const o of enemies) if (o.hr && !o.dead && !L.length) { o.lone = (o.lone || 0) + 0.25; if (o.lone > 5) hurtEnemy(o, 1e9, false, 'gear'); }
+  if (L.length < 2) { q.k = 0; q.t = Math.max(q.t, 3); return; }
+  if (q.k === 0) q.t -= 0.25; else q.pt = (q.pt || 0) - 0.25;
+  const tg = [S.p, ...(NET.on ? [...NET.peers.values()].filter(p => p.a && !p.ab) : [])].filter(p => !p.dead && !p.downed && !p.aboard); if (!tg.length) return;
+  if (q.k === 0) {
+    const near = p => L.filter(e => Math.hypot(e.x - p.x, e.z - p.z) < 42).length, P = tg.sort((a, b) => near(b) - near(a))[0], G = L.filter(e => Math.hypot(e.x - P.x, e.z - P.z) < 42 && e.type !== 'mmed'); if (G.length < 2) return;
+    if (q.tur <= 0 && !S.last) mercGun(q, G, P); if (q.t > 0 && !((P.campT || 0) > 4 && q.t < 8)) return;
+    // step one: grenades, a beat apart, where you are and either side of it
+    const cx = G.reduce((a, e) => a + e.x, 0) / G.length - P.x, cz = G.reduce((a, e) => a + e.z, 0) / G.length - P.z, l = Math.hypot(cx, cz) || 1, sx = -cz / l, sz = cx / l;
+    const T_ = G.filter(e => (e.type === 'mgun' || e.type === 'mcap') && !e.od && e.act !== ACT.stag && e.act !== ACT.panic && Math.hypot(e.x - P.x, e.z - P.z) > 8 && Math.hypot(e.x - P.x, e.z - P.z) < 30).sort(() => Math.random() - 0.5).slice(0, G.length > 4 ? 3 : 2);
+    q.P = P; q.k = 1; q.pt = T_.length ? 2.1 : 0.2; q.n++; T_.forEach((e, i) => { const o = i ? (i === 1 ? 1 : -1) * rnd(2.8, 4) : 0, b = i ? -rnd(0.5, 2) : 0; e.od = { k: 'nade', at: S.t + i * 0.4, end: S.t + 3, q: { x: P.x + sx * o + cx / l * b, y: P.y, z: P.z + sz * o + cz / l * b } }; e.cov = null; e.burst = 0; });
+    const c = L.find(isCap) || G[0]; SFX.foe(c, 'talk', { g: 2.2, rate: 1.1 }); if (q.n < 4 || q.n % 3 === 0) omen('Harrow Company is moving in..', true); return;
+  }
+  if (q.pt > 0) return;
+  if (q.k === 1) {
+    // step two: one or two stay back and shoot, the rest go at once, spread round you
+    const P = q.P; if (P.dead || P.downed) { q.k = 0; q.t = rnd(6, 9); return; } const G = L.filter(e => Math.hypot(e.x - P.x, e.z - P.z) < 46 && e.type !== 'mmed' && !isSnp(e) && !(e.od && e.od.k === 'plant')), far = G.filter(e => e.type === 'mgun').sort((a, b) => Math.hypot(b.x - P.x, b.z - P.z) - Math.hypot(a.x - P.x, a.z - P.z)).slice(0, G.length > 5 ? 2 : G.length > 2 ? 1 : 0), go = G.filter(e => !far.includes(e)), end = S.t + 7;
+    for (const e of far) { e.od = { k: 'sup', end }; e.cov = null; } const br = go.filter(e => e.type === 'mbre'), ot = go.filter(e => e.type !== 'mbre'), base = Math.atan2(G.reduce((a, e) => a + e.x, 0) / G.length - P.x, G.reduce((a, e) => a + e.z, 0) / G.length - P.z);
+    br.forEach((e, i) => { e.od = { k: 'push', end, a: base + (i % 2 ? -1 : 1) * rnd(1, 1.5), r: 3.6 }; }); ot.forEach((e, i) => { const s = isShd(e) ? 0 : (i % 2 ? -1 : 1) * (0.3 + 0.22 * (i >> 1)); e.od = { k: 'push', end, a: base + s, r: isShd(e) ? 5 : isCap(e) ? 9 : 6.5 }; }); for (const e of go) { e.cov = null; e.hype = end; if (e.act === ACT.duck) setAct(e, 0); }
+    q.go = go.length; q.k = 2; q.pt = 7; return;
+  }
+  for (const e of L) if (e.od && e.od.k !== 'plant') e.od = null; q.k = 0; q.t = L.some(isCap) ? rnd(9, 13) : rnd(13, 18);
+}
+// somewhere it can see you from, not on top of you, and close to whoever is carrying it
+function mercGun(q, G, P) {
+  q.tur = 4; if (enemies.filter(o => o.hr && !o.dead).length >= (NET.on && liveN() > 1 ? 2 : 1)) return; const e = G.filter(o => o.type === 'mgun' && !o.od && !o.act && Math.hypot(o.x - P.x, o.z - P.z) > 11).sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z))[0]; if (!e) return;
+  let best = null, bs = 1e9; for (let i = 0; i < 22; i++) { const a = Math.random() * 6.283, r = rnd(0.5, 8), x = e.x + Math.cos(a) * r, z = e.z + Math.sin(a) * r, d = Math.hypot(x - P.x, z - P.z); if (d < 10 || d > 25 || !inWorld(x, z)) continue; const y = groundAt(x, z, e.y + 0.5); if (Math.abs(y - e.y) > 0.5 || [[0, 0], [0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]].some(([u, w]) => inSolid(x + u, y + 0.6, z + w))) continue; if (!lineOfSight(x, y + 0.95, z, P.x, P.y + 1.2, P.z) || !lineOfSight(e.x, e.y + 0.6, e.z, x, y + 0.6, z)) continue; const s = r + Math.abs(d - 16) * 0.5; if (s < bs) { bs = s; best = [x, z, y]; } }
+  if (best) { e.od = { k: 'plant', p: best, end: S.t + 7 }; e.cov = null; e.burst = 0; q.tur = rnd(20, 28); }
+}
+// what somebody with orders does instead of what they would have done
+function mercOrder(e, P, dist, ux, uz, dt) {
+  const o = e.od; if (!o) return null; if (S.t > o.end && !(o.k === 'plant' && e.act === ACT.slam)) { e.od = null; if (e.act === ACT.spit || e.act === ACT.slam) setAct(e, 0); return null; }
+  if (o.k === 'nade') { if (e.act === ACT.spit) { e.face = Math.atan2(o.q.x - e.x, o.q.z - e.z); if (e.actT > 0.5) { lob(e, o.q, 'frag'); setAct(e, 0); e.od = null; e.gT = rnd(9, 14); S.gnCd = S.t + 4; } return free_; } if (S.t < o.at) return hold_; setAct(e, ACT.spit); return free_; }
+  if (o.k === 'plant') {
+    const dx = o.p[0] - e.x, dz = o.p[1] - e.z, d = Math.hypot(dx, dz); if (e.act === ACT.slam) { e.face = Math.atan2(P.x - e.x, P.z - e.z); if (Math.random() < dt * 9) spark(o.p[0], o.p[2] + 0.5, o.p[1], 0xffd080, 3, 2, 1); if (e.actT > 1.5) { const t = makeEnemy('turret', o.p[0], o.p[1], MTUR_NID + (S.mtn = ((S.mtn || 0) + 1) % 900)); t.y = o.p[2]; t.g.position.y = t.y; t.idle = false; t.cd = 1.1; t.g.rotation.y = Math.atan2(P.x - t.x, P.z - t.z); play('unfold', { at: bodyAt(t, 0.6), g: 1, rate: 1.3, ref: 10, max: 70 }); setAct(e, 0); e.od = null; } return free_; }
+    if (d < 1) { setAct(e, ACT.slam); return free_; } const [vx, vz] = steer_(e, dx / d, dz / d, dt); return [vx, vz, e.D.speed * 1.5, 1];
+  }
+  const shoot = (n, gap, rest) => { e.ob = (e.ob || 0) - dt; if (e.ob <= 0 && e.los) { fireBolt(e, false, P); e.on = (e.on || 0) + 1; e.ob = e.on % n ? gap : rest; } };
+  if (o.k === 'sup') { if (!e.los) return dist > 14 ? [ux, uz, e.D.speed * 1.2, 0] : null; if (e.act) setAct(e, 0); shoot(5, 0.14, rnd(1, 1.4)); return dist < 9 ? [-ux, -uz, e.D.speed * 0.7, 1] : free_; }
+  // push
+  const x = P.x + Math.sin(o.a) * o.r, z = P.z + Math.cos(o.a) * o.r, dx = x - e.x, dz = z - e.z, d = Math.hypot(dx, dz); if (e.type === 'mbre') { if (e.los && dist < 8.5) return null; } else if (e.los && dist < 24 && !isShd(e)) shoot(3, 0.15, rnd(1.2, 1.7)); if (isShd(e) && dist < 9) return null;
+  if (d < 1.2 || dist < o.r * 0.8) return e.type === 'mbre' ? null : [-uz * e.strafe, ux * e.strafe, e.D.speed * 0.6, 1]; if (e.act && e.act !== ACT.wind) setAct(e, 0);
+  if (!e.los || dist > 20) return [ux, uz, e.D.speed * 1.5, 0]; const [vx, vz] = steer_(e, dx / d, dz / d, dt); return [vx, vz, e.D.speed * 1.5, 1];
+}
+const mercTick = dt => { mercPlan(dt); if (!S.mdown || !S.mdown.length) return; for (const r of S.mdown) { r.t -= dt; if (r.by && r.by.act === ACT.slam && !r.by.dead) r.t = Math.max(r.t, 0.5); } S.mdown = S.mdown.filter(r => r.t > 0); };
 // a crew of them, dropped in on top of whatever else is going on
 const mercSquad = n => { const L = ['mcap', 'mgun', 'mgun', 'mmed', 'mbre', 'mgun', 'msnp', 'mshd', 'mbre', 'mgun']; return L.slice(0, Math.max(4, Math.min(L.length, n))); };
 
@@ -5716,6 +5785,7 @@ function brain(e, P, dist, ux, uz, dt) {
   // hunting: out of cover and straight for the shooter, stopping only to fire once in range
   if (e.hunt > S.t && !e.act && !(e.burst > 0) && !e.D.fly) { const far = isSnp(e) ? 44 : e.D.range ? 24 : 7; if (dist > far && (dist > 34 || !e.los || e.cd > 0.2)) { e.cov = null; return [ux, uz, e.D.speed * (e.D.range ? 1.15 : 1.3), 0]; } }
   if (e.act === ACT.panic) { if (e.actT > e.actD) { setAct(e, 0); return hold_; } e.pj = (e.pj || 0) - dt; if (e.pj <= 0) { e.pj = rnd(0.3, 0.7); e.pa = rnd(-1.2, 1.2); if (Math.random() < 0.4) fireBolt(e, false, { x: P.x + rnd(-6, 6), y: P.y + rnd(-1, 4), z: P.z + rnd(-6, 6) }); } const a = Math.atan2(-ux, -uz) + e.pa; e.face = a; return [Math.sin(a), Math.cos(a), e.D.speed * 1.25, 1]; }
+  if (e.od) { const q = mercOrder(e, P, dist, ux, uz, dt); if (q) return q; }
   const B = BRAIN[e.type]; return B ? B(e, P, dist, ux, uz, dt) : null;
 }
 function foeDeath(e) {
@@ -5994,7 +6064,7 @@ function walkerLaser(e, P, dist, dt) {
 function turretTick(e, P, dist, dt) {
   const want = Math.atan2(P.x - e.x, P.z - e.z);
   let d = want - e.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
-  e.jamT = (e.jamT === undefined ? rnd(3, 7) : e.jamT) - dt;
+  e.jamT = e.hr ? 99 : (e.jamT === undefined ? rnd(3, 7) : e.jamT) - dt;
   if (e.smoke) { e.smoke.position.y = 0.6 + ((S.t * 0.5 + e.nid) % 1) * 0.8; e.smoke.material.opacity = 0.4 * (1 - ((S.t * 0.5 + e.nid) % 1)); }
   if (e.flash > 0) { e.flash -= dt; for (const m of e.mats) m.emissive.setHex(e.flash > 0 ? 0x8a8a8a : 0); }
   e.g.position.set(e.x, e.y, e.z);
@@ -6003,7 +6073,7 @@ function turretTick(e, P, dist, dt) {
     e.jamT = rnd(5, 9);
   }
   const engaged = e.los && dist < ENEMY.turret.range[1];
-  if (engaged) e.g.rotation.y += Math.sign(d) * Math.min(Math.abs(d), dt * 1.05);
+  if (engaged) e.g.rotation.y += Math.sign(d) * Math.min(Math.abs(d), dt * (e.hr ? 1.7 : 1.05));
   else e.g.rotation.y += dt * 0.3 * Math.sin(S.t * 0.25 + e.nid);
   e.cd -= dt;
   if (engaged && Math.abs(d) < 0.12 && e.cd <= 0) { e.burst = 4; e.cd = rnd(2.0, 2.8); }
@@ -6022,8 +6092,8 @@ function fireBolt(e, big, tgt) {
   if (tgt && tgt.gen) duneBite(big ? 20 : 6);
   const P = tgt || S.p, s = e.D.scale;
   const fx = Math.sin(e.g.rotation.y), fz = Math.cos(e.g.rotation.y);
-  const tr_ = e.body === 'trooper' || isMerc(e), fw = e.type === 'walker' ? 3.8 : e.type === 'turret' ? 1.25 : tr_ ? 1.02 * s : 0.6 * s, sd = tr_ ? (isMerc(e) ? 0.14 : 0.38) * s : 0.2 * s;
-  const ox = e.x + fx * fw + fz * sd, oy = e.y + (e.type === 'walker' ? 5.6 : e.type === 'turret' ? 1.21 : tr_ ? 1.6 * s : 1.45 * s), oz = e.z + fz * fw - fx * sd;
+  const tr_ = e.body === 'trooper' || isMerc(e), fw = e.type === 'walker' ? 3.8 : e.type === 'turret' ? (e.hr ? 0.88 : 1.25) : tr_ ? 1.02 * s : 0.6 * s, sd = tr_ ? (isMerc(e) ? 0.14 : 0.38) * s : 0.2 * s;
+  const ox = e.x + fx * fw + fz * sd, oy = e.y + (e.type === 'walker' ? 5.6 : e.type === 'turret' ? (e.hr ? 0.85 : 1.21) : tr_ ? 1.6 * s : 1.45 * s), oz = e.z + fz * fw - fx * sd;
   const spread = big ? 0.02 : 0.05;
   const tx = P.x + rnd(-1, 1) * spread * 10, ty = P.y + 1.2 - 0.5 * (P.ch || P.c || 0) + rnd(-.5, .5), tz = P.z + rnd(-1, 1) * spread * 10;
   const d = Math.hypot(tx - ox, ty - oy, tz - oz), v = big ? 20 : isMerc(e) ? 38 : 28;
@@ -6233,7 +6303,7 @@ function tryFire() {
       else if (en) {
         const head = h.object.userData.head;
         // pellets lose power with distance; a single rifle round does not
-        const rg = GS.range || 1, fall = GS.pellets > 1 ? (h.distance < 7 ? 1.1 : h.distance < 14 * rg ? 1 : h.distance < 26 * rg ? 1 - 0.5 * (h.distance - 14 * rg) / (12 * rg) : 0.35) * (en.type === 'heavy' && !head && h.distance < 10 && en.act !== ACT.vent && en.act !== ACT.stag ? 1.39 : 1) : 1;   // close up, a blast goes through a Heavy's plate
+        const rg = GS.range || 1, fall = GS.pellets > 1 ? (h.distance < 7 * Math.min(1, rg) ? 1.1 : h.distance < 14 * rg ? 1 : h.distance < 26 * rg ? 1 - 0.5 * (h.distance - 14 * rg) / (12 * rg) : 0.35) * (en.type === 'heavy' && !head && h.distance < 10 && en.act !== ACT.vent && en.act !== ACT.stag ? 1.39 : 1) : 1;   // close up, a blast goes through a Heavy's plate
         const rec = hitsOn.get(en) || { d: 0, head: false, dir }, deep = GS.pellets > 1 && GS.fx !== 'nail' ? [1, 0.75, 0.55, 0.4][Math.min(3, hits.indexOf(h))] : 1;
         rec.n = (rec.n || 0) + (i < full && hits[0] === h ? 1 : 0); rec.at = h.distance; rec.d += GS.dmg * fall * (GS.pellets > 1 && head ? 1.6 : 1) * dmgMul(h.distance) * gearHitMul(head) * foeMul(en, head) * exFoe(en) * (cAB().foe ? cAB().foe(en) : 1) * xm * deep; if (lk > 1) spark(end.x, end.y, end.z, 0xffe04a, 22, 7, 5); rec.head = rec.head || head;
         hitsOn.set(en, rec);
@@ -6259,7 +6329,7 @@ function tryFire() {
   { let q = 0; for (const [e, r] of hitsOn) if (e.D.zombie && (e.dead || (!isAuth() && e.hp <= r.d * (r.head ? 2.2 : 1)))) q++; if (q >= 2 && (GS.bolt || GS.pellets > 1)) { const back = Math.min(q - 1, 3, GS.mag - P.mag); if (back > 0) { P.mag += back; pickNote(`${q} at once · +${back} ${GS.bolt ? 'round' : 'shell'}${back > 1 ? 's' : ''}`); } if (GS.bolt) P.fireCd *= 0.6; } }
   gearHits(hitsOn); ce('hits', hitsOn); fxShot(hitsOn, wall, P.mag === 0); exShot(hitsOn, wall);
   if (hitsOn.size) { showHit(killed); if (!killed) SFX.hit([...hitsOn.values()].some(r => r.head)); }
-  if (P.mag === 0 && P.reserve > 0) setTimeout(() => S && S.p.mag === 0 && startReload(), GS.pellets > 1 ? 600 : 150);
+  if (P.mag === 0 && P.reserve > 0) setTimeout(() => S && S.p.mag === 0 && startReload(), curW === 'crow' ? 300 : GS.pellets > 1 ? 600 : 150);
 }
 // swap between the primary and the sidearm; each keeps its own magazine and reserve
 // top up the weapon that's holstered as well (ammo cans and the ammo box feed both guns)
@@ -6410,7 +6480,7 @@ function headHit(e, d) { e.hk = 1; if (e.boss || e.type === 'walker' || e.type =
 const ammoSnd = (g = 0.55) => { const w = SBUF[curW + '.seat'] ? curW : 'vk9'; play(w + '.seat', { bus: 'foley', g, rate: 0.96 }); play(w + '.slap', { bus: 'foley', g: g * 0.55, delay: 0.09 }); };
 function boxLoot(l) { const g = ammoCan(); g.scale.setScalar(0.62); g.rotation.y = Math.random() * 6.283; g.traverse(o => { if (o.material && (o.material.isMeshBasicMaterial && o.material.transparent)) o.visible = o.geometry.type === 'RingGeometry'; }); g.position.y = -0.32; l.g.remove(l.s); l.g.add(g); l.b.visible = false; l.box = g; }
 // centre mass of an enemy, used by touch aim assist
-function aimPt(e, out) { return out.set(e.x, e.y + (e.type === 'walker' ? 2.6 : e.type === 'turret' ? 1.1 : 1.15 * (e.D.scale || 1)), e.z); }
+function aimPt(e, out) { return out.set(e.x, e.y + (e.type === 'walker' ? 2.6 : e.type === 'turret' ? (e.hr ? 0.8 : 1.1) : 1.15 * (e.D.scale || 1)), e.z); }
 function assistTarget() {
   const P = S.p; let best = null, bd = 0.32; cam.updateMatrixWorld();
   for (const e of enemies) {
@@ -6820,7 +6890,7 @@ function update(dt) {
   if (P.reloadT <= 0) P.cellOut = P.mag === 0;
   if (gunModel && gunModel.userData.pump && !GS.bolt) {
     let off = 0;
-    if (GS.pellets > 1 && P.fireCd > 0) { const t = 1 - P.fireCd / GS.rate; if (t > 0.25 && t < 0.8) { off = Math.sin((t - 0.25) / 0.55 * Math.PI) * 0.11; if (!P.pumped) { P.pumped = true; SFX.pump(); } } }
+    if (gunModel.userData.brk) { const w = GS.shell && P.reloadT > 0 ? 1 : 0; P.bk = Math.max(0, Math.min(1, (P.bk || 0) + (w ? dt * 5.5 : -dt * 7))); gunModel.userData.brk.rotation.x = -0.62 * easeIO(P.bk); } else if (GS.pellets > 1 && P.fireCd > 0) { const t = 1 - P.fireCd / GS.rate; if (t > 0.25 && t < 0.8) { off = Math.sin((t - 0.25) / 0.55 * Math.PI) * 0.11; if (!P.pumped) { P.pumped = true; SFX.pump(); } } }
     gunModel.userData.pump.position.z = gunModel.userData.pumpZ + off;
   }
   animateArms(P, dt, vr, venting); gun.visible = !ce('noGun');
@@ -7157,7 +7227,7 @@ const ROOMS = [
   { id: 'cabin', n: 'Trophy hall', who: 'Old Pell', c: '#f8c56c', d: 'A wall for what you bring back. People do pay more once they have seen it.', t: [[40e3, 'Your trophies go on show'], [800e3, 'Every trophy you own adds half a percent to what you earn'], [6e6, 'Every trophy adds a full percent']] }
 ];
 const rmT = id => (prog.ship && prog.ship[id]) | 0, roomOf = id => ROOMS.find(r => r.id === id), shipN = () => ROOMS.reduce((a, r) => a + rmT(r.id), 0), SHIP_MAX = ROOMS.reduce((a, r) => a + r.t.length, 0);
-const stashMax = () => [20, 20, 30, 45, 65, 90][rmT('gear')] || 20, gunPick = () => { const L = [0, 1, 2].concat(rmT('gear') > 1 ? [3] : [], rmT('gear') > 2 ? [4] : []); return L[Math.random() * L.length | 0]; }, gunAny = () => Math.random() < 1 / 6 ? 5 : gunPick();
+const stashMax = () => [20, 20, 30, 45, 65, 90][rmT('gear')] || 20, gunPick = () => { const L = [0, 1, 2].concat(rmT('gear') > 1 ? [3] : [], rmT('gear') > 2 ? [4] : []); return L[Math.random() * L.length | 0]; }, gunAny = () => Math.random() < 0.25 ? (Math.random() < 0.5 ? 5 : 6) : gunPick();
 // the talent tree opens from the middle: how far out each tier of the training deck reaches
 const TROW = [0, 3.1, 5.6, 99, 99, 99], tOpen = id => { const n = TREE[id]; return !!n && Math.hypot(n.x, n.y) / 68 <= TROW[rmT('class')] + 0.01; }, tNeed = id => { const n = TREE[id], r = Math.hypot(n.x, n.y) / 68; return TROW.findIndex(q => r <= q + 0.01); };
 const WTIER = { kessa: 1, ashara: 1, wick: 2, tallis: 2, orrin: 2, halden: 3, rest: 3, cinder: 4, bells: 4, unlit: 5 }, worldOk = id => rmT('map') >= (WTIER[id] || 1), hotOk = () => rmT('map') > 2, weekOk = () => rmT('board') > 1;
@@ -7725,7 +7795,7 @@ function gearFix() {
   delete G.eq.helmet; delete G.eq.gloves; for (const s of ASLOTS) { const it = eqItem(s); if (it && gearOf(it).slot !== s) delete G.eq[s]; } let ex = 0; for (const s of ASLOTS) { const it = eqItem(s); if (it && it.e && ex++) delete G.eq[s]; } gMemo.clear();
   for (const s of ['armour', 'boots', 'shield', 'module']) if (!eqItem(s)) { const b = G.it.filter(i => !i.e && gearOf(i).slot === s).sort((a, c) => glv(c) - glv(a))[0]; if (b) G.eq[s] = b.i; }
 }
-const KINDS = ['gun', 'shield', 'armour', 'module', 'helmet', 'gloves', 'boots', 'kita', 'kitb'], GGUN = ['vk9', 'hail', 'breaker', 'lancer', 'longshot', 'wasp'], GSLOTS = ['primary', 'sidearm', 'armour', 'boots', 'shield', 'module'], ASLOTS = [...GSLOTS, ...KSLOTS], SLOTN = { primary: 'Primary', sidearm: 'Sidearm', shield: 'Shield', armour: 'Armour', module: 'Module', helmet: 'Helmet', gloves: 'Gloves', boots: 'Boots', get kita() { return (KITN[prog.cls] || KITN.van)[2]; }, get kitb() { return (KITN[prog.cls] || KITN.van)[3]; } };
+const KINDS = ['gun', 'shield', 'armour', 'module', 'helmet', 'gloves', 'boots', 'kita', 'kitb'], GGUN = ['vk9', 'hail', 'breaker', 'lancer', 'longshot', 'wasp', 'crow'], GSLOTS = ['primary', 'sidearm', 'armour', 'boots', 'shield', 'module'], ASLOTS = [...GSLOTS, ...KSLOTS], SLOTN = { primary: 'Primary', sidearm: 'Sidearm', shield: 'Shield', armour: 'Armour', module: 'Module', helmet: 'Helmet', gloves: 'Gloves', boots: 'Boots', get kita() { return (KITN[prog.cls] || KITN.van)[2]; }, get kitb() { return (KITN[prog.cls] || KITN.van)[3]; } };
 const GBASE = [null, ['Lattice Cell', 'Mirror Cell', 'Bulwark Cell'], ['Weave Vest', 'Plate Rig', 'Carapace'], ['Broker Chip', 'Relay Chip', 'Scout Chip'], ['Visor Cap', 'Sallet', 'Pilot Helm'], ['Grip Gloves', 'Rig Mitts', 'Servo Gauntlets'], ['Deck Boots', 'Striders', 'Mag Boots']];
 const AFF = {   // label, prefix, size of a common roll, how it reads
   dmg: ['damage', 'Savage', 0.04], rate: ['fire rate', 'Restless', 0.055], mag: ['magazine', 'Deep', 0.13], reload: ['reload speed', 'Slick', 0.08], recoil: ['recoil', 'Level', 0.11, -1], crit: ['headshot damage', 'Cold-eyed', 0.09],
@@ -7736,7 +7806,7 @@ const AFF = {   // label, prefix, size of a common roll, how it reads
 const ELEM = { burn: ['Incendiary', 'Sets targets on fire', '#f0693f'], shock: ['Arc', 'Every fourth hit jumps to two more targets', '#9be4e6'], chill: ['Cryo', 'Slows whatever it hits', '#8fc4ff'] };
 const LEG = {
   vk9: ['boom', 'Morningside', 'Kills explode.'], hail: ['feed', 'Swarmsong', 'Every kill puts 10 rounds straight back in the magazine.'], breaker: ['leech', 'Door Manners', 'Every enemy you hit gives back 10 shield.'],
-  lancer: ['ramp', 'Ninth Verdict', 'Each headshot in a row adds 15% damage, up to 90%. A miss resets it.'], longshot: ['chain', 'Quiet Comet', 'Hits arc to the three nearest enemies for half damage.'], wasp: ['sun', 'Pocket Sun', 'Every sixth hit bursts like a small star.'],
+  lancer: ['ramp', 'Ninth Verdict', 'Each headshot in a row adds 15% damage, up to 90%. A miss resets it.'], longshot: ['chain', 'Quiet Comet', 'Hits arc to the three nearest enemies for half damage.'], wasp: ['sun', 'Pocket Sun', 'Every sixth hit bursts like a small star.'], crow: ['feed', 'Last Word', 'A kill loads both barrels again.'],
   shield: [['nova', 'Slack Tide', 'When your shield breaks, a shockwave hits everything within 7 metres.'], ['full', 'High Water', '25% more damage while your shield is full.']],
   armour: [['guard', 'Last Argument', 'Below 40 hull you take half damage.'], ['mend', 'Second Skin', 'Your hull slowly mends itself up to half.']],
   armour2: [['thief', 'Thief\'s Pockets', 'Every kill moves 5 rounds from your spare ammo into the magazine.'], ['hot', 'Hot Collar', 'Each kill makes you fire 4% faster, up to 40%. Reloading resets it.']],
@@ -7762,7 +7832,7 @@ function gearOf(it) {
   const key = [it.k, it.b, it.r, it.l, it.s, it.u || 0, it.a || 0, it.f || 0, it.x, it.e, it.pf, it.o, it.c, it.lg, it.z].join(); if (gMemo.has(key)) return gMemo.get(key);
   const R = mulb(it.s), q = 0.85 + R() * 0.3, r = it.r, up = it.u || 0, lv = 0, rf = [1, 1, 1.25, 1.55, 1.9][r], st = {}, g = { st, r, k: it.k, el: null, leg: null };
   let pool, main;
-  if (it.k === 0) { g.gun = GGUN[it.b]; const w = wById(g.gun); g.type = w.cls; g.slot = g.gun === 'wasp' ? 'sidearm' : 'primary'; g.base = w.name; main = 'dmg'; st.dmg = [0, 0.06, 0.13, 0.21, 0.3][r] * q + lv * 0.003 + up * 0.04; pool = ['rate', 'mag', 'reload', 'recoil', 'crit']; g.att = rollAtt(g.gun, r, it.a | 0); g.fin = rollSkin(it.f | 0, r); if (R() < ODDS.element[r]) g.el = ['burn', 'shock', 'chill'][R() * 3 | 0]; }
+  if (it.k === 0) { g.gun = GGUN[it.b]; const w = wById(g.gun); g.type = w.cls; g.slot = g.gun === 'wasp' || g.gun === 'crow' ? 'sidearm' : 'primary'; g.base = w.name; main = 'dmg'; st.dmg = [0, 0.06, 0.13, 0.21, 0.3][r] * q + lv * 0.003 + up * 0.04; pool = ['rate', 'mag', 'reload', 'recoil', 'crit']; g.att = rollAtt(g.gun, r, it.a | 0); g.fin = rollSkin(it.f | 0, r); if (R() < ODDS.element[r]) g.el = ['burn', 'shock', 'chill'][R() * 3 | 0]; }
   else {
     g.slot = g.type = KINDS[it.k]; g.type = SLOTN[g.slot]; g.base = it.k > 6 ? '' : GBASE[it.k][it.b % 3];
     if (it.k === 1) { main = 'sh'; st.sh = Math.round([6, 15, 27, 42, 60][r] * q + lv * 0.4 + up * 6); pool = ['shRate', 'shDelay', 'dr', 'nade']; }
@@ -7785,7 +7855,7 @@ const affTxt = (k, v) => { const [l, , , f] = AFF[k]; return k === 'sh' || k ===
 const gVal = it => Math.round([900, 2600, 7500, 22000, 80000][it.r] * (0.8 + it.l * 0.012 + (it.u || 0) * 0.25) * (EFX[it.x] ? 1.6 : 1) / 50) * 50, gUpCost = it => Math.round([2500, 6000, 15000, 40000, 110000][it.r] * (1 + (it.u || 0) * 0.7) / 100) * 100;
 function rollR(luck = 0, min = 0, W = ODDS.kill) { const w = W.map((v, i) => i < min ? 0 : i >= 2 ? v * (1 + luck) : v); let x = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < 5; i++) { x -= w[i]; if (x < 0) return i; } return Math.max(min, 0); }
 function mkItem(r, o = {}) {
-  let k = o.k, gb = o.b; if (k === undefined && (o.weak || Math.random() < 0.35)) { const w = weakSlot(); if (w === 'primary') { k = 0; gb = gunPick(); } else if (w === 'sidearm') { k = 0; gb = 5; } else k = KINDS.indexOf(w); }   // a third of what you find is for the slot that is holding you back
+  let k = o.k, gb = o.b; if (k === undefined && (o.weak || Math.random() < 0.35)) { const w = weakSlot(); if (w === 'primary') { k = 0; gb = gunPick(); } else if (w === 'sidearm') { k = 0; gb = Math.random() < 0.5 ? 5 : 6; } else k = KINDS.indexOf(w); }   // a third of what you find is for the slot that is holding you back
   k = k ?? (Math.random() < (o.g || 0.34) ? 0 : ROLLK[Math.random() * 6 | 0]); const kc = k > 6 ? kitCls() : 0; return { ...(kc ? { c: kc } : {}), z: 1, k, b: kc ? Math.random() * KITS[kc][k - 7].length | 0 : k ? Math.random() * 3 | 0 : gb ?? gunAny(), r, l: rollLvl(r, o), s: rs(), a: rs(), f: rs(), u: 0, x: o.x || (k > 6 ? undefined : rollFx(k, r)) }; }
 const itemById = id => prog.gear.it.find(i => i.i === id), eqItem = slot => itemById(prog.gear.eq[slot]), isEq = it => Object.values(prog.gear.eq).includes(it.i) || isKit(it) && Object.values(prog.cl || {}).some(q => q.kit.includes(it.i));
 // the gun you are holding is a gear item if one is equipped in that slot
@@ -8289,7 +8359,7 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 // gun pictures are rendered one at a time, so opening a full stash doesn't stall
 const gIcon = it => { const g = gearOf(it); if (!g.gun) return `<img class="gi px" alt="" src="${gSprite(sprKey(it), rk5(it)).url}">`; const k = thKey(it); if (thumbs.has(k)) return `<img class="gi" alt="" src="${thumbs.get(k)}">`; if (!thQ.some(q => q.k === k)) { thQ.push({ k, it }); if (thQ.length === 1) setTimeout(thPump, 30); } return `<img class="gi" alt="" src="${BLANK}" data-k="${k.replace(/"/g, '&quot;')}">`; };
 // blue and better come home sealed: in the field you only see an outline and what kind of thing it is
-const sealed = it => it.r >= 2, SHORTN = { vk9: 'rifle', hail: 'SMG', breaker: 'shotgun', lancer: 'DMR', longshot: 'sniper', wasp: 'pistol' }, sealName = it => { const g = gearOf(it); return `${RAR[rk5(it)]} ${g.gun ? SHORTN[g.gun] : g.type.toLowerCase()}`; };
+const sealed = it => it.r >= 2, SHORTN = { vk9: 'rifle', hail: 'SMG', breaker: 'shotgun', lancer: 'DMR', longshot: 'sniper', wasp: 'pistol', crow: 'sawn-off' }, sealName = it => { const g = gearOf(it); return `${RAR[rk5(it)]} ${g.gun ? SHORTN[g.gun] : g.type.toLowerCase()}`; };
 const sealIcon = it => { const g = gearOf(it); let u = null; if (g.gun) try { u = thumbOf(g.gun, {}, null); } catch (e) {} return `<img class="gi seal${g.gun ? '' : ' px'}" alt="" src="${u || gSprite(sprKey(it), rk5(it)).url}">`; };
 const sealCard = (it, foot) => `<div class="icard r${rk5(it)}"><div class="ih"><b>${sealName(it)}</b><span>Unidentified</span></div><div class="ib">${sealIcon(it)}</div><p>Identified when you get home.</p>${foot || ''}</div>`;
 function gunNums(id, g) { const w = WSTATS[id], s = g ? g.st : {}, M_ = attMods(id, g ? g.att : {}), mg = w.mag + M_.mag, m = s.mag ? Math.max(mg + 1, Math.round(mg * (1 + s.mag))) : mg; return { Damage: w.dmg * w.pellets * M_.dmg * (1 + (s.dmg || 0)) * lvDmg(g ? g.lv : LV_NONE), 'Rounds a minute': 60 / (w.rate * M_.rate * (1 - (s.rate || 0))), Magazine: m, 'Reload time': (w.reload || w.shell * m) * M_.reload * (1 - (s.reload || 0)) }; }
@@ -8385,7 +8455,7 @@ function renderBench(done) {
 }
 // ---- crates: paid for with credits earned in the game. They hint; they don't tell
 const CRATES = [
-  { id: 'start', n: 'Enlistment crate', free: 1, p: 0, c: '#d3d6d0', d: 'Standard issue. Everyone gets one, nobody gets two.', w: [[100, 0, 0, 0, 0], [70, 30, 0, 0, 0]], first: 1, m: [8, 0, 0] },
+  { id: 'start', n: 'Enlistment crate', free: 1, p: 0, c: '#d3d6d0', d: 'Standard issue. Everyone gets one, nobody gets two.', w: [[100, 0, 0, 0, 0], [100, 0, 0, 0, 0], [70, 30, 0, 0, 0]], first: 1, m: [8, 0, 0] },
   { id: 'field', n: 'Field crate', p: 25000, c: '#6cc05a', d: 'Dented, taped shut twice. Mostly what you would expect. Mostly.', w: [[81, 17, 1.9, 0.09, 0.01], [81, 17, 1.9, 0.09, 0.01]], m: [6, 0.25, 0], add: -1 },
   { id: 'vault', n: 'Vault crate', p: 100000, c: '#4f9be0', d: 'Heavier than it looks. Somebody thought one of these was worth locking up.', w: [[64, 31, 4.67, 0.3, 0.03], [64, 31, 4.67, 0.3, 0.03], [0, 86, 13.2, 0.7, 0.1]], m: [16, 2, 0.02] },
   { id: 'black', n: 'Black crate', p: 400000, c: '#f59a2c', d: 'No markings. It hums when nobody is looking at it.', w: [[22, 60, 16.9, 1, 0.1], [22, 60, 16.9, 1, 0.1], [0, 0, 96, 3.6, 0.4]], m: [40, 7, 0.2], add: 1.5 }
@@ -8419,7 +8489,7 @@ let crateT = [];
 function openCrate(c, gift) {
   if (!stashRoom(c.w.length) || (c.free ? prog.freed : !gift && !pay(c.p))) return; if (c.free) prog.freed = 1; cnt('crate'); if (c.id === 'black') cnt('black');
   const mats = c.m.map((v, i) => { const q = v * rnd(0.7, 1.3); return Math.floor(q) + (Math.random() < q % 1 ? 1 : 0); }); mats.forEach((n, i) => { prog.mat[i] = (prog.mat[i] || 0) + n; });
-  const its = c.w.map((w, i) => mkItem(rollR(0, 0, w), c.first ? (i ? { k: 2, l: LV0 } : { k: 0, b: Math.random() * 3 | 0, l: LV0 }) : { g: 0.45, add: c.add || 0 })).sort((a, b) => a.r - b.r); for (const it of its) { it.i = prog.gear.n++; it.nw = 1; prog.gear.it.push(it); } if (c.first) equipItem(its.find(i => i.k === 0)); saveProg();   // yours before the show starts
+  const its = c.w.map((w, i) => mkItem(rollR(0, 0, w), c.first ? [{ k: 0, b: 0, l: LV0 }, { k: 0, b: 6, l: LV0 }, { k: 2, l: LV0 }][i] : { g: 0.45, add: c.add || 0 })).sort((a, b) => a.r - b.r); for (const it of its) { it.i = prog.gear.n++; it.nw = 1; prog.gear.it.push(it); } saveProg();   // yours before the show starts
   const o = $('crate'), top = its[its.length - 1].r, at = (ms, f) => crateT.push(setTimeout(f, ms)); crateT.forEach(clearTimeout); crateT = [];
   o.hidden = false; o.className = 'crate'; o.style.setProperty('--rc', RCOL[0]); o.innerHTML = `<div class="crays"></div><div class="cbox"><img alt="" src="${crateSpr(c.c)}"></div><div class="cout"></div><button class="go" type="button" id="crDone" hidden>Done</button><small class="cskip">${isTouch ? 'Tap' : 'Click'} to skip</small>`;
   const show = i => { const h = o.querySelector('.cout'); if (h.children.length > i) return; const d = document.createElement('div'); d.className = 'ccell'; d.innerHTML = itemCard(its[i], {}); h.append(d); play(its[i].r >= 3 ? 'loot.rare' : 'loot', { bus: 'ui', g: 0.55 + its[i].r * 0.12, rate: 1 - (4 - its[i].r) * -0.03 }); o.style.setProperty('--rc', RCOL[its[i].r]); };
@@ -9400,6 +9470,7 @@ const WEAPONS = {
   ],
   sidearm: [
     { id: 'wasp', name: 'Kestrel P-7', cls: 'Service pistol', lvl: 1, live: true, st: [2, 3, 2] },
+    { id: 'crow', name: 'Crowbar-2', cls: 'Sawn-off shotgun', lvl: 1, live: true, st: [5, 2, 1] },
     { id: 'none', name: 'None', cls: 'Travel light', lvl: 1, live: true, st: null },
     { id: 'talon', name: 'Talon', cls: 'Heavy pistol', lvl: 4, st: [3, 2, 3] },
     { id: 'pike', name: 'Pike', cls: 'Revolver', lvl: 16, st: [4, 1, 3] },
@@ -9440,7 +9511,7 @@ function applyLoadoutBase() {
   GS.hipMul = (WSTATS[id] && WSTATS[id].hipMul) || 1; GS.sniper = !!oo.snip; GS.bolt = !!(WSTATS[id] && WSTATS[id].bolt); GS.heavy = !!(WSTATS[id] && WSTATS[id].heavy);
   const M_ = attMods(id, att);
   GS.dmg *= M_.dmg; GS.rate *= M_.rate; GS.recoil *= M_.recoil; GS.kick *= Math.sqrt(M_.recoil);
-  GS.spreadMul *= M_.spread / (GS.pellets > 1 ? 1 : Math.sqrt(M_.range)); GS.range = M_.range;
+  GS.spreadMul *= M_.spread / (GS.pellets > 1 ? 1 : Math.sqrt(M_.range)); GS.range = M_.range * ((WSTATS[id] || {}).reach || 1);
   GS.ads = M_.ads; GS.move = M_.move; GS.reload *= M_.reload; if (GS.shell) GS.shell *= Math.sqrt(M_.reload);
   if (id === 'wasp') GS.move = (GS.move || 1) * 1.07;
   GS.mag += M_.mag; GS.maxRes = Math.round(GS.maxRes * (1 + M_.mag / (WSTATS[id] || WSTATS.vk9).mag * 0.5));
@@ -10336,7 +10407,7 @@ const _t3 = V3(); function armTo(A, q, k) { for (const [v, a] of [[A.w, q[0]], [
 // walking and running: the forearm comes up as you go faster, and each arm goes with the other leg
 function armStride(A, a, run, amp) { if (a > 0) a *= 1 - run * 0.4; const s = A.s, bx = s * (0.02 - run * 0.05), by = -0.47 + run * 0.24, bz = 0.09 + run * 0.17, c = Math.cos(a), n = Math.sin(a), f = 0.35 + run * 1.15 + a, th = Math.atan2(bz, -by) + a; void amp; return [[A.S.x + bx - s * Math.max(0, a) * 0.06, A.S.y + by * c + bz * n, bz * c - by * n], [-s * (0.12 + run * 0.12), -Math.cos(f), Math.sin(f)], [s, 0.1 * run, -0.2], [s * 0.3, -Math.sin(th), -Math.cos(th)], run > 0.3 ? 1 : 0]; }   // the elbow turns with the swing, so it can never flip over the top
 // ---- holding a weapon. Where the grip and the forehand are on each one: [grip y, z, forehand y, z, two hands on the grip]
-const GRIPS = { vk9: [-0.105, 0.07, -0.04, -0.27], hail: [-0.105, 0.07, -0.035, -0.23], breaker: [-0.115, 0.13, -0.075, -0.33], lancer: [-0.1, -0.05, -0.03, -0.3], longshot: [-0.1, 0.1, -0.05, -0.27], wasp: [-0.07, 0.014, -0.07, 0.014, 1] };
+const GRIPS = { vk9: [-0.105, 0.07, -0.04, -0.27], hail: [-0.105, 0.07, -0.035, -0.23], breaker: [-0.115, 0.13, -0.075, -0.33], lancer: [-0.1, -0.05, -0.03, -0.3], longshot: [-0.1, 0.1, -0.05, -0.27], wasp: [-0.07, 0.014, -0.07, 0.014, 1], crow: [-0.066, 0.075, -0.028, -0.14] };
 const _g1 = V3(), _g2 = V3(), _g3 = V3();
 function holdGun(M, k = 1, o = {}) {   // o: rd ready 0..1, bob, low (lying down)
   const id = GRIPS[M.gunId] ? M.gunId : 'vk9', [gy, gz, fy, fz, one] = GRIPS[id], rd = o.rd ?? 1, th = o.low ? 0 : one ? 0.12 : 0.44 - 0.12 * (1 - rd), p = o.low ? Math.PI / 3 : (1 - rd) * (one ? 0.75 : 0.62), G = _g1;
@@ -10417,7 +10488,7 @@ function updatePeers(dt) {
     if (p.f && p.a && !p.dn) {
       p.fireT -= dt;
       if (p.fireT <= 0) {
-        p.fireT = p.w === 'breaker' ? 0.85 : p.w === 'hail' ? 0.07 : p.w === 'wasp' ? 0.22 : p.w === 'lancer' ? 0.3 : p.w === 'longshot' ? 1.2 : 0.1;
+        p.fireT = p.w === 'breaker' ? 0.85 : p.w === 'crow' ? 0.8 : p.w === 'hail' ? 0.07 : p.w === 'wasp' ? 0.22 : p.w === 'lancer' ? 0.3 : p.w === 'longshot' ? 1.2 : 0.1;
         const cp = Math.cos(p.pt);
         const dir = new T.Vector3(-Math.sin(p.yw) * cp, Math.sin(p.pt), -Math.cos(p.yw) * cp);
         const from = new T.Vector3(p.x, p.y + 1.55 - 0.5 * (p.c || 0), p.z);
@@ -10994,13 +11065,13 @@ function spendNote(n) { S.led.spent = (S.led.spent || 0) + n; const el = $('ptsD
 const canClaim = k => S.claim[k] !== S.wave && !dealV('shut', 0);
 function updateAmmoBox() {
   if (!ammoBox || !S) return;
-  const P = S.p, full = P.reserve >= GS.maxRes && P.mag >= GS.mag, free = canClaim('ammo');
+  const P = S.p, o_ = curW === primW() ? sideW() : primW(), w_ = WSTATS[o_], t_ = P.store && P.store[o_], full = P.reserve >= GS.maxRes && P.mag >= GS.mag && !(w_ && t_ && (t_.reserve < w_.maxRes || t_.mag < w_.mag)), free = canClaim('ammo');
   ammoBox.lamp.color.setHex(!free ? 0xff4b3a : full ? 0xffb547 : Math.sin(S.t * 4) > 0 ? 0x5dff96 : 0x2a8a50);
   const near = !P.dead && Math.hypot(P.x - ammoBox.x, P.z - ammoBox.z) < 1.7 && Math.abs(P.y - ammoBox.y0) < 1.3;
   S.nearAmmo = near ? (!free ? 'used' : full ? 'full' : 'ready') : null;
   if (near && input.use) {
     input.use = false; if (full || !free) { if (!free) SFX.deny(); return; }
-    S.claim.ammo = S.wave; P.reserve = GS.maxRes; feedOther(true); if (!(P.reloadT > 0)) P.mag = GS.mag; ammoSnd(0.8); play('crate', { bus: 'foley', g: 0.35 }); pickNote('Ammo filled');
+    S.claim.ammo = S.wave; P.reserve = GS.maxRes; feedOther(true); if (!(P.reloadT > 0)) P.mag = GS.mag; ammoSnd(0.8); play('crate', { bus: 'foley', g: 0.35 }); pickNote('Both guns filled'); updateAltWidget();
   }
 }
 
@@ -11319,7 +11390,7 @@ function bigBoom(x, y, z) {
 function launchPredator() {
   const P = S.p;
   // straight down from high above the outpost, top-down view
-  cnt('msl'); S.missile = { x: P.x * 0.6, y: 150, z: P.z * 0.6 + 6, yaw: 0, pitch: -1.48, v: 24, t: 0 };
+  cnt('msl'); S.missile = { x: P.x, y: 150, z: P.z + 6, sx: P.x, sz: P.z, cy: RUN ? P.y + 7 : 1e3, yaw: 0, pitch: -1.48, v: 24, t: 0 };
   input.fire = false; input.ads = false;
   $('game').classList.add('predator'); $('pred').hidden = false;
   SFX.missile();
@@ -11336,14 +11407,14 @@ function updateMissile(dt) {
   placeMissileModel(m.x, m.y, m.z, m.yaw, m.pitch, true, false);
   if (NET.on) { m.nt = (m.nt || 0) - dt; if (m.nt <= 0) { m.nt = 0.1; netSend({ t: 'msl', x: r2(m.x), y: r2(m.y), z: r2(m.z), yw: r2(m.yaw), pt: r2(m.pitch) }); } }
   
-  let hit = m.t > 16 || m.y <= groundAt(m.x, m.z, m.y) + 0.3 || inSolid(m.x, m.y, m.z) || Math.abs(m.x) > 90 || Math.abs(m.z) > 90;
+  let hit = m.t > 16 || m.y <= groundAt(m.x, m.z, Math.min(m.y, m.cy)) + 0.3 || m.y < m.cy && inSolid(m.x, m.y, m.z) || Math.abs(m.x - m.sx) > 90 || Math.abs(m.z - m.sz) > 90;
   for (const e of enemies) if (!e.dead && Math.hypot(e.x - m.x, (e.y + 1.2 * e.D.scale) - m.y, e.z - m.z) < 1.4 + e.D.r) hit = true;
   if (hit) missileImpact();
 }
 function missileImpact() {
   const m = S.missile; S.missile = null;
   $('game').classList.remove('predator'); $('pred').hidden = true; $('ptags').innerHTML = '';
-  const p = new T.Vector3(m.x, Math.max(m.y, groundAt(m.x, m.z, m.y) + 0.5), m.z);
+  const p = new T.Vector3(m.x, Math.max(m.y, groundAt(m.x, m.z, Math.min(m.y, m.cy)) + 0.5), m.z);
   MSL.visible = false; bigBoom(p.x, p.y, p.z);
   if (NET.on) netSend({ t: 'mboom', x: r2(p.x), y: r2(p.y), z: r2(p.z) });
   if (isAuth()) applyMissile(p.x, p.y, p.z); else netSend({ t: 'mx', x: r2(p.x), y: r2(p.y), z: r2(p.z) });
@@ -12109,7 +12180,7 @@ function hubGun(M, w, att, fin) { const id = w + JSON.stringify(att || {}) + (fi
 // slung flat: its side against the pack, muzzle down across the back, however long the gun is. Pistols sit on the hip, muzzle down
 const packZ = M => { if (M.pkZ !== undefined) return M.pkZ; const R = new T.Raycaster(), H = []; M.up.updateMatrixWorld(true); const bk = [M.back, M.bag, ...M.arms.flatMap(A => [A.u, A.f, A.h])]; M.up.traverseVisible(o => { if (!o.isMesh) return; for (let q = o; q; q = q.parent) if (bk.includes(q)) return; H.push(o); }); let z = 0; for (const x of [-0.12, 0, 0.12]) for (const y of [0.05, 0.15, 0.25, 0.35]) { const a = M.up.localToWorld(new T.Vector3(x, y, -2)), b = M.up.localToWorld(new T.Vector3(x, y, 0)), L = a.distanceTo(b); R.set(a, b.clone().sub(a).normalize()); const h = R.intersectObjects(H, false)[0]; if (h && h.distance < L) z = Math.min(z, -2 + 2 * h.distance / L); } return M.pkZ = z; };
 function slingGun(M, g, w) {
-  const hip = w === 'wasp', a = hip ? 0.12 : 0.6, d = new T.Vector3(Math.sin(a), -Math.cos(a), 0), n = new T.Vector3(0, 0, 1), H = new T.Group();   // d: where the muzzle points
+  const hip = w === 'wasp' || w === 'crow', a = hip ? 0.12 : 0.6, d = new T.Vector3(Math.sin(a), -Math.cos(a), 0), n = new T.Vector3(0, 0, 1), H = new T.Group();   // d: where the muzzle points
   if (hip) { d.set(0, -1, 0.08).normalize(); n.set(1, 0, 0); }
   const bz = d.clone().negate(), by = new T.Vector3().crossVectors(bz, n).normalize(), bx = new T.Vector3().crossVectors(by, bz); g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(bx, by, bz)); H.add(g);
   let b = new T.Box3().setFromObject(H); const L = Math.hypot(b.max.x - b.min.x, b.max.y - b.min.y); if (!hip && L > 1.05) { g.scale.multiplyScalar(1.05 / L); b = new T.Box3().setFromObject(H); }
@@ -12680,7 +12751,7 @@ const CCAT = [], CHL = [], CHK = new Map();
   const ramp = (a, b) => { const L = []; for (let i = 0; i < 10; i++) L.push(i === 0 ? a : i === 9 ? b : nice(a * (b / a) ** (i / 9))); for (let i = 1; i < 9; i++) if (L[i] <= L[i - 1]) L[i] = L[i - 1] + 1; return L; };
   const cat = (n, d, L) => { CCAT.push([n, d]); for (const [k, t, a, b, o = {}] of L) { const c = { k, t, at: Array.isArray(a) ? a : ramp(a, b), u: o.u || '', c: CCAT.length - 1, w: o.w || 1, i: CHL.length }; CHL.push(c); if (!CHK.has(k)) CHK.set(k, []); CHK.get(k).push(c); } };
   cat('Combat', 'Anything that shoots back, and some things that don\'t.', [['kill', 'Kills, yours or your squad\'s', 150, 500000], ['head', 'Headshot kills', 50, 150000], ['near', 'Kills within 8 metres', 50, 150000], ['pb', 'Kills within 3 metres', 25, 40000], ['far', 'Kills from beyond 40 metres', 20, 30000], ['air', 'Kills while in the air', 10, 15000], ['low', 'Kills with less than 30 health left', 10, 12000], ['last', 'Kills with the last round in the magazine', 5, 10000], ['multi', 'Triple kills', 10, 40000], ['multi5', 'Five kills in quick succession', 4, 15000], ['multi10', 'Ten kills in quick succession', 1, 2500], ['big', 'Heavies, Brutes and Crab Walkers killed', 10, 30000], ['elite', 'Elites killed', 5, 15000], ['bounty', 'Gold targets collected', 3, 8000]]);
-  cat('Weapons', 'Every gun keeps its own count.', [...['vk9', 'hail', 'breaker', 'lancer', 'longshot', 'wasp'].flatMap(w => [['w_' + w, `${wById(w).name} kills`, 50, 100000], ['wh_' + w, `${wById(w).name} headshot kills`, 20, 40000, { w: 0.8 }]]), ['w60', 'Longshot kills from beyond 60 metres', 3, 6000], ['side', 'Sidearm kills', 25, 50000], ['reload', 'Reloads', 100, 100000, { w: 0.5 }], ['shots', 'Rounds fired', 1500, 3000000, { w: 0.5 }]]);
+  cat('Weapons', 'Every gun keeps its own count.', [...['vk9', 'hail', 'breaker', 'lancer', 'longshot', 'wasp', 'crow'].flatMap(w => [['w_' + w, `${wById(w).name} kills`, 50, 100000], ['wh_' + w, `${wById(w).name} headshot kills`, 20, 40000, { w: 0.8 }]]), ['w60', 'Longshot kills from beyond 60 metres', 3, 6000], ['side', 'Sidearm kills', 25, 50000], ['reload', 'Reloads', 100, 100000, { w: 0.5 }], ['shots', 'Rounds fired', 1500, 3000000, { w: 0.5 }]]);
   cat('Synths', 'What came out of the foundries.', [['trooper', 100, 200000], ['stalker', 40, 60000], ['captain', 5, 8000], ['bulwark', 5, 8000], ['sniper', 5, 8000], ['mender', 5, 6000], ['heavy', 10, 15000], ['turret', 5, 6000], ['walker', 1, 750]].map(([k, a, b]) => ['k_' + k, `${ENAMES[k].replace(/y$/, 'ie')}s destroyed`, a, b]));
   cat('Harrow Company', 'The other outfit. They took it personally.', [['k_merc', 'Harrow Company put down', 40, 80000], ['k_mmed', 'Harrow Medics', 5, 8000], ['k_mcap', 'Harrow Chiefs', 3, 5000]]);
   cat('The Hollow', 'What is still walking around Dunebreak.', [...[['shambler', 'Hollow', 150, 300000], ['lurcher', 'Hollow Lurchers', 40, 80000], ['spitter', 'Hollow Bloats', 10, 15000], ['howler', 'Hollow Howlers', 5, 10000], ['brute', 'Hollow Brutes', 10, 15000]].map(([k, n, a, b]) => ['k_' + k, n + ' put down', a, b]), ['hhead', 'Hollow killed with a headshot', 50, 100000], ['hboom', 'Hollow killed with explosives', 25, 40000], ['hnear', 'Hollow killed within 3 metres', 25, 40000]]);
@@ -12751,7 +12822,7 @@ function hubBoardTex() { if (!hub.boardTex) return; const g = hub.boardTex.image
 const bd = { tab: 0, cat: -1 };
 const chRow = (c, where) => { const v = lt_(c.k), t = chTier(c, v), max = t === 10, a = t ? c.at[t - 1] : 0, b = c.at[Math.min(9, t)], N = n => fmt_(n) + c.u; return `<div class="chr${max ? ' max' : ''}"><b>${c.t}</b><em>${max ? 'Complete' : CR(chPay(c, t))}</em><i class="pips" aria-hidden="true">${c.at.map((_, i) => `<s class="${i < t ? 'on' : i === t ? 'at' : ''}"></s>`).join('')}</i><u class="track"><i style="transform:scaleX(${(max ? 1 : Math.max(0, (v - a) / (b - a))).toFixed(3)})"></i></u><span>${max ? N(v) : `${N(v)} / ${N(b)}`}</span><small>${where ? CCAT[c.c][0] + ' · ' : ''}${max ? 'All ten tiers' : `Tier ${t + 1} of 10`}</small></div>`; };
 // a heading inside a long list: by gun, by kind of thing
-const WPN_ = { vk9: 1, hail: 1, breaker: 1, lancer: 1, longshot: 1, wasp: 1 };
+const WPN_ = { vk9: 1, hail: 1, breaker: 1, lancer: 1, longshot: 1, wasp: 1, crow: 1 };
 function bdHead(c) { const n = CCAT[c.c][0], k = c.k; if (n === 'Weapons') { const w = Object.keys(WPN_).find(q => k.endsWith('_' + q)); return w ? wById(w).name : 'All weapons'; } if (CGRP[2][1].includes(n)) return k.startsWith('q_') ? 'Areas' : k.startsWith('b_') ? 'Bosses' : k.startsWith('g_') ? 'Gates' : k.startsWith('o_') ? 'Objectives' : 'The run'; return ''; }
 function renderBoard() {
   if (prog.dw) prog.dw.seen = dayN(); const tb = $('bdTabs').querySelectorAll('button'), top_ = $('board').querySelector('.lpanel').scrollTop; tb.forEach((b, i) => { b.classList.toggle('on', i === bd.tab); b.setAttribute('aria-pressed', i === bd.tab); }); $('bdDay').hidden = bd.tab !== 0; $('bdCh').hidden = bd.tab !== 1;
