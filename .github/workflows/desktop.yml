@@ -1,0 +1,48 @@
+# Builds the desktop app and puts it on the releases page. Game updates don't need this: the app loads the live site.
+name: Desktop app
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { working-directory: desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run dist
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - name: Start the app and load the live game
+        if: runner.os == 'Linux'
+        run: xvfb-run -a npx electron --no-sandbox --enable-unsafe-swiftshader smoke.js
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with: { name: smoke, path: desktop/smoke.png }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.os }}
+          path: desktop/dist/VanguardProtocol-*
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out, pattern: app-*, merge-multiple: true }
+      - run: |
+          V="desktop-v$(node -p "require('./desktop/package.json').version")"
+          rm -f out/*.blockmap
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --target "$GITHUB_SHA" --title "Vanguard Protocol for desktop" --notes "Windows, Mac and Linux. The app opens the live game, so it is always up to date."
+          gh release upload "$V" out/* --clobber
+        env: { GH_TOKEN: '${{ github.token }}' }

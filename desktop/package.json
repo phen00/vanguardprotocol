@@ -1,0 +1,20 @@
+{
+  "name": "vanguard-protocol",
+  "productName": "Vanguard Protocol",
+  "version": "1.0.0",
+  "description": "Vanguard Protocol, the desktop app",
+  "author": "phen00",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --publish never" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "dev.pages.vanguard-protocol",
+    "files": ["main.js", "offline.html"],
+    "icon": "build/icon.png",
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "artifactName": "VanguardProtocol-Windows.exe" },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": true },
+    "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }], "artifactName": "VanguardProtocol-Mac.dmg", "category": "public.app-category.action-games", "identity": "-" },
+    "linux": { "target": [{ "target": "AppImage", "arch": ["x64"] }], "artifactName": "VanguardProtocol-Linux.AppImage", "category": "Game" }
+  }
+}

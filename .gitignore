@@ -1,0 +1,4 @@
+desktop/node_modules/
+desktop/dist/
+__pycache__/
+desktop/smoke.png
