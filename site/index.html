@@ -842,6 +842,14 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
 .sws { width: 74px; height: 46px; box-shadow: 0 0 0 2px var(--k0); } .str { width: 86px; height: 6px; background: linear-gradient(90deg, transparent, var(--t)); box-shadow: 0 0 14px var(--t); } .sti { font: 44px/1 var(--display); color: var(--c); font-style: normal; } .scr { font: 48px/1 var(--display); color: var(--gold); font-style: normal; }
 .snf { display: flex; justify-content: space-between; gap: 24px; align-items: center; flex-wrap: wrap; } #snD { flex: 1 1 340px; min-height: 84px; font: 18px/1.3 var(--mono); color: var(--k6); } #snD b { display: block; font: 27px/1.1 var(--display); font-weight: 400; color: var(--bone); margin: 4px 0; } #snD p { margin: 0; max-width: 64ch; } #snD small { font-size: 16px; color: var(--c); } #snB { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .sng { font: 18px/1 var(--mono); color: var(--c); }
 @media (max-width: 760px), (max-height: 560px) { #snH { grid-template-columns: minmax(0, 1fr); gap: 14px; } #snH p { display: none; } .snp > b { font-size: 54px; } .sncol { flex-basis: 108px; grid-template-rows: 124px 26px 124px; } .snc { grid-template-rows: 46px 1fr auto; font-size: 14px; } .snc b { font-size: 15px; } .snc img { max-height: 44px; } #snT { margin: 14px 0 10px; } #snD { min-height: 0; flex-basis: 100%; } }
+#tCls { display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px; align-self: center; } #tCls b { font: 24px/1 var(--display); color: var(--bone); text-transform: none; } #tCls span { color: var(--k6); text-transform: none; letter-spacing: 0; } #tCls i { font-style: normal; color: var(--k6); }
+.tmain { position: relative; } #clsSheet { position: absolute; z-index: 5; left: 0; right: 0; top: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 14px; background: rgba(13,15,24,.97); box-shadow: 0 0 0 3px var(--k0), 0 14px 40px rgba(0,0,0,.6); max-height: 100%; overflow: auto; }
+.cls1 { display: grid; align-content: start; justify-items: start; gap: 7px; text-align: left; padding: 14px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, #171b28), #12141f 70%); box-shadow: inset 0 0 0 3px #2b3145; border: 0; color: var(--bone); font: 17px/1.25 var(--mono); } button.cls1 { cursor: pointer; } button.cls1:hover, .cls1.on { box-shadow: inset 0 0 0 3px var(--c); } .cls1 b { font: 28px/1 var(--display); } .cls1 em { font-style: normal; color: var(--c); } .cls1 span { color: var(--k7, #c8ccd8); } .cls1 small { margin-top: 4px; font-size: 16px; color: var(--k6); } .cls1.soon > * { opacity: .72; }
+#clsSheet p { grid-column: 1 / -1; margin: 0; font: 17px/1.3 var(--mono); color: var(--k6); }
+@media (max-width: 900px) { #clsSheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 480px) { #clsSheet { grid-template-columns: minmax(0, 1fr); } }
+.icard .ktx { color: var(--gold); } .il.kc { font-size: 19px; } .ab.pop, .abil.pop { animation: abpop .7s; } @keyframes abpop { 30% { transform: scale(1.35); filter: brightness(1.8); } }
+@media (max-width: 760px) { .tthd { flex-wrap: wrap; } .tthd #tCls { order: -1; width: 100%; } #tPtsL { flex: 1 1 0; min-width: 0; } }
+#ab3 .t { font-size: 17px !important; } #ab3:not(.ready) svg { opacity: .22; }
 </style>
 <style id="skin">
 /* ==================== 0.2: the pixel skin ==================== */
@@ -1115,7 +1123,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.33.1 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.34.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1206,23 +1214,16 @@ body, button, input { font-weight: 400 !important; }
       <div id="sPanel" class="tabp" hidden></div>
       <div id="xPanel" class="tabp" hidden></div>
       <div id="cPanel" class="tabp" hidden>
-        <div class="tthd"><b id="tPts">0</b><span id="tPtsL">points to spend</span><button class="ghost" id="tReset" type="button">Start over</button></div>
+        <div class="tthd"><button class="ghost" id="tCls" type="button" aria-haspopup="true"></button><b id="tPts">0</b><span id="tPtsL">points to spend</span><button class="ghost" id="tReset" type="button">Start over</button></div>
         <div class="tmain">
+          <div id="clsSheet" hidden></div>
           <div id="tWrap"><svg id="talents" aria-label="Talent tree"></svg><div class="tzm"><button type="button" class="ghost" id="tZi" aria-label="Zoom in">+</button><button type="button" class="ghost" id="tZo" aria-label="Zoom out">−</button></div><div id="tInfo"></div></div>
           <div id="tSide"></div>
         </div>
-        <details class="ctrl"><summary>Classes</summary>
-        <div class="ccards">
-          <button type="button" class="ccard sel" aria-pressed="true"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M20 4 L35 11 V21 C35 29 28 34 20 37 C12 34 5 29 5 21 V11 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 19 L20 14 L28 19 V23 L20 18 L12 23 Z" fill="currentColor"/><path d="M12 27 L20 22 L28 27 V30 L20 25 L12 30 Z" fill="currentColor"/></svg><b>Gunhand</b><span>Frontline · Shoulder launcher</span></button>
-          <div class="ccard soon"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 11 V29 M11 20 H29" stroke="currentColor" stroke-width="3"/></svg><b>Engineer</b><span>Coming soon</span></div>
-          <div class="ccard soon"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 12 V28 M12 20 H28" stroke="currentColor" stroke-width="5"/></svg><b>Medic</b><span>Coming soon</span></div>
-          <div class="ccard soon"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="3" fill="currentColor"/><path d="M20 3 V11 M20 29 V37 M3 20 H11 M29 20 H37" stroke="currentColor" stroke-width="2.5"/></svg><b>Recon</b><span>Coming soon</span></div>
-        </div>
-        </details>
       </div>
       <details class="ctrl"><summary>Controls</summary>
         <dl class="controls">
-          <span class="mouse-only"><dt>WASD</dt><dd>Move · Shift sprint · Space jump · Hold C to crouch</dd><dt>Mouse</dt><dd>Look · Left click fire · Right click aim</dd><dt>R · Q · E · F · X</dt><dd>Reload · Shoulder launcher · Ability 2 · Ability 3 · Use ammo box</dd><dt>I</dt><dd>Character and gear</dd></span>
+          <span class="mouse-only"><dt>WASD</dt><dd>Move · Shift sprint · Space jump · Hold C to crouch, or tap it in a sprint to slide</dd><dt>Mouse</dt><dd>Look · Left click fire · Right click aim</dd><dt>R · Q · E · F · X</dt><dd>Reload · Shoulder launcher · Ability 2 · Ability 3 · Use ammo box</dd><dt>I</dt><dd>Character and gear</dd></span>
           <span class="touch-only"><dt>Left thumb</dt><dd>Drag to move</dd><dt>Right thumb</dt><dd>Drag to look. Hold FIRE and slide it to aim while shooting.</dd></span>
           <dt>Health</dt><dd>Shields recharge, health does not. Heal at the green medical station on the main plaza.</dd>
         </dl>
@@ -5211,8 +5212,8 @@ const hunted = e => { if (!(e.hunt > S.t)) return null; const P = !NET.on || e.h
 function hurtEnemy(e, dmg, headshot, cause, by) {
   if (e.dead) return; if (e.boss && !((dmg = bossHurt(e, dmg)) > 0)) return; if (e.core !== undefined && !(S.dn && S.dn.gz >> e.core & 1)) { spark(e.x, e.y + 1.4, e.z, 0xff6a3a, 5, 3, 2); play('sh.hit', { at: { x: e.x, y: 3, z: e.z }, g: 0.4, cap: 2 }); return; }
   if (headshot && !cause) headHit(e, dmg * 2.2); if (cause !== 'gear') hunt(e, by);
-  if (e.ward > 0) { const a = dmg * (headshot ? 2.2 : 1), over = a - e.ward; e.ward -= a; e.hurtT = 4; e.lastHurt = S.t; if (!by || by === NET.id) dmgNum(e.x, e.y + 2 * e.D.scale, e.z, a, headshot); spark(e.x, e.y + 1.2, e.z, 0x9bdcff, 4, 3, 2); play('sh.hit', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.5, ref: 8, max: 60, cap: 3 }); if (e.ward > 0) return; wardBreak(e); dmg = over / (headshot ? 2.2 : 1); if (!(dmg > 1)) return; }
-  e.hp -= dmg * (headshot ? 2.2 : 1); e.flash = 0.08; e.hurtT = 4; SFX.impact(e); if (S.t - (e.cryT || -9) > 0.5 && e.hp > 0 && Math.random() < 0.6) { e.cryT = S.t; SFX.foe(e, 'hurt', { g: 0.75 }); }
+  if (e.ward > 0) { const a = dmg * (headshot ? 2.2 : 1), over = a - e.ward; ultHit(e, Math.min(a, e.ward), by); e.ward -= a; e.hurtT = 4; e.lastHurt = S.t; if (!by || by === NET.id) dmgNum(e.x, e.y + 2 * e.D.scale, e.z, a, headshot); spark(e.x, e.y + 1.2, e.z, 0x9bdcff, 4, 3, 2); play('sh.hit', { at: { x: e.x, y: e.y + 1, z: e.z }, g: 0.5, ref: 8, max: 60, cap: 3 }); if (e.ward > 0) return; wardBreak(e); dmg = over / (headshot ? 2.2 : 1); if (!(dmg > 1)) return; }
+  ultHit(e, Math.min(e.hp, dmg * (headshot ? 2.2 : 1)), by); e.hp -= dmg * (headshot ? 2.2 : 1); e.flash = 0.08; e.hurtT = 4; SFX.impact(e); if (S.t - (e.cryT || -9) > 0.5 && e.hp > 0 && Math.random() < 0.6) { e.cryT = S.t; SFX.foe(e, 'hurt', { g: 0.75 }); }
   if (!by || by === NET.id) dmgNum(e.x, e.y + 2 * e.D.scale, e.z, dmg * (headshot ? 2.2 : 1), headshot || (e.act === ACT.vent && !cause));
   if (e.hp <= 0) killEnemy(e, headshot, cause, by); else foeHurt(e, dmg * (headshot ? 2.2 : 1), headshot, cause);
 }
@@ -5224,6 +5225,7 @@ function creditKill(type, headshot, cause, e) {
     if (hasT('b4')) { P.nadeCd = Math.max(0, P.nadeCd - 0.5); P.bubCd = Math.max(0, (P.bubCd || 0) - 0.5); P.odCd = Math.max(0, (P.odCd || 0) - 0.5); }
     if (hasT('kb1') && P.hp > 0) { P.hp = Math.min(P.hpMax, P.hp + 4); P.lagHp = Math.max(P.lagHp, P.hp); }
     if (hasT('kb2')) { P.avN = Math.min(10, (P.avN || 0) + 1); P.avT = 5; }
+    if (PK.tube && PK.tube.f === '0' && cause === 'nade' && (P.rfN = (P.rfN || 0) + 1) === (PK.tube.q > 1 ? 2 : 3)) { P.nadeCd = 0; play('sh.up', { bus: 'ui', g: 0.5 }); }
     if (hasT('l5') && cause === 'nade' && (P.l5n = (P.l5n || 0) + 1) <= 5) P.nadeCd = Math.max(0, P.nadeCd - 1);
     if (hasT('w3') && P.visT > 0 && (P.visX || 0) < 5) { P.visX = (P.visX || 0) + 0.5; P.visT += 0.5; if (P.odT > 0) P.odT += 0.5; }
     if (hasT('b5') && P.hp < 35) { P.hp = Math.min(P.hpMax, P.hp + 5); P.lagHp = Math.max(P.lagHp, P.hp); } }
@@ -5922,7 +5924,7 @@ function tryFire() {
   if (P.dead || P.downed || P.reloadT > 0 || P.fireCd > 0) return;
   if (P.mag <= 0) { P.fireCd = 0.25; SFX.empty(); if (P.reserve > 0) startReload(); return; }
   S.noise = { x: P.x, z: P.z, t: S.t };
-  acc('shots', 1); exPre(); P.fireCd = GS.rate * exRate() * (P.odT > 0 ? 0.7 : 1) * (PK.leg.hot ? 1 - 0.04 * (P.hot || 0) : 1); if (!(P.odT > 0) && !(P.visT > 0)) P.mag--; P.pumped = false; P.trigT = 0.08;
+  acc('shots', 1); exPre(); P.fireCd = GS.rate * exRate() * domeRate() * (P.odT > 0 ? 0.7 : 1) * (PK.leg.hot ? 1 - 0.04 * (P.hot || 0) : 1); if (!(P.odT > 0) && !(P.visT > 0)) P.mag--; P.pumped = false; P.trigT = 0.08;
   // recoil moves your aim: part of the climb stays (pull down to compensate), part springs back
   let climb = GS.recoil * (1 - 0.35 * P.ads) * (1 - 0.25 * P.ch);
   // the view kicks as hard as the gun does, so the crosshair jumps with the muzzle
@@ -6040,7 +6042,7 @@ const domeWire = new T.MeshBasicMaterial({ color: 0x7fd0ff, wireframe: true, tra
 const domeGeo = new T.IcosahedronGeometry(1, 2);
 function useBubble() {
   const P = S.p;
-  if (!hasT('s1') || !S.running || P.dead || P.bubCd > 0) return;
+  if (!hasDome() || !S.running || P.dead || P.bubCd > 0) return;
   cnt('dome'); P.bubCd = P.bubMax = bubCd(); const kit = domeKit();
   spawnDome(P.x, P.y, P.z, kit);
   if (NET.on) netSend({ t: 'dome', ...kit, x: r2(P.x), y: r2(P.y), z: r2(P.z) });
@@ -6050,7 +6052,7 @@ function spawnDome(x, y, z, kit, by) {
   const fm = domeFill.clone(), wm = domeWire.clone();
   g.add(new T.Mesh(domeGeo, fm), new T.Mesh(domeGeo, wm)); g.scale.setScalar(0.01); scene.add(g);
   domes.push({ g, fm, wm, x, y: y + 0.6, z, t: 0, kit, by });
-  if (kit.f.includes('h')) fm.color.setHex(0x5dff96); else if (kit.f.includes('x')) fm.color.setHex(0xff9a5c);
+  const dc = { e: 0x5dff96, c: 0xbfe4ff, z: 0x5a7aff, r: 0xf4f0ff, a: 0xffe04a, b: 0xff9a5c, k: 0xff7ab0 }[kit.f[0]]; if (dc) { fm.color.setHex(dc); wm.color.setHex(dc); } else if (kit.f.includes('h')) fm.color.setHex(0x5dff96); else if (kit.f.includes('x')) fm.color.setHex(0xff9a5c);
   SFX.recharge(); play('unfold', { g: 0.5 });
 }
 function updateDomes(dt) {
@@ -6062,30 +6064,35 @@ function updateDomes(dt) {
     d.fm.opacity = 0.16 * fade * (1 + 0.3 * Math.sin(d.t * 5)); d.wm.opacity = 0.3 * fade;
     d.g.rotation.y += dt * 0.15;
     if (F.includes('h') && !S.p.dead && !S.p.downed && S.p.hp > 0 && domeHas(d, S.p)) { const P = S.p; P.hp = Math.min(P.hpMax, P.hp + 5 * dt); P.lagHp = Math.max(P.lagHp, P.hp); P.shield = Math.min(P.shMax, P.shield + 15 * dt); }
+    const Q_ = d.kit.q || 0; if (F.includes('e') && !S.p.dead && !S.p.downed && S.p.hp > 0 && domeHas(d, S.p)) { const P = S.p; P.hp = Math.min(P.hpMax, P.hp + Q_ * dt); P.lagHp = Math.max(P.lagHp, P.hp); }
+    if (F.includes('z') && (d.zt = (d.zt ?? 0.6) - dt) <= 0) { d.zt = 1; const c = { x: d.x, y: d.y + R * 0.8, z: d.z }; for (const e of enemies.filter(e => !e.dead && Math.hypot(e.x - d.x, e.z - d.z) < R + 1.5 && Math.abs(e.y - d.y) < 4).sort((a, b) => Math.hypot(a.x - d.x, a.z - d.z) - Math.hypot(b.x - d.x, b.z - d.z)).slice(0, 3)) { jag(new T.Vector3(c.x, c.y, c.z), mid(e), undefined, null, e); play('sh.hit', { at: mid(e), g: 0.4, rate: 1.7, ref: 9, max: 60, cap: 3 }); if (isAuth()) hurtEnemy(e, 140 * abilOf(d.by) * Q_ * d.kit.k, false, 'gear', d.by); } }
+    if (F.includes('k')) for (const e of enemies) if (e.dead && !e.lodg && Math.hypot(e.x - d.x, e.z - d.z) < d.kit.r + 3) { e.lodg = 1; if ((d.lg = (d.lg || 0) + 1) <= 20) { d.kit.l += Q_ || 1; d.kit.r = Math.min(8, d.kit.r * 1.05); d.wm.opacity = 1; } }
     if (F.includes('c') && isAuth()) for (const e of enemies) if (!e.dead && domeHas(d, e)) e.chill = Math.max(e.chill || 0, 0.4);
     if (d.t > L) {
       scene.remove(d.g);
+      if (F.includes('b') && S.running) { FX.boom({ x: d.x, y: d.y, z: d.z }, 1.2); play('boom', { at: { x: d.x, y: d.y, z: d.z }, g: 0.9, ref: 12, max: 90, bus: 'world', cap: 3 }); addShake(Math.max(0, 0.8 - Math.hypot(S.p.x - d.x, S.p.z - d.z) / 22)); if (isAuth()) applyBlast(d.x, d.y, d.z, d.by, { r: R + 3, k: Q_ * d.kit.k, f: '' }); }
       if (F.includes('x') && S.running) { FX.boom({ x: d.x, y: d.y, z: d.z }, 1.3); play('boom', { at: { x: d.x, y: d.y, z: d.z }, g: 1, ref: 12, max: 90, bus: 'world', cap: 3 }); addShake(Math.max(0, 1 - Math.hypot(S.p.x - d.x, S.p.z - d.z) / 22)); if (isAuth()) applyBlast(d.x, d.y, d.z, d.by, { r: R + 4, k: 2 * d.kit.k, f: '' }); }
     }
   }
   domes = domes.filter(d => d.t <= d.kit.l);
 }
+const domeRate = () => domes.length && !S.p.dead ? 1 - domes.reduce((a, d) => d.kit.f.includes('a') && domeHas(d, S.p) ? Math.max(a, d.kit.q) : a, 0) : 1;
 const domeHas = (d, q) => Math.hypot(q.x - d.x, (q.y + 0.6 - d.y) / 0.85, q.z - d.z) < d.kit.r, inDome = f => domes.some(d => d.kit.f.includes(f) && domeHas(d, S.p));
 // a bolt crossing into a dome from outside is stopped at the surface
 function domeBlocks(x0, y0, z0, x1, y1, z1) {
   for (const d of domes) {
     const r = d.kit.r * Math.min(1, d.t / 0.25);
     const i0 = Math.hypot(x0 - d.x, (y0 - d.y) / 0.85, z0 - d.z) < r, i1 = Math.hypot(x1 - d.x, (y1 - d.y) / 0.85, z1 - d.z) < r;
-    if (!i0 && i1) { d.fm.opacity = 0.5; return true; }
+    if (!i0 && i1) { d.fm.opacity = 0.5; if (d.kit.f.includes('r')) { const e = enemies.filter(o => !o.dead && Math.hypot(o.x - d.x, o.z - d.z) < 45).sort((a, b) => Math.hypot(a.x - x0, a.z - z0) - Math.hypot(b.x - x0, b.z - z0))[0]; if (e) { tracer(new T.Vector3(x1, y1, z1), mid(e), 0xf4f0ff); if (isAuth()) hurtEnemy(e, 140 * abilOf(d.by) * d.kit.q * d.kit.k, false, 'gear', d.by); } } return true; }
   }
   return false;
 }
 // ---------------- Soldier ultimate: Wraith Sight ----------------
 // The left hand reaches up and taps the helmet; a targeting HUD comes up and while you hold fire the
 // gun tracks onto the heads of enemies in view.
-const VIS_CD = 120, VIS_DUR = 6, VIS_RANGE = 40;   // the optic only resolves targets within 40 m
+const VIS_DUR = 6, VIS_RANGE = 40;   // the optic only resolves targets within 40 m
 function useVisor() {
-  const P = S && S.p; if (!P || !S.running || P.dead || S.missile || P.visCd > 0 || P.visT > 0 || P.visArm > 0) return;
+  const P = S && S.p; if (!P || !S.running || P.dead || S.missile || !ultUp() || P.visT > 0 || P.visArm > 0) return; P.ult = 0;
   cnt('visor'); P.visArm = 0.55; P.reloadT = 0;
   SFX.visor();
 }
@@ -6161,10 +6168,10 @@ function visorTarget() {
 function updateVisor(dt) {
   const P = S.p;
   if (P.visArm > 0) { P.visArm -= dt; if (P.visArm <= 0) { P.mag = Math.max(P.mag, 1); P.reloadT = 0; P.visT = visDur(); P.visX = 0; if (hasT('g5')) P.odT = P.visT; $('visor').hidden = false; banner('Wraith Sight', 'Hold fire to lock on', 1.2); play('ui.click', { bus: 'ui', g: 0.6 }); } }
-  if (P.visCd > 0) P.visCd = Math.max(0, P.visCd - dt);
+  ultTick(dt);
   if (!(P.visT > 0)) return;
   P.visT -= dt;
-  if (P.visT <= 0 || P.dead) { P.visT = 0; if (P.visFree) P.visFree = 0; else P.visCd = P.visMax = visCd(); $('visor').hidden = true; $('vtags').innerHTML = ''; return; }
+  if (P.visT <= 0 || P.dead) { P.visT = 0; P.visFree = 0; $('visor').hidden = true; $('vtags').innerHTML = ''; return; }
   // lock the aim onto the best head while fire is held
   const tg = visorTarget(); P.visTarget = tg;
   if (tg) {
@@ -6193,10 +6200,12 @@ function useOverdrive() {
   P.odCd = OD_CD; P.odT = 6; P.mag = Math.max(P.mag, 1);
   banner('Overdrive', 'Bottomless magazine', 1.2); SFX.overdrive();
 }
+const nadeUp = () => { const P = S.p; return !PK.tube || PK.tube.f !== '2' ? P.nadeCd : Math.min(P.nadeCd, P.spCd || 0); };
 function fireNade() {
   const P = S.p;
-  if (!S.running || P.dead || P.nadeCd > 0 || P.glT >= 0) return;
-  cnt('nadeF'); P.nadeCd = P.nadeMax = nadeCd(); P.glT = 0; P.glFired = false; P.l5n = 0;
+  if (!S.running || P.dead || P.glT >= 0) return;
+  if (P.nadeCd > 0) { if (!PK.tube || PK.tube.f !== '2' || P.spCd > 0) return; P.spCd = nadeCd() * PK.tube.q; } else P.nadeCd = P.nadeMax = nadeCd();
+  cnt('nadeF'); P.rfN = 0; P.glT = 0; P.glFired = false; P.l5n = 0;
   SFX.unfold();
 }
 function launchNade(again) {
@@ -6205,14 +6214,14 @@ function launchNade(again) {
   const o = new T.Vector3(-0.3, 0.12, -0.75).applyQuaternion(cam.quaternion).add(cam.position);
   const kit = nadeKit(), sg = kit.f.includes('s'), v = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(sg ? 48 : 21).add(new T.Vector3(0, sg ? 1 : 4.5, 0));
   if (hasT('kl2') && !again) P.tw2 = 0.24;
-  spawnNade(o.x, o.y, o.z, v.x, v.y, v.z, null, kit);
-  if (NET.on) netSend({ t: 'gl', ...kit, o: [r2(o.x), r2(o.y), r2(o.z)], v: [r2(v.x), r2(v.y), r2(v.z)] });
+  for (const w of kit.f.includes('3') ? [-0.085, 0, 0.085] : [0]) { const c = Math.cos(w), s = Math.sin(w), x = v.x * c + v.z * s, z = v.z * c - v.x * s; spawnNade(o.x, o.y, o.z, x, v.y, z, null, kit);
+    if (NET.on) netSend({ t: 'gl', ...kit, o: [r2(o.x), r2(o.y), r2(o.z)], v: [r2(x), r2(v.y), r2(z)] }); }
   SFX.thump(); addShake(0.45);
   lFlash.visible = true; lFlash.userData.t = 0.06; lFlash.material.rotation = rnd(0, 6);
 }
 function spawnNade(x, y, z, vx, vy, vz, owner, kit = { r: 5.5, k: 1, f: '' }, sub = 0) {
   const mat = new T.MeshLambertMaterial({ map: TX.gunmetal, emissive: 0x000000 });
-  const m = new T.Mesh(nadeGeo, mat); m.position.set(x, y, z); if (sub) m.scale.setScalar(0.65); scene.add(m);
+  const m = new T.Mesh(nadeGeo, mat); m.position.set(x, y, z); if (sub || kit.f.includes('3')) m.scale.setScalar(0.65); scene.add(m);
   nades.push({ m, mat, vx, vy, vz, t: 0, owner, bounces: 0, kit, sub });
 }
 function updateNades(dt) {
@@ -6220,6 +6229,8 @@ function updateNades(dt) {
     if (n.done) continue;
     n.t += dt;
     const p = n.m.position;
+    if (n.stk) { const e = n.stk.e; if (e && !e.dead) p.set(e.x + n.stk.x, e.y + n.stk.y, e.z + n.stk.z); n.mat.emissive.setHex(Math.sin(n.t * 40) > 0 ? 0xff7a1a : 0x000000); if ((n.stT -= dt) <= 0) explode(n); continue; }
+    if (n.mine) { n.mat.emissive.setHex(Math.sin(n.t * 5) > 0.6 ? 0xff3a2a : 0x000000); if (n.t > 20 || enemies.some(e => !e.dead && Math.hypot(e.x - p.x, e.z - p.z) < e.D.r + 2.2 && Math.abs(e.y - p.y) < 2.5)) explode(n); continue; }
     const sg = kitHas(n, 's'), gv = kitHas(n, 'g'); n.vy -= (sg ? 5 : 18) * dt;
     const nx = p.x + n.vx * dt, nz = p.z + n.vz * dt;
     if (inSolid(nx, p.y, p.z) || !inWorld(nx, p.z)) { n.vx *= -0.5; bounce(n); } else p.x = nx;
@@ -6231,10 +6242,16 @@ function updateNades(dt) {
     p.y = ny;
     n.m.rotation.x += dt * 9; n.m.rotation.z += dt * 6;
     n.mat.emissive.setHex(Math.sin(n.t * (10 + n.t * 18)) > 0 ? 0xff7a1a : 0x000000);
-    let touch = false;
-    for (const e of enemies) if (!e.dead && Math.hypot(e.x - p.x, e.z - p.z) < e.D.r + 0.35 && p.y > e.y && p.y < e.y + 2 * e.D.scale) { touch = true; break; }
+    let touch = false, on = null;
+    for (const e of enemies) if (!e.dead && Math.hypot(e.x - p.x, e.z - p.z) < e.D.r + 0.35 && p.y > e.y && p.y < e.y + 2 * e.D.scale) { touch = true; on = e; break; }
     if (gv && n.t > 0.25) { if (isAuth()) for (const e of enemies) { if (e.dead || e.type === 'turret' || e.type === 'walker') continue; const dx = p.x - e.x, dz = p.z - e.z, d = Math.hypot(dx, dz); if (d < 8 && d > 0.9) { const f = (e.D.hp > 300 ? 14 : 34) * dt / d; e.kx += dx * f; e.kz += dz * f; } } if (Math.random() < dt * 40) { const a = Math.random() * 6.283; spark(p.x + Math.cos(a) * 2.4, p.y + 0.5, p.z + Math.sin(a) * 2.4, 0xb48bff, 1, 0.3, 0); } }
     if (gv && !sg) touch = false; if (n.sub && n.t < 0.22) touch = false;
+    if (!n.sub) {
+      if (kitHas(n, 'y') && (on || n.bounces)) { n.stk = { e: on, x: on ? p.x - on.x : 0, y: on ? p.y - on.y : 0, z: on ? p.z - on.z : 0 }; n.stT = 1; bounce(n); continue; }
+      if (kitHas(n, 'b')) { if ((on || n.bounces > (n.bn || 0)) && n.t - (n.skT || -1) > 0.22) { n.skN = (n.skN || 0) + 1; n.skT = n.t; n.bn = n.bounces; if (n.skN > 2) { explode(n); continue; } blast(n); n.vy = Math.max(n.vy, 5.4); const h = Math.hypot(n.vx, n.vz) || 1, g = Math.min(3.4, h) / h; n.vx *= g; n.vz *= g; } if (n.t > 4) explode(n); continue; }
+      if (kitHas(n, 'm')) { if (on) explode(n); else if (n.bounces && (n.t > 1.1 || Math.hypot(n.vx, n.vy, n.vz) < 1.2) && p.y - groundAt(p.x, p.z, p.y + 0.3) < 0.2) { n.mine = 1; n.t = 0; n.m.rotation.set(0, 0, 0); n.m.scale.set(1.7, 0.7, 1.7); } continue; }
+    }
+    if (kitHas(n, 'd')) { if (on && n.t > 0.4 || n.bounces || n.t > 4) explode(n); continue; }
     if (touch || (sg && n.bounces) || n.t > (n.sub ? 0.55 + n.sub * 0.12 : sg ? 2.4 : 1.6)) explode(n);
   }
   nades = nades.filter(n => !n.done);
@@ -6242,15 +6259,19 @@ function updateNades(dt) {
 const kitHas = (n, c) => n.kit.f.includes(c);
 function bounce(n) { n.bounces++; SFX.clink(n.m.position); }
 function explode(n) {
-  n.done = true; scene.remove(n.m);
-  const p = n.m.position;
-  for (let i = 0; i < 4; i++) spark(p.x, p.y + 0.2, p.z, [0xffc070, 0xff7a1a, 0xfff2c0, 0x8a8a8a][i], 14, 7, 6);
-  const fb = new T.Sprite(new T.SpriteMaterial({ map: boomTex, color: 0xffb060, blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
+  n.done = true; scene.remove(n.m); blast(n); const p = n.m.position, K = n.kit;
+  if (kitHas(n, 'c')) for (let i = 0; i < 3; i++) { const a = i * 2.094 + p.x * 3; spawnNade(p.x, p.y + 0.3, p.z, Math.cos(a) * 5.5, 6, Math.sin(a) * 5.5, n.owner, { r: K.r * 0.7, k: K.k * 0.4, f: kitHas(n, 't') ? 't' : '' }, i + 1); }
+  if (kitHas(n, '8')) for (let i = 0; i < 8; i++) { const a = i * 0.785 + p.x * 3, v = i % 2 ? 2.4 : 4.6; spawnNade(p.x, p.y + 0.4, p.z, Math.cos(a) * v, 9 + (i % 3) * 1.6, Math.sin(a) * v, n.owner, { r: K.r * 0.65, k: K.k * 0.34 * (K.q || 1), f: 'd' + (kitHas(n, 't') ? 't' : '') }, i + 1); }
+}
+function blast(n) {
+  const p = n.m.position, ice = kitHas(n, 'i');
+  for (let i = 0; i < 4; i++) spark(p.x, p.y + 0.2, p.z, (ice ? [0xbfe4ff, 0x7fc4ff, 0xffffff, 0x9be4e6] : [0xffc070, 0xff7a1a, 0xfff2c0, 0x8a8a8a])[i], 14, 7, 6);
+  const fb = new T.Sprite(new T.SpriteMaterial({ map: boomTex, color: ice ? 0x8fd0ff : 0xffb060, blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
   fb.position.copy(p); fb.position.y += 0.4; fb.scale.setScalar(3.5 * (n.sub ? 0.7 : n.kit.r / 5.5)); scene.add(fb); booms.push({ s: fb, t: 0 });
   const d = Math.hypot(S.p.x - p.x, S.p.y + 1 - p.y, S.p.z - p.z);
   SFX.boom(p); addShake(Math.max(0, 1 - d / 22) * 1.1);
-  if (isAuth()) applyBlast(p.x, p.y, p.z, n.owner || undefined, n.kit);
-  if (kitHas(n, 'c')) for (let i = 0; i < 3; i++) { const a = i * 2.094 + p.x * 3; spawnNade(p.x, p.y + 0.3, p.z, Math.cos(a) * 5.5, 6, Math.sin(a) * 5.5, n.owner, { r: n.kit.r * 0.7, k: n.kit.k * 0.4, f: kitHas(n, 't') ? 't' : '' }, i + 1); }
+  if (isAuth()) applyBlast(p.x, p.y, p.z, n.owner || undefined, n.kit); if (ice) ringFx(p.x, p.y, p.z, n.kit.r, 0x9be4ff, 0.5); if (kitHas(n, 'w')) ringFx(p.x, p.y, p.z, n.kit.r, 0xb48bff, 0.4);
+  if (kitHas(n, 'l') && !n.sub && !n.owner) addLava(p.x, groundAt(p.x, p.z, p.y + 0.5), p.z, exA() * 38 * n.kit.k, 2.2, n.kit.q);
 }
 let booms = [];
 function updateBooms(dt) {
@@ -6258,13 +6279,13 @@ function updateBooms(dt) {
   booms = booms.filter(b => b.t <= (b.life || 0.35));
 }
 function applyBlast(x, y, z, by, kit = { r: 5.5, k: 1, f: '' }) {
-  const R = kit.r, burn = kit.f.includes('t');
+  const R = kit.r, burn = kit.f.includes('t'), pull = kit.f.includes('w') ? -1 : 1, ice = kit.f.includes('i') ? kit.q : 0;
   for (const e of enemies) {
     if (e.dead) continue;
     const dx = e.x - x, dz = e.z - z, d = Math.hypot(dx, (e.y + 1) - y, dz);
     if (d < R) {
       const f = 1 - d / R, k = e.type === 'heavy' ? 6 : 16;
-      e.kx += dx / (d || 1) * k * f; e.kz += dz / (d || 1) * k * f; e.vy = (e.type === 'heavy' ? 2 : 6) * f;
+      const kf = pull < 0 ? Math.min(1, d / R + 0.25) : f; e.kx += dx / (d || 1) * k * kf * pull; e.kz += dz / (d || 1) * k * kf * pull; e.vy = (e.type === 'heavy' ? 2 : 6) * f * (pull < 0 ? 0.5 : 1); if (ice) e.chill = Math.max(e.chill || 0, ice);
       const hit = (25 + 115 * f) * abilOf(by) * kit.k; if (burn) e.brn = { t: 3, k: 0.3, d: hit * 0.09, by }; hurtEnemy(e, hit, false, 'nade', by);
     }
   }
@@ -6320,6 +6341,8 @@ function update(dt) {
     if (k.a || k.arrowleft) ix -= 1; if (k.d || k.arrowright) ix += 1;
   }
   const il = Math.hypot(ix, iy); if (il > 1) { ix /= il; iy /= il; }
+  const duck = !P.dead && !P.downed && (!!k.c || input.crouchToggle);
+  if (duck && !P.duck0 && (P.sprinting || isTouch && il > 0.9 && iy > 0.5) && P.onGround && !P.sl && !(P.slCd > 0) && !P.climbing && !P.wade && !(P.wet > 0) && !(P.carry || P.gold || P.cell)) slideGo(ix, iy); P.duck0 = duck;
   const crouching = !P.dead && (P.downed || !!k.c || input.crouchToggle);
   P.ch += ((crouching ? 1 : 0) - P.ch) * Math.min(1, dt * 12);
   const sprint = (k.shift && iy > 0 && !input.fire && !crouching) ? 1.5 : 1;
@@ -6337,7 +6360,7 @@ function update(dt) {
   const speed = 5.4 * sprint * (adsOn ? 0.6 : 1) * (P.downed ? 0.45 : 1) * (1 - 0.5 * P.ch) * (P.momT > 0 ? 1.12 : 1) * (P.runT > 0 ? 1.3 : 1) * (P.slipT > 0 ? 1.3 : 1) * exSpeed() * (P.visT > 0 && hasT('kw1') ? 1.25 : 1) * (GS.move || 1) * (P.carry || P.gold || P.cell ? 0.76 : 1) * (P.wet > 0 ? 0.55 : 1) * (P.wade ? (P.wade > 1 ? 0.62 : 0.8) : 1);
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   const air = P.launch ? 0.25 : 1;
-  const ox_ = P.x, oz_ = P.z; P.x += (fx * iy + rx * ix) * speed * dt * air; P.z += (fz * iy + rz * ix) * speed * dt * air;
+  const ox_ = P.x, oz_ = P.z; if (P.sl) slideTick(dt, duck, ix); else { P.x += (fx * iy + rx * ix) * speed * dt * air; P.z += (fz * iy + rz * ix) * speed * dt * air; }
   if (P.launch) { P.x += P.launch.vx * dt; P.z += P.launch.vz * dt; P.launch.t += dt; }
   collide(P, P.r, P.y, 1.75 - 0.55 * P.ch); { const m = Math.hypot(P.x - ox_, P.z - oz_); if (m < 2) acc('dist', m); }
   if (input.jump && P.onGround && !P.dead && !P.downed) { acc('jump', 1); P.vy = 6.6 * exJump(); P.onGround = false; play('jump', { bus: 'foley', g: 0.6 }); }
@@ -6413,7 +6436,7 @@ function update(dt) {
   if (P.swapT > 0) P.swapT = Math.max(0, P.swapT - dt);
   P.pulseCd = Math.max(0, P.pulseCd - dt);
   P.recoil *= Math.pow(0.012, dt);
-  for (const k of ['bubCd', 'odCd', 'odT', 'swT', 'swCd', 'momT', 'avT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt); if (P.avN && !(P.avT > 0)) P.avN = 0; if (P.tw2 > 0 && (P.tw2 -= dt) <= 0 && !P.dead && !P.downed) launchNade(1);
+  for (const k of ['bubCd', 'spCd', 'slCd', 'odCd', 'odT', 'swT', 'swCd', 'momT', 'avT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt); if (P.avN && !(P.avT > 0)) P.avN = 0; if (P.tw2 > 0 && (P.tw2 -= dt) <= 0 && !P.dead && !P.downed) launchNade(1);
   updateDomes(dt);
   P.bloom = Math.max(0, (P.bloom || 0) - dt * 2.6);
   P.runT = Math.max(0, (P.runT || 0) - dt); P.slipT = Math.max(0, (P.slipT || 0) - dt);
@@ -6512,7 +6535,7 @@ function update(dt) {
   updateParticles(dt);
 
   // gun anim
-  const moving = il > 0.1 && P.onGround;
+  const moving = il > 0.1 && P.onGround && !P.sl;
   P.bobV = sprint > 1 ? 1.25 : (P.ch || 0) > 0.5 ? 0.35 : 0.85; if (moving) P.bob += dt * (sprint > 1 ? 13 : 9);
   const bobA = moving ? (sprint > 1 ? 0.028 : 0.014) * (1 - P.ads * 0.8) : 0;
   // with a laser fitted, the pistol is carried low and centred like when you run off the dropship
@@ -6579,8 +6602,8 @@ function placeCamera() {
   const bob = reduceMotion ? 0 : Math.sin(P.bob * 2) * 0.03 * (1 - P.ads);
   const sh = reduceMotion ? 0 : P.shake * P.shake;
   P.eyeY = P.eyeY === undefined || !P.onGround || Math.abs(P.eyeY - P.y) > 0.7 ? P.y : P.eyeY + (P.y - P.eyeY) * 0.3;
-  cam.position.set(P.x + rnd(-1, 1) * sh * 0.018, P.eyeY + 1.62 - 0.58 * P.ch - (P.downed ? 0.6 : 0) + bob + rnd(-1, 1) * sh * 0.018, P.z);
-  cam.rotation.set(P.pitch + P.recoil + P.punchP + rnd(-1, 1) * sh * 0.006, P.yaw + P.punchY + rnd(-1, 1) * sh * 0.006, rnd(-1, 1) * sh * 0.012);
+  cam.position.set(P.x + rnd(-1, 1) * sh * 0.018, P.eyeY + 1.62 - 0.58 * P.ch - 0.14 * (P.slK = (P.slK || 0) + ((P.sl ? 1 : 0) - (P.slK || 0)) * 0.2) - (P.downed ? 0.6 : 0) + bob + rnd(-1, 1) * sh * 0.018, P.z);
+  cam.rotation.set(P.pitch + P.recoil + P.punchP + rnd(-1, 1) * sh * 0.006, P.yaw + P.punchY + rnd(-1, 1) * sh * 0.006, rnd(-1, 1) * sh * 0.012 + (reduceMotion ? 0 : 0.045 * (P.slK || 0)));
   const fov = CFG.fov - (CFG.fov - GS.fov * CFG.fov / 72) * P.ads;
   const fv = isScoped() ? 2 * Math.atan(Math.tan(GS.fov * CFG.fov / 72 * Math.PI / 360) / (GS.zoom || 2)) * 180 / Math.PI : fov;   // the whole picture zooms, so a scope gets the same outlines and filter as everything else
   if (Math.abs(cam.fov - fv) > 0.01) { cam.fov = fv; cam.updateProjectionMatrix(); }
@@ -6668,7 +6691,7 @@ const TARM = [
 const TDEF = {
   g1: ['Steady Hands', '15% less recoil.'], g2: ['Quick Hands', 'Reloads 20% faster.'], g3: ['Extended Cells', '25% larger magazine.'], g4: ['Armour Piercing', '12% more weapon damage.'],
   g6: ['Marksman', 'Headshots deal 25% more damage.', { crit: .25 }],
-  w1: ['Far Sight', 'Wraith Sight locks on out to 65 metres instead of 40.'], w2: ['Cold Read', 'Wraith Sight recharges 20% sooner.', { vcd: .2 }],
+  w1: ['Far Sight', 'Wraith Sight locks on out to 65 metres instead of 40.'], w2: ['Cold Read', 'Wraith Sight needs 20% less damage to charge.', { vcd: .2 }],
   g5: ['Wraith Overdrive', 'Wraith Sight lasts 3 seconds longer, and while it runs your magazine never empties and you fire 30% faster.'],
   w3: ['Reaper', 'Every kill during Wraith Sight adds half a second to it, up to 5 seconds.'], w4: ['Marked', 'Shots fired during Wraith Sight deal 30% more damage.'],
   b1: ['Bloodrush', 'Kills restore 10 shield.'], b2: ['Momentum', 'Move 12% faster for 4 seconds after a kill.'], b3: ['Close Quarters', '20% more damage to enemies within 8 metres.'],
@@ -6681,7 +6704,7 @@ const TDEF = {
   s2: ['Quick Recovery', 'Shields start recharging a second sooner.'], s3: ['Hardened Shields', 'Take 20% less damage.'], s4: ['Second Wind', 'When your shield breaks, take half damage for 2 seconds. Once every 20 seconds.'],
   v1: ['Field Medic', 'Revive squadmates in half the time. 20 more shield.', { sh: 20 }], s5: ['Last Stand', 'Once per wave, a hit that would down you leaves you on 1 health with full shields.'],
   kg1: ['Heavy Loads', 'Weapons deal 35% more damage.', 0, { dmg: 1.35, rate: 1.2 }, 'You fire 20% slower.'], kg2: ['Lead Rain', 'You fire 20% faster.', { recoil: -.4 }, { rate: .8 }, '40% more recoil.'],
-  kw1: ['Ghost Walk', 'While Wraith Sight is up you take 60% less damage and move 25% faster.', 0, 0, 'Wraith Sight lasts 2 seconds less.'], kw2: ['Quick Draw', 'Wraith Sight recharges in 50 seconds instead of 120.', 0, 0, 'It lasts half as long.'],
+  kw1: ['Ghost Walk', 'While Wraith Sight is up you take 60% less damage and move 25% faster.', 0, 0, 'Wraith Sight lasts 2 seconds less.'], kw2: ['Quick Draw', 'Wraith Sight needs less than half the damage to charge.', 0, 0, 'It lasts half as long.'],
   kb1: ['Blood Price', 'Every kill heals 4 health.', 0, { sh: .6 }, 'Your shield is 40% smaller.'], kb2: ['Avalanche', 'Every kill adds 4% weapon damage, up to 40%.', 0, 0, 'It is all lost after 5 seconds without a kill.'],
   kl1: ['Siege Round', 'The launcher fires flat and fast, explodes on contact and hits twice as hard.', 0, { nd: 2, ncd: 1.6 }, 'It recharges 60% slower.'], kl2: ['Twin Rack', 'The launcher fires two grenades, one after the other.', 0, { nd: .7 }, 'Each hits 30% softer.'],
   kd1: ['Final Burst', 'The dome explodes when it runs out, about as hard as two grenades.', 0, { dcd: 1.25 }, 'The dome recharges 25% slower.'], kd2: ['Escort Dome', 'The dome moves with you.', 0, 0, 'It is 30% smaller.'],
@@ -6689,14 +6712,14 @@ const TDEF = {
   h0: ['Steady Eye', '15% more headshot damage and 10% less recoil.', { crit: .15, recoil: .1 }], h1: ['Hunter', 'Move 5% faster and deal 4% more damage.', { mv: .05, dmg: .04 }], h2: ['Demolitionist', 'Ability damage up by 25%.', { ab: .25 }],
   h3: ['Engineer', 'Launcher and dome recharge 12% sooner.', { nade: .12, dcd: .12 }], h4: ['Bastion', '20 more shield and 15 more health.', { sh: 20, hp: 15 }], h5: ['Deep Pockets', '30% more spare ammo and 10% larger magazines.', { res: .3, mag: .1 }]
 };
-const TSTAT = { dmg: 'weapon damage', crit: 'headshot damage', reload: 'faster reloads', mag: 'magazine size', recoil: 'less recoil', rate: 'fire rate', sh: 'shield', hp: 'health', dr: 'less damage taken', mv: 'move speed', shRate: 'faster shield recharge', nade: 'faster launcher recharge', ab: 'ability damage', dcd: 'faster dome recharge', vcd: 'faster Sight recharge', xp: 'XP', cr: 'credits', res: 'spare ammo' };
+const TSTAT = { dmg: 'weapon damage', crit: 'headshot damage', reload: 'faster reloads', mag: 'magazine size', recoil: 'less recoil', rate: 'fire rate', sh: 'shield', hp: 'health', dr: 'less damage taken', mv: 'move speed', shRate: 'faster shield recharge', nade: 'faster launcher recharge', ab: 'ability damage', dcd: 'faster dome recharge', vcd: 'faster Sight charge', xp: 'XP', cr: 'credits', res: 'spare ammo' };
 const tStat = (k, v) => k === 'sh' || k === 'hp' ? `${v < 0 ? '−' : '+'}${Math.abs(Math.round(v))} ${TSTAT[k]}` : `${v < 0 ? '−' : ''}${+Math.abs(v * 100).toFixed(1)}% ${/^(faster|less)/.test(TSTAT[k]) ? '' : v < 0 ? '' : 'more '}${TSTAT[k]}`;
 const TREE = {}, TEDGE = [];
 (() => {
   const put = (id, r, a, o) => { const q = a * Math.PI / 180; TREE[id] = { id, x: Math.cos(q) * r * 68, y: Math.sin(q) * r * 68, to: [], ...o }; return id; };
   const tie = (...L) => { for (let i = 1; i < L.length; i++) { TEDGE.push([L[i - 1], L[i]]); TREE[L[i - 1]].to.push(L[i]); TREE[L[i]].to.push(L[i - 1]); } };
   const named = (id, r, a, t, i) => { const d = TDEF[id]; return put(id, r, a, { t, n: d[0], d: d[1], st: d[2] || null, m: d[3] || null, dn: d[4] || '', arm: i }); };
-  put('0', 0, 0, { t: 'root', n: 'Gunhand' });
+  put('0', 0, 0, { t: 'root', n: 'Vanguard' });
   TARM.forEach((A, i) => {
     const a = A.a = -90 + i * 60, S_ = (j, r, o) => put(A.k + j, r, a + o, { t: 'small', st: A.s[j], arm: i });
     const a0 = A.s[0] ? S_(0, 1.2, 0) : named('s1', 1.2, 0 + a, 'big', i), a1 = S_(1, 2, 0), n = A.n5.map((id, j) => named(id, [2.95, 4.6, 4.6, 5.45, 7.5][j], a + [0, -14, 14, 0, 0][j], 'big', i)), k = A.key.map((id, j) => named(id, 7.8, a + (j ? 15 : -15), 'key', i));
@@ -6721,7 +6744,7 @@ const CORES = {
   cell: { n: 'Restless Cell', c: '#ffb03a', x: [.35, .55], up: x => `The launcher recharges ${pc(x)} sooner`, dn: 'Its blasts are 35% weaker', f: (a, m, x) => { m.ncd *= 1 - x; m.nd *= .65; } },
   star: { n: 'Dead Star', c: '#ff7a2c', x: [.7, 1.3], up: x => `Grenades and dome blasts hit ${pc(x)} harder`, dn: 'The launcher recharges 80% slower', f: (a, m, x) => { m.nd *= 1 + x; m.ncd *= 1.8; } },
   sky: { n: 'Paper Sky', c: '#5cc8ff', x: [.35, .55], up: x => `The dome recharges ${pc(x)} sooner`, dn: 'It lasts half as long', f: (a, m, x) => { m.dcd *= 1 - x; m.dl *= .5; } },
-  watch: { n: 'Long Watch', c: '#c48bff', x: [.3, .5], up: x => `Wraith Sight recharges ${pc(x)} sooner`, dn: 'Weapons deal 12% less damage', f: (a, m, x) => { m.vcd *= 1 - x; m.dmg *= .88; } },
+  watch: { n: 'Long Watch', c: '#c48bff', x: [.3, .5], up: x => `Wraith Sight needs ${pc(x)} less damage to charge`, dn: 'Weapons deal 12% less damage', f: (a, m, x) => { m.vcd *= 1 - x; m.dmg *= .88; } },
   breath: { n: 'Last Breath', c: '#d8405a', x: [.4, .8], up: x => `${pc(x)} more weapon damage below half health`, dn: '25 less health', f: (a, m, x) => { PK.lb = x; a('hp', -25); } },
   bolt: { n: 'Loose Bolt', c: '#8be0d0', x: [.12, .22], up: x => `Move ${pc(x)} faster`, dn: 'You take 25% more damage', f: (a, m, x) => { a('mv', x); m.hurt *= 1.25; } },
   greed: { n: 'Greedy Eye', c: '#ffe04a', x: [.25, .5], up: x => `${pc(x)} more credits`, dn: 'You take 20% more damage', f: (a, m, x) => { a('cr', x); m.hurt *= 1.2; } },
@@ -6756,11 +6779,11 @@ function rollCore(p, sure) {
   prog.c1 = 1; cnt('core'); if (prog.cores.length >= CORE_MAX) { addMat(1, 3); banner('Core broken down', 'You are carrying 40 already · 3 flux', 2.4); saveProg(); return; }
   c.nw = 1; prog.cores.push(c); (S.cores = S.cores || []).push(c); saveProg(); setTimeout(() => { banner(CORES[c.k].n, 'Core found · it goes in a socket on your talent tree', 3.4); play('loot.rare', { bus: 'ui', g: 0.9 }); }, 2600);
 }
-const nadeCd = () => Math.max(8, NADE_CD * (1 - (PK.nade || 0)) * PK.m.ncd), bubCd = () => BUB_CD * PK.m.dcd * Math.max(.3, 1 - (PK.dcd || 0)), visCd = () => (hasT('kw2') ? 50 : VIS_CD) * PK.m.vcd * Math.max(.35, 1 - (PK.vcd || 0));
+const nadeCd = () => Math.max(8, NADE_CD * (1 - (PK.nade || 0)) * PK.m.ncd), bubCd = () => BUB_CD * PK.m.dcd * Math.max(.3, 1 - (PK.dcd || 0));
 const visDur = () => Math.max(1.5, (VIS_DUR + (hasT('g5') ? 3 : 0) - (hasT('kw1') ? 2 : 0)) * (hasT('kw2') ? .5 : 1)), visR = () => hasT('w1') ? 65 : VIS_RANGE;
-const nadeKit = () => ({ r: r2(5.5 * (hasT('l1') ? 1.3 : 1)), k: r2(PK.m.nd), f: (hasT('l2') ? 'c' : '') + (hasT('l3') ? 't' : '') + (hasT('l4') ? 'g' : '') + (hasT('kl1') ? 's' : '') });
-const domeKit = () => ({ r: r2(BUB_R * (hasT('d1') ? 1.3 : 1) * (hasT('kd2') ? .7 : 1)), l: r2((BUB_LIFE + (hasT('d3') ? 4 : 0)) * PK.m.dl), k: r2(PK.m.nd), f: (hasT('d2') ? 'h' : '') + (hasT('d4') ? 'o' : '') + (hasT('d5') ? 'c' : '') + (hasT('kd1') ? 'x' : '') + (hasT('kd2') ? 'm' : '') });
-const kitIn = (m, r, l) => ({ r: Math.max(1, Math.min(9, +m.r || r)), l: Math.max(1, Math.min(14, +m.l || l || 8)), k: Math.max(.1, Math.min(8, +m.k || 1)), f: String(m.f || '').slice(0, 6) });   // what another player says their talents do, kept within reason
+const nadeKit = () => { const t = PK.tube, u = t ? t.f : '', q = t ? t.q : 0; return { r: r2(5.5 * (hasT('l1') ? 1.3 : 1) * (1 + (PK.br || 0)) * (u === '3' ? 0.8 : 1)), k: r2(PK.m.nd * (/[ymw]/.test(u) ? 1 + q : /[3b]/.test(u) ? q : 1)), q: r2(q), f: u + (hasT('l2') ? 'c' : '') + (hasT('l3') ? 't' : '') + (hasT('l4') ? 'g' : '') + (hasT('kl1') ? 's' : '') }; };
+const domeKit = () => { const t = PK.core, u = t ? t.f : '', q = t ? t.q : 0; return { r: r2(BUB_R * (hasT('d1') ? 1.3 : 1) * (hasT('kd2') ? .7 : 1) * (1 + (PK.dz || 0)) * (u === 'm' ? Math.min(1.1, q) : 1)), l: r2((BUB_LIFE + (hasT('d3') ? 4 : 0) + (/[Lc]/.test(u) ? q : 0)) * PK.m.dl), k: r2(PK.m.nd), q: r2(q), f: u + (hasT('d2') ? 'h' : '') + (hasT('d4') ? 'o' : '') + (hasT('d5') ? 'c' : '') + (hasT('kd1') ? 'x' : '') + (hasT('kd2') ? 'm' : '') }; };
+const kitIn = (m, r, l) => ({ r: Math.max(1, Math.min(9, +m.r || r)), l: Math.max(1, Math.min(26, +m.l || l || 8)), q: Math.max(0, Math.min(20, +m.q || 0)), k: Math.max(.1, Math.min(8, +m.k || 1)), f: String(m.f || '').slice(0, 12) });   // what another player says their talents do, kept within reason
 const saveProg = () => { try { localStorage.setItem('kessa-prog', JSON.stringify(prog)); } catch (e) {} queueSync(); };
 // ================= credits: what every run is about =================
 // S.score is this run's haul. It is banked into prog.cr when the run ends; crates, gear, finishes and suit colours cost it.
@@ -6837,13 +6860,52 @@ function shipDress() {
   for (const m of hub.ban) { m.visible = n >= 10; m.material.color.setHex(0xffffff); if ((prog.pr | 0) > 0) m.material.color.set(PRC[Math.min(10, prog.pr)]).lerp(new T.Color(0xffffff), 0.25); }
   if (hub.guns) hub.guns.forEach((g, i) => g.visible = i > 1 || rmT('gear') > (i === 0 ? 2 : 1));
 }
+// ================= classes =================
+// Each class has a level, a tree, a prestige and two pieces of kit of its own. The one you are playing lives in prog itself; the others wait in prog.cl
+const CLASSES = [
+  { id: 'van', n: 'Vanguard', live: 1, c: '#f8a13c', g: 'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5z', r: 'Frontline', a: ['Q · Shoulder launcher', 'E · Bubble shield', 'F · Wraith Sight'] },
+  { id: 'cou', n: 'Courier', c: '#7fdcff', g: 'M3 13l6-8v5h5l-3-6 10 9-10 8 2-6H9v4z', r: 'Speed', a: ['Always on · Faster, double jump, wall running', 'Q · Grapple', 'E · Supply crate, ammo and health', 'F · Live Current'] },
+  { id: 'eng', n: 'Engineer', c: '#ffd24a', g: 'M4 18h16v3H4zM8 11h8v6H8zM11 5h9v3h-9zM10 8h4v3h-4z', r: 'Holding ground', a: ['Q · Turret', 'E · Arc Fence', 'F · Foundry'] },
+  { id: 'med', n: 'Medic', c: '#5dff96', g: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z', r: 'Keeping people up', a: ['Q · Dart gun', 'E · Drone', 'F · Second Chance'] },
+  { id: 'hau', n: 'Hauler', c: '#ff7a5a', g: 'M6 3h12v8H6zM2 6h3v9H2zM19 6h3v9h-3zM7 12h4v9H6zM13 12h4l1 9h-5z', r: 'Heavy machinery', a: ['Aim · Arm shield', 'E · Pile Driver', 'F · Call the Ox'] }
+];
+const clsOf = id => CLASSES.find(c => c.id === id) || CLASSES[0], clsNow = () => clsOf(prog.cls), prAll = () => (prog.pr | 0) + Object.entries(prog.cl || {}).reduce((a, [k, q]) => a + (k === prog.cls ? 0 : q.pr | 0), 0);
+function clsSet(id) {
+  if (id === prog.cls || NET.on && S && S.running || S && S.running) return false; const eq = prog.gear.eq;
+  prog.cl[prog.cls] = { level: prog.level, xp: prog.xp, tree: prog.tree, pr: prog.pr | 0, kit: [eq.kita || 0, eq.kitb || 0] }; const q = prog.cl[id] || { level: 1, xp: 0, pr: 0, kit: [0, 0] }; delete prog.cl[id]; prog.cls = id;
+  prog.level = q.level; prog.xp = q.xp; prog.pr = q.pr | 0; prog.tree = q.tree || null; ['kita', 'kitb'].forEach((s, i) => { if (q.kit[i] && prog.gear.it.some(o => o.i === q.kit[i])) eq[s] = q.kit[i]; else delete eq[s]; });
+  treeSync(); tv.sel = null; applyLoadout(); saveProg(); updateXpBar(); updateTalBar(); if (tv.E) { tSum(); tPaint(); } return true;
+}
+function clsPaint(open) {
+  const C = clsNow(), b = $('tCls'), ic = c => `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="color:${c.c}"><path fill="currentColor" d="${c.g}"/></svg>`; b.innerHTML = `${ic(C)}<b>${C.n}</b><span>Level ${prog.level}</span><i>▾</i>`; const s = $('clsSheet'); if (open !== undefined) s.hidden = !open; b.setAttribute('aria-expanded', !s.hidden); if (s.hidden) return;
+  s.innerHTML = CLASSES.map(c => { const on = c.id === prog.cls, q = on ? prog : prog.cl[c.id], l = c.live ? `${q && q.pr ? `Prestige ${q.pr} · ` : ''}Level ${q ? q.level : 1}` : 'In the works'; return `<${c.live ? 'button type="button"' : 'div'} class="cls1${on ? ' on' : ''}${c.live ? '' : ' soon'}" style="--c:${c.c}" data-c="${c.id}">${ic(c)}<b>${c.n}</b><em>${c.r}</em><span>${c.a.join('<br>')}</span><small>${on ? 'Playing · ' : ''}${l}</small></${c.live ? 'button' : 'div'}>`; }).join('') + '<p>Every class has its own level and its own tree. Guns, armour, the ship and credits are shared.</p>';
+  for (const e of s.querySelectorAll('button[data-c]')) e.addEventListener('click', () => { if (e.dataset.c !== prog.cls && clsSet(e.dataset.c)) SFX.level(); clsPaint(false); });
+}
+// ---- ultimates fill up from the damage you deal. Counted in what an ordinary trooper can take right now, so it costs the same effort at any level
+const ULT_N = 50, ultNeed = () => ULT_N * (hasT('kw2') ? 0.42 : 1) * PK.m.vcd * Math.max(0.35, 1 - (PK.vcd || 0)) / (NET.on ? 1 + 0.25 * liveN() : 1), ultP = () => S ? Math.min(1, (S.p.ult || 0) / ultNeed()) : 0, ultUp = () => ultP() >= 1;
+const ultOut = new Map(); let ultT = 0;
+function ultAdd(v) { const P = S && S.p; if (!P || !(v > 0) || P.visT > 0 && !P.visFree) return; const was = ultUp(); P.ult = Math.min(ultNeed(), (P.ult || 0) + v); if (!was && ultUp()) { play('sh.up', { bus: 'ui', g: 0.6 }); const e = ui.ab3; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
+function ultHit(e, d, by) { if (e.decoy || !(d > 0)) return; const v = d / (ENEMY.trooper.hp * TOUGH(ENEMY.trooper) * waveHp()); if (!by || by === NET.id) ultAdd(v); else ultOut.set(by, (ultOut.get(by) || 0) + v); }
+function ultTick(dt) { if ((ultT -= dt) > 0 || !ultOut.size) return; ultT = 0.5; for (const [to, v] of ultOut) netSend({ t: 'uc', to, v: +v.toFixed(3) }); ultOut.clear(); }
+// ---- sliding: crouch out of a sprint
+const SLT = 0.9;
+function slideGo(ix, iy) {
+  const P = S.p, s = Math.sin(P.yaw), c = Math.cos(P.yaw), x = -s * iy + c * ix, z = -c * iy - s * ix, l = Math.hypot(x, z) || 1, v = 5.4 * 1.5 * 1.3 * exSpeed() * (GS.move || 1) * (P.runT > 0 ? 1.15 : 1) * (P.slipT > 0 ? 1.15 : 1); P.sl = { x: x / l, z: z / l, v, t: 0, d: 0 }; cnt('slide');
+  play('whoosh', { bus: 'foley', g: 0.3, rate: 1.45 }); play(MAP === 'dune' ? 'step.dune' : 'step.stone', { bus: 'foley', g: 0.7, rate: 0.62 }); if (!reduceMotion) P.punchP -= 0.012;
+}
+function slideTick(dt, duck, ix) {
+  const P = S.p, q = P.sl; q.t += dt; const v = q.v * (1 - 0.66 * Math.pow(Math.min(1, q.t / SLT), 1.7)); if (!duck || q.t >= SLT || P.wade || P.dead || P.downed || P.climbing || P.launch) { P.sl = null; P.slCd = 0.35; if (isTouch && input.crouchToggle) { input.crouchToggle = false; $('tCrouch').classList.remove('on'); } return; }
+  if (input.jump && P.onGround) { P.launch = { vx: q.x * v * 0.8, vz: q.z * v * 0.8, t: 0 }; P.sl = null; P.slCd = 0.35; return; }
+  P.x += (q.x * v + Math.cos(P.yaw) * ix * 1.4) * dt; P.z += (q.z * v - Math.sin(P.yaw) * ix * 1.4) * dt; if ((q.d -= dt) <= 0 && P.onGround) { q.d = 0.07; fxPuff('smoke', P.x + rnd(-0.2, 0.2), P.y + 0.1, P.z + rnd(-0.2, 0.2), { s: 0.25, s1: 0.9, life: 0.5, vy: 0.5 }); }
+}
+let gearRdy = 0;   // set once the gear tables further down exist
 // ================= starting over at a hundred =================
 // Level and talents go back to nothing. Gear, ship, credits, exotics and licences stay where they are: gear is its own climb
 const PFINS = [['Second Skin', [0x2f6fb0, 0x10202e, 0xffffff, 0x7fc4ff], 4], ['Verdigris', [0x2f9a7a, 0x3a2a1a, 0xe0a850, 0x7ad8b8], 3], ['Nightshade', [0x5a2f9a, 0x14101e, 0xff7ae0, 0x9a6ae0], 1], ['Gilt', [0xd8a020, 0x2a1c0a, 0xfff0b0, 0xffd860], 0], ['Rosewater', [0xd85a8a, 0x2a1420, 0xffe0ea, 0xff9ac0], 5], ['Undertow', [0x1a8a9a, 0x0a1c24, 0x9affff, 0x3ad0d8], 4], ['Bone China', [0xe8e4d8, 0x2a2c34, 0x3a7ae0, 0xffffff], 5], ['Blackout', [0x16181e, 0x08090c, 0xff3a2a, 0x2a2e38], 2], ['Wildfire', [0xf0501a, 0x2a0c08, 0xffe04a, 0xff9a2a], 1], ['Last Light', [0xffd070, 0x3a1a5a, 0xffffff, 0xff7ab0], 4]];
 const pfin = n => { if (n > 100) { const f = SFINS[n - 101]; return f ? { id: 910000 + n, c: f[1], pat: f[2], n: f[0] } : null; } const q = PFINS[Math.min(PFINS.length, n) - 1]; return q ? { id: 900000 + n, c: q[1], pat: q[2], n: q[0] } : null; }, prT = () => prog.pr ? `Prestige ${prog.pr} · ` : '';
 function prestige() {
   if (prog.level < MAX_LEVEL) return; prog.pr = (prog.pr | 0) + 1; prog.level = 1; prog.xp = 0; prog.tree = { n: [], s: {}, b: 0 }; TS = new Set(); cnt('pres'); tv.sel = null; saveProg(); applyLoadout(); updateXpBar(); updateTalBar(); shipDress(); if (tv.E) { tSum(); tPaint(); }
-  lootMoment(4, 0, -900, 0); play('cash.big', { bus: 'ui', g: 0.8 }); const f = PFINS[Math.min(PFINS.length, prog.pr) - 1]; toast_(`Prestige ${prog.pr}. ${prog.pr <= PFINS.length ? `The ${f[0]} finish is yours, at the workbench.` : 'There is nothing left to prove. You did it anyway.'}`);
+  lootMoment(4, 0, -900, 0); play('cash.big', { bus: 'ui', g: 0.8 }); const f = PFINS[Math.min(PFINS.length, prAll()) - 1]; toast_(`Prestige ${prog.pr}. ${prAll() <= PFINS.length ? `The ${f[0]} finish is yours, at the workbench.` : 'There is nothing left to prove. You did it anyway.'}`);
 }
 function profInit() {
   if (!(prog.cr >= 0)) prog.cr = 0;
@@ -6855,7 +6917,8 @@ function profInit() {
   if (!prog.rep) { prog.rep = {}; for (const [k, q] of Object.entries(prog.ws || {})) if (q && q.w > 0) prog.rep[k] = q.w * 35; delete prog.ws; }   // waves held before standing existed count towards it
   if (!prog.mat) prog.mat = [0, 0, 0];
   if (prog.xv !== 2) { prog.xp = Math.round(Math.min(1, (prog.xp || 0) / (prog.xv ? xpFull : xpOld)(prog.level)) * xpNeed(prog.level)); prog.xv = 2; }   // same place on the bar as before XP became money
-  treeSync();
+  if (!CLASSES.some(c => c.id === prog.cls)) prog.cls = 'van'; if (!prog.cl) prog.cl = {};
+  treeSync(); if (gearRdy) gearFix();
 }
 profInit();
 // ================= every chance in the game lives here =================
@@ -6939,7 +7002,7 @@ const ROMAN_ = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 let runThr = 0;                                                             // threat tier of this run: each one starts the enemies five waves further on
 const LV0 = 10, LV_NONE = 5, EW = () => Math.max(1, S ? S.wave : 1) + runThr * 5 + (runMis && runMis.hot ? HOT_LV : 0) + (RUN && LAND.raid ? RAID_LV : 0), recLvl = () => EW() * 10;
 const lvDmg = l => 1.18 ** ((l - LV0) / 10), lvTou = l => 1.1 ** ((l - LV0) / 10), waveHp = () => 1.18 ** (EW() - Math.max(1, S ? S.wave : 1)) * 1.1 ** (Math.max(1, S ? S.wave : 1) - 1), waveDm = () => 0.82 * 1.1 ** (EW() - 1);
-const glv = it => it.l + (it.u || 0) * 3;
+const glv = it => it.k > 6 ? 0 : it.l + (it.u || 0) * 3;
 const slotLvls = best => GSLOTS.map(sl => { if (!best) { const it = eqItem(sl); return it ? glv(it) : LV_NONE; } let m = LV_NONE; for (const it of prog.gear.it) if (gearOf(it).slot === sl) m = Math.max(m, glv(it)); return m; });
 const avg_ = a => a.reduce((x, y) => x + y, 0) / a.length, gearLvl = () => avg_(slotLvls()), bestLvl = () => avg_(slotLvls(true));
 // how strong your launcher, shockwave and missile are, and how much of a hit gets through
@@ -6957,15 +7020,50 @@ const SETS = [
   { n: 'Ninepin', c: '#e08ad0', a: '10% more credits', b: 'Twice the chance of finding gear' }
 ];
 const setOf = it => it.k && it.r ? SETS[Math.floor(mulb(it.s ^ 0x7a11)() * SETS.length)] : null;
-const setCount = () => { const m = new Map(); for (const sl of GSLOTS) { const it = eqItem(sl), q = it && setOf(it); if (q) m.set(q, (m.get(q) || 0) + 1); } return m; };
+const setCount = () => { const m = new Map(); for (const sl of ASLOTS) { const it = eqItem(sl), q = it && setOf(it); if (q) m.set(q, (m.get(q) || 0) + 1); } return m; };
 // ---- mastery: kills with a kind of gun, kept for good
 const MAS = [40, 150, 400, 1000, 2500], masLvl = id => { const k = (prog.mas || {})[id] || 0; let n = 0; while (n < 5 && k >= MAS[n]) n++; return n; };
-const KINDS = ['gun', 'shield', 'armour', 'module', 'helmet', 'gloves', 'boots'], GGUN = ['vk9', 'hail', 'breaker', 'lancer', 'longshot', 'wasp'], GSLOTS = ['primary', 'sidearm', 'helmet', 'armour', 'gloves', 'boots', 'shield', 'module'], SLOTN = { primary: 'Primary', sidearm: 'Sidearm', shield: 'Shield', armour: 'Armour', module: 'Module', helmet: 'Helmet', gloves: 'Gloves', boots: 'Boots' };
+// ================= class kit =================
+// Two slots that belong to the class: they change what the abilities do. How well depends on rarity alone, so kit never counts towards gear level.
+// n name, L what a legendary one is called, f the flag it puts on the launcher or the dome, x its strength by rarity, d what it says
+const KITN = { van: ['Launcher tubes', 'Dome core', 'Launcher', 'Dome core'] }, KITS = { van: [[
+  { n: 'Triple Tube', L: 'Three Good Reasons', f: '3', x: [0.5, 0.56, 0.64, 0.74, 0.88], d: v => `The launcher fires three small grenades side by side. Each one hits for ${pc(v)} of a full one.` },
+  { n: 'Tar Tube', L: 'Clingy', f: 'y', x: [0.15, 0.25, 0.4, 0.6, 0.9], d: v => `Grenades stick to the first thing they touch, go off a second later and hit ${pc(v)} harder.` },
+  { n: 'Skipper Tube', L: 'Skimming Stone', f: 'b', x: [0.5, 0.56, 0.64, 0.74, 0.9], d: v => `Grenades go off every time they bounce, three times at most, for ${pc(v)} of a full one each time.` },
+  { n: 'Cryo Tube', L: 'February', f: 'i', x: [3, 4, 5, 6.5, 8], d: v => `The blast freezes everyone it catches down to a crawl for ${fx1(v)} seconds.` },
+  { n: 'Slag Tube', L: 'Kitchen Fire', f: 'l', x: [4, 5, 6, 8, 10], d: v => `The blast leaves a pool of lava behind for ${fx1(v)} seconds.` },
+  { n: 'Tripwire Tube', L: 'Welcome Mat', f: 'm', x: [0.4, 0.6, 0.85, 1.2, 1.7], d: v => `Grenades lie where they land for up to 20 seconds and go off when somebody comes close, ${pc(v)} harder.` },
+  { n: 'Vacuum Tube', L: 'Group Hug', f: 'w', x: [0.08, 0.15, 0.25, 0.38, 0.55], d: v => `The blast drags enemies together instead of throwing them apart, and hits ${pc(v)} harder.` },
+  { n: 'Spare Tube', L: 'One for the Road', f: '2', lo: 0.05, x: [1.6, 1.45, 1.3, 1.15, 1], d: v => `Holds a second grenade. The spare takes ${pc(v)} of the usual time to come back.` }
+], [
+  { n: 'Long Core', L: 'Long Weekend', f: 'L', x: [2, 3, 4, 6, 8], d: v => `The dome lasts ${fx1(v)} seconds longer.` },
+  { n: 'Cryo Core', L: 'Walk-In Freezer', f: 'c', x: [0.5, 1, 1.5, 2.5, 4], d: v => `Enemies inside the dome slow to a crawl. It lasts ${fx1(v)} seconds longer.` },
+  { n: 'Mending Core', L: 'Bed Rest', f: 'e', x: [4, 5, 7, 9, 12], d: v => `Everyone in the squad standing inside gets ${fx1(v)} health a second.` },
+  { n: 'Unstable Core', L: 'Checkout Time', f: 'b', x: [0.9, 1.2, 1.6, 2.2, 3], d: v => `The dome explodes when it runs out, for ${pc(v)} of a grenade.` },
+  { n: 'Walking Core', L: 'House Arrest', f: 'm', x: [0.6, 0.66, 0.72, 0.8, 0.9], d: v => `The dome comes with you when you move. It is ${pc(v)} of the usual size.` },
+  { n: 'Static Core', L: 'Wool Jumper', f: 'z', x: [0.12, 0.16, 0.21, 0.28, 0.38], d: v => `Once a second it strikes up to three enemies in or near the dome, for ${pc(v)} of a grenade each.` },
+  { n: 'Mirror Core', L: 'Return to Sender', f: 'r', x: [0.12, 0.17, 0.23, 0.31, 0.42], d: v => `Every shot the dome stops goes back to the nearest enemy for ${pc(v)} of a grenade.` },
+  { n: 'Loading Core', L: 'Happy Hour', f: 'a', x: [0.08, 0.11, 0.15, 0.2, 0.28], d: v => `Everyone in the squad standing inside fires ${pc(v)} faster.` }
+]] };
+const KSLOTS = ['kita', 'kitb'], ROLLK = [1, 2, 3, 6, 7, 8], isKit = it => it.k > 6, sprKey = it => it.k > 6 ? (KITS[it.c] ? it.c : 'van') + it.k : KINDS[it.k], lvTx = it => isKit(it) ? '' : glv(it);
+const kitCls = () => { const L = CLASSES.filter(c => c.live && KITS[c.id] && c.id !== prog.cls); return !KITS[prog.cls] || L.length && Math.random() < 0.12 ? (L[Math.random() * L.length | 0] || CLASSES[0]).id : prog.cls; };
+const kitDup = it => prog.gear.it.some(o => o !== it && o.k === it.k && o.c === it.c && o.b === it.b && !o.e && (o.r > it.r || o.r === it.r && (isEq(o) || o.i < it.i)));   // a better one of the same is already here
+const worth_ = it => isKit(it) ? bestLvl() - 4 + it.r * 5 : glv(it);
+const hasDome = () => hasT('s1') || !!PK.core;
+// helmets and gloves came off in 0.34: what was in those slots carries on as armour and boots, with whatever it could do
+
+function gearFix() {
+  const G = prog.gear; if (G.v8) return; G.v8 = 1; for (const it of G.it) { if (it.e && EXO[it.e]) { it.k = EXO[it.e].k; continue; } if (it.k !== 4 && it.k !== 5) continue; if (it.r === 4) it.lg = gearOf(it).leg; it.k = it.k === 4 ? 2 : 6; it.z = 1; }
+  delete G.eq.helmet; delete G.eq.gloves; for (const s of ASLOTS) { const it = eqItem(s); if (it && gearOf(it).slot !== s) delete G.eq[s]; } let ex = 0; for (const s of ASLOTS) { const it = eqItem(s); if (it && it.e && ex++) delete G.eq[s]; } gMemo.clear();
+  for (const s of ['armour', 'boots', 'shield', 'module']) if (!eqItem(s)) { const b = G.it.filter(i => !i.e && gearOf(i).slot === s).sort((a, c) => glv(c) - glv(a))[0]; if (b) G.eq[s] = b.i; }
+}
+const KINDS = ['gun', 'shield', 'armour', 'module', 'helmet', 'gloves', 'boots', 'kita', 'kitb'], GGUN = ['vk9', 'hail', 'breaker', 'lancer', 'longshot', 'wasp'], GSLOTS = ['primary', 'sidearm', 'armour', 'boots', 'shield', 'module'], ASLOTS = [...GSLOTS, ...KSLOTS], SLOTN = { primary: 'Primary', sidearm: 'Sidearm', shield: 'Shield', armour: 'Armour', module: 'Module', helmet: 'Helmet', gloves: 'Gloves', boots: 'Boots', get kita() { return (KITN[prog.cls] || KITN.van)[2]; }, get kitb() { return (KITN[prog.cls] || KITN.van)[3]; } };
 const GBASE = [null, ['Lattice Cell', 'Mirror Cell', 'Bulwark Cell'], ['Weave Vest', 'Plate Rig', 'Carapace'], ['Broker Chip', 'Relay Chip', 'Scout Chip'], ['Visor Cap', 'Sallet', 'Pilot Helm'], ['Grip Gloves', 'Rig Mitts', 'Servo Gauntlets'], ['Deck Boots', 'Striders', 'Mag Boots']];
 const AFF = {   // label, prefix, size of a common roll, how it reads
   dmg: ['damage', 'Savage', 0.04], rate: ['fire rate', 'Restless', 0.055], mag: ['magazine', 'Deep', 0.13], reload: ['reload speed', 'Slick', 0.08], recoil: ['recoil', 'Level', 0.11, -1], crit: ['headshot damage', 'Cold-eyed', 0.09],
   sh: ['shield', 'Thick', 0], shRate: ['shield recharge', 'Eager', 0.14], shDelay: ['recharge delay', 'Ready', 0.35, 's'], hp: ['hull', 'Stout', 0], dr: ['damage taken', 'Stubborn', 0.03, -1], mv: ['move speed', 'Fleet', 0.028],
-  cr: ['credits', 'Greedy', 0.03], xp: ['XP from credits', 'Studious', 0.07], luck: ['rare gear chance', 'Lucky', 0.12], nade: ['launcher cooldown', 'Loud', 0.07, -1], res: ['spare ammo', 'Hoarding', 0.11]
+  cr: ['credits', 'Greedy', 0.03], xp: ['XP from credits', 'Studious', 0.07], luck: ['rare gear chance', 'Lucky', 0.12], nade: ['launcher cooldown', 'Loud', 0.07, -1], res: ['spare ammo', 'Hoarding', 0.11],
+  dcd: ['dome cooldown', 'Quick', 0.06, -1], ab: ['ability damage', 'Heavy', 0.06], br: ['blast size', 'Wide', 0.06], dz: ['dome size', 'Broad', 0.06]
 };
 const ELEM = { burn: ['Incendiary', 'Sets targets on fire', '#f0693f'], shock: ['Arc', 'Every fourth hit jumps to two more targets', '#9be4e6'], chill: ['Cryo', 'Slows whatever it hits', '#8fc4ff'] };
 const LEG = {
@@ -6973,6 +7071,8 @@ const LEG = {
   lancer: ['ramp', 'Ninth Verdict', 'Each headshot in a row adds 15% damage, up to 90%. A miss resets it.'], longshot: ['chain', 'Quiet Comet', 'Hits arc to the three nearest enemies for half damage.'], wasp: ['sun', 'Pocket Sun', 'Every sixth hit bursts like a small star.'],
   shield: [['nova', 'Slack Tide', 'When your shield breaks, a shockwave hits everything within 7 metres.'], ['full', 'High Water', '25% more damage while your shield is full.']],
   armour: [['guard', 'Last Argument', 'Below 40 hull you take half damage.'], ['mend', 'Second Skin', 'Your hull slowly mends itself up to half.']],
+  armour2: [['thief', 'Thief\'s Pockets', 'Every kill moves 5 rounds from your spare ammo into the magazine.'], ['hot', 'Hot Collar', 'Each kill makes you fire 4% faster, up to 40%. Reloading resets it.']],
+  module2: [['cold', 'Cold Open', 'The first shot of every magazine does three times the damage.'], ['echo', 'Second Opinion', 'A headshot kill puts a quarter of the magazine back.']],
   helmet: [['cold', 'Cold Open', 'The first shot of every magazine does three times the damage.'], ['echo', 'Second Opinion', 'A headshot kill puts a quarter of the magazine back.']],
   gloves: [['thief', 'Thief\'s Hands', 'Every kill moves 5 rounds from your spare ammo into the magazine.'], ['hot', 'Hot Hands', 'Each kill makes you fire 4% faster, up to 40%. Reloading resets it.']],
   boots: [['slip', 'Slipstream', 'After a kill you move 30% faster for 3 seconds.'], ['light', 'Light Step', 'Take a third less damage while sprinting.']],
@@ -6991,25 +7091,26 @@ function rollSkin(seed, r) {
   const pat = R() * 6 | 0, dark = R() < 0.55; return { id: seed, c: [c(h, sat, li), c(h2, sat * 0.6, 0.1 + R() * 0.12), c(h + 180 + (R() - 0.5) * 80, 0.8, 0.55), c(h2, sat, dark ? li * 0.42 : Math.min(0.85, li + 0.3))], pat, n: (grey ? (li > 0.5 ? 'Bone' : 'Ash') : HUES.find(q => h < q[0])[1]) + ' ' + PATS[pat] };
 }
 function gearOf(it) {
-  const key = [it.k, it.b, it.r, it.l, it.s, it.u || 0, it.a || 0, it.f || 0, it.x, it.e, it.pf, it.o].join(); if (gMemo.has(key)) return gMemo.get(key);
+  const key = [it.k, it.b, it.r, it.l, it.s, it.u || 0, it.a || 0, it.f || 0, it.x, it.e, it.pf, it.o, it.c, it.lg, it.z].join(); if (gMemo.has(key)) return gMemo.get(key);
   const R = mulb(it.s), q = 0.85 + R() * 0.3, r = it.r, up = it.u || 0, lv = 0, rf = [1, 1, 1.25, 1.55, 1.9][r], st = {}, g = { st, r, k: it.k, el: null, leg: null };
   let pool, main;
   if (it.k === 0) { g.gun = GGUN[it.b]; const w = wById(g.gun); g.type = w.cls; g.slot = g.gun === 'wasp' ? 'sidearm' : 'primary'; g.base = w.name; main = 'dmg'; st.dmg = [0, 0.06, 0.13, 0.21, 0.3][r] * q + lv * 0.003 + up * 0.04; pool = ['rate', 'mag', 'reload', 'recoil', 'crit']; g.att = rollAtt(g.gun, r, it.a | 0); g.fin = rollSkin(it.f | 0, r); if (R() < ODDS.element[r]) g.el = ['burn', 'shock', 'chill'][R() * 3 | 0]; }
   else {
-    g.slot = g.type = KINDS[it.k]; g.type = SLOTN[g.slot]; g.base = GBASE[it.k][it.b % 3];
+    g.slot = g.type = KINDS[it.k]; g.type = SLOTN[g.slot]; g.base = it.k > 6 ? '' : GBASE[it.k][it.b % 3];
     if (it.k === 1) { main = 'sh'; st.sh = Math.round([6, 15, 27, 42, 60][r] * q + lv * 0.4 + up * 6); pool = ['shRate', 'shDelay', 'dr', 'nade']; }
-    if (it.k === 2) { main = 'hp'; st.hp = Math.round([5, 12, 22, 34, 50][r] * q + lv * 0.35 + up * 5); pool = ['dr', 'mv', 'shRate', 'nade', 'res']; }
+    if (it.k === 2) { main = 'hp'; st.hp = Math.round([5, 12, 22, 34, 50][r] * q + lv * 0.35 + up * 5); pool = ['dr', 'mv', 'shRate', 'nade', 'res']; if (it.z) pool.push('crit'); }
     if (it.k === 3) { main = 'cr'; st.cr = [0.04, 0.08, 0.13, 0.19, 0.27][r] * q + lv * 0.001 + up * 0.02; pool = ['crit', 'xp', 'luck', 'nade', 'res', 'dmg']; }
     if (it.k === 4) { main = 'crit'; st.crit = [0.05, 0.09, 0.15, 0.22, 0.3][r] * q + up * 0.015; pool = ['dr', 'shRate', 'nade', 'xp', 'luck']; }
     if (it.k === 5) { main = 'reload'; st.reload = [0.04, 0.07, 0.11, 0.16, 0.22][r] * q + up * 0.01; pool = ['mag', 'recoil', 'rate', 'dmg', 'nade']; }
-    if (it.k === 6) { main = 'mv'; st.mv = [0.02, 0.035, 0.05, 0.07, 0.09][r] * q + up * 0.005; pool = ['dr', 'res', 'shDelay', 'shRate']; }
+    if (it.k === 6) { main = 'mv'; st.mv = [0.02, 0.035, 0.05, 0.07, 0.09][r] * q + up * 0.005; pool = ['dr', 'res', 'shDelay', 'shRate']; if (it.z) pool.push('reload'); }
+    if (it.k > 6) { const X = (KITS[it.c] || KITS.van)[it.k - 7], K_ = X[it.b % X.length]; g.type = (KITN[it.c] || KITN.van)[it.k - 7]; g.base = K_.n; const v = K_.lo ? K_.x[r] - K_.lo * up : K_.x[r] * (1 + 0.06 * up); g.kit = { f: K_.f, q: v, n: K_.n, L: K_.L, d: K_.d(v) }; pool = ['nade', 'dcd', 'ab', 'br', 'dz']; }
   }
   const picks = []; for (let n = [0, 1, 2, 3, 3][r]; n > 0; n--) { const a = pool.splice(R() * pool.length | 0, 1)[0]; st[a] = AFF[a][2] * rf * (0.8 + R() * 0.45); picks.push(a); }
-  if (r === 4) { const L = it.k ? LEG[g.slot][R() * 2 | 0] : LEG[g.gun]; g.leg = L[0]; g.name = L[1]; g.legT = L[2]; }
+  if (r === 4 && g.kit) g.name = g.kit.L; else if (r === 4) { const l2 = it.k && it.z ? [...LEG[g.slot], ...(LEG[g.slot + '2'] || [])] : LEG[g.slot], q_ = R(), L = it.lg ? Object.values(LEG).flat().find(q => Array.isArray(q) && q[0] === it.lg) : it.k ? l2[q_ * l2.length | 0] : LEG[g.gun]; g.leg = L[0]; g.name = L[1]; g.legT = L[2]; }
   else g.name = r === 0 ? 'Worn ' + g.base : (g.el ? ELEM[g.el][0] : AFF[picks[0]][1]) + ' ' + g.base;
   g.fx = EFX[it.x] ? it.x : null; if (g.fx && r < 4) g.name = EFX[g.fx][1] + ' ' + g.base;
   g.lv = glv(it); g.set = setOf(it); g.main = main; g.picks = picks; g.col = RCOL[r];
-  if (EXO[it.e]) { const X = EXO[it.e]; g.ex = it.e; g.name = X.n; g.leg = g.fx = null; g.legT = X.d + (it.o ? ' Overcharged: half as strong again.' : ''); g.set = null; g.el = null; g.col = XCOL; if (X.c) g.fin = { id: 800000 + EXL.indexOf(it.e), c: X.c, pat: X.p, n: X.n }; }
+  if (EXO[it.e]) { const X = EXO[it.e]; g.ex = it.e; g.name = X.n; g.leg = g.fx = null; if (g.kit) g.kit = { f: X.f, q: it.o ? 1.5 : 1, d: '' }; g.legT = X.d + (it.o ? ' Overcharged: half as strong again.' : ''); g.set = null; g.el = null; g.col = XCOL; if (X.c) g.fin = { id: 800000 + EXL.indexOf(it.e), c: X.c, pat: X.p, n: X.n }; }
   if (it.pf && g.gun) g.fin = pfin(it.pf); gMemo.set(key, g); return g;
 }
 const affTxt = (k, v) => { const [l, , , f] = AFF[k]; return k === 'sh' || k === 'hp' ? `+${Math.round(v)} ${l}` : f === 's' ? `−${v.toFixed(1)}s ${l}` : `${f === -1 ? '−' : '+'}${Math.max(1, Math.round(v * 100))}% ${l}`; };
@@ -7017,15 +7118,15 @@ const gVal = it => Math.round([900, 2600, 7500, 22000, 80000][it.r] * (0.8 + it.
 function rollR(luck = 0, min = 0, W = ODDS.kill) { const w = W.map((v, i) => i < min ? 0 : i >= 2 ? v * (1 + luck) : v); let x = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < 5; i++) { x -= w[i]; if (x < 0) return i; } return Math.max(min, 0); }
 function mkItem(r, o = {}) {
   let k = o.k, gb = o.b; if (k === undefined && (o.weak || Math.random() < 0.35)) { const w = weakSlot(); if (w === 'primary') { k = 0; gb = gunPick(); } else if (w === 'sidearm') { k = 0; gb = 5; } else k = KINDS.indexOf(w); }   // a third of what you find is for the slot that is holding you back
-  k = k ?? (Math.random() < (o.g || 0.34) ? 0 : 1 + (Math.random() * 6 | 0)); return { k, b: k ? Math.random() * 3 | 0 : gb ?? gunAny(), r, l: rollLvl(r, o), s: rs(), a: rs(), f: rs(), u: 0, x: o.x || rollFx(k, r) }; }
-const itemById = id => prog.gear.it.find(i => i.i === id), eqItem = slot => itemById(prog.gear.eq[slot]), isEq = it => Object.values(prog.gear.eq).includes(it.i);
+  k = k ?? (Math.random() < (o.g || 0.34) ? 0 : ROLLK[Math.random() * 6 | 0]); const kc = k > 6 ? kitCls() : 0; return { ...(kc ? { c: kc } : {}), z: 1, k, b: kc ? Math.random() * KITS[kc][k - 7].length | 0 : k ? Math.random() * 3 | 0 : gb ?? gunAny(), r, l: rollLvl(r, o), s: rs(), a: rs(), f: rs(), u: 0, x: o.x || (k > 6 ? undefined : rollFx(k, r)) }; }
+const itemById = id => prog.gear.it.find(i => i.i === id), eqItem = slot => itemById(prog.gear.eq[slot]), isEq = it => Object.values(prog.gear.eq).includes(it.i) || isKit(it) && Object.values(prog.cl || {}).some(q => q.kit.includes(it.i));
 // the gun you are holding is a gear item if one is equipped in that slot
 function gunItem(id) { for (const s of ['primary', 'sidearm']) { const it = eqItem(s); if (it && gearOf(it).gun === id) return it; } return null; }
 function calcGear() {
-  PK = { leg: {}, fx: {}, m: PM() }; for (const s of GSLOTS) { if (s === 'primary' || s === 'sidearm') continue; const it = eqItem(s); if (!it) continue; const g = gearOf(it); for (const k in g.st) PK[k] = (PK[k] || 0) + g.st[k]; if (g.leg) PK.leg[g.leg] = 1; if (g.fx) PK.fx[g.fx] = 1; }
+  PK = { leg: {}, fx: {}, m: PM() }; for (const s of ASLOTS) { if (s === 'primary' || s === 'sidearm') continue; const it = eqItem(s); if (!it) continue; const g = gearOf(it); for (const k in g.st) PK[k] = (PK[k] || 0) + g.st[k]; if (g.kit) PK[s === 'kita' ? 'tube' : 'core'] = g.kit; if (g.leg) PK.leg[g.leg] = 1; if (g.fx) PK.fx[g.fx] = 1; }
   const add = (k, v) => PK[k] = (PK[k] || 0) + v; for (const [q, n] of setCount()) { const i = SETS.indexOf(q); if (n >= 2) [() => add('crit', 0.15), () => add('nade', 0.2), () => add('sh', 25), () => add('mv', 0.06), () => add('cr', 0.1)][i](); if (n >= 4) { PK['hmktn'[i] + '4'] = 1; if (i === 2) { add('shDelay', 1); add('shRate', 0.5); } } }
   treeStats(add);
-  { const e = GSLOTS.map(eqItem).find(i => i && i.e); PK.exI = e || null; PK.ex = e && e.k ? e.e : null; } add('hp', medHp()); try { const q = trophyK(); if (q) add('cr', q); } catch (e) {}
+  { const e = ASLOTS.map(eqItem).find(i => i && i.e); PK.exI = e || null; PK.ex = e && e.k ? e.e : null; } add('hp', medHp()); try { const q = trophyK(); if (q) add('cr', q); } catch (e) {}
   const L = slotLvls(); PK.gl = avg_(L); PK.tl = avg_(L.slice(2)); PK.tou = lvTou(PK.tl); PK.nade = Math.min(0.5, PK.nade || 0);
   if (S && S.p) { const P = S.p; P.hpMax = Math.max(20, 100 + (PK.hp || 0)); P.shMax = Math.round((100 + (PK.sh || 0)) * PK.m.sh); P.hp = Math.min(P.hp, P.hpMax); P.shield = Math.min(P.shield, P.shMax); }
 }
@@ -7068,10 +7169,10 @@ const EFX = {
   veil: ['shield', 'Static', 'Static Veil', 'While your shield is up it zaps the nearest enemy every 2 seconds.', '#9be4e6'],
   furn: ['armour', 'Furnace', 'Furnace Plate', 'Enemies within 4 metres of you catch fire.', '#ff9a3c'],
   sblood: ['armour', 'Molten', 'Slag Blood', 'Losing health spills a pool of lava at your feet. It never burns you.', '#ff7a2c'],
-  crown: ['helmet', 'Crowned', 'Storm Crown', 'Headshots arc to two enemies nearby for half damage.', '#8fdcff'],
-  omen2: ['helmet', 'Fateful', 'Lucky Round', 'One shot in twenty does eight times the damage.', '#ffe04a'],
-  twin: ['gloves', 'Twitching', 'Double Tap', 'One shot in five fires a second round for free.', '#ffd27a'],
-  butter: ['gloves', 'Careless', 'Butterfingers', 'One kill in eight drops a live grenade on the spot.', '#ff9a3c'],
+  crown: ['module', 'Crowned', 'Storm Crown', 'Headshots arc to two enemies nearby for half damage.', '#8fdcff'],
+  omen2: ['module', 'Fateful', 'Lucky Round', 'One shot in twenty does eight times the damage.', '#ffe04a'],
+  twin: ['module', 'Twitching', 'Double Tap', 'One shot in five fires a second round for free.', '#ffd27a'],
+  butter: ['armour', 'Careless', 'Butterfingers', 'One kill in eight drops a live grenade on the spot.', '#ff9a3c'],
   soles: ['boots', 'Burning', 'Hot Soles', 'Sprinting leaves a trail of lava behind you.', '#ff7a2c'],
   stomp: ['boots', 'Heavy', 'Stomp', 'Landing from a jump knocks back and hurts everything around you.', '#e6b87a'],
   drone: ['module', 'Watchful', 'Pocket Drone', 'A small drone circles you and shoots at whatever is closest.', '#7fe0b0'],
@@ -7258,14 +7359,14 @@ const EXO = {   // n name, k kind, b which gun, s source, d what it does, q a li
   stone: { n: 'Old Stone', k: 2, s: 'lift', d: 'Stand still for a second and a half: take 60% less damage and deal 25% more, until you move.', q: 'It has seen worse than you.' },
   boiler: { n: 'Boiler Suit', k: 2, s: 'vault', d: 'Whoever hits you catches fire. Every burning enemy nearby heals you.', q: 'Wash separately.' },
   // ---- helmets
-  hello: { n: 'First Impressions', k: 4, s: 'gorge', d: 'Your first hit on an unhurt enemy also takes a quarter of its health, however big it is.', q: 'You never get another go at one.' },
-  ransom: { n: 'King\'s Ransom', k: 4, s: 'static', d: 'A headshot kill lets out four sparks that hunt down other enemies.', q: 'Heavy is the head.' },
-  sweep: { n: 'Clean Sweep', k: 4, s: 'walker', d: 'A headshot kill fills your magazine and sends out a ring that hurts and throws back everyone within 8 metres of you.', q: 'Mind the edges.' },
+  hello: { n: 'First Impressions', k: 3, s: 'gorge', d: 'Your first hit on an unhurt enemy also takes a quarter of its health, however big it is.', q: 'You never get another go at one.' },
+  ransom: { n: 'King\'s Ransom', k: 3, s: 'static', d: 'A headshot kill lets out four sparks that hunt down other enemies.', q: 'Heavy is the head.' },
+  sweep: { n: 'Clean Sweep', k: 6, s: 'walker', d: 'A headshot kill fills your magazine and sends out a ring that hurts and throws back everyone within 8 metres of you.', q: 'Mind the edges.' },
   // ---- gloves
-  close: { n: 'Close Enough', k: 5, s: 'ram', d: 'Shoot anyone within 6 metres and everyone else that close gets hit as well. Kills in there heal 12 health.', q: 'Personal space is for other people.' },
-  quick: { n: 'Quick Change', k: 5, s: 'gorge', d: 'Putting a gun away reloads it, and the one you draw fires 40% faster for 3 seconds.', q: 'Both hands know what the other is doing.' },
-  live: { n: 'Live Wire', k: 5, s: 'static', d: 'The first hit after a reload throws lightning through eight enemies.', q: 'Do not shake hands.' },
-  finders: { n: 'Finders Keepers', k: 5, s: 'season', d: 'Every credit chit you pick up lets out a spark that hunts down the nearest enemy.', q: 'Losers can file a claim.' },
+  close: { n: 'Close Enough', k: 2, s: 'ram', d: 'Shoot anyone within 6 metres and everyone else that close gets hit as well. Kills in there heal 12 health.', q: 'Personal space is for other people.' },
+  quick: { n: 'Quick Change', k: 2, s: 'gorge', d: 'Putting a gun away reloads it, and the one you draw fires 40% faster for 3 seconds.', q: 'Both hands know what the other is doing.' },
+  live: { n: 'Live Wire', k: 1, s: 'static', d: 'The first hit after a reload throws lightning through eight enemies.', q: 'Do not shake hands.' },
+  finders: { n: 'Finders Keepers', k: 3, s: 'season', d: 'Every credit chit you pick up lets out a spark that hunts down the nearest enemy.', q: 'Losers can file a claim.' },
   // ---- boots
   ghost: { n: 'Express Service', k: 6, s: 'rival', d: 'Sprint a third faster. Anyone you run into goes flying.', q: 'This train does not stop here.' },
   meteor: { n: 'Hard Landing', k: 6, s: 'bells', d: 'Jump half as high again. The further you fall, the harder you land on everybody.', q: 'What goes up.' },
@@ -7275,11 +7376,16 @@ const EXO = {   // n name, k kind, b which gun, s source, d what it does, q a li
   party: { n: 'Party Favour', k: 3, s: 'mortar', d: 'Launcher kills take 3 seconds off its recharge and open a well that drags others in.', q: 'Everybody gets one.' },
   ticket: { n: 'Golden Ticket', k: 3, s: 'vault', d: 'Every fortieth kill bursts into credit chits.', q: 'Somebody has to win.' },
   safe: { n: 'Safe House', k: 3, s: 'keeper', d: 'While you stand in your own dome it shoots back, and heals you.', q: 'There is soup.' },
-  third: { n: 'Third Eye', k: 3, s: 'walker', d: 'Every fifteenth kill gives you 5 seconds of Wraith Sight, free.', q: 'It blinks when you do.' }
+  third: { n: 'Third Eye', k: 3, s: 'walker', d: 'Every fifteenth kill gives you 5 seconds of Wraith Sight, free.', q: 'It blinks when you do.' },
+  // ---- Vanguard kit
+  weather: { n: 'Bad Weather', k: 7, cl: 'van', f: '8', s: 'worm', d: 'Your grenade bursts into eight smaller ones that rain down all around it.', q: 'Bring a coat.' },
+  refund: { n: 'Full Refund', k: 7, cl: 'van', f: '0', s: 'vault', d: 'Kill three or more with one grenade and the launcher is ready again at once.', q: 'No receipt needed.' },
+  lodger: { n: 'Room for One More', k: 8, cl: 'van', f: 'k', s: 'bells', d: 'Everyone who dies in or near your dome makes it bigger and keeps it up for another second.', q: 'It gets cosy.' }
 };
+gearRdy = 1; gearFix();
 const EXK_ = new Set(Object.values(EXS).map(q => q[2])), EXL = Object.keys(EXO), xOwn = id => prog.gear.it.some(i => i.e === id), xAll = () => EXL.filter(xOwn).length, rk5 = it => it.e ? 5 : it.r, xTrail = s => (prog.ex && prog.ex[s]) | 0;
 const exG = id => GS.ex === id, exW = id => PK.ex === id, exK = () => { const it = PK.exI; return it && it.o ? 1.5 : 1; };
-const mkEx = (id, o = {}) => { const X = EXO[id]; return { k: X.k, b: X.b ?? 0, r: 4, l: o.l || rollLvl(4, { run: 1, add: 2 }), s: rs(), a: rs(), f: 1, u: 0, e: id }; };
+const mkEx = (id, o = {}) => { const X = EXO[id]; return { ...(X.cl ? { c: X.cl } : {}), k: X.k, b: X.b ?? 0, r: 4, l: o.l || rollLvl(4, { run: 1, add: 2 }), s: rs(), a: rs(), f: 1, u: 0, e: id }; };
 // a source has just been beaten: try your luck, and take a step along its trail
 function exTry(k) {
   const s = Object.keys(EXS).find(q => EXS[q][2] === k); if (!s) return; const L = EXL.filter(id => EXO[id].s === s), want = L.filter(id => !xOwn(id)); prog.ex = prog.ex || {};
@@ -7378,13 +7484,14 @@ function exClear() { if (exS.twin) { scene.remove(exS.twin.g); exS.twin = null; 
 const exSee = []; function exWalls() { const on = exG('burrow') && S.p.ads > 0.6 && S.running; let i = 0; if (on) for (const e of enemies) { if (e.dead || i > 11) continue; let m = exSee[i]; if (!m) { m = exSee[i] = new T.Mesh(geoC('Box', 0.6, 1.7, 0.4), new T.MeshBasicMaterial({ color: 0x7ae0ff, transparent: true, opacity: 0.3, depthTest: false, depthWrite: false })); m.renderOrder = 6; m.userData.noFit = true; } if (!m.parent) scene.add(m); m.visible = true; m.position.set(e.x, e.y + 0.9 * e.D.scale, e.z); m.scale.setScalar(e.D.scale); m.rotation.y = e.g.rotation.y; i++; } for (; i < exSee.length; i++) if (exSee[i]) exSee[i].visible = false; }
 // ---- the list: everything there is, where it comes from, and how far along each trail you are
 function renderExo() {
-  const box = $('xPanel'), own = xAll(); box.innerHTML = `<div class="xhd"><b>${own} of ${EXL.length}</b><span>You can wear one at a time. Beat the source for a tiny chance at one of its own; finish its trail and one is certain.</span></div>` + Object.entries(EXS).map(([s, q]) => { const L = EXL.filter(id => EXO[id].s === s), n = L.filter(xOwn).length, all = n === L.length, t = Math.min(xTrail(s), q[3]); return `<section><header><div><b>${q[0]}</b><small>${q[1]}</small></div><div class="xt">${all ? '<em>All found</em>' : `${q[3] ? `<em>Trail ${t} / ${q[3]}</em><i class="track"><s style="transform:scaleX(${(t / q[3]).toFixed(3)})"></s></i>` : `<em>You are on tier ${snTier(snQ())}</em>`}`}</div></header><div class="xg">${L.map(id => { const X = EXO[id], it = prog.gear.it.filter(i => i.e === id).sort((a, b) => glv(b) - glv(a))[0], g = X.k ? null : GGUN[X.b]; return `<div class="xc${it ? ' got' : ''}">${it ? gIcon(it) : g ? `<img class="gi seal" alt="" src="${(() => { try { return thumbOf(g, {}, null); } catch (e) { return BLANK; } })()}">` : `<img class="gi seal px" alt="" src="${gSprite(KINDS[X.k], 5).url}">`}<b>${X.n}</b><small>${g ? wById(g).cls : SLOTN[KINDS[X.k]]}${it ? ` · ${glv(it)}` : ''}</small><p>${X.d}</p>${it ? `<q>${X.q}</q>` : ''}</div>`; }).join('')}</div></section>`; }).join('');
+  const box = $('xPanel'), own = xAll(); box.innerHTML = `<div class="xhd"><b>${own} of ${EXL.length}</b><span>You can wear one at a time. Beat the source for a tiny chance at one of its own; finish its trail and one is certain.</span></div>` + Object.entries(EXS).map(([s, q]) => { const L = EXL.filter(id => EXO[id].s === s), n = L.filter(xOwn).length, all = n === L.length, t = Math.min(xTrail(s), q[3]); return `<section><header><div><b>${q[0]}</b><small>${q[1]}</small></div><div class="xt">${all ? '<em>All found</em>' : `${q[3] ? `<em>Trail ${t} / ${q[3]}</em><i class="track"><s style="transform:scaleX(${(t / q[3]).toFixed(3)})"></s></i>` : `<em>You are on tier ${snTier(snQ())}</em>`}`}</div></header><div class="xg">${L.map(id => { const X = EXO[id], it = prog.gear.it.filter(i => i.e === id).sort((a, b) => glv(b) - glv(a))[0], g = X.k ? null : GGUN[X.b]; return `<div class="xc${it ? ' got' : ''}">${it ? gIcon(it) : g ? `<img class="gi seal" alt="" src="${(() => { try { return thumbOf(g, {}, null); } catch (e) { return BLANK; } })()}">` : `<img class="gi seal px" alt="" src="${gSprite(sprKey({ k: X.k, c: X.cl }), 5).url}">`}<b>${X.n}</b><small>${g ? wById(g).cls : SLOTN[KINDS[X.k]]}${it && !isKit(it) ? ` · ${glv(it)}` : ''}</small><p>${X.d}</p>${it ? `<q>${X.q}</q>` : ''}</div>`; }).join('')}</div></section>`; }).join('');
 }
 // ---- drops: a tiny chance per kill, a little better the longer you have gone without one
 const gDrops = [], gTex = {};
 const GSPR = { gun: ['..............', '...........22.', '.#############', '.#22########3#', '.############.', '..###.##......', '.###..##......', '.##...#.......', '..............'], shield: ['..#######..', '.#22222###.', '.#2#######.', '.#2#######.', '.#2######3.', '..#2####3..', '..#######..', '...####3...', '.....#.....'], armour: ['.##.....##.', '###2...2###', '##22###22##', '.#2######..', '.#2#####3..', '..#2####3..', '..######3..', '..#####3...', '..#####....'], module: ['..#.#.#.#..', '.#########.', '##2222223##', '.#2####23#.', '##2#22#23##', '.#2####23#.', '##3333333##', '.#########.', '..#.#.#.#..'],
   helmet: ['...#####...', '..#22####..', '.#22######.', '.#2#######.', '.#########.', '.#3333333#.', '.#32333333.', '.##33333##.', '..###.###..', '...##.##...'],
   gloves: ['.....#.#....', '...#.#.#.#..', '...#2#2#2#..', '...#2#2#2#..', '.#.#######..', '.##2######..', '..#2#####3..', '...######3..', '....####3...', '....#33#....', '....####....'],
+  van7: ['.........##.', '........#22#', '.......#2##3', '......#2##3.', '..##.#2##3..', '.#22#2##3...', '.#2####3....', '..#####.....', '.#33.##.....', '.##...#.....'], van8: ['....###....', '..##222##..', '.#22###22#.', '.#2#...#3#.', '#2#.222.#3#', '#2#.222.#3#', '#2#.222.#3#', '.#2#...#3#.', '.#33###33#.', '..##333##..', '....###....'],
   boots: ['.####.......', '.#22#.......', '.#2##.......', '.#2##.......', '.#3##..##...', '.#2######2#.', '.#2########.', '.##########.', '.3333333333.', '.##..###.##.'] };
 function gSprite(kind, r) { const key = kind + r; if (gTex[key]) return gTex[key]; const s = GSPR[kind], w = s[0].length + 2, h = s.length + 2, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), C = new T.Color(RCOL[r]), sh = '#' + C.clone().multiplyScalar(0.55).getHexString(), hi = '#' + C.clone().lerp(new T.Color('#fffbe8'), 0.6).getHexString(), at = (i, j) => (s[j] || '')[i] || '.';
   for (let j = -1; j <= s.length; j++) for (let i = -1; i <= s[0].length; i++) { const v = at(i, j); if (v !== '.') g.fillStyle = v === '2' ? hi : v === '3' ? sh : RCOL[r]; else if ([at(i - 1, j), at(i + 1, j), at(i, j - 1), at(i, j + 1)].some(q => q !== '.')) g.fillStyle = '#0b0a12'; else continue; g.fillRect(i + 1, j + 1, 1, 1); }
@@ -7410,7 +7517,7 @@ function takeVal(l) {
   const i = +l.id[1]; addMat(i, l.v); cnt('m' + i, l.v); play(i ? 'loot.rare' : 'pickup', { bus: 'ui', g: 0.6, rate: i ? 1.1 : 1.2 }); const h = $('lootLog'), d = document.createElement('div'); d.textContent = `+${l.v} ${MATN[i]}`; d.style.color = MATC[i]; h.prepend(d); while (h.children.length > 4) h.lastChild.remove(); setTimeout(() => d.remove(), 2200);
 }
 function dropGear(it, x, y, z) {
-  const g = gearOf(it), xr = rk5(it), sp = gSprite(KINDS[it.k], xr), G = new T.Group(), s = new T.Sprite(new T.SpriteMaterial({ map: sp.t, transparent: true, alphaTest: 0.5 })), hgt = [2.2, 3, 5, 8, 14][it.r];
+  const g = gearOf(it), xr = rk5(it), sp = gSprite(sprKey(it), xr), G = new T.Group(), s = new T.Sprite(new T.SpriteMaterial({ map: sp.t, transparent: true, alphaTest: 0.5 })), hgt = [2.2, 3, 5, 8, 14][it.r];
   s.scale.set(sp.w * 0.048, sp.h * 0.048, 1); const b = new T.Mesh(new T.PlaneGeometry([0.22, 0.26, 0.34, 0.44, 0.62][it.r], hgt), new T.MeshBasicMaterial({ map: beamTex, color: RHEX[xr], transparent: true, opacity: 0.95, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); b.position.y = hgt / 2;
   G.add(b); s.position.y = 0.6; G.add(s); G.position.set(x, y + 0.9, z); scene.add(G);
   gDrops.push({ it, g: G, s, b, x, z, y: y + 0.9, gy: groundAt(x, z, y + 1.2), vy: 3.6, t: 0 });
@@ -7420,7 +7527,7 @@ function dropGear(it, x, y, z) {
 }
 function clearGear() { clearFx2(); for (const p of pillars) scene.remove(p.G); pillars.length = 0; notes_.length = 0; if (noteM) noteM.count = 0; if (S) { S.finds = []; S.fOpen = 0; } for (const d of gDrops) scene.remove(d.g); gDrops.length = 0; $('gcard').hidden = true; if (S) S.nearGear = null; }
 function makeRoom(it) {
-  const G = prog.gear; if (G.it.length < stashMax()) return; const v = G.it.filter(i => i.r <= 1 && !i.fv && !isEq(i) && glv(i) < glv(it)).sort((a, b) => glv(a) - glv(b))[0]; if (!v) return;
+  const G = prog.gear; if (G.it.length < stashMax()) return; const v = G.it.filter(i => i.r <= 1 && !i.fv && !isEq(i) && worth_(i) < worth_(it)).sort((a, b) => worth_(a) - worth_(b))[0]; if (!v) return;
   G.it.splice(G.it.indexOf(v), 1); const n = gVal(v); if (S && S.running) earn(n, 'sold', { quiet: 1 }); else if (S) { S.score += n; S.led.sold = (S.led.sold || 0) + n; }
 }
 // into the stash; when it is full the weakest common or uncommon thing makes way, and failing that the find is sold on the spot
@@ -7429,7 +7536,7 @@ function keepItem(it) {
   makeRoom(it); if (prog.gear.it.length >= stashMax()) { it.sold = 1; const v = gVal(it); earn(v, 'sold', { tag: 'Stash full · sold' }); return it; }
   it.nw = 1; prog.gear.it.push(it); saveProg(); return it;
 }
-function gearToast(it, t) { const g = gearOf(it), h = $('lootLog'), d = document.createElement('div'); d.textContent = (t || '') + (sealed(it) ? 'Unidentified · ' + sealName(it) : `${g.name} · ${glv(it)}`); d.style.color = g.col; h.prepend(d); while (h.children.length > 4) h.lastChild.remove(); setTimeout(() => d.remove(), 2200); }
+function gearToast(it, t) { const g = gearOf(it), h = $('lootLog'), d = document.createElement('div'); d.textContent = (t || '') + (sealed(it) ? 'Unidentified · ' + sealName(it) : `${g.name}${isKit(it) ? '' : ' · ' + glv(it)}`); d.style.color = g.col; h.prepend(d); while (h.children.length > 4) h.lastChild.remove(); setTimeout(() => d.remove(), 2200); }
 function takeGear(d, wear) {
   if (sealed(d.it)) wear = false;
   const k = gDrops.indexOf(d); if (k < 0) return; gDrops.splice(k, 1); scene.remove(d.g); const it = keepItem(d.it); gearToast(it, wear ? 'Equipped: ' : '');
@@ -7439,8 +7546,9 @@ function sweepGear() { for (const d of gDrops.slice()) takeGear(d); }
 // what you carry follows from what is equipped; without a sidearm of your own you get the plain issue pistol
 function syncLoadout() { const a = eqItem('primary'), b = eqItem('sidearm'); loadout.primary = a ? gearOf(a).gun : 'none'; loadout.sidearm = b ? gearOf(b).gun : 'wasp'; saveLoadout(); }
 function equipItem(it) {   // from the stash
+  if (isKit(it) && it.c !== prog.cls) { SFX.deny(); toast_(`Only the ${clsOf(it.c).n} can use that.`); return; }
   const g = gearOf(it), eq = prog.gear.eq; eq[g.slot] = it.i; it.nw = 0;
-  if (it.e) for (const s of GSLOTS) { const o = s !== g.slot && eqItem(s); if (!o || !o.e) continue; delete eq[s]; const b = prog.gear.it.filter(i => !i.e && gearOf(i).slot === s).sort((x, y) => glv(y) - glv(x))[0]; if (b) eq[s] = b.i; toast_(`${gearOf(o).name} comes off. One exotic at a time.`); }
+  if (it.e) for (const s of ASLOTS) { const o = s !== g.slot && eqItem(s); if (!o || !o.e) continue; delete eq[s]; const b = prog.gear.it.filter(i => !i.e && gearOf(i).slot === s).sort((x, y) => glv(y) - glv(x) || y.r - x.r)[0]; if (b) eq[s] = b.i; toast_(`${gearOf(o).name} comes off. One exotic at a time.`); }
   syncLoadout(); saveProg();
 }
 function fieldEquip(it) {
@@ -7493,23 +7601,23 @@ const thKey = it => { const g = gearOf(it); return g.gun + JSON.stringify(g.att)
 function thPump() { const q = thQ.shift(); if (!q) return; try { const g = gearOf(q.it), u = thumbOf(g.gun, g.att, g.fin); for (const e of document.querySelectorAll('img[data-k]')) if (e.dataset.k === q.k) { e.src = u; e.removeAttribute('data-k'); } } catch (e) {} if (thQ.length) setTimeout(thPump, 12); }
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 // gun pictures are rendered one at a time, so opening a full stash doesn't stall
-const gIcon = it => { const g = gearOf(it); if (!g.gun) return `<img class="gi px" alt="" src="${gSprite(KINDS[it.k], rk5(it)).url}">`; const k = thKey(it); if (thumbs.has(k)) return `<img class="gi" alt="" src="${thumbs.get(k)}">`; if (!thQ.some(q => q.k === k)) { thQ.push({ k, it }); if (thQ.length === 1) setTimeout(thPump, 30); } return `<img class="gi" alt="" src="${BLANK}" data-k="${k.replace(/"/g, '&quot;')}">`; };
+const gIcon = it => { const g = gearOf(it); if (!g.gun) return `<img class="gi px" alt="" src="${gSprite(sprKey(it), rk5(it)).url}">`; const k = thKey(it); if (thumbs.has(k)) return `<img class="gi" alt="" src="${thumbs.get(k)}">`; if (!thQ.some(q => q.k === k)) { thQ.push({ k, it }); if (thQ.length === 1) setTimeout(thPump, 30); } return `<img class="gi" alt="" src="${BLANK}" data-k="${k.replace(/"/g, '&quot;')}">`; };
 // blue and better come home sealed: in the field you only see an outline and what kind of thing it is
 const sealed = it => it.r >= 2, SHORTN = { vk9: 'rifle', hail: 'SMG', breaker: 'shotgun', lancer: 'DMR', longshot: 'sniper', wasp: 'pistol' }, sealName = it => { const g = gearOf(it); return `${RAR[rk5(it)]} ${g.gun ? SHORTN[g.gun] : g.type.toLowerCase()}`; };
-const sealIcon = it => { const g = gearOf(it); let u = null; if (g.gun) try { u = thumbOf(g.gun, {}, null); } catch (e) {} return `<img class="gi seal${g.gun ? '' : ' px'}" alt="" src="${u || gSprite(KINDS[it.k], rk5(it)).url}">`; };
+const sealIcon = it => { const g = gearOf(it); let u = null; if (g.gun) try { u = thumbOf(g.gun, {}, null); } catch (e) {} return `<img class="gi seal${g.gun ? '' : ' px'}" alt="" src="${u || gSprite(sprKey(it), rk5(it)).url}">`; };
 const sealCard = (it, foot) => `<div class="icard r${rk5(it)}"><div class="ih"><b>${sealName(it)}</b><span>Unidentified</span></div><div class="ib">${sealIcon(it)}</div><p>Identified when you get home.</p>${foot || ''}</div>`;
 function gunNums(id, g) { const w = WSTATS[id], s = g ? g.st : {}, M_ = attMods(id, g ? g.att : {}), mg = w.mag + M_.mag, m = s.mag ? Math.max(mg + 1, Math.round(mg * (1 + s.mag))) : mg; return { Damage: w.dmg * w.pellets * M_.dmg * (1 + (s.dmg || 0)) * lvDmg(g ? g.lv : LV_NONE), 'Rounds a minute': 60 / (w.rate * M_.rate * (1 - (s.rate || 0))), Magazine: m, 'Reload time': (w.reload || w.shell * m) * M_.reload * (1 - (s.reload || 0)) }; }
 const S_live = () => mode === 'game' && S && S.running;
-function lvBadge(it, o = {}) { const c = eqItem(gearOf(it).slot), d = o.cmp && !(c && c.i === it.i) ? glv(it) - (c ? glv(c) : LV_NONE) : 0; return `<u class="il"><small>Level</small>${glv(it)}${d ? `<em class="${d > 0 ? 'up' : 'dn'}">${d > 0 ? '+' : '−'}${Math.abs(d)}</em>` : ''}</u>`; }
+function lvBadge(it, o = {}) { if (isKit(it)) return ''; const c = eqItem(gearOf(it).slot), d = o.cmp && !(c && c.i === it.i) ? glv(it) - (c ? glv(c) : LV_NONE) : 0; return `<u class="il"><small>Level</small>${glv(it)}${d ? `<em class="${d > 0 ? 'up' : 'dn'}">${d > 0 ? '+' : '−'}${Math.abs(d)}</em>` : ''}</u>`; }
 function itemCard(it, o = {}) {
   const g = gearOf(it), cur = o.cmp ? eqItem(g.slot) : null, rows = [];
   const line = (l, v, d, good) => rows.push(`<div><span>${l}</span><b>${v}</b><em class="${!d ? '' : good ? 'up' : 'dn'}">${d ? (good ? '▲' : '▼') : ''}</em></div>`);
   if (g.gun) { const a = gunNums(g.gun, g), cid = cur ? gearOf(cur).gun : g.slot === 'sidearm' ? 'wasp' : loadout.primary, b = o.cmp && cid && cid !== 'none' && WSTATS[cid] && !(cur && cur.i && cur.i === it.i) ? gunNums(cid, cur && gearOf(cur)) : null; for (const k in a) { const r = k === 'Reload time', f = v => r ? v.toFixed(1) + 's' : String(Math.round(v)), d = b ? a[k] - b[k] : 0; line(k, f(a[k]), b && f(a[k]) !== f(b[k]) ? d : 0, r ? d < 0 : d > 0); } }
-  else { const c = cur && cur.i !== it.i ? gearOf(cur) : null; line(AFF[g.main][0].replace(/^./, m => m.toUpperCase()), affTxt(g.main, g.st[g.main]).split(' ')[0], o.cmp && (!c || c.st[g.main] !== g.st[g.main]) ? (c ? g.st[g.main] - c.st[g.main] : 1) : 0, c ? g.st[g.main] > c.st[g.main] : true); }
-  return `<div class="icard r${rk5(it)}"><div class="ih"><b>${g.name}</b><span>${RAR[rk5(it)]} ${g.type.toLowerCase()} ${it.u ? ' · +' + it.u : ''}</span>${lvBadge(it, o)}</div><div class="ib">${gIcon(it)}</div><div class="is">${rows.join('')}</div>${g.picks.map(a => `<p>${affTxt(a, g.st[a])}</p>`).join('')}${g.el ? `<p style="color:${ELEM[g.el][2]}">${ELEM[g.el][0]} · ${ELEM[g.el][1]}</p>` : ''}${g.gun && it.kc ? `<p class="kcn">${gunCall(it) ? `“${gunCall(it)}” · ` : ''}${fmt_(it.kc)} kills${gkT(it) < 5 ? ` · ${GKN[gkT(it)]} at ${fmt_(GK[gkT(it)])}` : ''}</p>` : ''}${g.gun && attNames(g.gun, g.att).length ? `<p class="at">${attNames(g.gun, g.att).join(' · ')}</p>` : ''}${g.fin ? `<p class="at"><i class="sw" style="background:linear-gradient(90deg,${css(g.fin.c[0])} 0 34%,${css(g.fin.c[3])} 34% 60%,${css(g.fin.c[1])} 60% 80%,${css(g.fin.c[2])} 80%)"></i>${g.fin.n}</p>` : ''}${g.leg || g.ex ? `<p class="lg">${g.legT}</p>` : ''}${g.ex ? `<p class="xq">${EXO[g.ex].q}</p>` : ''}${g.fx ? `<p class="efx" style="--e:${EFX[g.fx][4]}"><b>${EFX[g.fx][2]}</b>${EFX[g.fx][3]}</p>` : ''}${g.set ? `<p class="st2" style="--c:${g.set.c}">${g.set.n} set · ${setCount().get(g.set) || 0} worn</p>${o.cmp ? '' : `<p class="st3">2: ${g.set.a}<br>4: ${g.set.b}</p>`}` : ''}${g.gun && !S_live() ? `<p class="at">Mastery ${masLvl(g.gun)} of 5${masLvl(g.gun) < 5 ? ` · ${(prog.mas[g.gun] || 0).toLocaleString('en-GB')} of ${MAS[masLvl(g.gun)].toLocaleString('en-GB')} kills` : ''}</p>` : ''}${o.foot || ''}</div>`;
+  else if (!g.kit) { const c = cur && cur.i !== it.i ? gearOf(cur) : null; line(AFF[g.main][0].replace(/^./, m => m.toUpperCase()), affTxt(g.main, g.st[g.main]).split(' ')[0], o.cmp && (!c || c.st[g.main] !== g.st[g.main]) ? (c ? g.st[g.main] - c.st[g.main] : 1) : 0, c ? g.st[g.main] > c.st[g.main] : true); }
+  return `<div class="icard r${rk5(it)}"><div class="ih"><b>${g.name}</b><span>${isKit(it) ? clsOf(it.c).n + ' · ' : ''}${RAR[rk5(it)]} ${g.type.toLowerCase()} ${it.u ? ' · +' + it.u : ''}</span>${lvBadge(it, o)}</div><div class="ib">${gIcon(it)}</div>${rows.length ? `<div class="is">${rows.join('')}</div>` : ''}${g.kit && g.kit.d ? `<p class="ktx">${g.kit.d}</p>` : ''}${g.picks.map(a => `<p>${affTxt(a, g.st[a])}</p>`).join('')}${g.el ? `<p style="color:${ELEM[g.el][2]}">${ELEM[g.el][0]} · ${ELEM[g.el][1]}</p>` : ''}${g.gun && it.kc ? `<p class="kcn">${gunCall(it) ? `“${gunCall(it)}” · ` : ''}${fmt_(it.kc)} kills${gkT(it) < 5 ? ` · ${GKN[gkT(it)]} at ${fmt_(GK[gkT(it)])}` : ''}</p>` : ''}${g.gun && attNames(g.gun, g.att).length ? `<p class="at">${attNames(g.gun, g.att).join(' · ')}</p>` : ''}${g.fin ? `<p class="at"><i class="sw" style="background:linear-gradient(90deg,${css(g.fin.c[0])} 0 34%,${css(g.fin.c[3])} 34% 60%,${css(g.fin.c[1])} 60% 80%,${css(g.fin.c[2])} 80%)"></i>${g.fin.n}</p>` : ''}${g.leg || g.ex ? `<p class="lg">${g.legT}</p>` : ''}${g.ex ? `<p class="xq">${EXO[g.ex].q}</p>` : ''}${g.fx ? `<p class="efx" style="--e:${EFX[g.fx][4]}"><b>${EFX[g.fx][2]}</b>${EFX[g.fx][3]}</p>` : ''}${g.set ? `<p class="st2" style="--c:${g.set.c}">${g.set.n} set · ${setCount().get(g.set) || 0} worn</p>${o.cmp ? '' : `<p class="st3">2: ${g.set.a}<br>4: ${g.set.b}</p>`}` : ''}${g.gun && !S_live() ? `<p class="at">Mastery ${masLvl(g.gun)} of 5${masLvl(g.gun) < 5 ? ` · ${(prog.mas[g.gun] || 0).toLocaleString('en-GB')} of ${MAS[masLvl(g.gun)].toLocaleString('en-GB')} kills` : ''}</p>` : ''}${o.foot || ''}</div>`;
 }
 const fxDot = it => EFX[it.x] ? `<i class="fxd" style="--e:${EFX[it.x][4]}" title="${EFX[it.x][2]}"></i>` : '';
-const tile = (it, cls = '', extra = '') => `<button type="button" class="gt r${rk5(it)} ${cls}" data-i="${it.i || ''}" aria-label="${gearOf(it).name}, ${RAR[rk5(it)]}${it.fv ? ', favourite' : ''}">${gIcon(it)}${fxDot(it)}<span>${gearOf(it).name}</span>${extra}<i class="tl${it.fv ? ' f' : ''}">${it.fv ? '★ ' : ''}${glv(it)}</i></button>`;
+const tile = (it, cls = '', extra = '') => `<button type="button" class="gt r${rk5(it)} ${cls}" data-i="${it.i || ''}" aria-label="${gearOf(it).name}, ${RAR[rk5(it)]}${it.fv ? ', favourite' : ''}">${gIcon(it)}${fxDot(it)}<span>${gearOf(it).name}</span>${extra}<i class="tl${it.fv ? ' f' : ''}">${it.fv ? '★ ' : ''}${lvTx(it)}</i></button>`;
 let stSel = null, stMul = null, stArm = 0;   // stMul: the set of ticked items while picking several, null otherwise
 // sell or break down a pile at once; anything equipped is never in it
 function stashBulk(ids, how) {
@@ -7521,10 +7629,10 @@ const wallet = () => { for (const e of document.querySelectorAll('.wallet')) e.t
 function pay(n) { if (prog.cr < n) { SFX.deny(); for (const e of document.querySelectorAll('.wallet')) { e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); } return false; } bankAdd(-n); cnt('spend', n); wallet(); play('coin', { bus: 'ui', g: 0.5, rate: 0.8 }); return true; }
 const fx1 = v => v >= 10 ? Math.round(v) : v.toFixed(1);
 // the highest item for every slot that would raise it
-const bestItems = () => GSLOTS.map(sl => { const c = eqItem(sl), b = c && c.e ? null : prog.gear.it.filter(i => !i.e && gearOf(i).slot === sl).sort((x, y) => glv(y) - glv(x) || y.r - x.r)[0]; return b && b !== c && glv(b) > (c ? glv(c) : 0) ? b : null; }).filter(Boolean);
+const bestItems = () => GSLOTS.map(sl => { const c = eqItem(sl), b = c && c.e ? null : prog.gear.it.filter(i => !i.e && gearOf(i).slot === sl).sort((x, y) => glv(y) - glv(x) || y.r - x.r)[0]; return b && b !== c && glv(b) > (c ? glv(c) : 0) ? b : null; }).concat(KSLOTS.map(s => eqItem(s) ? null : prog.gear.it.filter(i => !i.e && i.c === prog.cls && gearOf(i).slot === s).sort((a, b) => b.r - a.r)[0])).filter(Boolean);
 function renderStash() {
   wallet(); const G = prog.gear, box = $('gPanel'), order = G.it.slice().sort((a, b) => isEq(b) - isEq(a) || (b.fv | 0) - (a.fv | 0) || glv(b) - glv(a) || b.r - a.r || a.k - b.k || b.i - a.i), sel = itemById(stSel) || order[0]; if (sel) stSel = sel.i;
-  const free = G.it.filter(i => !isEq(i) && !i.fv), junk = free.filter(i => i.r <= 1 && glv(i) <= (eqItem(gearOf(i).slot) ? glv(eqItem(gearOf(i).slot)) : 0)), sums = l => [CR(l.reduce((a, i) => a + gVal(i), 0)), matList(l.map(gScrap).reduce((a, q) => a.map((v, i) => v + q[i]), [0, 0, 0]))];
+  const free = G.it.filter(i => !isEq(i) && !i.fv), junk = free.filter(i => i.r <= 1 && (isKit(i) ? kitDup(i) : glv(i) <= (eqItem(gearOf(i).slot) ? glv(eqItem(gearOf(i).slot)) : 0))), sums = l => [CR(l.reduce((a, i) => a + gVal(i), 0)), matList(l.map(gScrap).reduce((a, q) => a.map((v, i) => v + q[i]), [0, 0, 0]))];
   if (stMul) for (const i of [...stMul]) if (!free.some(q => q.i === i)) stMul.delete(i);
   const pk = stMul ? free.filter(i => stMul.has(i.i)) : [], pr = pk.filter(i => i.r >= 3).length, ps = sums(pk), js = sums(junk), has = r => free.some(i => i.r === r);
   const bar = stMul ? `<span>${pk.length ? `${pk.length} selected` : 'Pick items'}</span><span class="qk">${RAR.map((n, r) => has(r) ? `<button class="ghost r${r}${free.every(i => i.r !== r || stMul.has(i.i)) ? ' on' : ''}" data-q="${r}" type="button">${n}</button>` : '').join('')}</span><button class="ghost" id="stPSell" type="button"${pk.length ? '' : ' disabled'}>${stArm === 1 ? `Sure? ${pr} epic or better` : `Sell · ${ps[0]}`}</button><button class="ghost" id="stPBrk" type="button"${pk.length ? '' : ' disabled'}>${stArm === 2 ? `Sure? ${pr} epic or better` : `Break down · ${ps[1] || 0}`}</button><button class="go" id="stPick" type="button">Done</button>`
@@ -7532,7 +7640,7 @@ function renderStash() {
   calcGear(); const upg = bestItems().length, sets = [...setCount()].filter(([, n]) => n >= 2);
   const glb = `<div class="glbar"><span class="big">Gear level <b>${Math.floor(PK.gl)}</b></span><span>Damage <b>×${fx1(lvDmg(eqItem('primary') ? glv(eqItem('primary')) : LV_NONE))}</b></span><span>Toughness <b>×${fx1(PK.tou)}</b></span><span>On par with wave <b>${Math.max(1, Math.round(PK.gl / 10))}</b></span>${upg ? `<button class="go" id="stBest" type="button">Equip highest · ${upg}</button>` : ''}${sets.length ? `<span class="glsets">${sets.map(([q, n]) => `<span><i style="--c:${q.c}">${q.n} ${Math.min(n, 4)}</i> · ${q.a}${n >= 4 ? ' · ' + q.b : ''}</span>`).join('')}</span>` : ''}</div>`;
   const c0 = CRATES[0], startr = (prog.freed ? '' : `<div class="starter"><img alt="" src="${crateSpr(c0.c)}"><div><b>${c0.n}</b>${c0.d}</div><button class="go" type="button" id="stFree">Open</button></div>`) + (giftDue() ? `<div class="starter">${gIcon(giftItem())}<div><b>${gearOf(giftItem()).name}</b>On the house. Its lightning jumps from one enemy to the next.</div><button class="go" type="button" id="stGift">Claim</button></div>` : '');
-  box.innerHTML = startr + glb + `<div class="eqrow">${GSLOTS.map(s => { const it = eqItem(s); return `<div class="eqs"><small>${SLOTN[s]}</small>${it ? tile(it, it.i === stSel ? 'sel' : '') : `<div class="gt none"><span>${s === 'sidearm' ? 'Issue pistol' : 'Empty'}</span></div>`}</div>`; }).join('')}</div>
+  box.innerHTML = startr + glb + `<div class="eqrow">${ASLOTS.map(s => { const it = eqItem(s); return `<div class="eqs"><small>${SLOTN[s]}</small>${it ? tile(it, it.i === stSel ? 'sel' : '') : `<div class="gt none"><span>${s === 'sidearm' ? 'Issue pistol' : 'Empty'}</span></div>`}</div>`; }).join('')}</div>
     <div class="stbar${stMul ? ' pick' : ''}">${bar}</div>
     <div class="stmain${stMul ? ' picking' : ''}"><div class="stgrid">${order.map(i => tile(i, (stMul ? (stMul.has(i.i) ? 'tick ' : isEq(i) || i.fv ? 'na ' : '') : i.i === stSel ? 'sel ' : '') + (i.nw ? 'nw' : ''), isEq(i) ? '<em>Equipped</em>' : '')).join('') || '<p class="stnone">Nothing here yet. Crates and the dead are the only ways to get more.</p>'}</div><div class="stside">${sel ? itemCard(sel, { cmp: !isEq(sel) }) + `<div class="stbtn">${isEq(sel) ? `<button class="ghost" id="stOff" type="button">Unequip</button>` : `<button class="go" id="stEq" type="button">Equip</button>`}<button class="ghost${sel.fv ? ' fav' : ''}" id="stFav" type="button" aria-pressed="${!!sel.fv}"><i>${sel.fv ? '★' : '☆'}</i> ${sel.fv ? 'Favourite' : 'Add to favourites'}</button><button class="ghost" id="stUp" type="button">Workbench</button>${isEq(sel) ? '' : sel.fv ? '<p class="fvn">Favourites can\'t be sold or broken down.</p>' : `<button class="ghost" id="stSell" type="button">Sell · ${CR(gVal(sel))}</button><button class="ghost" id="stBrk" type="button">Break down · ${matList(gScrap(sel))}</button>`}</div>` : ''}</div></div>`;
   { const a = $('stFree'), b = $('stGift'); if (a) a.addEventListener('click', () => openCrate(c0)); if (b) b.addEventListener('click', () => { giftTake(); renderStash(); }); }
@@ -7562,8 +7670,8 @@ function renderStash() {
 const gScrap = it => [[2, 5, 12, 22, 45][it.r] + (it.u || 0) * 3, [0, 0, 1, 3, 9][it.r], it.r === 4 ? 1 : 0], matList = a => a.map((n, i) => n ? matTxt(i, n) : '').join('');
 const fuel = it => prog.gear.it.filter(o => o !== it && !o.fv && !isEq(o) && gearOf(o).slot === gearOf(it).slot && glv(o) > glv(it)).sort((a, b) => glv(b) - glv(a) || a.r - b.r)[0];
 const FORGE = [
-  { id: 'temper', n: 'Temper', d: it => `Three levels and a better main stat, for good. ${it.u || 0} of 5 done.`, ok: it => (it.u || 0) < 5, cr: it => Math.round(gUpCost(it) * 0.4 / 100) * 100, m: it => [Math.round([4, 7, 12, 20, 34][it.r] * (1 + (it.u || 0) * 0.6)), it.r > 1 ? (it.u || 0) + 1 : 0, 0], go: it => { it.u = (it.u || 0) + 1; } },
-  { id: 'infuse', n: 'Infuse', d: it => { const f = fuel(it); return f ? `Feed it ${gearOf(f).name} (level ${glv(f)}). It takes that level; the other one is gone.` : 'Takes the level of something higher for the same slot. You have nothing higher to feed it.'; }, ok: it => !!fuel(it), cr: it => 2000 * (it.r + 1), m: it => [4 + it.r * 2, 0, 0], go: it => { const f = fuel(it); it.l = glv(f) - (it.u || 0) * 3; prog.gear.it.splice(prog.gear.it.indexOf(f), 1); } },
+  { id: 'temper', n: 'Temper', d: it => `${isKit(it) ? 'What it does gets stronger' : 'Three levels and a better main stat'}, for good. ${it.u || 0} of 5 done.`, ok: it => (it.u || 0) < 5, cr: it => Math.round(gUpCost(it) * 0.4 / 100) * 100, m: it => [Math.round([4, 7, 12, 20, 34][it.r] * (1 + (it.u || 0) * 0.6)), it.r > 1 ? (it.u || 0) + 1 : 0, 0], go: it => { it.u = (it.u || 0) + 1; } },
+  { id: 'infuse', n: 'Infuse', d: it => { const f = fuel(it); return f ? `Feed it ${gearOf(f).name} (level ${glv(f)}). It takes that level; the other one is gone.` : 'Takes the level of something higher for the same slot. You have nothing higher to feed it.'; }, ok: it => !isKit(it) && !!fuel(it), cr: it => 2000 * (it.r + 1), m: it => [4 + it.r * 2, 0, 0], go: it => { const f = fuel(it); it.l = glv(f) - (it.u || 0) * 3; prog.gear.it.splice(prog.gear.it.indexOf(f), 1); } },
   { id: 'reroll', n: 'Re-roll stats', d: () => 'Throw its stats back in the pot, element included. An effect stays.', ok: it => it.r > 0, cr: it => 3000 * (it.r + 1), m: it => [6 + it.r * 4, 1 + it.r, 0], go: it => { const L = gearOf(it).leg; for (let i = 0; i < 40; i++) { it.s = rs(); if (it.r < 4 || !L || gearOf(it).leg === L) break; } } },
   { id: 'refit', n: 'Refit attachments', d: () => 'Strip it and bolt on whatever comes to hand.', ok: it => !it.k, cr: it => 2000 * (it.r + 1), m: it => [8 + it.r * 3, 1, 0], go: it => { const o = JSON.stringify(gearOf(it).att); for (let i = 0; i < 30; i++) { it.a = rs(); if (JSON.stringify(gearOf(it).att) !== o) break; } } },
   { id: 'paint', n: 'Repaint', d: () => 'A new random skin.', ok: it => !it.k, cr: () => 2500, m: () => [6, 0, 0], go: it => { for (let i = 0; i < 60; i++) { it.f = rs(); if (gearOf(it).fin) break; } } },
@@ -7576,8 +7684,8 @@ function openBench(it) { bench = it; const g = gearOf(it); detailOpen = true; $(
 function renderBench(done) {
   const it = bench, g = gearOf(it); pvSel = g.gun ? { slot: g.slot, id: g.gun, att: g.att, fin: g.fin } : { slot: g.slot, id: 'none', att: {}, fin: null }; wallet();
   $('pvCls').textContent = `${RAR[rk5(it)]} ${g.type.toLowerCase()}`; $('pvName').textContent = g.name; $('pvName').style.color = g.col;
-  const ic = $('benchIc'); ic.hidden = !!g.gun; if (!g.gun) ic.src = gSprite(KINDS[it.k], rk5(it)).url; const st = document.querySelector('.gsstage'); st.style.setProperty('--rc', g.col); if (done) { st.classList.remove('forged'); void st.offsetWidth; st.classList.add('forged'); }
-  $('gsOpts').innerHTML = itemCard(it, {}) ; const b = $('benchAct'); b.innerHTML = FORGE.filter(f => rmT('work') >= ({ refit: 2, paint: 2, reroll: 2, ascend: 3, over: 4 }[f.id] || 1) && !(f.id === 'ascend' && it.e)).filter(f => f.id === 'temper' || f.id === 'infuse' || f.id === 'ascend' || f.ok(it)).map(f => { const ok = f.ok(it), m = f.m(it), can = ok && prog.cr >= f.cr(it) && m.every((n, i) => (prog.mat[i] || 0) >= n); return `<button type="button" class="fg${can ? ' can' : ''}" data-f="${f.id}"${ok ? '' : ' disabled'}><b>${f.n}</b><span>${f.d(it)}</span><em>${ok ? (f.cr(it) ? CR(f.cr(it)) : 'Free') + m.map((n, i) => n ? `<u class="${(prog.mat[i] || 0) < n ? 'no' : ''}">${matTxt(i, n)}</u>` : '').join('') : f.id === 'infuse' ? '' : 'Done'}</em></button>`; }).join('');
+  const ic = $('benchIc'); ic.hidden = !!g.gun; if (!g.gun) ic.src = gSprite(sprKey(it), rk5(it)).url; const st = document.querySelector('.gsstage'); st.style.setProperty('--rc', g.col); if (done) { st.classList.remove('forged'); void st.offsetWidth; st.classList.add('forged'); }
+  $('gsOpts').innerHTML = itemCard(it, {}) ; const b = $('benchAct'); b.innerHTML = FORGE.filter(f => rmT('work') >= ({ refit: 2, paint: 2, reroll: 2, ascend: 3, over: 4 }[f.id] || 1) && !(f.id === 'ascend' && it.e)).filter(f => f.id === 'temper' || f.id === 'infuse' && !isKit(it) || f.id === 'ascend' || f.ok(it)).map(f => { const ok = f.ok(it), m = f.m(it), can = ok && prog.cr >= f.cr(it) && m.every((n, i) => (prog.mat[i] || 0) >= n); return `<button type="button" class="fg${can ? ' can' : ''}" data-f="${f.id}"${ok ? '' : ' disabled'}><b>${f.n}</b><span>${f.d(it)}</span><em>${ok ? (f.cr(it) ? CR(f.cr(it)) : 'Free') + m.map((n, i) => n ? `<u class="${(prog.mat[i] || 0) < n ? 'no' : ''}">${matTxt(i, n)}</u>` : '').join('') : f.id === 'infuse' ? '' : 'Done'}</em></button>`; }).join('');
   for (const e of b.querySelectorAll('.fg')) e.addEventListener('click', () => {
     const f = FORGE.find(q => q.id === e.dataset.f), m = f.m(it); if (!f.ok(it)) return; if (m.some((n, i) => (prog.mat[i] || 0) < n)) { SFX.deny(); toast_('Not enough materials. Break down gear you don\'t need, or bring more home.'); return; } if (f.cr(it) && !pay(f.cr(it))) { toast_('Not enough credits.'); return; }
     m.forEach((n, i) => prog.mat[i] -= n); cnt('bench'); f.go(it); saveProg(); play(f.id === 'ascend' ? 'loot.rare' : 'objective', { bus: 'ui', g: 0.8 }); play('vk9.seat', { bus: 'ui', g: 0.6 }); if (isEq(it)) applyLoadout(); renderBench(true);
@@ -7591,7 +7699,7 @@ const CRATES = [
   { id: 'black', n: 'Black crate', p: 400000, c: '#f59a2c', d: 'No markings. It hums when nobody is looking at it.', w: [[22, 60, 16.9, 1, 0.1], [22, 60, 16.9, 1, 0.1], [0, 0, 96, 3.6, 0.4]], m: [40, 7, 0.2], add: 1.5 }
 ];
 const crateSpr = c => { const k = 'crate' + c; if (gTex[k]) return gTex[k]; const cv = document.createElement('canvas'); cv.width = 34; cv.height = 26; const g = cv.getContext('2d'), R = (q, x, y, w, h) => { g.fillStyle = q; g.fillRect(x, y, w, h); }; R('#0b0a12', 1, 3, 32, 22); R('#0b0a12', 3, 1, 28, 3); R('#3c4456', 2, 4, 30, 20); R('#6d7a8c', 4, 2, 26, 2); R('#525d70', 2, 4, 30, 6); R('#2c3140', 2, 11, 30, 13); R('#0b0a12', 2, 10, 30, 1); R(c, 5, 5, 3, 18); R(c, 26, 5, 3, 18); R('#0b0a12', 13, 7, 8, 9); R(c, 14, 8, 6, 7); R('#f4f0e2', 16, 10, 2, 3); R('#1f222e', 2, 23, 30, 1); return gTex[k] = cv.toDataURL(); };
-const shopItems = () => { const R = mulb(prog.gear.shop | 0), W = ODDS.shop; return [0, 1, 2, 3].map(j => { let x = R() * 100, r = 1; for (; r < 4; r++) { x -= W[r]; if (x < 0) break; } const k = R() < 0.5 ? 0 : 1 + (R() * 6 | 0), it = { k, b: R() * 3 | 0, r, l: Math.max(LV0, (prog.gear.slv || LV0) - 2 + r * 2), s: 1 + (R() * 2e9 | 0), a: 1 + (R() * 2e9 | 0), f: 1 + (R() * 2e9 | 0), u: 0 }; return { it, p: gVal(it) * 5, gone: (prog.gear.sold || []).includes(j), j }; }); };
+const shopItems = () => { const R = mulb(prog.gear.shop | 0), W = ODDS.shop; return [0, 1, 2, 3].map(j => { let x = R() * 100, r = 1; for (; r < 4; r++) { x -= W[r]; if (x < 0) break; } const k = R() < 0.5 ? 0 : ROLLK[R() * 6 | 0], it = { ...(k > 6 ? { c: 'van' } : {}), z: 1, k, b: R() * (k > 6 ? 8 : 3) | 0, r, l: Math.max(LV0, (prog.gear.slv || LV0) - 2 + r * 2), s: 1 + (R() * 2e9 | 0), a: 1 + (R() * 2e9 | 0), f: 1 + (R() * 2e9 | 0), u: 0 }; return { it, p: gVal(it) * 5, gone: (prog.gear.sold || []).includes(j), j }; }); };
 function newShop() { prog.gear.shop = Math.random() * 1e9 | 0; prog.gear.sold = []; prog.gear.slv = Math.round(bestLvl()); }
 let mkSel = null;
 // everybody's first special gun: an uncommon Arc SMG, free once you reach level 2. The seed is the first that comes out as Arc
@@ -8140,20 +8248,20 @@ function hud() {
   updateParty();
   if (!$('score').hidden && (scoreT = (scoreT || 0) + 1) % 15 === 0) renderScore();
   arcFill(ui.aSh, Math.min(1, P.shield / P.shMax)); arcFill(ui.aHp, Math.max(0, P.hp) / P.hpMax); arcFill(ui.aHpLag, Math.max(0, P.lagHp) / P.hpMax);
-  for (const [el, id] of [[ui.ab2, 's1']]) if (el.classList.contains('locked') === hasT(id)) {
-    el.classList.toggle('locked', !hasT(id));
-    el.querySelector('svg').innerHTML = hasT(id) ? (id === 's1' ? '<path d="M3 18 A9 9 0 0 1 21 18 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 18 A5 5 0 0 1 17 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>' : '<path d="M13 2 L5 13 H11 L9 22 L19 9 H13 Z" fill="currentColor"/>') : '<rect x="6" y="11" width="12" height="9" rx="1.5" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2"/>';
+  for (const [el, id] of [[ui.ab2, 's1']]) if (el.classList.contains('locked') === hasDome()) {
+    el.classList.toggle('locked', !hasDome());
+    el.querySelector('svg').innerHTML = hasDome() ? (id === 's1' ? '<path d="M3 18 A9 9 0 0 1 21 18 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 18 A5 5 0 0 1 17 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>' : '<path d="M13 2 L5 13 H11 L9 22 L19 9 H13 Z" fill="currentColor"/>') : '<rect x="6" y="11" width="12" height="9" rx="1.5" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2"/>';
     if (!el.querySelector('.cd')) el.insertAdjacentHTML('afterbegin', '<i class="cd"></i><b class="t"></b>');
-    if (id === 's1') ui.tPulse.hidden = !hasT('s1') || !isTouch;
+    if (id === 's1') ui.tPulse.hidden = !hasDome() || !isTouch;
   }
-  for (const [el, cd, max] of [[ui.ab1, P.nadeCd, P.nadeMax || NADE_CD], ...(hasT('s1') ? [[ui.ab2, P.bubCd || 0, P.bubMax || BUB_CD]] : []), [ui.ab3, P.visT > 0 ? 0 : P.visCd || 0, P.visMax || VIS_CD]]) {
+  for (const [el, cd, max] of [[ui.ab1, nadeUp(), P.nadeMax || NADE_CD], ...(hasDome() ? [[ui.ab2, P.bubCd || 0, P.bubMax || BUB_CD]] : []), [ui.ab3, P.visT > 0 || ultUp() ? 0 : 1 - ultP(), 1]]) {
     el.classList.toggle('ready', cd <= 0 && !P.dead);
     el.style.setProperty('--p', (cd / max).toFixed(3));
-    const t = el.querySelector('.t'), txt = cd > 0 ? String(Math.ceil(cd)) : '';
+    const t = el.querySelector('.t'), txt = cd > 0 ? el === ui.ab3 ? Math.floor(ultP() * 100) + '%' : String(Math.ceil(cd)) : '';
     if (t.textContent !== txt) t.textContent = txt;
   }
-  if (isTouch) for (const [id, cd, label] of [['tUlt', P.visT > 0 ? 0 : P.visCd || 0, 'ULT'], ['tPulse', P.bubCd || 0, 'DOME']]) {
-    const b = $(id); if (!b) continue; const txt = cd > 0 ? String(Math.ceil(cd)) : label;
+  if (isTouch) for (const [id, cd, label] of [['tUlt', P.visT > 0 || ultUp() ? 0 : 1 - ultP(), 'ULT'], ['tPulse', P.bubCd || 0, 'DOME']]) {
+    const b = $(id); if (!b) continue; const txt = cd > 0 ? id === 'tUlt' ? Math.floor(ultP() * 100) + '%' : String(Math.ceil(cd)) : label;
     if (b.textContent !== txt) b.textContent = txt; b.classList.toggle('cool', cd > 0); b.classList.toggle('ready', cd <= 0);
   }
   renderObjHud(); renderInterHud(); renderMissionHud(); updateAltWidget(false);
@@ -8210,7 +8318,7 @@ function hud() {
     ui.ammo.classList.toggle('low', !venting && P.mag <= Math.ceil(GS.mag * 0.2));
     ui.ammoRes.textContent = P.reserve;
     ui.mAmmo.innerHTML = venting ? 'LOAD' : `${P.mag} <small>/ ${P.reserve}</small>`;
-    $('tNade').classList.toggle('cool', P.nadeCd > 0); $('tNade').textContent = P.nadeCd > 0 ? Math.ceil(P.nadeCd) : 'NADE';
+    { const c = nadeUp(); $('tNade').classList.toggle('cool', c > 0); $('tNade').textContent = c > 0 ? Math.ceil(c) : 'NADE'; }
   }
   ui.vig.style.opacity = Math.max(P.hurt, P.hp < 30 ? 0.35 + Math.sin(S.t * 6) * 0.1 : 0);
   ui.lowsh.style.opacity = Math.max(0, P.shFlash || 0).toFixed(3);
@@ -8761,7 +8869,7 @@ function tInfoBox() {
   if (!n || n.id === '0') { box.innerHTML = prog.tree.nw ? '<b>The tree has changed</b><p>Your old talents have been handed back as points, and every level you have gained is worth one more. Spend them as you like.</p>' : isTouch ? '<p>Drag to look around, pinch to zoom. Tap a node to read it.</p>' : '<p>Drag to look around, scroll to zoom. Click a node to read it, double-click to take it.</p>'; return; }
   const A = TARM[n.arm], got = hasT(n.id), way = got ? [] : tPath(n.id), pts = tPoints(), drop = got && tJoined(TS, n.id).size === TS.size - 1, c = n.t === 'sock' && prog.cores.find(q => q.i === prog.tree.s[n.id]);
   box.innerHTML = `<b style="color:${c ? CORES[c.k].c : A ? A.c : 'var(--bone)'}">${c ? CORES[c.k].n : n.n}</b><small>${n.t === 'key' ? 'Keystone · ' : ''}${A ? A.n : n.t === 'sock' ? 'Socket' : 'Shared'}</small>${c ? `<p>${CORES[c.k].up(coreX(c))}.</p><p class="tdn">${CORES[c.k].dn}.</p>` : (n.d ? `<p>${n.d}</p>` : '') + (n.dn ? `<p class="tdn">${n.dn}</p>` : '')}`
-    + (n.arm === 4 && n.t !== 'small' && n.id !== 's1' && !hasT('s1') ? '<p class="hint">Does nothing until you also have Bubble Shield.</p>' : '')
+    + (n.arm === 4 && n.t !== 'small' && n.id !== 's1' && !hasDome() ? '<p class="hint">Does nothing until you have Bubble Shield, or a dome core.</p>' : '')
     + (got ? (n.t === 'sock' && !c ? `<p class="hint">${prog.cores.length ? 'Choose a core from your collection.' : 'You have no cores yet.'}</p>` : '') + `<div class="tb2">${c ? '<button type="button" class="ghost" data-t="out">Take the core out</button>' : ''}${drop ? '<button type="button" class="ghost" data-t="drop">Take the point back</button>' : '<small>Other nodes hang on this one</small>'}</div>`
       : !tOpen(n.id) || !way.length ? `<p class="hint">Taught at training deck tier ${romT(tNeed(n.id))}.</p>${hub.on ? '<button type="button" class="ghost" data-t="ship">Upgrade the ship</button>' : ''}` : way.length <= pts ? `<button type="button" class="go" data-t="take">${way.length > 1 ? `Take · ${way.length} points` : 'Take · 1 point'}</button>` : `<small>${pts ? `${way.length} points away, you have ${pts}` : `${way.length} ${way.length === 1 ? 'point' : 'points'} away`}</small>`);
   for (const b of box.querySelectorAll('[data-t]')) b.addEventListener('click', () => ({ ship: () => openShip('class'), take: () => tTake(n.id), drop: () => tDrop(n.id), out: () => coreOut(n.id) })[b.dataset.t]());
@@ -8786,7 +8894,8 @@ function tSum() {
   for (const b of $('tSide').querySelectorAll('[data-c]')) b.addEventListener('click', () => { const c = prog.cores.find(q => q.i === +b.dataset.c); if (c) coreIn(c); });
   for (const b of $('tSide').querySelectorAll('[data-x]')) b.addEventListener('click', () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sure? It is gone for good'; return; } prog.cores = prog.cores.filter(q => q.i !== +b.dataset.x); addMat(1, 3); wallet(); tDone(SFX.tick); });
 }
-function renderTalents() { if (!$('talents')) return; if (!tv.E) tBuild(); tv.hov = null; tFit(); tSum(); tPaint(); if (!$('cPanel').hidden) for (const c of prog.cores) delete c.nw; }
+$('tCls').addEventListener('click', () => { SFX.tick(); clsPaint($('clsSheet').hidden); });
+function renderTalents() { if (!$('talents')) return; clsPaint(false); if (!tv.E) tBuild(); tv.hov = null; tFit(); tSum(); tPaint(); if (!$('cPanel').hidden) for (const c of prog.cores) delete c.nw; }
 {
   const w = $('tWrap'), at = e => { const g = e.target.closest && e.target.closest('.tk'); return g && g.dataset.n !== '0' ? g.dataset.n : null; };
   w.addEventListener('pointerdown', e => { if (e.target.closest('#tInfo, .tzm')) return; tv.pt.set(e.pointerId, [e.clientX, e.clientY]); if (tv.pt.size === 1) { tv.mv = 0; tv.dn = at(e); } else tv.mv = 99; try { w.setPointerCapture(e.pointerId); } catch (_) {} });
@@ -8818,7 +8927,7 @@ async function api(path, method = 'GET', body) {
   if (!r.ok) { if (r.status === 401 && auth && path === '/profile') { auth = null; try { localStorage.removeItem('vp-auth'); } catch (e) {} } throw new Error(j.error || 'Server unavailable'); }
   return j;
 }
-const progScore = p => p && p.prog ? ((p.prog.pr | 0) * 100 + (p.prog.level || 1)) * 1e7 + (p.prog.xp || 0) : 0;
+const progScore = p => p && p.prog ? [p.prog, ...Object.entries(p.prog.cl || {}).filter(([k]) => k !== p.prog.cls).map(q => q[1])].reduce((a, q) => a + ((q.pr | 0) * 100 + (q.level || 1)) * 1e7 + (q.xp || 0), 0) : 0;
 function adoptProfile(p) {
   if (!p) return;
   if (p.prog) { prog = Object.assign({ level: 1, xp: 0 }, p.prog); profInit(); }
@@ -9248,6 +9357,7 @@ function onNet(m) {
     }
     case 's': if (!NET.host && S && S.running) applySnapshot(m); break;
     case 'b': if (S && S.running) { spawnBolt(m.o[0], m.o[1], m.o[2], m.v[0], m.v[1], m.v[2], !!m.g); const d = { x: m.o[0], y: m.o[1], z: m.o[2] }; m.g ? SFX.heavyShot(d) : SFX.enemyShot(d); } break;
+    case 'uc': if (m.to === NET.id && S && S.running) ultAdd(Math.min(60, +m.v || 0)); break;
     case 'rev': if (m.to === NET.id && S && S.running) reviveMe(m.n); break;
     case 'revp': if (m.to === NET.id && S && S.running && S.p.downed) { S.p.revBy = 0.5; S.p.revProg = +m.p || 0; } break;
     case 'hit':
@@ -11390,7 +11500,7 @@ function renderSeason(jump) {
   on('snBuy', () => { if (prog.cr >= SN_PRICE && !snv.sure) { snv.sure = 1; renderSeason(); return; } snv.sure = 0; if (!pay(SN_PRICE)) return; q.g = 1; saveProg(); SFX.level(); play('cash.big', { bus: 'ui', g: 0.8 }); toast_('Partner lane open, all the way back to tier 1.'); renderSeason(); });
 }
 // earned finishes: ten from prestige, and whatever the seasons gave you
-const finL = () => { const L = []; for (let i = 1; i <= Math.min(PFINS.length, prog.pr | 0); i++) L.push(i); SFINS.forEach((_, i) => { if (prog.own.includes('fin:' + (i + 1))) L.push(101 + i); }); return L; };
+const finL = () => { const L = []; for (let i = 1; i <= Math.min(PFINS.length, prAll()); i++) L.push(i); SFINS.forEach((_, i) => { if (prog.own.includes('fin:' + (i + 1))) L.push(101 + i); }); return L; };
 function lookRows() {   // tracer colours and titles, on the suit page
   const row = (key, L, sw) => [['std', key === 'trace' ? ['Standard', 0xfff0b0] : 'None'], ...Object.entries(L).filter(([id]) => prog.own.includes(key + ':' + id))].map(([id, q]) => `<button type="button" class="sty${(loadout[key] || 'std') === id ? ' on' : ''}" data-k="${key}" data-v="${id}">${sw(q)}<b>${Array.isArray(q) ? q[0] : q}</b><small>${(loadout[key] || 'std') === id ? 'In use' : 'Owned'}</small></button>`).join('');
   const d = document.createElement('div'); d.innerHTML = `<div class="stbar"><span>Tracer rounds · the colour of your shots</span></div><div class="styg">${row('trace', TRC, q => `<i style="background:linear-gradient(90deg,transparent,${css(q[1])})"></i>`)}</div><div class="stbar"><span>Title · shown under your name</span></div><div class="styg">${row('title', TITLES, () => '')}</div>`;
@@ -11404,7 +11514,7 @@ function hubKiosk(mat, lit) {
 // ================= your character =================
 // You in the middle, what you wear on either side. Opens on the deck and in the middle of a job; alone the game waits, with a squad it doesn't
 const chr = { M: null, key: '', yaw: 0.35, t: 0, slot: null, hov: null, built: false, drag: null, shut: 0 }, chrScene = new T.Scene(), chrCam = new T.PerspectiveCamera(30, 1, 0.05, 60);
-const chrOn = () => !$('chr').hidden, CHL_ = ['primary', 'sidearm', 'shield', 'module'], CHR_ = ['helmet', 'gloves', 'armour', 'boots'];
+const chrOn = () => !$('chr').hidden, CHL_ = ['primary', 'sidearm', 'shield', 'module'], CHR_ = ['armour', 'boots', 'kita', 'kitb'];
 function chrBuild() {
   if (chr.built) return; chr.built = true; chrScene.background = new T.Color(0x0a0c16);
   const bg = pxTex(480, 288, g => { const R_ = duneRng(12), d = g.createRadialGradient(240, 130, 10, 240, 144, 270); d.addColorStop(0, '#39405a'); d.addColorStop(0.3, '#232838'); d.addColorStop(0.65, '#141722'); d.addColorStop(1, '#0a0b12'); g.fillStyle = d; g.fillRect(0, 0, 480, 288); for (let i = 0; i < 150; i++) { g.fillStyle = ['rgba(255,255,255,.5)', 'rgba(150,190,255,.45)', 'rgba(255,200,140,.4)'][i % 3]; g.fillRect(R_() * 480 | 0, R_() * 288 | 0, 1, 1); } g.fillStyle = 'rgba(190,205,240,.07)'; for (const x of [64, 144, 336, 416]) g.fillRect(x, 0, 2, 288); g.fillRect(0, 214, 480, 2); });
@@ -11425,10 +11535,10 @@ function chrOpen() {
 function chrClose(to) {
   if (!chrOn()) return; $('chr').hidden = true; chr.shut = performance.now(); if (chr.live) { if (to === 'dead') { paused = false; return; } $('hud').hidden = false; resume(); lastHud = ''; } else if (hub.on && !to) hubBack();
 }
-const chrCell = (sl, cls) => { const it = eqItem(sl), n = prog.gear.it.filter(i => gearOf(i).slot === sl && !(it && i === it) && glv(i) > (it ? glv(it) : LV_NONE)).length; return `<button type="button" class="ch1 ${it ? 'r' + rk5(it) : 'none'} ${chr.slot === sl ? 'on' : ''}" data-s="${sl}" aria-label="${SLOTN[sl]}${it ? ', ' + gearOf(it).name : ', empty'}"><small>${SLOTN[sl]}</small><span class="ic">${it ? gIcon(it) : ''}</span>${it ? `<u>${glv(it)}</u>` : ''}${n ? '<i class="up"></i>' : ''}</button>`; };
+const chrCell = (sl, cls) => { const it = eqItem(sl), n = prog.gear.it.filter(i => gearOf(i).slot === sl && !(it && i === it) && (isKit(i) ? !it && i.c === prog.cls : glv(i) > (it ? glv(it) : LV_NONE))).length; return `<button type="button" class="ch1 ${it ? 'r' + rk5(it) : 'none'} ${chr.slot === sl ? 'on' : ''}" data-s="${sl}" aria-label="${SLOTN[sl]}${it ? ', ' + gearOf(it).name : ', empty'}"><small>${SLOTN[sl]}</small><span class="ic">${it ? gIcon(it) : ''}</span>${it && !isKit(it) ? `<u>${glv(it)}</u>` : ''}${n ? '<i class="up"></i>' : ''}</button>`; };
 function chrDraw() {
   calcGear(); const st = (l, v) => `<div><span>${l}</span><b>${v}</b></div>`, gun = eqItem('primary') || eqItem('sidearm'), ex = PK.exI;
-  $('chrHead').innerHTML = `<div class="nm">${badgeSVG(prog.level, 52, prog.pr)}<div><b></b><small>${myTitle() ? TITLES[myTitle()] + ' · ' : ''}${prT()}Level ${prog.level}</small></div></div><div class="pw"><small>Gear level</small><b>${Math.floor(PK.gl)}</b></div>`; $('chrHead').querySelector('.nm b').textContent = callsign;
+  $('chrHead').innerHTML = `<div class="nm">${badgeSVG(prog.level, 52, prog.pr)}<div><b></b><small>${myTitle() ? TITLES[myTitle()] + ' · ' : ''}${prT()}${clsNow().n} · Level ${prog.level}</small></div></div><div class="pw"><small>Gear level</small><b>${Math.floor(PK.gl)}</b></div>`; $('chrHead').querySelector('.nm b').textContent = callsign;
   $('chrL').innerHTML = CHL_.map(s => chrCell(s)).join(''); $('chrR').innerHTML = CHR_.map(s => chrCell(s)).join('');
   $('chrS').innerHTML = st('Health', Math.round(Math.max(20, 100 + (PK.hp || 0)))) + st('Shield', Math.round((100 + (PK.sh || 0)) * PK.m.sh)) + st('Damage', '×' + fx1(lvDmg(gun ? glv(gun) : LV_NONE))) + st('Toughness', '×' + fx1(PK.tou)) + st('Speed', `${Math.round((1 + (PK.mv || 0)) * 100)}%`) + (ex ? `<p><b>${gearOf(ex).name}</b>${EXO[ex.e].d}</p>` : '');
   const up = bestItems().filter(i => !(chr.live && chrSeal(i))).length; $('chrB').innerHTML = `${up ? `<button class="go" type="button" data-b="best">Equip highest · ${up}</button>` : ''}${chr.live ? '' : '<button class="ghost" type="button" data-b="g">Stash</button><button class="ghost" type="button" data-b="x">Exotics</button>'}<button class="ghost" type="button" data-b="shut">${isTouch ? 'Close' : 'Close · I'}</button>`;
@@ -11439,8 +11549,8 @@ function chrDraw() {
 const chrSeal = it => sealed(it) && S && S.loot && S.loot.includes(it);   // found on this job and not identified yet
 function chrFly(s, tap, redo) {
   if (chr.slot === s && !redo && !tap) return; chr.slot = s; for (const b of $('chr').querySelectorAll('.ch1')) b.classList.toggle('on', b.dataset.s === s);
-  const cur = eqItem(s), L = prog.gear.it.filter(i => gearOf(i).slot === s).sort((a, b) => (b === cur) - (a === cur) || glv(b) - glv(a) || rk5(b) - rk5(a)), F = $('chrF'), left = CHL_.includes(s); F.hidden = false; F.className = left ? 'lf' : 'rt';
-  F.innerHTML = `<div class="fh"><b>${SLOTN[s]}</b><small>${L.length ? `${L.length} in your stash` : 'Nothing for this slot yet'}</small></div><div class="fg_">${L.map(i => { const lock = chr.live && chrSeal(i); return `<button type="button" class="ch2 r${rk5(i)} ${i === cur ? 'eq' : ''} ${lock ? 'lk' : ''}" data-i="${i.i}" aria-label="${lock ? sealName(i) + ', unidentified' : gearOf(i).name + ', level ' + glv(i)}${i === cur ? ', equipped' : ''}">${lock ? sealIcon(i) : gIcon(i)}${fxDot(i)}<u>${lock ? '?' : glv(i)}</u></button>`; }).join('')}</div>`;
+  const cur = eqItem(s), L = prog.gear.it.filter(i => gearOf(i).slot === s && (!isKit(i) || i.c === prog.cls)).sort((a, b) => (b === cur) - (a === cur) || glv(b) - glv(a) || rk5(b) - rk5(a)), F = $('chrF'), left = CHL_.includes(s); F.hidden = false; F.className = left ? 'lf' : 'rt';
+  F.innerHTML = `<div class="fh"><b>${SLOTN[s]}</b><small>${L.length ? `${L.length} in your stash` : 'Nothing for this slot yet'}</small></div><div class="fg_">${L.map(i => { const lock = chr.live && chrSeal(i); return `<button type="button" class="ch2 r${rk5(i)} ${i === cur ? 'eq' : ''} ${lock ? 'lk' : ''}" data-i="${i.i}" aria-label="${lock ? sealName(i) + ', unidentified' : gearOf(i).name + (isKit(i) ? '' : ', level ' + glv(i))}${i === cur ? ', equipped' : ''}">${lock ? sealIcon(i) : gIcon(i)}${fxDot(i)}<u>${lock ? '?' : lvTx(i)}</u></button>`; }).join('')}</div>`;
   chrTip(cur); for (const b of F.querySelectorAll('.ch2')) { const it = itemById(+b.dataset.i), show = () => { if (chr.hov !== it) chrTip(it); }; b.addEventListener('pointerenter', show); b.addEventListener('focus', show); b.addEventListener('click', () => { if (isTouch && chr.hov !== it) { chrTip(it); return; } if (chr.live && chrSeal(it)) { SFX.deny(); toast_('That gets identified when you are back on the ship.'); return; } if (it === eqItem(s)) return; chrWear(it); play('vk9.seat', { bus: 'foley', g: 0.6 }); SFX.tick(); chrModel(); chrDraw(); const n = $('chrF').querySelector(`[data-i="${it.i}"]`); if (n) n.focus({ preventScroll: true }); }); }
 }
 function chrTip(it) { chr.hov = it; const e = $('chrT'); e.className = CHL_.includes(chr.slot) ? 'lf' : 'rt'; e.hidden = !it; if (it) e.innerHTML = chr.live && chrSeal(it) ? sealCard(it) : itemCard(it, { cmp: !isEq(it) }) + (isEq(it) ? '<p class="cht">Equipped</p>' : `<p class="cht">${isTouch ? 'Tap again to equip' : 'Click to equip'}</p>`); }
@@ -11494,7 +11604,7 @@ function hubLaunch() {
 // ---- the pages in the corner
 function hubPanel() {
   const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), course().k, THRN(), dw().D.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
-  $('hhMe').innerHTML = `<span>${badgeSVG(prog.level, 44, prog.pr)}</span><div><b></b><small>${prT()}Level ${prog.level} · ${rk.title}</small><small>Gear level <u>${Math.floor(PK.gl || 0)}</u> · <i>${CR(prog.cr)}</i></small></div>`; $('hhMe').querySelector('b').textContent = callsign;
+  $('hhMe').innerHTML = `<span>${badgeSVG(prog.level, 44, prog.pr)}</span><div><b></b><small>${prT()}${clsNow().n} · Level ${prog.level}</small><small>Gear level <u>${Math.floor(PK.gl || 0)}</u> · <i>${CR(prog.cr)}</i></small></div>`; $('hhMe').querySelector('b').textContent = callsign;
   $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${course().m.n}</span>${course().m.hot ? '<span class="ha">High alert</span>' : ''}<span>${THRN()} · starts at level ${startLv(course())}</span>${depOf(course().t, course().m.hot) ? `<span>Deposit ${CR(depOf(course().t, course().m.hot))}</span>` : ''}${rmT('board') ? '<small>Dailies</small>' : ''}${(rmT('board') ? dw().D : []).map(c => `<div><span>${c.t}</span><em>${c.done ? 'Done' : fmt_(c.v) + ' / ' + fmt_(c.n)}</em></div>`).join('')}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
 }
 function hubToast(a, b, f, g) { const e = $('hhAsk'); e.innerHTML = `<b></b><div><button class="go" type="button">${b}${isTouch ? '' : ' · Y'}</button><button class="ghost" type="button">No${isTouch ? '' : ' · N'}</button></div>`; e.querySelector('b').textContent = a; e.hidden = false; hub.ask = [f, g]; const [y, n] = e.querySelectorAll('button'); y.onclick = () => hubAnswer(1); n.onclick = () => hubAnswer(0); clearTimeout(hub.askT); hub.askT = setTimeout(() => hubAnswer(0), 20000); play('objective', { bus: 'ui', g: 0.6 }); }
