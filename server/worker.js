@@ -20,6 +20,7 @@ export class Room {
     const path0 = new URL(request.url).pathname;
     if (path0 === '/api/rooms' || path0 === '/lobby/report') return this.lobby(request, path0);
     if (path0 === '/api/front') return this.front();
+    if (path0 === '/api/war') return this.warPost(request);
     if (path0.startsWith('/api/')) return this.api(request);
     if (request.headers.get('Upgrade') !== 'websocket') {
       return new Response('Expected a WebSocket upgrade', { status: 426 });
@@ -162,7 +163,31 @@ export class Room {
     for (const w of WORLDS) for (let s = 0; s < 5; s++) { const m = (F[w] = F[w] || [])[s]; if (!m || m.e <= now) jobs.push([w, s]); }
     for (let i = jobs.length - 1; i > 0; i--) { const j = R(i + 1); [jobs[i], jobs[j]] = [jobs[j], jobs[i]]; }
     for (const [w, s] of jobs) { const n = all().filter(m => m.h).length, h = !F[w].some(m => m && m.h && m.e > now) && R(100) < (n < 2 ? 40 : n < 4 ? 8 : 0) ? 1 : 0; F[w][s] = { i: 1 + R(999999999), h, e: now + (h ? 12 + R(14) : 18 + R(43)) * 60000 + R(60) * 1000 }; changed = true; }
-    this.fr = F; if (changed) await this.ctx.storage.put('front', F); return json({ now, front: F });
+    this.fr = F; if (changed) await this.ctx.storage.put('front', F); const W = await this.war(now); return json({ now, front: F, war: this.warView(W) });
+  }
+  // the shared war: how much of each world is ours, from 0 to 100. Every run anybody finishes pushes it up, left alone it drifts back to where it was.
+  // One order at a time, the same for everyone: take a world, or hold one that is under attack.
+  async war(now) {
+    const st = this.ctx.storage, R = n => crypto.getRandomValues(new Uint32Array(1))[0] % n, HR = 3600000; let W = this.wr || (await st.get('war')), ch = false;
+    if (!W) { W = { c: {}, at: now, n: [], o: null, l: [], nx: 0, id: 0 }; WORLDS.forEach((w, i) => { W.c[w] = i < 2 ? 48 + R(10) : 26 + R(26); }); ch = true; }
+    const h = Math.max(0, (now - W.at) / HR), O = W.o; if (h > 0.02) { WORLDS.forEach((w, i) => { const r = i < 2 ? 45 : i < 5 ? 36 : 28, c = W.c[w] ?? r; W.c[w] = Math.max(8, r + (c - r) * Math.exp(-h * 0.018) - (O && O.k === 'hold' && O.w === w ? h * 1.0 : 0)); }); W.at = now; W.n = W.n.filter(t => now - t < 24 * HR); ch = true; }
+    if (O && (O.k === 'take' ? W.c[O.w] >= O.g || now >= O.e : now >= O.e)) { W.l.push({ id: O.id, w: O.w, k: O.k, ok: W.c[O.w] >= O.g ? 1 : 0, t: now }); W.l = W.l.slice(-8); W.o = null; W.nx = now + 5 * 60000; ch = true; }
+    // orders stay on the worlds a new ship can reach, for as long as the game is young
+    if (W.o && WORLDS.indexOf(W.o.w) > 4) { W.o = null; W.nx = 0; ch = true; }
+    if (!W.o && now >= W.nx) {
+      const near = WORLDS.slice(0, 5), held = near.filter(w => W.c[w] > 52), open = near.filter(w => W.c[w] < 74), last = W.l.length ? W.l[W.l.length - 1].w : '', pick = L => { const M = L.filter(w => w !== last); const Q = (M.length ? M : L).flatMap(w => Array(WORLDS.indexOf(w) < 2 ? 9 : WORLDS.indexOf(w) < 5 ? 3 : 0).fill(w)); return Q[R(Q.length)]; };
+      const hold = held.length && (!open.length || R(100) < 35), w = pick(hold ? held : open.length ? open : near), c = Math.round(W.c[w]); W.id++;
+      W.o = hold ? { id: W.id, w, k: 'hold', s: c, g: Math.max(20, c - 8), e: now + (10 + R(5)) * HR } : { id: W.id, w, k: 'take', s: c, g: Math.min(95, c + 16 + R(6)), e: now + (28 + R(14)) * HR }; ch = true;
+    }
+    this.wr = W; if (ch) await st.put('war', W); return W;
+  }
+  warView(W) { const c = {}; for (const w of WORLDS) c[w] = Math.round(W.c[w] * 10) / 10; return { c, o: W.o, l: W.l, n: W.n.length }; }
+  async warPost(request) {
+    if (request.method !== 'POST') return json({ error: 'Not found' }, 404); const b = await request.json().catch(() => ({})), now = Date.now(), ip = request.headers.get('cf-connecting-ip') || 'local'; if (!WORLDS.includes(b.w)) return json({ error: 'Unknown world' }, 400);
+    this.ips = this.ips || new Map(); const was = this.ips.get(ip) || []; const L = was.filter(t => now - t < 600000); if (L.length >= 6) return json({ error: 'Too soon' }, 429); L.push(now); this.ips.set(ip, L); if (this.ips.size > 4000) this.ips.clear();
+    const W = await this.war(now), v = Math.max(0, Math.min(20, Math.floor(+b.v || 0))); let gain = 0;
+    if (v > 0) { gain = Math.min(6, 0.45 * v) * Math.pow(Math.min(1, 30 / Math.max(30, W.n.length)), 0.75); gain = Math.min(gain, 100 - W.c[b.w]); W.c[b.w] += gain; W.n.push(now); if (W.n.length > 5000) W.n = W.n.slice(-5000); await this.ctx.storage.put('war', W); await this.war(now); }
+    return json({ gain: Math.round(gain * 10) / 10, war: this.warView(this.wr) });
   }
   // the instance that keeps the list
   async lobby(request, path) {
@@ -198,7 +223,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-    if (url.pathname === '/api/front') return env.ROOMS.get(env.ROOMS.idFromName('__FRONT__')).fetch(request);
+    if (url.pathname === '/api/front' || url.pathname === '/api/war') return env.ROOMS.get(env.ROOMS.idFromName('__FRONT__')).fetch(request);
     if (url.pathname === '/api/rooms') return env.ROOMS.get(env.ROOMS.idFromName('__LOBBY__')).fetch(request);
     if (url.pathname.startsWith('/api/')) return env.ROOMS.get(env.ROOMS.idFromName('__ACCOUNTS__')).fetch(request);
     const m = url.pathname.match(/^\/room\/([A-Za-z0-9]{3,12})$/);

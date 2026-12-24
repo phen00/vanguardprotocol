@@ -61,3 +61,11 @@ Rooms run on a Cloudflare Worker with Durable Objects (`server/worker.js`), depl
 ## Classes
 
 Five classes: Vanguard, Courier, Engineer, Medic and Hauler. Each has its own level, talent tree, prestige and two slots of class kit; guns, armour, the ship and credits are shared. F abilities charge from damage dealt. In the source, `AB[id]` holds a class's abilities, `TREES[id]` its tree and `KITS[id]` its kit.
+
+## The shared war
+
+`GET /api/front` also returns `war`: how much of each world is held (0 to 100), the current order (`take` or `hold`, a goal and a deadline) and the last few results. `POST /api/war {w, v}` is sent once by every player when a run ends. It is limited per address, one run is worth 6 points at most, and it holds no names. Worlds drift back towards their resting value when nobody flies there. Without the server the game simply leaves the war out.
+
+## The first shift
+
+New players get six short steps on the ship and a three-wave first mission (`prog.fs`, 9 = done). It can be skipped from the ship menu.

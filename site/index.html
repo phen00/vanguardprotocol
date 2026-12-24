@@ -855,6 +855,19 @@ details.ctrl .controls { border: 0; padding-top: 10px; }
 #ultFx { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; } #ultFx.cou { opacity: 1; box-shadow: inset 0 0 90px 12px rgba(125,110,255,.75); animation: ufx .22s steps(2) infinite; } #ultFx.med { opacity: 1; box-shadow: inset 0 0 100px 14px rgba(255,130,175,.55); } @keyframes ufx { 50% { box-shadow: inset 0 0 70px 8px rgba(125,200,255,.6); } }
 #dartLk { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; pointer-events: none; border: 3px solid rgba(93,255,150,.55); border-radius: 50%; } #dartLk.on { border-color: #5dff96; width: 42px; height: 42px; margin: -21px 0 0 -21px; box-shadow: 0 0 0 3px #0b0a12, inset 0 0 14px rgba(93,255,150,.7); }
 .ab.no { animation: abno .3s; } @keyframes abno { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } } @media (prefers-reduced-motion: reduce) { #ultFx.cou, .ab.no { animation: none; } }
+.wbar { display: block; position: relative; height: 10px; background: #5a1e22; box-shadow: 0 0 0 2px #0b0a12; } .wbar s { display: block; height: 100%; background: #ffc04a; } .wbar u { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px #0b0a12; }
+.pin .wn, .pin em.wo { font: 15px/1 var(--mono); font-style: normal; } .pin em.wo { color: #14101c; background: #ffc04a; padding: 3px 6px; text-shadow: none; } .pin em.wo.h { background: #ff6a58; }
+.wrcd { box-sizing: border-box; } .wrcd b { font-size: 21px !important; } .tb.sq { width: 56px !important; height: 28px !important; padding: 0 !important; box-sizing: border-box; min-width: 0; min-height: 0; gap: 0; }
+.smh.wr { color: #ffc04a; } .wrcd { flex-shrink: 0; pointer-events: auto; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 9px 10px; text-align: left; width: 100%; border: 0; border-left: 4px solid #ffc04a; background: #22273a; padding: 11px 12px 10px; font: 16px/1 var(--mono); color: var(--k6); } .wrcd b { font: 23px/1 var(--display); color: var(--bone); font-weight: 400; } .wrcd span { align-self: center; } .wrcd .wbar { grid-column: 1 / 3; } .wrcd em { font-style: normal; } .wrcd em:last-child { text-align: right; color: var(--bone); } #smInfo .wn { opacity: .7; }
+.smwar { display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; font: 16px/1 var(--mono); color: var(--k6); margin: 4px 0; } .smwar .wbar { grid-column: 1 / 3; } .smwar b { color: #ffc04a; font-weight: 400; }
+#hhMis .wbar { display: block; height: 7px; margin: 2px 0 1px; } .obar.war { background: #5a1e22 !important; } .obar.war s { background: #ffc04a !important; }
+#fsBox { position: absolute; left: 22px; top: 122px; width: 300px; padding: 13px 15px 14px; background: rgba(21,21,31,.92); box-shadow: var(--frame); display: grid; gap: 6px; pointer-events: none; font: 17px/1.25 var(--mono); color: var(--k6); } #fsBox[hidden], #fsMk[hidden], #fsTip[hidden] { display: none; } #fsBox small { color: var(--gold); font-size: 15px; } #fsBox b { font: 25px/1.05 var(--display); color: var(--bone); font-weight: 400; } #fsBox i { display: grid; grid-auto-flow: column; gap: 4px; margin-top: 5px; } #fsBox s { height: 5px; background: #343a52; } #fsBox s.d { background: #ffc04a; } #fsBox s.c { background: #f4f0e2; }
+#fsBox.in { animation: fsin .35s cubic-bezier(.2,.8,.3,1); } @keyframes fsin { from { transform: translateX(-18px); opacity: 0; } }
+#fsMk span { white-space: nowrap; } #fsMk { position: absolute; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 7px; pointer-events: none; font: 17px/1 var(--mono); color: var(--bone); text-shadow: 2px 2px 0 #0b0a12, -1px -1px 0 #0b0a12, 1px -1px 0 #0b0a12, -1px 1px 0 #0b0a12; } #fsMk i { order: 2; width: 0; height: 0; border: 9px solid transparent; border-top: 13px solid #ffc04a; border-bottom: 0; filter: drop-shadow(0 2px 0 #0b0a12); animation: fsbob 1s infinite steps(4); } #fsMk.lf, #fsMk.rt { grid-auto-flow: column; align-items: center; } #fsMk.lf { transform: none; } #fsMk.rt { transform: translateX(-100%); } #fsMk.lf i { order: 0; border: 9px solid transparent; border-right: 13px solid #ffc04a; border-left: 0; } #fsMk.rt i { border: 9px solid transparent; border-left: 13px solid #ffc04a; border-right: 0; } @keyframes fsbob { 50% { transform: translateY(5px); } }
+#fsTip { position: absolute; left: 50%; bottom: 23%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: rgba(14,14,22,.84); box-shadow: 0 0 0 2px #0b0a12, 0 0 0 4px rgba(255,192,74,.55); font: 20px/1.15 var(--mono); color: #f4f0e2; max-width: min(620px, 86vw); pointer-events: none; animation: fstip .22s ease-out; } #fsTip kbd { font: 20px/1 var(--display); background: #ffc04a; color: #14101c; padding: 6px 10px; white-space: nowrap; } #fsTip.ok { box-shadow: 0 0 0 2px #0b0a12, 0 0 0 4px #7dff9a; opacity: 0; transition: opacity .5s .3s; } #fsTip.ok kbd { background: #7dff9a; } @keyframes fstip { from { opacity: 0; transform: translate(-50%, 10px); } }
+.omk.pmk { gap: 3px; transform: translate(-50%, -100%); } .pmk.en b { display: none; } .pmk i { width: 15px; height: 15px; transform: rotate(45deg); background: var(--pc); box-shadow: 0 0 0 2px #0b0a12, 0 0 0 4px var(--pc); margin-bottom: 7px; animation: pmk .4s cubic-bezier(.2,1.6,.4,1); } .pmk.en i { background: none; border: 4px solid var(--pc); box-shadow: 0 0 0 2px #0b0a12; width: 13px; height: 13px; } @keyframes pmk { from { transform: rotate(45deg) scale(2.6); opacity: 0; } } .pmk b { font: 16px/1 var(--display); color: var(--pc); font-weight: 400; } .pmk span { font: 14px/1 var(--mono); color: #fff; }
+#game.predator .pmk, #game.predator #fsTip { visibility: hidden; } .tb.ping { top: 262px; }
+@media (pointer: coarse) { #fsBox { top: 100px; left: max(12px, env(safe-area-inset-left, 0px)); width: 236px; font-size: 14px; padding: 9px 11px 10px; } #fsBox b { font-size: 20px; } #fsBox small { font-size: 13px; } #fsMk.lf, #fsMk.rt { top: 66% !important; } #fsTip { font-size: 16px; bottom: 27%; padding: 7px 12px; max-width: 46vw; } #fsTip kbd { font-size: 16px; } .tb.ping { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: max(204px, calc(env(safe-area-inset-right, 0px) + 198px)) !important; } }
 </style>
 <style id="skin">
 /* ==================== 0.2: the pixel skin ==================== */
@@ -1107,6 +1120,7 @@ body, button, input { font-weight: 400 !important; }
 
   <div class="banner" id="banner"></div>
   <div class="prompt" id="prompt" hidden></div>
+  <div id="fsTip" role="status" hidden></div>
 
   <div class="touch-ui" id="touchUI" hidden>
     <div class="stick" id="stickBase" hidden></div><div class="knob" id="stickKnob" hidden></div>
@@ -1122,6 +1136,7 @@ body, button, input { font-weight: 400 !important; }
     <div class="tb zoom" data-act="zoom" id="tZoom" hidden>ZOOM</div>
     <div class="tb sq menu" data-act="menu">MENU</div>
     <div class="tb sq score" data-act="score">SCORE</div>
+    <div class="tb sq ping" data-act="ping">MARK</div>
     <div class="tb use" data-act="use" id="tUse" hidden>USE</div>
   </div>
   </div>
@@ -1129,7 +1144,7 @@ body, button, input { font-weight: 400 !important; }
   <div class="overlay menu" id="menu">
     <button class="sndhint" id="sndHint" type="button" hidden>♪ Click anywhere for sound</button>
     <div class="mpanel">
-      <div class="mtitle"><span class="mkick">Version 0.37.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
+      <div class="mtitle"><span class="mkick">Version 0.38.0 · Kessa orbit</span><h1>Vanguard<em>Protocol</em></h1></div>
       <nav class="mnav"><button class="mgo" id="playBtn" hidden><b>Play</b><small>Board the Aster Vale</small></button><button class="mli" id="loadoutBtn" type="button" style="display:none">Armoury<span class="dot" id="armDot" hidden>Free crate</span></button><button class="mli" id="profileBtn" type="button">Service record</button><button class="mli" id="menuSettingsBtn" type="button">Settings</button><span class="loading" id="loading">Loading…</span></nav>
     </div>
     <div class="mcard mrank"><span id="mBadge"></span><div class="mrt">
@@ -1142,6 +1157,7 @@ body, button, input { font-weight: 400 !important; }
 
   <div id="hubHud" hidden>
     <div id="hhTouch"></div><div id="hhStick" hidden><i></i></div>
+    <div id="fsBox" role="status" hidden></div><div id="fsMk" hidden><span></span><i></i></div>
     <div class="hh" id="hhMe"></div><div class="hh" id="hhMis"></div>
     <button id="hhUse" type="button" hidden></button><button id="hhUp" type="button" hidden></button>
     <div id="hhLook" hidden>Click to look around</div><button class="ghost" id="hhMenu" type="button">Menu</button>
@@ -1149,7 +1165,7 @@ body, button, input { font-weight: 400 !important; }
   <div id="hhFade"></div>
   <div id="hhAsk" hidden></div>
   <div class="overlay loadout" id="hubMenu" hidden><div class="lpanel"><div class="eyebrow">Frigate Aster Vale</div><h2>On deck</h2>
-    <div class="hmcols"><div class="hmenu"><button class="go" type="button" data-h="back">Back to the deck</button><button class="ghost" type="button" data-h="mission">Missions</button><button class="ghost" type="button" data-h="me">Character</button><button class="ghost" type="button" data-h="works">The ship</button><button class="ghost" type="button" data-h="season">Season</button><button class="ghost" type="button" data-h="gear">Armoury</button><button class="ghost" type="button" data-h="crates">Crates</button><button class="ghost" type="button" data-h="board">Contracts</button><button class="ghost" type="button" data-h="cabin">Your cabin</button><button class="ghost" type="button" data-h="squad">Open squads</button><button class="ghost" type="button" data-h="record">Service record</button><button class="ghost" type="button" data-h="set">Settings</button><button class="ghost" type="button" data-h="title">Title screen</button></div>
+    <div class="hmcols"><div class="hmenu"><button class="go" type="button" data-h="back">Back to the deck</button><button class="ghost" type="button" data-h="mission">Missions</button><button class="ghost" type="button" data-h="me">Character</button><button class="ghost" type="button" data-h="works">The ship</button><button class="ghost" type="button" data-h="season">Season</button><button class="ghost" type="button" data-h="gear">Armoury</button><button class="ghost" type="button" data-h="crates">Crates</button><button class="ghost" type="button" data-h="board">Contracts</button><button class="ghost" type="button" data-h="cabin">Your cabin</button><button class="ghost" type="button" data-h="squad">Open squads</button><button class="ghost" type="button" data-h="record">Service record</button><button class="ghost" type="button" data-h="set">Settings</button><button class="ghost" type="button" id="hmFs" hidden>Skip the introduction</button><button class="ghost" type="button" data-h="title">Title screen</button></div>
     <div class="hmside"><div class="attlbl">Channel</div><div id="hmChan"></div><div class="attlbl">Players</div><div id="hmWho"></div></div></div></div></div>
   <div class="overlay" id="starmap" hidden><div class="smhead"><div><small id="smSub">Frigate Aster Vale · War table</small><h2 id="smTitle">Kessa front</h2></div><button class="ghost" id="smBack" type="button">Close</button></div>
     <div class="smcols"><div class="smview"><div class="smfit"><canvas id="smMap"></canvas><div id="smPins"></div></div></div><aside class="smside"><div id="smInfo"></div><button class="go" id="smGo" type="button">Set course</button></aside></div></div>
@@ -1229,7 +1245,7 @@ body, button, input { font-weight: 400 !important; }
       </div>
       <details class="ctrl"><summary>Controls</summary>
         <dl class="controls">
-          <span class="mouse-only"><dt>WASD</dt><dd>Move · Shift sprint · Space jump · Hold C to crouch, or tap it in a sprint to slide</dd><dt>Mouse</dt><dd>Look · Left click fire · Right click aim</dd><dt>R · Q · E · F · X</dt><dd>Reload · Your class's three abilities · Use</dd><dt>I</dt><dd>Character and gear</dd></span>
+          <span class="mouse-only"><dt>WASD</dt><dd>Move · Shift sprint · Space jump · Hold C to crouch, or tap it in a sprint to slide</dd><dt>Mouse</dt><dd>Look · Left click fire · Right click aim</dd><dt>R · Q · E · F · X</dt><dd>Reload · Your class's three abilities · Use</dd><dt>I</dt><dd>Character and gear</dd><dt>T</dt><dd>Mark what you are looking at, for the squad. The middle mouse button does it too</dd></span>
           <span class="touch-only"><dt>Left thumb</dt><dd>Drag to move</dd><dt>Right thumb</dt><dd>Drag to look. Hold FIRE and slide it to aim while shooting.</dd></span>
           <dt>Health</dt><dd>Shields recharge, health does not. Heal at the green medical station on the main plaza.</dd>
         </dl>
@@ -5613,7 +5629,7 @@ function spawnSquad(q) {
   const g = GATES.map(([x, z]) => [x, z, Math.hypot(x - P.x, z - P.z)]).filter(o => o[2] > 16).sort((a, b) => a[2] - b[2]).slice(0, 4), [gx, gz] = g[Math.random() * g.length | 0] || GATES[0]; for (const t of q) makeEnemy(t, gx + rnd(-2.4, 2.4), gz + rnd(-2.4, 2.4));
 }
 function makeWave(n) {
-  const du = RUN, total = Math.round((10 + n * 4) * CROWD * (NET.on && liveN() ? 1 + 0.45 * liveN() * (isObjWave(n) ? 0.5 : 1) : 1)), sp = [], add = (t, from, every, max) => { if (n >= from) for (let i = Math.min(max, 1 + Math.floor((n - from) / every)); i > 0; i--) sp.push(t); };
+  const du = RUN, total = Math.round((10 + n * 4) * CROWD * (S && S.fs ? 0.6 : 1) * (NET.on && liveN() ? 1 + 0.45 * liveN() * (isObjWave(n) ? 0.5 : 1) : 1)), sp = [], add = (t, from, every, max) => { if (n >= from) for (let i = Math.min(max, 1 + Math.floor((n - from) / every)); i > 0; i--) sp.push(t); };
   if (du) { add('spitter', 3, 3, 5); add('howler', 4, 4, 3); add('brute', 5, 2.5, 7); if (n % 5 === 0) sp.push('brute'); } else { add('captain', 2, 4, 4); add('bulwark', 3, 3, 5); add('heavy', 4, 2.5, 7); add('sniper', 5, 4, 3); add('mender', 6, 5, 2); if (n % 5 === 0) sp.push('heavy'); }
   const q = []; for (let i = Math.max(4, total - sp.length); i > 0; i--) q.push(du ? (n >= 2 && Math.random() < Math.min(0.42, 0.14 + n * 0.025) ? 'lurcher' : 'shambler') : (n >= 2 && Math.random() < Math.min(0.34, 0.14 + n * 0.015) ? 'stalker' : 'trooper'));
   if (!du && !mercOn() && n >= 4 && n % 4 === 0) { q.length = Math.max(4, q.length - 6); sp.push(...mercSquad(4 + (n / 4 | 0))); setTimeout(() => S && S.running && omen('Harrow Company is on its way down..', true), 2500); }
@@ -5906,6 +5922,7 @@ function splash(p, r, dmg) {
 let S = null;
 let best = 0; try { best = +localStorage.getItem('kessa-fps-best') || 0; } catch (e) {}
 function newGame() {
+  pingClear();
   clsClear();
   sideClear();
   clearFoeFx();
@@ -6029,7 +6046,7 @@ function waveCleared() {
   if (!RUN) banner('Wave cleared', S.wave % 2 === 0 ? 'Ammo, health and support are ready' : 'Ammo and health are ready', 2.6);
   if (P.dead) setTimeout(() => S && S.running && S.p.dead && respawn(), RUN ? 300 : 2700);
   if (P.downed) reviveMe();
-  if (!RUN && S.wave >= EXFIL_WAVE && !S.exOffered) { S.exOffered = true; setTimeout(() => omen('A dropship is on standby..'), 2800); }
+  if (!RUN && S.wave >= fsWave() && !S.exOffered) { S.exOffered = true; setTimeout(() => omen('A dropship is on standby..'), 2800); }
 }
 
 // what a big gun does to a crowd besides the holes: a shotgun shoves the front row back, a rifle round knocks over whatever it passes
@@ -6583,7 +6600,7 @@ function update(dt) {
   if (isAuth() && !RUN) {
   if (S.sweep) {
     // before wave 1: synths are standing around the outpost; clear them all to start the horde
-    if (S.sweep === 1) { spawnSweep(); S.sweep = 2; }
+    if (S.sweep === 1) { spawnSweep(); fsThin(); S.sweep = 2; }
     else if (scouts(dt), !(S.pods && S.pods.length) && !enemies.some(e => !e.dead && !e.route)) { S.sweep = 0; S.intermission = 10; despawnRoute(); sweepCleared(); }
   } else if (S.intermission > 0) {
     S.intermission -= dt;
@@ -6596,7 +6613,7 @@ function update(dt) {
       const room = foeCap() - enemies.length, n = Math.min(S.queue.length, room, 3 + (Math.random() * 3 | 0)); spawnSquad(S.queue.splice(0, n));
       S.spawnCd = Math.max(1.1, 3.6 - S.wave * 0.14) * (enemies.length < foeCap() * 0.45 ? 0.45 : 1);
     }
-    if (!S.obj && !S.exfil && !S.queue.length && !(S.pods && S.pods.length) && !enemies.filter(e => !e.dead).length) { S.intermission = DOWNTIME; S.votes = null; S.myVote = false; waveCleared(); }
+    if (!S.obj && !S.exfil && !S.queue.length && !(S.pods && S.pods.length) && !enemies.filter(e => !e.dead).length) { S.intermission = S.fs && S.wave > 2 ? 75 : DOWNTIME; S.votes = null; S.myVote = false; waveCleared(); }
   }
   }
 
@@ -6643,7 +6660,7 @@ function update(dt) {
   S.nearStation = near;
   updateGear(dt); ce('tick', dt); clsWorld(dt); updateEvents(dt);
   updateTerminal();
-  updateExfil(dt);
+  updateExfil(dt); fsField(dt); pingTick(dt);
   areaCheck();
   updateAmmoBox(); updateDune(dt);
   updateObjective(dt); if (!RUN) { vesTick(dt); padTick(dt); faultTick(dt); lanceTick(dt); marksTick(dt); } weekTick(dt);
@@ -7396,7 +7413,7 @@ const cash = { shown: 0, pend: 0, last: null };
 function bankAdd(n) { prog.cr = Math.max(0, Math.round(prog.cr + n)); }
 function earn(n, src, o = {}) {
   if (!S || !S.running || !(n > 0)) return 0;
-  n = Math.round(n * (1 + (PK.cr || 0)) * (src === 'sold' ? 1 : (1 + 0.35 * runThr) * (homeRank() >= 2 ? 1.1 : 1)));
+  n = Math.round(n * (1 + (PK.cr || 0)) * (src === 'sold' ? 1 : (1 + 0.35 * runThr) * (homeRank() >= 2 ? 1.1 : 1) * (runMis && warOn(runMis.w) ? 1 + WAR_X : 1)));
   S.score += n; S.earned = (S.earned || 0) + n; S.led[src] = (S.led[src] || 0) + n;
   if (!o.quiet) cashPop(n, o);
   if (src !== 'sold') gainXP(n);   // money is experience: whatever a job pays also moves you up
@@ -8601,7 +8618,7 @@ function renderOver() {
     <div class="oltop"><b>${L.length + C.length ? 'What you found' : 'No gear this time'}</b>${some ? `<span class="cmats">${S.mats.map((n, i) => n ? matTxt(i, n) : '').join('')}</span>` : ''}${up ? `<button class="ghost" id="oBest" type="button">Equip ${up} upgrade${up > 1 ? 's' : ''}${gu > 0 ? ` · gear level ${Math.floor(bestLvl())}` : ''}</button>` : ''}</div>
     ${L.length + C.length ? `<div class="olrow"><div class="oloot">${C.map(c => `<button type="button" class="gt cr" style="--rc:${CORES[c.k].c};--rb:#241c30">${gem(CORES[c.k].c, 52)}<span>${CORES[c.k].n}</span></button>`).join('')}${L.map((i, j) => { const f = j >= fold ? 'off' : ''; return hid.has(i) ? `<button type="button" class="gt it r${i.r} ${f}" aria-label="${sealName(i)}, unidentified">${sealIcon(i)}<span>${sealName(i)}</span></button>` : tile(i, 'it ' + f, i.sold ? '<em>Sold</em>' : ''); }).join('')}${fold < L.length ? `<button type="button" class="gt omore" id="oMore"><b>+${L.length - fold}</b><span>more</span></button>` : ''}</div><div class="ocard" id="oCard" hidden></div></div>` : ''}
     <div class="ocells">${cell(`Level ${prog.level}`, `+${S.xp.toLocaleString('en-GB')} XP`, max ? 1 : Math.min(1, prog.xp / xpNeed(prog.level)), won ? `Up ${won} · ${won} talent ${won > 1 ? 'points' : 'point'}` : '')}
-    ${S.repR ? cell(worldOf(S.repR.id).n, `+${S.repR.n.toLocaleString('en-GB')} standing`, repK(S.repR.b), S.repR.up.map(r => `${REPN[r]}: ${REPR[r]}`).join('<br>')) : ''}
+    ${S.repR ? cell(worldOf(S.repR.id).n, `+${S.repR.n.toLocaleString('en-GB')} standing`, repK(S.repR.b), S.repR.up.map(r => `${REPN[r]}: ${REPR[r]}`).join('<br>')) : ''}${warCell(S)}
     ${(S.goals || []).length ? cell(runMis.hot ? 'High alert' : 'The job', `${done(S.goals)} of ${S.goals.length}`, done(S.goals) / S.goals.length) : ''}${cell('Dailies', `${done(dw().D)} of 4`, done(dw().D) / 4)}${S.snk ? (() => { const q = snQ(), t = snTier(q); return cell(`Season tier ${t}`, `+${fmt_(S.snk)} marks`, (q.p % SN_TIER) / SN_TIER, snWait() ? `${snWait()} to claim on the ship` : ''); })() : ''}${S.bd ? cell('Board', '+' + CR(S.bd), 1, S.chs ? `${S.chs.length} ${S.chs.length === 1 ? 'reward' : 'rewards'}, added to your total` : '') : ''}</div></div>
     <div id="oFull" hidden><div><h3>Invoice</h3><div class="oled"><div><span>Client</span><b>${FOLK[runMis.w]}</b></div>${LEDN.filter(([k]) => S.led[k]).map(([k, n]) => `<div${LEDX.includes(k) ? ' class="neg"' : ''}><span>${n}</span><b>${LEDX.includes(k) ? '−' : '+'}${CR(Math.abs(S.led[k]))}</b></div>`).join('') || (S.bd ? '' : '<div><span>Nothing earned this time</span></div>')}${S.bd ? `<div><span>Dailies and challenges</span><b>+${CR(S.bd)}</b></div>` : ''}<div class="owal"><span>You now have</span><b>${CR(prog.cr)}</b></div></div></div>
     <div><h3>The fight</h3><div class="oled">${[[RUN ? 'Stages cleared' : 'Waves held', waves], ['Kills', S.kills], ['Headshots', S.tr.head || 0], ['Gold targets', S.tr.bounty || 0], ['Time', `${m}:${sec}`]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div></div>
@@ -8805,7 +8822,7 @@ function hud() {
   else if (!msg && S.nearDoor) msg = S.nearDoor.msg; else if (!msg && S.nearObj) msg = S.nearObj.msg;
   else if (!msg && S.revPeer) msg = S.revHold > 0 ? `Reviving ${S.revPeer.name || 'squadmate'}… ${Math.round(S.revHold / revT() * 100)}%` : `${isTouch ? 'Hold USE' : 'Hold X'} · revive ${S.revPeer.name || 'squadmate'}`;
   else if (!msg && S.nearTerm) msg = supReady() ? (P.streaks && P.streaks.length >= 3 ? 'Support slots full' : `${isTouch ? 'Tap USE' : 'Press X'} · claim a Predator Missile`) : `Support is back after ${RUN ? 'stage' : 'wave'} ${S.supNext}`;
-  if (!msg && !S.missile && S.nearExTerm) msg = exfilReady() ? (S.exHold > 0 ? `Calling the dropship… ${Math.round(S.exHold / EX_HOLD_X * 100)}%` : `${isTouch ? 'Hold USE' : 'Hold X'} · call the dropship · out alive pays +${CR(S.score * 0.5)}`) : S.exfil ? 'Exfil underway' : S.wave < EXFIL_WAVE ? 'Exfil locked · clears after the wave 10 objective' : 'Exfil can be called between waves';
+  if (!msg && !S.missile && S.nearExTerm) msg = exfilReady() ? (S.exHold > 0 ? `Calling the dropship… ${Math.round(S.exHold / EX_HOLD_X * 100)}%` : `${isTouch ? 'Hold USE' : 'Hold X'} · call the dropship · out alive pays +${CR(S.score * 0.5)}`) : S.exfil ? 'Exfil underway' : S.wave < fsWave() ? 'Exfil locked · clears after the wave 10 objective' : 'Exfil can be called between waves';
   if (!msg && !S.missile && S.nearAmmo) msg = S.nearAmmo === 'full' ? 'Ammo full' : S.nearAmmo === 'used' ? (dealV('shut', 0) ? 'Shut for this wave' : RUN ? 'Ammo used · more at the next safehouse' : 'Ammo used · back next wave') : `${isTouch ? 'Tap USE' : 'Press X'} · fill your ammo · one ${RUN ? 'a safehouse' : 'a wave'}`;
   if (S.nearGear || isScoped()) msg = '';
   if (ui.prompt.textContent !== msg) ui.prompt.textContent = msg;
@@ -8989,7 +9006,7 @@ addEventListener('keydown', e => {
   if (k === '1' && curW !== primW()) switchWeapon();
   if (k === '2' && curW === primW()) switchWeapon();
   if (k === 'x') input.use = true;
-  if (k === 'v') voteSkip();
+  if (k === 'v') voteSkip(); if (k === 't' && !e.repeat) pingGo();
   if (k === '6' || k === '7' || k === '8') evVote(+k - 6);
   if (k === '3' || k === '4' || k === '5') useStreak(+k - 3);
   if (k === 'e') cAB().e();
@@ -9021,7 +9038,7 @@ document.addEventListener('mousemove', e => {
 cv.addEventListener('mousedown', e => {
   if (!S || !S.running || isTouch || paused) return;
   if (document.pointerLockElement !== cv) { if (!isTouch) lockPointer(); if (lookMode === 'lock') return; }
-  if (e.button === 0) input.fire = true;
+  if (e.button === 0) input.fire = true; if (e.button === 1) { e.preventDefault(); pingGo(); }
   if (e.button === 2 && lookMode === 'lock') input.ads = true;
 });
 addEventListener('mouseup', e => { if (e.button === 0) input.fire = false; if (e.button === 2) input.ads = false; });
@@ -9138,7 +9155,7 @@ function act(name, down, el) {
   if (name === 'use') input.useHeld = down;
   if (down && name === 'jump') input.jump = true;
   if (down && name === 'fnEq') findsPick(1); if (down && name === 'fnSt') findsPick(0); if (down && name === 'fnCl') findsShow(0); if (down && name === 'finds') findsShow(1);
-  if (down && name === 'reload') startReload();
+  if (down && name === 'reload') startReload(); if (down && name === 'ping') pingGo();
   if (down && name === 'pulse') cAB().e();
   if (down && name === 'nade') cAB().q();
   if (down && name === 'ult') cAB().f();
@@ -9924,6 +9941,7 @@ function onNet(m) {
     case 'evb': { const e = enemies.find(x => x.nid === m.n); if (e) wardBreak(e, 1); break; }
     case 'wx': setWeather(m.w); break;
     case 'omen': omen(m.s); break;
+    case 'png': { const p = NET.peers.get(m.from); if (p && S && S.running) pingAdd(m.from, m, p.name); break; }
     case 'obj': if (S && S.running && !NET.host) objFromNet(m); break;
     case 'objend': if (S && S.running && !NET.host && S.obj) objResult(!!m.ok); break;
   }
@@ -10811,7 +10829,7 @@ function updateAmmoBox() {
 // Every 4th wave brings an objective with a time limit. The host runs it and shares progress in
 // snapshots; finishing it pays a big bonus, running out of time fails the mission.
 // objectives on waves 3, 6, 8 and 10 (the Crab Walker, always), then every third wave after exfil opens
-const isObjWave = n => !RUN && (n === 3 || n === 6 || n === 8 || n === 10 || (n > 10 && (n - 10) % 3 === 0));
+const isObjWave = n => !RUN && !(S && S.fs && n < 6) && (n === 3 || n === 6 || n === 8 || n === 10 || (n > 10 && (n - 10) % 3 === 0));
 const OBJ_TYPES = {
   hold:    { title: 'Hold the uplink',      sub: 'Stay inside the zone',                    dur: 300 },
   capture: { title: 'Secure the relays',    sub: 'Capture all three relay points',          dur: 360 },
@@ -11290,8 +11308,27 @@ function renderMissionHud() {
 // Between waves from wave 10 onward the squad can call exfil: hold for two minutes, then the dropship lands
 // at the LZ. Anyone who gets up the ramp before it lifts off extracts; anyone else is left behind.
 const EXFIL_WAVE = 10, EX_HOLD = 120, EX_BOARD = 40, EX_ARRIVE = 9, EX_PH = ['hold', 'board', 'gone'];
+// ================= pings =================
+// One mark each: point at something and the squad sees it. On an enemy the mark follows it
+const pings = new Map(), PING_C = ['#ffd24a', '#7fe8ff', '#ff9ad0', '#9bf08a'];
+function pingGo() {
+  const P = S && S.p; if (!P || !S.running || P.dead || P.aboard || S.missile || performance.now() - (pingGo.t || 0) < 350) return; pingGo.t = performance.now(); cam.updateMatrixWorld(); const dir = cam.getWorldDirection(new T.Vector3()), T_ = [].concat(...enemies.filter(e => !e.dead).map(e => e.hit)); let h = shotHit(cam.position, dir, 160, T_); h = bendShot(cam.position, dir.clone(), h, T_, 160, 0.05) || h; if (!h) { SFX.deny(); return; }
+  const en = h.object && h.object.userData.enemy, m = { t: 'png', n: en ? en.nid : 0, x: r2(h.point.x), y: r2(h.point.y), z: r2(h.point.z) }; pingAdd(NET.on ? NET.id : 'me', m, callsign); if (NET.on) netSend(m);
+}
+function pingAdd(id, m, name) {
+  const x = +m.x, y = +m.y, z = +m.z; if (![x, y, z].every(isFinite)) return; pingDel(id); const e = document.createElement('div'), en = m.n ? enemies.find(q => q.nid === m.n && !q.dead) : null, L = NET.on ? [NET.id, ...NET.peers.keys()].sort() : [id]; e.className = 'omk pmk' + (en ? ' en' : ''); e.style.setProperty('--pc', en ? '#ff6a4a' : PING_C[Math.max(0, L.indexOf(id)) % 4]); e.innerHTML = '<i></i><b></b><span></span>'; e.querySelector('b').textContent = en ? (en.nm || ENAMES[en.type] || 'Enemy') : NET.on ? name : 'Marked'; $('tags').append(e);
+  pings.set(id, { e, x, y, z, en, t: en ? 9 : 14 }); play('objective', { bus: 'ui', g: 0.45, rate: en ? 1.35 : 1.7 });
+}
+function pingDel(id) { const p = pings.get(id); if (p) { p.e.remove(); pings.delete(id); } }
+function pingTick(dt) {
+  for (const [id, p] of pings) {
+    if ((p.t -= dt) <= 0 || p.en && p.en.dead) { pingDel(id); continue; } if (p.en) { p.x = p.en.x; p.y = (p.en.y || 0) + (p.en.D && p.en.D.h || 1.8) + 1.5; p.z = p.en.z; }
+    _ta.set(p.x, p.y + (p.en ? 0 : 0.35), p.z).project(cam); const b = _ta.z > 1, u = Math.max(0.04, Math.min(0.96, _ta.x * 0.5 + 0.5)), v = Math.max(0.08, Math.min(0.9, -_ta.y * 0.5 + 0.5)); p.e.style.left = (b ? (u < 0.5 ? 0.96 : 0.04) : u) * 100 + '%'; p.e.style.top = (b ? 0.5 : v) * 100 + '%'; p.e.style.opacity = Math.min(1, p.t * 1.5); p.e.lastChild.textContent = Math.round(Math.hypot(p.x - S.p.x, p.z - S.p.z)) + 'm';
+  }
+}
+const pingClear = () => { for (const id of [...pings.keys()]) pingDel(id); };
 let exShip = null;
-function exfilReady() { return !!(!RUN && S && S.running && !S.exfil && S.intermission > 0 && S.wave >= EXFIL_WAVE); }
+function exfilReady() { return !!(!RUN && S && S.running && !S.exfil && S.intermission > 0 && S.wave >= fsWave()); }
 // anyone at the LZ terminal can call it in; the host's game runs the exfil
 function voteExfil() {
   if (!exfilReady()) return;
@@ -11335,7 +11372,7 @@ function updateExTerminal(dt) {
 }
 function startExfil() {
   S.intermission = 0; S.votes = null; S.exVotes = null;
-  S.exfil = { ph: 'hold', t: EX_HOLD, said: {} };
+  S.exfil = { ph: 'hold', t: S.fs ? 30 : EX_HOLD, said: {} };
   S.queue = makeWave(S.wave + 1);
   banner('Exfil called', 'Hold out until the dropship arrives', 2.6); SFX.wave();
   omen('Dropship inbound..', true);
@@ -11665,10 +11702,44 @@ const HOT_LV = 2;   // high alert: everything there is two waves stronger, alway
 const TODN = ['Dawn', 'Midday', 'Dusk', 'Night', 'Midday'];
 const misOff = (wi, s) => (wi * 397 + s * 811) % MIS_P[s], misCache = new Map(), front = { m: null, skew: 0, at: 0, busy: 0 };
 const srvNow = () => Date.now() + front.skew;
-try { const q = JSON.parse(localStorage.getItem('vp-front')); if (q && q.m && q.m.kessa) { front.m = q.m; front.skew = q.skew || 0; } } catch (e) {}
+try { const q = JSON.parse(localStorage.getItem('vp-front')); if (q && q.m && q.m.kessa) { front.m = q.m; front.skew = q.skew || 0; front.war = q.war || null; } } catch (e) {}
 async function frontLoad() {
   if (front.busy || typeof fetch !== 'function') return; const base = httpBase(); if (!base) return; front.busy = 1; front.at = performance.now();
-  try { const j = await (await fetch(base + '/api/front', { cache: 'no-store' })).json(); if (j && j.front && WORLDS.every(w => Array.isArray(j.front[w.id]) && j.front[w.id].length === MIS_N)) { front.m = j.front; front.skew = j.now - Date.now(); try { localStorage.setItem('vp-front', JSON.stringify({ m: front.m, skew: front.skew })); } catch (e) {} } } catch (e) {} front.busy = 0;
+  try { const j = await (await fetch(base + '/api/front', { cache: 'no-store' })).json(); if (j && j.front && WORLDS.every(w => Array.isArray(j.front[w.id]) && j.front[w.id].length === MIS_N)) { front.m = j.front; front.skew = j.now - Date.now(); warIn(j.war); try { localStorage.setItem('vp-front', JSON.stringify({ m: front.m, skew: front.skew, war: front.war })); } catch (e) {} } } catch (e) {} front.busy = 0;
+}
+// ================= the shared war =================
+// One line per world, kept by the server and pushed by every mission anybody finishes. No names and no scores: the only number is how much of the place is ours.
+// One order at a time, the same for everyone. If it is met, everybody who flew for it is paid the same way.
+const warC = id => front.war && front.war.c && +front.war.c[id] || 0, warO = () => { const o = front.war && front.war.o; return o && warC(o.w) && o.e > srvNow() ? o : null; };
+const warOn = id => { const o = warO(); return !!o && o.w === id; }, WAR_X = 0.15, warPrize = () => Math.max(25000, Math.round((stats.bestHaul || 0) * 0.5 / 1000) * 1000);
+const warN = o => `${o.k === 'hold' ? 'Hold' : 'Take'} ${worldOf(o.w).n}`, warLeft = o => { const h = Math.max(0, o.e - srvNow()) / 3600000; return h >= 1.5 ? `${Math.round(h)} hours left` : `${Math.max(1, Math.round(h * 60))} minutes left`; };
+function warIn(w) {
+  if (!w || !w.c) return; front.war = w; const m = prog.war; if (!m) return; let ch = 0;
+  for (const l of w.l || []) if (m[l.id]) { delete m[l.id]; ch = 1; if (l.ok) front.won = (front.won || []).concat(l); else front.lost = l; }
+  const lo = w.o ? w.o.id - 20 : 0; for (const k of Object.keys(m)) if (+k < lo) { delete m[k]; ch = 1; } if (ch) saveProg();
+}
+// paid when you are standing on the ship, so that you see it
+function warPay() {
+  const L = front.won; front.won = null; if (L) for (const l of L) { const cr = warPrize(); bankAdd(cr); addMat(0, 15); addMat(1, 2); if (prog.gear.it.length < stashMax()) { const it = mkItem(2, {}); it.i = prog.gear.n++; it.nw = 1; prog.gear.it.push(it); } saveProg(); toast_(`${worldOf(l.w).n} ${l.k === 'hold' ? 'held' : 'is ours'}. Everyone who flew for it is paid: ${CR(cr)}, 15 salvage and a rare find.`); play('cash.big', { bus: 'ui', g: 0.7 }); }
+  if (front.lost) { const l = front.lost; front.lost = null; toast_(l.k === 'hold' ? `We lost ground on ${worldOf(l.w).n}. There will be another go at it.` : `The push on ${worldOf(l.w).n} ran out of time.`); }
+}
+async function warPush() {
+  if (!S || S.warSent || typeof fetch !== 'function') return; S.warSent = 1; const base = httpBase(), me = S, w = runWorld.id, n = Math.min(20, S.exResult === 'out' ? S.wave + 3 : Math.max(0, S.wave - 1)); if (!base || n < 1 || !front.war) return; const o = warO(); me.warW = w;
+  try { const j = await (await fetch(base + '/api/war', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ w, v: n }) })).json(); if (!j || !j.war) return; if (o && o.w === w) { prog.war = prog.war || {}; prog.war[o.id] = (prog.war[o.id] || 0) + 1; saveProg(); queueSync(); } warIn(j.war); me.warG = +j.gain || 0; me.warE = o && o.w === w ? o : null; const e = $('oWar'); if (e) e.outerHTML = warCell(me); } catch (e) {}
+}
+const warCell = s => { if (s.warG === undefined) return s.warW ? '<div id="oWar" hidden></div>' : ''; const o = s.warE, c = warC(s.warW); return `<div class="ocell" id="oWar"><div><b>The war</b><span>${s.warG > 0 ? `+${s.warG.toFixed(1)}%` : 'Held'}</span></div><i class="obar war"><s style="transform:scaleX(${(c / 100).toFixed(3)})"></s></i><p>${Math.round(c)}% of ${worldOf(s.warW).n} is ours${o ? `, ${o.g}% needed` : ''}</p></div>`; };
+const warBar = (id, o) => `<i class="wbar"><s style="width:${warC(id)}%"></s>${o ? `<u style="left:${o.g}%"></u>` : ''}</i>`;
+function warSide() {
+  if (!front.war) return ''; const o = warO(), n = front.war.n | 0, k = o ? worldOk(o.w) : 0;
+  return `<div class="smh wr">War order</div>` + (o ? `<div role="button" tabindex="0" class="wrcd" data-sw2="${o.w}"><b>${warN(o)}</b><span>${warLeft(o)}</span>${warBar(o.w, o)}<em>${Math.round(warC(o.w))}% ours</em><em>${o.k === 'hold' ? `keep it above ${o.g}%` : `${o.g}% needed`}</em></div><p>${k ? `Every mission flown there moves the line, no matter who flies it. Work there pays 15% more until this is settled.` : `Your ship cannot jump that far yet. Somebody else's can.`}</p>` : '<p>No order out right now. The next one comes within minutes.</p>') + `<p class="wn">${n ? `${n} mission${n === 1 ? '' : 's'} flown across the front today` : 'Nobody has flown yet today'}</p>`;
+}
+// the line, drawn round every world: what is ours in amber, what is not in red
+function warRings(g) {
+  if (!front.war) return; const o = warO(); for (const w of WORLDS) {
+    const c = warC(w.id) / 100, cx = Math.round(w.x * SMW), cy = Math.round(w.y * SMH), R0 = w.r + 4, n = Math.round(R0 * 6.2832 / 1.2), me = o && o.w === w.id, pu = me ? 0.65 + 0.35 * Math.sin(sm.t * 4) : 1;
+    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i / n * Math.PI * 2, x = Math.round(cx + Math.cos(a) * R0), y = Math.round(cy + Math.sin(a) * R0), ours = i / n < c; g.globalAlpha = ours ? pu : 0.55; g.fillStyle = ours ? '#ffc04a' : '#8a2a2a'; g.fillRect(x, y, ours ? 2 : 1, ours ? 2 : 1); }
+    if (me) { const a = -Math.PI / 2 + o.g / 100 * Math.PI * 2; g.globalAlpha = 1; g.fillStyle = '#ffffff'; for (let q = R0 - 1; q < R0 + 5; q++) g.fillRect(Math.round(cx + Math.cos(a) * q), Math.round(cy + Math.sin(a) * q), 2, 2); const k = (sm.t * 0.6) % 1; g.globalAlpha = (1 - k) * 0.8; g.fillStyle = o.k === 'hold' ? '#ff6a58' : '#ffc04a'; for (let i = 0; i < 40; i++) { const b = i / 40 * 6.2832, q = R0 + 3 + k * 12; g.fillRect(Math.round(cx + Math.cos(b) * q), Math.round(cy + Math.sin(b) * q), 1, 1); } }
+  } g.globalAlpha = 1;
 }
 // ask again every minute, and straight away when something has run out
 function frontTick() { const t = performance.now() - front.at, n = srvNow(), out = front.m && WORLDS.some(w => front.m[w.id].some(m => m.e <= n)); if (!front.at || t > 60000 || (out && t > 4000)) frontLoad(); }
@@ -11782,7 +11853,7 @@ const hotOn = id => misNow(id).filter(m => m.hot);
 function smLabels() {
   const box = $('smPins'), c = course(); box.classList.toggle('mv', sm.z > 0 && sm.z < 1);
   if (sm.view === 'front') {
-    box.innerHTML = WORLDS.map(w => { const p = repOf(w.id), h = hotOn(w.id)[0]; return `<button type="button" class="pin f${SECT[w.s].f}${w.id === sm.w ? ' on' : ''}${worldOk(w.id) ? '' : ' lk'}" data-w="${w.id}" style="left:${w.x * 100}%;top:${((w.y * SMH + w.r + 8) / SMH * 100).toFixed(2)}%"><b>${w.n}</b><i><s style="width:${Math.min(100, p / REPT[5] * 100)}%"></s></i>${worldOk(w.id) ? '' : `<em class="no">Bridge ${romT(WTIER[w.id])}</em>`}${w.id === c.w ? '<em>Course set</em>' : ''}${h && hotOk() && worldOk(w.id) ? '<em class="ha">High alert</em>' : ''}</button>`; }).join('') + SECT.map(s => `<span class="sec f${s.f}" style="left:${(s.n === 'Home Space' ? 0.065 : s.n === 'The Quiet' ? 0.8 : s.n === 'Ember Line' ? 0.86 : s.n === 'Sable Drift' ? 0.38 : 0.36) * 100}%;top:${(s.n === 'Home Space' ? 0.44 : s.n === 'The Quiet' ? 0.95 : s.n === 'Ember Line' ? 0.08 : s.n === 'Sable Drift' ? 0.045 : 0.94) * 100}%">${s.n}</span>`).join('');
+    box.innerHTML = WORLDS.map(w => { const p = repOf(w.id), h = hotOn(w.id)[0]; return `<button type="button" class="pin f${SECT[w.s].f}${w.id === sm.w ? ' on' : ''}${worldOk(w.id) ? '' : ' lk'}" data-w="${w.id}" style="left:${w.x * 100}%;top:${((w.y * SMH + w.r + 8) / SMH * 100).toFixed(2)}%"><b>${w.n}</b>${front.war ? `<span class="wn">${Math.round(warC(w.id))}%</span>` : `<i><s style="width:${Math.min(100, p / REPT[5] * 100)}%"></s></i>`}${warOn(w.id) ? `<em class="wo${warO().k === 'hold' ? ' h' : ''}">${warO().k === 'hold' ? 'Hold it' : 'Take it'}</em>` : ''}${worldOk(w.id) ? '' : `<em class="no">Bridge ${romT(WTIER[w.id])}</em>`}${w.id === c.w ? '<em>Course set</em>' : ''}${h && hotOk() && worldOk(w.id) ? '<em class="ha">High alert</em>' : ''}</button>`; }).join('') + SECT.map(s => `<span class="sec f${s.f}" style="left:${(s.n === 'Home Space' ? 0.065 : s.n === 'The Quiet' ? 0.8 : s.n === 'Ember Line' ? 0.86 : s.n === 'Sable Drift' ? 0.38 : 0.36) * 100}%;top:${(s.n === 'Home Space' ? 0.44 : s.n === 'The Quiet' ? 0.95 : s.n === 'Ember Line' ? 0.08 : s.n === 'Sable Drift' ? 0.045 : 0.94) * 100}%">${s.n}</span>`).join('');
     for (const b of box.querySelectorAll('.pin')) b.addEventListener('click', () => smWorld(b.dataset.w));
   } else {
     sm.list = misNow(sm.w); { const k = weekNow(); if (k && k.w === sm.w) sm.list = sm.list.concat(k); } if (!sm.list.some(m => m.k === sm.k) && sm.k !== c.k) sm.k = '';
@@ -11799,12 +11870,12 @@ function smSide() {
   const box = $('smInfo'), wait = sm.wait, c = course(), go = $('smGo');
   if (sm.view === 'front') {
     const hot = WORLDS.flatMap(w => hotOn(w.id)).sort((a, b) => a.end - b.end), st = WORLDS.filter(w => repOf(w.id) > 0).sort((a, b) => repOf(b.id) - repOf(a.id));
-    box.innerHTML = `<small>Course</small><h3>${worldOf(c.w).n}</h3><p>${c.m.n} · ${c.t ? 'Threat ' + ROMAN_[c.t] : 'Standard'}, starts at level ${startLv(c)}</p>${(k => k ? `<div class="smh wk">Weekly contract</div><div class="smlist wk"><button type="button" data-hk="${k.k}"><b>${k.n.replace('Operation ', '')}</b><span>${prog.wk === k.week ? 'Done' : k.rules.map(q => q.n).join(' · ')}</span><u>${wkLeft(k)}</u></button></div>` : '')(weekNow())}<div class="smh ha">High alert</div><div class="smlist">${hot.map(m => `<button type="button" data-hk="${m.k}"><b>${m.n.replace('Operation ', '')}</b><span>${worldOf(m.w).n}</span><u data-end="${m.end}">${clock_(misLeft(m))}</u></button>`).join('') || '<p>The front is calm. For now.</p>'}</div><div class="smh">Standing</div>${st.map(w => `<button type="button" class="smst" data-sw="${w.id}"><b>${FOLK[w.id]}</b><span>${REPN[repRank(repOf(w.id))]}</span><i><s style="width:${(repK(repOf(w.id)) * 100).toFixed(1)}%"></s></i></button>`).join('') || '<p>Nobody down there knows your name yet. Hold a few waves for them.</p>'}`;
-    go.textContent = `Go to ${worldOf(sm.w).n}`; go.disabled = false; for (const b of box.querySelectorAll('[data-hk]')) b.addEventListener('click', () => smWorld(misOf(b.dataset.hk).w, b.dataset.hk)); for (const b of box.querySelectorAll('[data-sw]')) b.addEventListener('click', () => { smWorld(b.dataset.sw); sm.tab = 'p'; smSide(); }); return;
+    box.innerHTML = `<small>Course</small><h3>${worldOf(c.w).n}</h3><p>${c.m.n} · ${c.t ? 'Threat ' + ROMAN_[c.t] : 'Standard'}, starts at level ${startLv(c)}</p>${warSide()}${(k => k ? `<div class="smh wk">Weekly contract</div><div class="smlist wk"><button type="button" data-hk="${k.k}"><b>${k.n.replace('Operation ', '')}</b><span>${prog.wk === k.week ? 'Done' : k.rules.map(q => q.n).join(' · ')}</span><u>${wkLeft(k)}</u></button></div>` : '')(weekNow())}<div class="smh ha">High alert</div><div class="smlist">${hot.map(m => `<button type="button" data-hk="${m.k}"><b>${m.n.replace('Operation ', '')}</b><span>${worldOf(m.w).n}</span><u data-end="${m.end}">${clock_(misLeft(m))}</u></button>`).join('') || '<p>The front is calm. For now.</p>'}</div><div class="smh">Standing</div>${st.map(w => `<button type="button" class="smst" data-sw="${w.id}"><b>${FOLK[w.id]}</b><span>${REPN[repRank(repOf(w.id))]}</span><i><s style="width:${(repK(repOf(w.id)) * 100).toFixed(1)}%"></s></i></button>`).join('') || '<p>Nobody down there knows your name yet. Hold a few waves for them.</p>'}`;
+    go.textContent = `Go to ${worldOf(sm.w).n}`; go.disabled = false; for (const b of box.querySelectorAll('[data-hk]')) b.addEventListener('click', () => smWorld(misOf(b.dataset.hk).w, b.dataset.hk)); for (const b of box.querySelectorAll('[data-sw2]')) b.addEventListener('click', () => smWorld(b.dataset.sw2)), b.addEventListener('keydown', e => { if (e.key === 'Enter') { e.stopPropagation(); smWorld(b.dataset.sw2); } }); for (const b of box.querySelectorAll('[data-sw]')) b.addEventListener('click', () => { smWorld(b.dataset.sw); sm.tab = 'p'; smSide(); }); return;
   }
   const w = worldOf(sm.w), m = misOf(sm.k) || sm.list[0], p = repOf(w.id), rk = repRank(p), paid = (prog.gd && prog.gd[m.k]) || [], lv = startLv({ t: sm.th, m });
   box.innerHTML = `<div class="smtab"><button type="button" data-tab="m" class="${sm.tab === 'm' ? 'on' : ''}">Mission</button><button type="button" data-tab="p" class="${sm.tab === 'p' ? 'on' : ''}">The people</button></div>` + (sm.tab === 'p' ? `<h3>${FOLK[w.id]}</h3><p>${w.t}</p><div class="smlib"><span>${REPN[rk]}</span><b>${rk === 5 ? p.toLocaleString('en-GB') : `${p.toLocaleString('en-GB')} / ${REPT[rk + 1].toLocaleString('en-GB')}`}</b><i><s style="width:${(repK(p) * 100).toFixed(1)}%"></s></i><small>Every wave you hold here earns their trust. Later waves, objectives, higher threat and high alerts earn more.</small></div><div class="smrk">${REPN.slice(1).map((n, i) => `<div class="${rk > i ? 'got' : ''}"><b>${n}</b><span>${REPR[i + 1]}</span></div>`).join('')}</div>`
-    : `<small class="${m.week ? 'wk' : m.hot ? 'ha' : ''}">${m.week ? 'Weekly contract' : m.hot ? 'High alert' : m.k === c.k ? 'Course set' : LANDS[w.map] ? LANDS[w.map].kind : 'Holdout'} · ends in ${m.week ? `<u>${wkLeft(m)}</u>` : `<u data-end="${m.end}">${clock_(misLeft(m))}</u>`}</small><h3>${m.n}</h3><p class="smwhy"><b>${FOLK[w.id]}</b>${m.why}</p>${m.merc ? '<div class="smwk"><div><b>Harrow Company</b><span>Somebody hired the other lot. Expect people with rifles rather than machines.</span></div></div>' : ''}${markDue(m) ? `<div class="smwant"><span>Wanted: ${m.mark.n}</span><b>${CR(m.mark.cr * (1 + 0.35 * sm.th))}</b></div>` : ''}${m.week ? `<div class="smwk">${m.rules.map(q => `<div><b>${q.n}</b><span>${q.d}</span></div>`).join('')}</div><div class="smrow"><span>Get out alive, once a week</span><b>${prog.wk === m.week ? 'Paid' : CR(WEEK_CR * (1 + 0.35 * sm.th)) + ' and a rare find'}</b></div>` : ''}${w.map === 'raid' ? `<div class="smwk"><div><b>For four</b><span>Three bosses and a role each. Fewer can try. It is ${RAID_LV * 10} levels stronger than it looks.</span></div>${raidOk() ? '' : `<div class="no"><b>Locked</b><span>Needs a Threat ${ROMAN_[RAID_T]} licence</span></div>`}</div><div class="smrow"><span>First clear this week</span><b>${prog.rw === wkId() ? 'Paid' : CR(150000 * (1 + 0.35 * sm.th))}</b></div>` : ''}${m.hot || m.week ? '' : `<div class="smrow"><span>Fee for 5 ${LANDS[w.map] ? 'stages' : 'waves'}</span><b>${paid.includes(0) ? 'Paid' : CR(m.fee * (1 + 0.35 * sm.th))}</b></div>`}${depOf(sm.th, m.hot) ? `<div class="smrow"><span>Deposit</span><b>${CR(depOf(sm.th, m.hot))}</b></div>` : ''}<div class="smrow"><span>${mapName(w.map)}${LANDS[w.map] ? '' : `, ${TODN[m.tod].toLowerCase()}`}</span><b class="${w.foe === 'Synths' ? 'syn' : 'hol'}">${w.foe}</b></div>
+    : `<small class="${m.week ? 'wk' : m.hot ? 'ha' : ''}">${m.week ? 'Weekly contract' : m.hot ? 'High alert' : m.k === c.k ? 'Course set' : LANDS[w.map] ? LANDS[w.map].kind : 'Holdout'} · ends in ${m.week ? `<u>${wkLeft(m)}</u>` : `<u data-end="${m.end}">${clock_(misLeft(m))}</u>`}</small><h3>${m.n}</h3><p class="smwhy"><b>${FOLK[w.id]}</b>${m.why}</p>${front.war ? `<div class="smwar"><span>${warOn(w.id) ? `<b>${warO().k === 'hold' ? 'Hold it' : 'Take it'}</b> · ${warO().g}% · pays 15% more` : 'How much is ours'}</span><span>${Math.round(warC(w.id))}%</span>${warBar(w.id, warOn(w.id) ? warO() : null)}</div>` : ''}${m.merc ? '<div class="smwk"><div><b>Harrow Company</b><span>Somebody hired the other lot. Expect people with rifles rather than machines.</span></div></div>' : ''}${markDue(m) ? `<div class="smwant"><span>Wanted: ${m.mark.n}</span><b>${CR(m.mark.cr * (1 + 0.35 * sm.th))}</b></div>` : ''}${m.week ? `<div class="smwk">${m.rules.map(q => `<div><b>${q.n}</b><span>${q.d}</span></div>`).join('')}</div><div class="smrow"><span>Get out alive, once a week</span><b>${prog.wk === m.week ? 'Paid' : CR(WEEK_CR * (1 + 0.35 * sm.th)) + ' and a rare find'}</b></div>` : ''}${w.map === 'raid' ? `<div class="smwk"><div><b>For four</b><span>Three bosses and a role each. Fewer can try. It is ${RAID_LV * 10} levels stronger than it looks.</span></div>${raidOk() ? '' : `<div class="no"><b>Locked</b><span>Needs a Threat ${ROMAN_[RAID_T]} licence</span></div>`}</div><div class="smrow"><span>First clear this week</span><b>${prog.rw === wkId() ? 'Paid' : CR(150000 * (1 + 0.35 * sm.th))}</b></div>` : ''}${m.hot || m.week ? '' : `<div class="smrow"><span>Fee for 5 ${LANDS[w.map] ? 'stages' : 'waves'}</span><b>${paid.includes(0) ? 'Paid' : CR(m.fee * (1 + 0.35 * sm.th))}</b></div>`}${depOf(sm.th, m.hot) ? `<div class="smrow"><span>Deposit</span><b>${CR(depOf(sm.th, m.hot))}</b></div>` : ''}<div class="smrow"><span>${mapName(w.map)}${LANDS[w.map] ? '' : `, ${TODN[m.tod].toLowerCase()}`}</span><b class="${w.foe === 'Synths' ? 'syn' : 'hol'}">${w.foe}</b></div>
     ${m.hot ? `<div class="smgl"><span>Enemies are ${HOT_LV * 10} levels stronger. Each of these pays extra credits and standing:</span>${m.goals.map((g, i) => `<div class="${paid.includes(i) ? 'got' : ''}"><b>${g.m === 'wave' ? g.t : `${g.t}: ${g.n}`}</b><em>${paid.includes(i) ? 'Paid' : CR(g.cr)}</em></div>`).join('')}</div>` : ''}
     <div class="smthr"><span>Threat</span><div>${Array.from({ length: 10 }, (_, i) => `<button type="button" data-t="${i}" aria-label="${i ? 'Threat ' + ROMAN_[i] : 'Standard'}${i > prog.tmax && !wait ? ', locked' : ''}" class="${i === sm.th ? 'on' : ''}" ${i > prog.tmax || wait ? 'disabled' : ''}>${i ? ROMAN_[i] : '0'}</button>`).join('')}</div><small>${sm.th ? 'Threat ' + ROMAN_[sm.th] : 'Standard'} · starts at level ${lv}${sm.th ? ` · pays ${35 * sm.th}% more` : ''}${depOf(sm.th, m.hot) ? ' · hold 5 waves and the deposit comes back, half as much again on top' : ''}</small>${prog.tmax < 9 && !wait ? `<div class="smlic"><b>Threat ${ROMAN_[prog.tmax + 1]} licence</b>${licNeeds().map(([t, ok]) => `<span class="${ok ? 'ok' : ''}">${t}</span>`).join('')}<button type="button" class="lic" data-lic${licNeeds().every(q => q[1]) ? '' : ' disabled'}>Buy the licence</button></div>` : ''}</div>`);
   const lk_ = wait ? '' : misLock(m); go.textContent = wait ? 'The host sets the course' : lk_ ? 'Upgrade the ship' : 'Set course'; go.disabled = wait; if (lk_) box.insertAdjacentHTML('afterbegin', `<div class="smwk"><div class="no"><b>Out of reach</b><span>${lk_}</span></div></div>`);
@@ -11812,7 +11883,7 @@ function smSide() {
   for (const b of box.querySelectorAll('[data-t]')) b.addEventListener('click', () => { sm.th = +b.dataset.t; SFX.tick(); smSide(); }); for (const b of box.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { sm.tab = b.dataset.tab; SFX.tick(); smSide(); box.scrollTop = 0; });
 }
 function smGo() {
-  if (sm.view === 'front') { smWorld(sm.w); return; } if (sm.wait) return; const m = misOf(sm.k); if (!m) return; const w = worldOf(m.w); if (misLock(m)) { openShip(m.week && worldOk(m.w) ? 'board' : 'map'); return; } if (w.map === 'raid' && !raidOk()) { SFX.deny(); toast_(`The raid needs a Threat ${ROMAN_[RAID_T]} licence.`); return; } prog.world = w.id; prog.ms = m.k; prog.msE = m.end; prog.tsel = sm.th; saveProg(); play('objective', { bus: 'ui', g: 0.7 });
+  if (sm.view === 'front') { smWorld(sm.w); return; } if (sm.wait) return; const m = misOf(sm.k); if (!m) return; const w = worldOf(m.w); if (misLock(m)) { openShip(m.week && worldOk(m.w) ? 'board' : 'map'); return; } if (w.map === 'raid' && !raidOk()) { SFX.deny(); toast_(`The raid needs a Threat ${ROMAN_[RAID_T]} licence.`); return; } prog.world = w.id; prog.ms = m.k; prog.msE = m.end; prog.tsel = sm.th; if (prog.fs === 6) fsGo(9); saveProg(); play('objective', { bus: 'ui', g: 0.7 });
   if (w.map !== MAP) { if (NET.on) netSend({ t: 'map', map: w.map }); const code = NET.on ? NET.room : ''; $('smGo').textContent = 'Plotting course…'; $('smGo').disabled = true; setTimeout(() => goMap(w.map, code), 250); return; }
   sendCourse(); hubBack(); toast_(`${m.n}, ${w.n}. Board the dropship when you are ready.`);
 }
@@ -11829,6 +11900,7 @@ function smTick(dt) {
   g.drawImage(sm.base, 0, 0); const at = id => { const w = worldOf(id); return [w.x * SMW, w.y * SMH, w.r]; };
   // supply lanes: dots that crawl along
   for (const [a, b] of LANES) { const [x0, y0, r0] = at(a), [x1, y1, r1] = at(b), L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L; for (let d = r0 + 6 + (sm.t * 7) % 7; d < L - r1 - 5; d += 7) { g.fillStyle = 'rgba(190,208,226,.42)'; g.fillRect(Math.round(x0 + ux * d), Math.round(y0 + uy * d), 2, 1); } }
+  warRings(g);
   // the ship waits off the world you last set course for, and the plotted jump runs to the one you are looking at
   const [hx, hy, hr] = at(course().w), [x, y, r] = at(sm.w), sx = Math.round(hx + hr + 8), sy = Math.round(hy - hr - 5); if (sm.w !== course().w) { const L = Math.hypot(x - sx, y - sy); for (let d = 6 + (sm.t * 22) % 9; d < L - r - 7; d += 9) { g.fillStyle = '#f8c56c'; g.fillRect(Math.round(sx + (x - sx) / L * d), Math.round(sy + (y - sy) / L * d), 3, 2); } }
   g.fillStyle = '#0b0a12'; for (const [a, b, q, e] of [[-6, -2, 13, 5], [-2, -5, 5, 10]]) g.fillRect(sx + a, sy + b, q, e); g.fillStyle = '#f4f0e2'; g.fillRect(sx - 5, sy - 1, 11, 3); g.fillRect(sx - 1, sy - 4, 3, 8); g.fillStyle = '#e89a48'; g.fillRect(sx - 5, sy, 2, 1);
@@ -12167,8 +12239,58 @@ function renderChr(dt) {
 }
 { const e = $('chrHit'); e.addEventListener('pointerdown', q => { chr.drag = [q.clientX, chr.yaw]; try { e.setPointerCapture(q.pointerId); } catch (_) {} $('chrF').hidden = $('chrT').hidden = true; chr.slot = null; for (const b of $('chr').querySelectorAll('.ch1')) b.classList.remove('on'); }); e.addEventListener('pointermove', q => { if (chr.drag) chr.yaw = chr.drag[1] + (q.clientX - chr.drag[0]) * 0.008; }); for (const t of ['pointerup', 'pointercancel']) e.addEventListener(t, () => { chr.drag = null; }); }
 addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey) return; if (k === 'escape' && chrOn()) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) chrClose(); return; } if (k !== 'i' || e.repeat) return; if (chrOn()) chrClose(); else if (S_live() && !paused || mode === 'hub' && !hub.ui && !hub.boarding) chrOpen(); }, true);
+// ================= the first shift =================
+// The first ten minutes: one crate, one gun, one short mission, one hire, one talent, and then the ship is yours.
+// prog.fs is the step you are on; 9 is done. Anybody who has played before never sees it.
+const FS = { 1: ['gear', 'Open your free crate', 'Ines keeps the armoury. Everyone gets one crate for signing up.'], 2: ['gear', 'Put your new gear on', 'In the armoury, press Equip highest.'], 3: ['ship', 'Board the dropship', 'Down the hallway to the hangar. It is a short job: three waves, then out.'], 4: ['class', 'Hire a trainer', 'Your first pay covers Sgt. Oyelaran. She teaches talents, and every level gives you a point.'], 5: ['class', 'Spend your talent points', 'Start in the middle of the tree. You can take it all back later.'], 6: ['mission', 'Choose your next mission', 'Pick a world on the map, then a mission. New ones come up all the time.'] }, FS_PAY = 20000;
+const fsOn = () => prog.fs > 0 && prog.fs < 9, fsHub = () => fsOn() && !NET.on;
+function fsBegin() { if (prog.fs === undefined) { prog.fs = prog.level === 1 && !prog.xp && !prog.freed && !stats.matches && !(prog.pr > 0) ? 1 : 9; saveProg(); } }
+function fsGo(n) { prog.fs = n; saveProg(); if (n === 9) { toast_('That is the tour. The ship is yours.'); play('level', { bus: 'ui', g: 0.7 }); } else if (n < 9) play('objective', { bus: 'ui', g: 0.5 }); fsUi.k = ''; }
+const fsUi = { k: '', mk: null, el: null };
+function fsStep() {
+  const s = prog.fs; if (s === 1 && prog.freed) fsGo(2); else if (s === 2 && !bestItems().length) fsGo(3); else if (s === 4) {
+    if (!prog.fsP && prog.fsD) { prog.fsP = 1; bankAdd(FS_PAY); saveProg(); toast_(`First shift done. The ship pays you ${CR(FS_PAY)} for signing on.`); play('cash.big', { bus: 'ui', g: 0.7 }); } if (rmT('class') > 0) fsGo(5); else if (ROOMS.some(r => r.t[0][0] > 0 && rmT(r.id))) fsGo(6);
+  } else if (s === 5 && tPoints() <= 0) fsGo(6);
+}
+function fsHubTick(dt) {
+  const box = $('fsBox'), mk = $('fsMk'); if (!fsHub()) { box.hidden = mk.hidden = true; return; } fsStep(); if (!fsHub()) return; const q = FS[prog.fs], st = hub.stations.find(s => s.id === q[0]), n = Object.keys(FS).length;
+  if (fsUi.k !== prog.fs) { fsUi.k = prog.fs; box.innerHTML = `<small>First shift · ${prog.fs} of ${n}</small><b>${q[1]}</b><span>${q[2]}</span><i>${Object.keys(FS).map(i => `<s class="${+i < prog.fs ? 'd' : +i === prog.fs ? 'c' : ''}"></s>`).join('')}</i>`; box.classList.remove('in'); void box.offsetWidth; box.classList.add('in'); }
+  const walk = mode === 'hub' && !hub.ui && !hub.boarding; box.hidden = !walk; mk.hidden = !walk || hub.near === st; if (mk.hidden) return;
+  // through the hallway first, when the place is on the other side of the ship
+  const far = st.z > HALL[1] && hub.z < HALL[0] - 1, x = far ? 0 : st.x, z = far ? HALL[0] : st.z; _ta.set(x, far ? 2.6 : 2.7, z).project(hubCam); const b = _ta.z > 1, u = Math.max(0.05, Math.min(0.95, _ta.x * 0.5 + 0.5)), v = Math.max(0.16, Math.min(0.8, -_ta.y * 0.5 + 0.5));
+  const eg = b || u <= 0.05 || u >= 0.95, lf = b ? _ta.x > 0 : u < 0.5; mk.classList.toggle('lf', eg && lf); mk.classList.toggle('rt', eg && !lf); mk.style.left = eg ? (lf ? '26px' : 'calc(100% - 26px)') : u * 100 + '%'; mk.style.top = eg ? '52%' : v * 100 + '%'; mk.querySelector('span').textContent = `${far ? 'Hangar' : st.n} · ${Math.round(Math.hypot(st.x - hub.x, st.z - hub.z))}m`; void dt;
+}
+// ---- in the field: the controls, one at a time, each gone as soon as you have done it
+const fsWave = () => S && S.fs ? 3 : EXFIL_WAVE;
+const FSK = [
+  { id: 'move', k: ['WASD', 'Left thumb'], t: 'Move', ok: q => q.mv > 7 },
+  { id: 'look', k: ['Mouse', 'Right thumb'], t: 'Look around', ok: q => q.lk > 1.6 },
+  { id: 'ads', k: ['Right click', 'Hold Zoom'], t: 'Aim down the sights', when: () => enemies.some(e => !e.dead), ok: q => q.ad > 0.4, max: 14 },
+  { id: 'fire', k: ['Left click', 'Fire'], t: 'Shoot', when: () => enemies.some(e => !e.dead), ok: () => S.kills > 0 },
+  { id: 'rel', k: ['R', 'Reload'], t: 'Reload behind something solid', when: () => S.p.mag < GS.mag * 0.4, ok: q => q.rl, max: 9 },
+  { id: 'q', k: ['Q', 0], t: () => `Use ${AB_N(0)}`, when: () => S.kills >= 3 && qUp() <= 0, ok: q => q.q, max: 14 },
+  { id: 'slide', k: ['Shift, then C', ''], t: 'Slide while sprinting', when: () => S.intermission > 0 && S.wave >= 1 && !isTouch, ok: q => q.sl, max: 16 },
+  { id: 'pay', k: ['', ''], t: 'Everything you earn is credits. Get out alive and it is worth half as much again', when: () => S.intermission > 0 && S.wave >= 2, max: 9 },
+  { id: 'call', k: ['Hold X', 'Hold Use'], t: 'Call the dropship at the terminal on the landing pad', when: () => exfilReady(), ok: () => S.exfil, max: 60 },
+  { id: 'ramp', k: ['', ''], t: 'It has landed. Get up the ramp', when: () => S.exfil && S.exfil.ph === 'board', ok: () => S.p.aboard, max: 40 }
+];
+const AB_N = i => ((clsNow().a.find(q => q.startsWith('QEF'[i] + ' ·')) || '').slice(4) || 'your ability').toLowerCase();
+const fsStart = () => { S.fs = prog.fs === 3 && !NET.on && !RUN && !runMis.week && runThr === 0 ? 1 : 0; };
+// a thinner garrison for somebody holding a gun for the first time
+function fsThin() { if (!S.fs) return; let n = 0; for (const e of enemies.slice()) if (e.type !== 'turret' && n++ % 5 > 1) { e.dead = true; scene.remove(e.g); enemies.splice(enemies.indexOf(e), 1); } }
+function fsField(dt) {
+  const e = $('fsTip');
+  if (!S.fs || !S.running || S.p.dead || S.fsOff) { if (!e.hidden) e.hidden = true; return; } const P = S.p, q = S.fsq || (S.fsq = { mv: 0, lk: 0, ad: 0, x: P.x, z: P.z, yw: P.yaw, done: {}, cur: null, t: 0, gap: 1.2 });
+  q.mv += Math.min(1, Math.hypot(P.x - q.x, P.z - q.z)); q.lk += Math.min(0.3, Math.abs(P.yaw - q.yw)); q.x = P.x; q.z = P.z; q.yw = P.yaw; if (input.ads || input.adsToggle) q.ad += dt; if (P.reloading > 0 || P.reload > 0 || GS.mag && P.mag > (q.mg || 0) + 2) q.rl = 1; q.mg = P.mag; if (qUp() > 0) q.q = 1; if (P.sl) q.sl = 1;
+  if (q.cur) { const c = q.cur; q.t += dt; if (c.ok && c.ok(q) || q.t > (c.max || 30)) { const good = c.ok && c.ok(q); q.done[c.id] = 1; q.cur = null; q.gap = good ? 0.9 : 1.6; if (good) { e.classList.add('ok'); play('swap', { bus: 'ui', g: 0.35, rate: 1.4 }); } else e.hidden = true; } return; }
+  if ((q.gap -= dt) > 0) return; e.classList.remove('ok'); e.hidden = true; const c = FSK.find(o => !q.done[o.id] && (!o.when || o.when()) && !(o.id !== 'ramp' && o.id !== 'call' && o.ok && o.ok(q) && (q.done[o.id] = 1))); if (!c) return;
+  q.cur = c; q.t = 0; const k = c.k[isTouch ? 1 : 0]; e.innerHTML = `${k === 0 ? `<kbd>${cAB().tag[0]}</kbd>` : k ? `<kbd>${k}</kbd>` : ''}<span></span>`; e.querySelector('span').textContent = typeof c.t === 'function' ? c.t() : c.t; e.hidden = false;
+}
+const fsSkip = () => { fsGo(9); hubBack(); };
+$('hmFs').addEventListener('click', fsSkip);
 // ---- in and out
 function enterHub(pos) {
+  fsBegin();
   try { buildHub(); } catch (e) { console.error(e); toMenu(); return; }
   if (mode === 'game' || (S && (S.running || S.recorded))) { recordRun(); boardSettle(); newGame(); } boardSettle();
   S.running = false; paused = false; calcGear(); const again = hub.on; hub.on = true; hub.ui = false; hub.boarding = 0; hub.had = false;
@@ -12202,9 +12324,10 @@ function hubLaunch() {
 }
 // ---- the pages in the corner
 function hubPanel() {
-  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), course().k, THRN(), dw().D.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on].join('|'); if (k === hub.k) return; hub.k = k;
+  if (front.won || front.lost) warPay();
+  const rk = rankOf(prog.level), sq = NET.on ? [callsign, ...[...NET.peers.values()].map(p => p.name)] : [], k = [callsign, prog.level, prog.cr, Math.floor(PK.gl || 0), course().k, THRN(), dw().D.map(c => c.v + c.m).join(), sq.join(), NET.room, HN.peers.size, HN.on, front.war && warO() ? warO().id + ':' + Math.round(warC(warO().w)) : ''].join('|'); if (k === hub.k) return; hub.k = k;
   $('hhMe').innerHTML = `<span>${badgeSVG(prog.level, 44, prog.pr)}</span><div><b></b><small>${prT()}${clsNow().n} · Level ${prog.level}</small><small>Gear level <u>${Math.floor(PK.gl || 0)}</u> · <i>${CR(prog.cr)}</i></small></div>`; $('hhMe').querySelector('b').textContent = callsign;
-  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${course().m.n}</span>${course().m.hot ? '<span class="ha">High alert</span>' : ''}<span>${THRN()} · starts at level ${startLv(course())}</span>${depOf(course().t, course().m.hot) ? `<span>Deposit ${CR(depOf(course().t, course().m.hot))}</span>` : ''}${rmT('board') ? '<small>Dailies</small>' : ''}${(rmT('board') ? dw().D : []).map(c => `<div><span>${c.t}</span><em>${c.done ? 'Done' : fmt_(c.v) + ' / ' + fmt_(c.n)}</em></div>`).join('')}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
+  $('hhMis').innerHTML = `<small>Course</small><b>${MAPN()}</b><span>${course().m.n}</span>${course().m.hot ? '<span class="ha">High alert</span>' : ''}<span>${THRN()} · starts at level ${startLv(course())}</span>${depOf(course().t, course().m.hot) ? `<span>Deposit ${CR(depOf(course().t, course().m.hot))}</span>` : ''}${(o => o ? `<small>War order</small><div><span>${warN(o)}</span><em>${Math.round(warC(o.w))} / ${o.g}%</em></div>${warBar(o.w, o)}` : '')(warO())}${rmT('board') ? '<small>Dailies</small>' : ''}${(rmT('board') ? dw().D : []).map(c => `<div><span>${c.t}</span><em>${c.done ? 'Done' : fmt_(c.v) + ' / ' + fmt_(c.n)}</em></div>`).join('')}${sq.length ? `<small>Squad · ${NET.room}</small>` + sq.map(n => `<div><span>${esc_(n)}</span></div>`).join('') : ''}<small>${HN.on ? (HN.peers.size ? `Channel ${HN.inst} · ${HN.peers.size + 1} aboard` : `Channel ${HN.inst} · only you aboard`) : ''}</small>`;
 }
 function hubToast(a, b, f, g) { const e = $('hhAsk'); e.innerHTML = `<b></b><div><button class="go" type="button">${b}${isTouch ? '' : ' · Y'}</button><button class="ghost" type="button">No${isTouch ? '' : ' · N'}</button></div>`; e.querySelector('b').textContent = a; e.hidden = false; hub.ask = [f, g]; const [y, n] = e.querySelectorAll('button'); y.onclick = () => hubAnswer(1); n.onclick = () => hubAnswer(0); clearTimeout(hub.askT); hub.askT = setTimeout(() => hubAnswer(0), 20000); play('objective', { bus: 'ui', g: 0.6 }); }
 function hubAnswer(y) { if (!hub.ask) return; const [f, g] = hub.ask; hub.ask = null; $('hhAsk').hidden = true; clearTimeout(hub.askT); if (y) f(); else if (g) g(); }
@@ -12239,6 +12362,7 @@ const hubWho = { t: 0, deck: {} };
 function hubChan(n) { if (n === HN.inst && HN.on) return; HN.inst = n; HN.retry = 0; try { sessionStorage.setItem('vp-chan', n); } catch (e) {} hubNetOff(); hubNetOn(); hub.wk = ''; hubWho.t = 1.2; toast_(`Channel ${n}`); hubMenu(); }
 async function hubLoad() { const base = httpBase(); if (!base) return; try { const j = await (await fetch(base + '/api/rooms', { cache: 'no-store' })).json(); hubWho.deck = (j && j.deck) || {}; hub.wk = ''; hubMenu(); } catch (e) {} }
 function hubMenu() {
+  $('hmFs').hidden = !fsOn();
   if ($('hubMenu').hidden) return; const here = [...HN.peers.values()].filter(p => p.name), squad = NET.on ? [...NET.peers.values()] : [], mates = new Set(squad.map(p => p.name));
   const k = JSON.stringify([HN.inst, HN.on, here.map(p => [p.id, p.name, p.gl, p.q, p.c, p.lvl]), hubWho.deck, NET.room, NET.on, squad.map(p => p.name), NET.hostId, [...hubAsked.keys()]]); if (k === hub.wk) return; hub.wk = k;
   $('hmChan').innerHTML = Array.from({ length: CHANS }, (_, i) => { const n = i + 1, c = n === HN.inst ? (HN.on ? here.length + 1 : 0) : (hubWho.deck[n] || []).length; return `<button type="button" data-n="${n}" aria-pressed="${n === HN.inst}"${c >= 16 && n !== HN.inst ? ' disabled' : ''}><b>${n}</b><span>${c ? `${c} of 16` : 'Empty'}</span></button>`; }).join('');
@@ -12289,7 +12413,7 @@ function renderHub(dt) {
   if (hub.boarding) { hub.boarding += dt; hub.yaw += Math.atan2(Math.sin(Math.PI - hub.yaw), Math.cos(Math.PI - hub.yaw)) * Math.min(1, dt * 4); const k = Math.min(1, dt * 2.2); hub.x += (0 - hub.x) * k * 2; hub.z = Math.min(48.5, hub.z + dt * 2.9); hub.y = Math.max(0, Math.min(0.55, (hub.z - 45.6) * 0.3)); hub.face = 0; hubPose(hub.me, hub.x, hub.y, hub.z, hub.face, 2.9, dt); $('hhFade').style.opacity = Math.max(0, Math.min(1, (hub.boarding - 0.7) / 0.7)); if (hub.boarding > 1.5) { hub.boarding = 0; $('hhFade').style.opacity = 0; if (NET.on) squadStart(); else start(undefined, undefined, undefined, prog.tsel); return; } }
   const cp = Math.cos(hub.pitch), bx = Math.sin(hub.yaw) * cp, by = -Math.sin(hub.pitch), bz = Math.cos(hub.yaw) * cp, rx = Math.cos(hub.yaw), rz = -Math.sin(hub.yaw), side = W > H ? 0.95 : 0.3, px = hub.x + rx * side, py = hub.y + 1.78, pz = hub.z + rz * side; let D = 0.5; const far = W > H ? 3.5 : 4.2;
   for (; D < far; D += 0.12) { const x = px + bx * D, y = py + by * D, z = pz + bz * D; if (Math.abs(x) > (z > HALL[1] ? 19.4 : HX - 0.35) || z > HGE || z < HZ0 + 0.3 || y < 0.2 || y > 10.2 || (z > HALL[0] - 0.4 && z < HALL[1] + 0.3 && y > HH - 0.3) || (Math.abs(x) > HX - 5.3 && z < HALL[0] && y > 4.3) || hub.cols.some(b => !b.c && y < b.h && x > b.x0 - 0.15 && x < b.x1 + 0.15 && z > b.z0 - 0.15 && z < b.z1 + 0.15)) break; } hub.D = Math.min(D, (hub.D || far) + dt * 5);
-  hubCam.position.set(px + bx * hub.D, py + by * hub.D, pz + bz * hub.D); hubCam.rotation.set(hub.pitch, hub.yaw, 0, 'YXZ'); hub.me.g.visible = hub.D > 0.9;
+  hubCam.position.set(px + bx * hub.D, py + by * hub.D, pz + bz * hub.D); hubCam.rotation.set(hub.pitch, hub.yaw, 0, 'YXZ'); hub.me.g.visible = hub.D > 0.9; hubCam.updateMatrixWorld(); fsHubTick(dt);
   setMenuSun(0.86, 0.38, -0.34); planet.position.set(-78, -46, -390); planet.scale.setScalar(2); planet.rotation.set(1.1, 2.3 + hub.t * 0.004, 0.3); menuAtmo.position.copy(planet.position); menuAtmo.scale.copy(planet.scale); menuAtmo.material.uniforms.power.value = 1; stars.rotation.y = hub.t * 0.002;
   if (POST && POST.comp && POST.comp.uniforms.hurt) POST.comp.uniforms.hurt.value = 0; if (!$('starmap').hidden) return; if (chrOn()) { renderChr(dt); return; } if (GFX && POST) POST.render(false, hubScene, hubCam); else { R.clear(); R.render(hubScene, hubCam); }
 }
@@ -12561,7 +12685,7 @@ try { Object.assign(stats, JSON.parse(localStorage.getItem('vp-stats')) || {}); 
 function recordRun() {
   if (S && S.running && (S.kills || S.score)) bankRun();
   if (!S || S.recorded || (!S.kills && S.wave <= 1 && S.t < 20)) return;
-  S.recorded = true;
+  S.recorded = true; warPush(); if (S.fs && prog.fs === 3) { prog.fs = 4; prog.fsD = 1; }
   const cleared = S.exResult ? S.wave : Math.max(0, S.wave - 1);
   if (S.exResult === 'out') { stats.exfils = (stats.exfils || 0) + 1; if (!RUN || S.wave >= NC * 2 || LAND.dive && (S.floor || 0) >= 3) cnt(RUN ? LAND.cx : 'exk'); if (RUN && S.wave >= landLen(MAP) && S.dn && DUNE.ch[S.dn.c]) cnt('q_' + DUNE.ch[S.dn.c].k); if (NET.on && NET.peers.size) cnt('coex'); }
   if (S.rep > 0) S.repR = repGain(runWorld.id, S.rep); { const m = misOf(prog.ms); if (m && misLeft(m) < 0) prog.ms = ''; } saveProg();
@@ -12618,7 +12742,7 @@ function start(tod, seed, wx, thr = 0, wid = '', late = 0) {
   try { $('hbGun').src = thumb(curW); } catch (e) {}
   curW = loadout.primary !== 'none' ? loadout.primary : loadout.sidearm; applyLoadout();
   $('npName').textContent = callsign;
-  newGame(); lastHud = ''; S.rep = 0; { const had = (prog.gd && prog.gd[runMis.k]) || []; S.goals = runMis.goals.map((c, i) => ({ ...c, v: 0, done: had.includes(i) ? 1 : 0, old: had.includes(i) })); } $('obMapName').textContent = $('sbMapName').textContent = runMis.n; $('obMapName').classList.toggle('ha', runMis.hot); depTake(late); updateXpBar(); S.tod = tod; S.seed = seed;
+  newGame(); fsStart(); lastHud = ''; S.rep = 0; { const had = (prog.gd && prog.gd[runMis.k]) || []; S.goals = runMis.goals.map((c, i) => ({ ...c, v: 0, done: had.includes(i) ? 1 : 0, old: had.includes(i) })); } $('obMapName').textContent = $('sbMapName').textContent = runMis.n; $('obMapName').classList.toggle('ha', runMis.hot); depTake(late); updateXpBar(); S.tod = tod; S.seed = seed;
   setWeather(wx, true); env.nextChange = RUN ? 1e9 : rnd(150, 240); env.flash = 0;
   if (RUN) { duneRoute(seed); duneBegin(); for (let i = 1; i < (LAND.dive ? 2 : NC); i++) setTimeout(() => S && S.seed === seed && duneMake(i), 1200 * i); }
   NET.lastW = 0; NET.lastI = 0;
